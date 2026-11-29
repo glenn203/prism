@@ -46,7 +46,7 @@ test.describe('prism-message-box', () => {
     expect(bottom.se).toBe('0px');
     expect(bottom.es).toBe('5px');
     expect(bottom.ee).toBe('5px');
-    expect(bottom.marginBlockStart).toBe('-2px');
+    expect(bottom.marginBlockStart).toBe('-5px');
     expect(bottom.marginInlineStart).toBe('0px');
     expect(bottom.marginInlineEnd).toBe('0px');
 
@@ -55,8 +55,22 @@ test.describe('prism-message-box', () => {
     expect(top.se).toBe('5px');
     expect(top.es).toBe('0px');
     expect(top.ee).toBe('0px');
-    expect(top.marginBlockEnd).toBe('-2px');
+    expect(top.marginBlockEnd).toBe('-5px');
     expect(top.marginInlineStart).toBe('0px');
+
+    const padding = await page.evaluate(() => {
+      const read = (id: string) => {
+        const cs = getComputedStyle(document.getElementById(id)!);
+        return [
+          cs.paddingBlockStart,
+          cs.paddingBlockEnd,
+          cs.paddingInlineStart,
+        ];
+      };
+      return { bottom: read('bottom'), top: read('top') };
+    });
+    expect(padding.bottom).toEqual(['17px', '12px', '12px']);
+    expect(padding.top).toEqual(['12px', '17px', '12px']);
   });
 
   test("the box does not reorder its light DOM; reading order is the author's", async ({
@@ -114,14 +128,13 @@ test.describe('prism-message-box', () => {
         i: read('i'),
         errorSurface: probe('--prism-color-error-surface'),
         onError: probe('--prism-color-on-error-surface'),
-        dangerBorder: probe('--prism-color-danger-border'),
         muted: probe('--prism-color-text-muted'),
         tint: probe('--prism-color-message-box-tint'),
       };
     });
     expect(paint.e.bg).toBe(paint.errorSurface);
     expect(paint.e.color).toBe(paint.onError);
-    expect(paint.e.border).toBe(paint.dangerBorder);
+    expect(paint.e.borderWidth).toBe('0px');
     expect(paint.i.color).toBe(paint.muted);
     expect(paint.i.bg).toBe(paint.tint);
     expect(paint.i.borderWidth).toBe('0px');

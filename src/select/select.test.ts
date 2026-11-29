@@ -569,8 +569,8 @@ for (const tag of ['prism-select', 'prism-text-field']) {
     expect(r.weight).toBe('400');
     expect(r.lineHeight).toBe('16px');
     expect(r.radii).toEqual(['0px', '0px', '5px', '5px']);
-    expect(r.padding).toEqual(['7px', '12px', '3px', '12px']);
-    expect(r.overlap).toBe('-2px');
+    expect(r.padding).toEqual(['17px', '12px', '12px', '12px']);
+    expect(r.overlap).toBe('-5px');
   });
 }
 
@@ -683,12 +683,12 @@ for (const tag of ['prism-select', 'prism-text-field']) {
     // label's line box (accepted; glyphs sit lower in the 20px line).
     expect(g.descGap).toBeGreaterThanOrEqual(g.reach);
     expect(g.errGap).toBeGreaterThan(g.reach);
-    expect(g.errGap).toBeLessThanOrEqual(6.5);
+    expect(g.errGap).toBeCloseTo(12, 0);
   });
 }
 
 for (const tag of ['prism-select', 'prism-text-field']) {
-  test(`${tag}: error text is centered in the visible 24px box and clears the ring`, async ({
+  test(`${tag}: error text is centered in the visible box and clears the ring`, async ({
     page,
   }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
@@ -724,9 +724,9 @@ for (const tag of ['prism-select', 'prism-text-field']) {
         glyphBottom: box.bottom - g.bottom,
       };
     });
-    expect(m.total).toBeCloseTo(26, 0);
-    expect(m.visible).toBeCloseTo(24, 0);
-    expect(m.glyphTop).toBeGreaterThanOrEqual(5); // clears the 4px focus reach by 1px
+    expect(m.total).toBeCloseTo(45, 0);
+    expect(m.visible).toBeCloseTo(40, 0);
+    expect(m.glyphTop).toBeGreaterThanOrEqual(12);
     expect(Math.abs(m.glyphTop - m.glyphBottom)).toBeLessThanOrEqual(1.5);
   });
 }
@@ -840,7 +840,7 @@ test('select MessageBox matches the text field MessageBox exactly', async ({
 });
 
 for (const tag of ['prism-text-field', 'prism-select']) {
-  test(`${tag}: MessageBox fillets collapse when the inset is 0`, async ({
+  test(`${tag}: MessageBox tucks by the field radius and has no fillet flares`, async ({
     page,
   }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
@@ -850,31 +850,6 @@ for (const tag of ['prism-text-field', 'prism-select']) {
       `<div style="padding:20px;inline-size:240px"><${tag} label="Fruit" required>${inner}<span slot="error">Pick one</span></${tag}></div>`,
     );
     await withTheme(page);
-    const size = await page.locator(tag).evaluate(async (el) => {
-      const host = el as HTMLElement & {
-        reportValidity(): boolean;
-        updateComplete: Promise<unknown>;
-      };
-      host.reportValidity();
-      await host.updateComplete;
-      const box = el.shadowRoot!.querySelector('[part="message-box"]')!;
-      const before = getComputedStyle(box, '::before');
-      const after = getComputedStyle(box, '::after');
-      return [before.width, before.height, after.width, after.height];
-    });
-    expect(size).toEqual(['0px', '0px', '0px', '0px']);
-  });
-
-  test(`${tag}: MessageBox flares out from under the control when inset`, async ({
-    page,
-  }) => {
-    await page.emulateMedia({ reducedMotion: 'reduce' });
-    const inner = tag === 'prism-select' ? OPTIONS : '';
-    await mount(
-      page,
-      `<div style="padding:20px;inline-size:240px;--prism-message-box-inset:8px"><${tag} label="Fruit" required>${inner}<span slot="error">Pick one</span></${tag}></div>`,
-    );
-    await withTheme(page);
     const geo = await page.locator(tag).evaluate(async (el) => {
       const host = el as HTMLElement & {
         reportValidity(): boolean;
@@ -882,7 +857,6 @@ for (const tag of ['prism-text-field', 'prism-select']) {
       };
       host.reportValidity();
       await host.updateComplete;
-      (document.activeElement as HTMLElement | null)?.blur();
       const root = el.shadowRoot!;
       const ctl = root
         .querySelector('[part="trigger"], [part="input"]')!
@@ -892,58 +866,15 @@ for (const tag of ['prism-text-field', 'prism-select']) {
       const before = getComputedStyle(box, '::before');
       const after = getComputedStyle(box, '::after');
       return {
-        ctlBottom: ctl.bottom,
-        boxLeft: boxRect.left,
-        boxRight: boxRect.right,
-        inset: [boxRect.left - ctl.left, ctl.right - boxRect.right],
-        pseudo: [before, after].map((p) => ({
-          content: p.content,
-          bg: p.backgroundColor,
-          size: [p.width, p.height],
-          mask: p.maskImage.startsWith('radial-gradient'),
-        })),
-        fill: getComputedStyle(box).backgroundColor,
+        tuck: ctl.bottom - boxRect.top,
+        flush: [boxRect.left - ctl.left, ctl.right - boxRect.right],
+        pseudo: [before.content, after.content, before.width, after.width],
       };
     });
-    expect(geo.inset[0]).toBeCloseTo(8, 0);
-    expect(geo.inset[1]).toBeCloseTo(8, 0);
-    for (const p of geo.pseudo) {
-      expect(p.content).toBe('""');
-      expect(p.bg).toBe(geo.fill);
-      expect(p.size).toEqual(['5px', '5px']);
-      expect(p.mask).toBe(true);
-    }
-    // Pixels: tinted right under the control edge just outside the box side,
-    // white 4px lower (the fillet curves back into the box).
-    await page.mouse.move(0, 0);
-    const shot = await page.screenshot({
-      clip: { x: 0, y: 0, width: 300, height: 200 },
-    });
-    const px = await page.evaluate(
-      async ([b64, pts]) => {
-        const img = new Image();
-        img.src = `data:image/png;base64,${b64}`;
-        await img.decode();
-        const c = document.createElement('canvas');
-        c.width = img.width;
-        c.height = img.height;
-        const ctx = c.getContext('2d')!;
-        ctx.drawImage(img, 0, 0);
-        return (pts as unknown as number[][]).map(([x, y]) => [
-          ...ctx.getImageData(x!, y!, 1, 1).data,
-        ]);
-      },
-      [
-        shot.toString('base64'),
-        [
-          [Math.floor(geo.boxLeft) - 1, Math.ceil(geo.ctlBottom)],
-          [Math.floor(geo.boxLeft) - 1, Math.ceil(geo.ctlBottom) + 4],
-          [Math.ceil(geo.boxRight), Math.ceil(geo.ctlBottom)],
-        ],
-      ] as const,
-    );
-    expect(px[0]![1]).toBeLessThan(250); // tinted (green channel drops)
-    expect(px[1]!.slice(0, 3)).toEqual([255, 255, 255]);
-    expect(px[2]![1]).toBeLessThan(250);
+    expect(geo.tuck).toBeCloseTo(5, 0);
+    expect(geo.flush[0]).toBeCloseTo(0, 0);
+    expect(geo.flush[1]).toBeCloseTo(0, 0);
+    expect(geo.pseudo[0] === 'none' || geo.pseudo[2] === '0px').toBe(true);
+    expect(geo.pseudo[1] === 'none' || geo.pseudo[3] === '0px').toBe(true);
   });
 }

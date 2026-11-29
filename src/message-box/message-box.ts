@@ -14,17 +14,13 @@ const ANNOUNCES = new Set<MessageBoxAnnounce>(['polite', 'assertive', 'off']);
 
 /**
  * A short text box that tucks against a neighbor on one side. The host is
- * the painted box; there is no inner part. Error uses a fill, a matching
- * border and on-fill text. Info uses a neutral tint and muted text, with
- * no border.
+ * the painted box; there is no inner part. Error uses a fill and on-fill
+ * text. Info uses a neutral tint and muted text. Neither intent draws a
+ * border. The box tucks under the neighbor by the field corner radius.
  *
  * @tag prism-message-box
  * @slot - The message text only. Required to show the box.
- * @cssprop [--prism-message-box-inset=0] - How far the box sits inside the
- *   neighbor. 0 is flush with the neighbor's outer edge. Fillets are
- *   min(inset, radius-5).
  * @cssprop [--prism-color-message-box-tint] - Info fill (a neutral wash).
- * @cssprop [--prism-color-danger-border] - Error border; matches the fill.
  * @cssprop [--prism-color-text-muted] - Info text (secondary / supporting).
  */
 export class PrismMessageBox extends LitElement {
@@ -32,10 +28,9 @@ export class PrismMessageBox extends LitElement {
     visuallyHidden,
     css`
       :host {
-        --_prism-status-overlap: calc(var(--prism-space-1, 0.25rem) / 2);
-        --_prism-message-box-fillet: min(
-          var(--prism-message-box-inset, 0),
-          var(--prism-radius-5, 5px)
+        --_prism-status-overlap: min(
+          var(--prism-radius-5, 5px),
+          calc(var(--prism-control-height-md, 2.25rem) / 2)
         );
         box-sizing: border-box;
         display: block;
@@ -54,10 +49,6 @@ export class PrismMessageBox extends LitElement {
           border: var(--prism-border-width, 1px) solid CanvasText;
           background: Canvas;
           color: CanvasText;
-        }
-        :host::before,
-        :host::after {
-          background: Canvas;
         }
       }
     `,
