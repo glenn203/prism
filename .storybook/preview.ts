@@ -5,12 +5,6 @@ import '../src/theme/polish.css';
 import './preview.css';
 import '../src/define.js';
 import { DEFAULT_FONT, FONTS, applyFont } from './fonts.js';
-import { enablePolish } from '../src/polish/polish.js';
-
-// Pointer effects for the opt-in polish layer. They only act where the
-// `data-prism-polish` attribute is set (the toolbar below).
-enablePolish();
-
 const preview: Preview = {
   // Toolbar: preview-only font. Sets the font-family variable on the preview
   // root; tokens and text styles are unchanged. Inter is the default.
@@ -30,7 +24,7 @@ const preview: Preview = {
     },
     polish: {
       description:
-        'Polish (opt-in layer): squircle corners, light-following border, card tilt, and motion. Sets data-prism-polish on the preview root.',
+        'Polish (opt-in layer): squircle corners and motion. Sets data-prism-polish on the preview root.',
       toolbar: {
         title: 'Polish',
         icon: 'sparkles',
@@ -39,8 +33,6 @@ const preview: Preview = {
           { value: 'off', title: 'Polish: off' },
           { value: 'all', title: 'Polish: all' },
           { value: 'squircle', title: 'Squircle corners only' },
-          { value: 'light', title: 'Light border only' },
-          { value: 'tilt', title: 'Card tilt only' },
           { value: 'motion', title: 'Motion only' },
         ],
       },

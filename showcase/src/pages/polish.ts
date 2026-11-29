@@ -35,10 +35,9 @@ const sample = () => html`
   <prism-card raised>
     <prism-card-title slot="header" level="3">Spectrum notes</prism-card-title>
     <prism-card-description slot="header"
-      >A card that is not a link: it tilts and rounds, but gets no light
-      ring.</prism-card-description
+      >A card that is not a link.</prism-card-description
     >
-    <p style="margin:0">Hover it to see the lean.</p>
+    <p style="margin:0">Raised, with a static body.</p>
     <prism-card-meta slot="footer">Static card</prism-card-meta>
     <prism-card-actions slot="footer">
       <prism-button variant="ghost">Dismiss</prism-button>
@@ -64,11 +63,11 @@ export const polishPage = () => html`
   <div class="page-head">
     <h1>Polish</h1>
     <p>
-      An opt-in layer of four small effects. Load
-      <code>prism/polish.css</code> after the theme, call
-      <code>enablePolish()</code>, and set <code>data-prism-polish</code> on
-      <code>html</code> or on a section. The panels below set their own scope,
-      so they look the same whatever the header switch says.
+      An opt-in layer for squircle corners and motion. Load
+      <code>prism/polish.css</code> after the theme, and set
+      <code>data-prism-polish</code> on <code>html</code> or on a section. The
+      panels below set their own scope, so they look the same whatever the
+      header switch says.
     </p>
   </div>
   <div class="panel-grid">
@@ -80,8 +79,8 @@ export const polishPage = () => html`
     ${panel('Squircle corners', 'squircle', sample())}
   </div>
   <div class="panel-grid">
-    ${panel('Light-following border', 'light', sample())}
-    ${panel('Card tilt', 'tilt', sample())}
+    ${panel('Motion off', 'off', sample())}
+    ${panel('Motion only', 'motion', sample())}
   </div>
   <section class="section" style="max-inline-size:480px">
     ${panel(

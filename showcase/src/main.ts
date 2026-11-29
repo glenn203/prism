@@ -3,7 +3,6 @@ import '@glenn203/prism/theme.css';
 import '@glenn203/prism/polish.css';
 import './styles.css';
 import '@glenn203/prism/define';
-import { enablePolish } from '@glenn203/prism/polish';
 import { initTheme } from './theme.js';
 import { accentPage } from './pages/accent.js';
 import { homePage } from './pages/home.js';
@@ -15,8 +14,6 @@ import { tagGroupPage } from './pages/tag-group.js';
 import { mount } from './layout.js';
 
 initTheme();
-enablePolish();
-
 const page = document.body.dataset.prismPage;
 const view =
   page === 'polish'

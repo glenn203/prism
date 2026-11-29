@@ -10,7 +10,7 @@ import { SpringMotion, type Tune } from './spring-motion.js';
  * a tag and a button feel like the same material.
  *
  * It moves the CSS `scale` property, not `transform`, so it stacks with a
- * transform the control already has (a card's tilt). Pointer and key events are
+ * transform the control already has. Pointer and key events are
  * heard on the host, whose box does not shrink, so the pointer never "leaves"
  * a control that has just got smaller under it. The scale only plays inside a
  * polish motion scope; without it, and under reduced motion, only the press

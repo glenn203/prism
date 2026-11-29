@@ -25,8 +25,7 @@ export const homePage = () => html`
         >Polish</prism-card-title
       >
       <prism-card-description slot="header"
-        >Squircle corners, a light-following border, card tilt, and a running
-        job.</prism-card-description
+        >Squircle corners, motion, and a running job.</prism-card-description
       >
     </prism-card>
     <prism-card type="clickable">

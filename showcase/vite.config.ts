@@ -43,10 +43,6 @@ export default defineConfig({
         replacement: `${dist}/theme/polish.css`,
       },
       {
-        find: '@glenn203/prism/polish',
-        replacement: `${dist}/polish/polish.js`,
-      },
-      {
         find: '@glenn203/prism/define',
         replacement: `${dist}/define.js`,
       },
