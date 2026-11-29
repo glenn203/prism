@@ -600,8 +600,7 @@ a change from code moves like a user's, and reduced motion changes state at once
   the one source, so swapping the focus border recolours all three). The border carries the
   contrast; the 50% ring is a soft outline, not the indicator. Invalid fields do the same
   from the error colour. No bloom or soft shadow, so
-  the floating label stays crisp on the edge. The polish layer adds the light-following ring
-  to the field's control and the select's trigger on hover and focus.
+  the floating label stays crisp on the edge.
 - **Error.** On the change to invalid the field makes one small sideways nudge (`n`, spring
   46 and 0.3, up to 5px, about two swings, transform only). Not on focus, and not again
   while it stays invalid. The field renders a MessageBox inside its own shadow
@@ -633,17 +632,17 @@ a change from code moves like a user's, and reduced motion changes state at once
 ### Press, check draw and Segmented control (names provisional)
 
 **Press (shared).** `pressScale()` (`src/internal/press-scale.ts`) animates the CSS
-`scale` property of the pressed element, so it stacks with any `transform` (card tilt).
+`scale` property of the pressed element, so it stacks with any `transform`.
 One uniform scale on both axes: nothing squishes unevenly. The scale only plays inside a
 polish motion scope; without it, only the pressed colour shows (when marked).
 
-| Control                                    | Depth                   |
-| ------------------------------------------ | ----------------------- |
-| Small button, icon button, tag, segment    | 3%                      |
-| Medium button, card toggle                 | 2.5%                    |
-| Large button                               | 2%                      |
-| Wide (240px and over) small, medium, large | 2.5%, 2%, 1.5%          |
-| Clickable or choice card                   | 1% (coexists with tilt) |
+| Control                                    | Depth          |
+| ------------------------------------------ | -------------- |
+| Small button, icon button, tag, segment    | 3%             |
+| Medium button, card toggle                 | 2.5%           |
+| Large button                               | 2%             |
+| Wide (240px and over) small, medium, large | 2.5%, 2%, 1.5% |
+| Clickable or choice card                   | 1%             |
 
 - Press in: spring `PRESS_IN` (about 100ms to the pressed size). Release: `PRESS_OUT`,
   critically damped, so it eases back to full size and never passes it (the scale never
@@ -729,16 +728,13 @@ untouched. They wait for approval.
 
 ## Polish layer (opt-in)
 
-An optional layer for demos and products that want a slightly more finished feel. It changes corners, adds two pointer effects, and holds the springy motion that used to be on by default. It never changes layout, type, colour roles or focus visibility, and it does nothing unless an ancestor carries `data-prism-polish`.
+An optional layer for demos and products that want a slightly more finished feel. It changes corners and holds the springy motion that used to be on by default. It never changes layout, type, colour roles or focus visibility, and it does nothing unless an ancestor carries `data-prism-polish`.
 
-- **On and off.** `data-prism-polish` on any ancestor (the page root for a global setting): empty or `all` turns on every effect, or list `squircle`, `light`, `tilt`, `motion`. `off` (or `none`) turns it off again inside a scope. Load `@glenn203/prism/polish.css` after the theme, and call `enablePolish()` once for the two pointer effects. Motion springs also read the attribute directly. The Storybook toolbar sets the attribute for you.
+- **On and off.** `data-prism-polish` on any ancestor (the page root for a global setting): empty or `all` turns on every effect, or list `squircle`, `motion`. `off` (or `none`) turns it off again inside a scope. Load `@glenn203/prism/polish.css` after the theme. Motion springs also read the attribute directly. The Storybook toolbar sets the attribute for you.
 - **Squircle corners.** `--prism-corner-shape` becomes `squircle`, and radii on buttons, icon buttons, tags, text fields, checkbox boxes, cards, menus and menu items are multiplied by `--prism-corner-scale` (1.5). Both are gated by `@supports (corner-shape: squircle)`; where it is not supported nothing changes, so the normal radius stays. The scale is there because a squircle at the same radius reads tighter than a round corner. Pills and the switch track are left alone.
-- **Light-following border.** On hover and keyboard focus, buttons and clickable, selectable or raised cards draw a 1px gradient ring (the spectrum hues at their 600 level in light, 300 in dark) whose highlight follows the pointer through `--prism-pointer-x` and `--prism-pointer-y`. It is a mask over the border box, so it sits on top of the existing border and focus ring and never replaces them; the border keeps its 3:1 contrast. Disabled and borderless cards, touch (`hover: none`, `pointer: coarse`) and forced colours get no ring.
-- **Card tilt.** Cards only, at most `--prism-tilt-max` (2.5 degrees) under `--prism-tilt-perspective`, easing back on leave. Transform only. Never on buttons, on a dragged card, on touch, or when motion is reduced.
 - **Motion.** Press-scale (button, icon button, tag, card, card title, segment), the invalid-field nudge, the floating-label spring, checkbox and radio squish, the check-mark draw, and the segmented indicator springs. Off, the default stays still and readable: the segmented control keeps a static selected surface, and a check mark simply appears. The switch is not part of this effect.
-- **Fields.** Text inputs and the select trigger get the same ring on hover and while focus is inside (measured on the control or trigger, not on the label above). It sits under the floating label and is not drawn on disabled or invalid fields.
-- **Reduced motion.** Corners still apply. The ring has no fade, the pointer is not tracked, nothing tilts, and the motion springs do not play.
-- **Support.** `corner-shape` is new and not in every browser yet; where it is missing the corners stay round. The ring needs `mask-composite` and `light-dark()`.
+- **Reduced motion.** Corners still apply, and the motion springs do not play.
+- **Support.** `corner-shape` is new and not in every browser yet; where it is missing the corners stay round.
 
 ## Design file mapping
 

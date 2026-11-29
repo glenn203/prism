@@ -3,7 +3,7 @@
  * includes a named effect. An empty attribute or `all` turns every effect on;
  * `off` or `none` on the nearest ancestor turns the layer off again.
  */
-export type PolishEffect = 'squircle' | 'light' | 'tilt' | 'motion';
+export type PolishEffect = 'squircle' | 'motion';
 
 export function hasPolishEffect(el: Element, effect: PolishEffect): boolean {
   const scope = el.closest('[data-prism-polish]');

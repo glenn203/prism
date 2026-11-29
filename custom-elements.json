@@ -4,357 +4,6 @@
   "modules": [
     {
       "kind": "javascript-module",
-      "path": "src/avatar/avatar.ts",
-      "declarations": [
-        {
-          "kind": "function",
-          "name": "initialsOf",
-          "return": {
-            "type": {
-              "text": "string"
-            }
-          },
-          "parameters": [
-            {
-              "name": "name",
-              "type": {
-                "text": "string"
-              }
-            }
-          ],
-          "description": "Up to two initials: first letter of the first and last word."
-        },
-        {
-          "kind": "class",
-          "description": "A picture or initials that stands for a person or thing. Common props:\n`name`, `src`, `size`, `shape`. NAMES PROVISIONAL.\n\n- With `src` it shows the image, and falls back to initials if the image\n  fails to load. With no `src` it shows the initials of `name`.\n- The accessible name is `name` (role `img`). When the name is already\n  written next to the avatar (a card title, a list row), set `decorative`\n  so it is hidden from assistive tech instead of read twice.\n- Sizes are 24 / 32 / 40 / 48 / 64px: `xs`, `sm`, `md` (default), `lg`, `xl`.\n- Initials sit on a neutral fill; the picture or letters carry the meaning,\n  never a colour per person.",
-          "name": "PrismAvatar",
-          "cssParts": [
-            {
-              "description": "The circle or square.",
-              "name": "base"
-            },
-            {
-              "description": "The picture.",
-              "name": "image"
-            },
-            {
-              "description": "The initials.",
-              "name": "initials"
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "name",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "description": "Required. The person or thing: names the avatar and makes the initials.",
-              "attribute": "name"
-            },
-            {
-              "kind": "field",
-              "name": "src",
-              "type": {
-                "text": "string | undefined"
-              },
-              "description": "Picture URL.",
-              "attribute": "src"
-            },
-            {
-              "kind": "field",
-              "name": "size",
-              "type": {
-                "text": "AvatarSize"
-              },
-              "default": "'md'",
-              "attribute": "size",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "shape",
-              "type": {
-                "text": "'circle' | 'square'"
-              },
-              "default": "'circle'",
-              "attribute": "shape",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "decorative",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "The name is written beside it: hide the avatar from assistive tech.",
-              "attribute": "decorative",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "failed",
-              "type": {
-                "text": "boolean"
-              },
-              "privacy": "private",
-              "default": "false"
-            }
-          ],
-          "attributes": [
-            {
-              "name": "name",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "description": "Required. The person or thing: names the avatar and makes the initials.",
-              "fieldName": "name"
-            },
-            {
-              "name": "src",
-              "type": {
-                "text": "string | undefined"
-              },
-              "description": "Picture URL.",
-              "fieldName": "src"
-            },
-            {
-              "name": "size",
-              "type": {
-                "text": "AvatarSize"
-              },
-              "default": "'md'",
-              "fieldName": "size"
-            },
-            {
-              "name": "shape",
-              "type": {
-                "text": "'circle' | 'square'"
-              },
-              "default": "'circle'",
-              "fieldName": "shape"
-            },
-            {
-              "name": "decorative",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "The name is written beside it: hide the avatar from assistive tech.",
-              "fieldName": "decorative"
-            }
-          ],
-          "superclass": {
-            "name": "LitElement",
-            "package": "lit"
-          },
-          "tagName": "prism-avatar",
-          "customElement": true
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "initialsOf",
-          "declaration": {
-            "name": "initialsOf",
-            "module": "src/avatar/avatar.ts"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "PrismAvatar",
-          "declaration": {
-            "name": "PrismAvatar",
-            "module": "src/avatar/avatar.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "src/badge/badge.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "A small label that sits on another control, for one of two jobs (the Badge\npage): a **count** (how many) or a process **status** (Live, Running,\nStopped). For words on a row (priority, keywords, workflow) use Tag.\n\n- `job=\"count\"` (default): `count` is the number; above `max` (default 99)\n  it reads \"99+\". A zero count is hidden unless `show-zero`. The badge is\n  not a button: you click the parent. Put it inside the control it counts,\n  so the control reads \"Updates 48\".\n- `job=\"status\"`: `status` is `live`, `running` or `stopped` and the badge\n  says the word. A small prefix dot shows by default (a soft pulse for Live,\n  which stops under reduced motion); put your own icon in the `icon` slot.\n  The word is always there, so colour and pulse are never the only signal.\n\n`tone` is NAME PROVISIONAL for Badge (Design maps tone; Tag's enum is used).\nDefaults: count `accent`, live `success`, running `info`, stopped `neutral`.",
-          "name": "PrismBadge",
-          "cssParts": [
-            {
-              "description": "The badge box.",
-              "name": "base"
-            },
-            {
-              "description": "The default status dot.",
-              "name": "dot"
-            }
-          ],
-          "slots": [
-            {
-              "description": "Status only. Replaces the default dot. Decorative.",
-              "name": "icon"
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "job",
-              "type": {
-                "text": "'count' | 'status'"
-              },
-              "default": "'count'",
-              "attribute": "job",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "count",
-              "type": {
-                "text": "number"
-              },
-              "default": "0",
-              "description": "Count: the number.",
-              "attribute": "count"
-            },
-            {
-              "kind": "field",
-              "name": "max",
-              "type": {
-                "text": "number"
-              },
-              "default": "99",
-              "description": "Count: above this it reads \"{max}+\". Use one cap across the product.",
-              "attribute": "max"
-            },
-            {
-              "kind": "field",
-              "name": "showZero",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Count: show a zero. Off by default (a zero badge is hidden).",
-              "attribute": "show-zero"
-            },
-            {
-              "kind": "field",
-              "name": "status",
-              "type": {
-                "text": "BadgeStatus | undefined"
-              },
-              "description": "Status: live, running or stopped.",
-              "attribute": "status",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "tone",
-              "type": {
-                "text": "TagTone | undefined"
-              },
-              "description": "Colour family. Defaults follow the job (see the class doc).",
-              "attribute": "tone",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "#internals",
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "effectiveTone",
-              "type": {
-                "text": "TagTone"
-              },
-              "description": "The tone in effect.",
-              "readonly": true
-            }
-          ],
-          "attributes": [
-            {
-              "name": "job",
-              "type": {
-                "text": "'count' | 'status'"
-              },
-              "default": "'count'",
-              "fieldName": "job"
-            },
-            {
-              "name": "count",
-              "type": {
-                "text": "number"
-              },
-              "default": "0",
-              "description": "Count: the number.",
-              "fieldName": "count"
-            },
-            {
-              "name": "max",
-              "type": {
-                "text": "number"
-              },
-              "default": "99",
-              "description": "Count: above this it reads \"{max}+\". Use one cap across the product.",
-              "fieldName": "max"
-            },
-            {
-              "name": "show-zero",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Count: show a zero. Off by default (a zero badge is hidden).",
-              "fieldName": "showZero"
-            },
-            {
-              "name": "status",
-              "type": {
-                "text": "BadgeStatus | undefined"
-              },
-              "description": "Status: live, running or stopped.",
-              "fieldName": "status"
-            },
-            {
-              "name": "tone",
-              "type": {
-                "text": "TagTone | undefined"
-              },
-              "description": "Colour family. Defaults follow the job (see the class doc).",
-              "fieldName": "tone"
-            }
-          ],
-          "cssStates": [
-            {
-              "description": "A zero count that is hidden.",
-              "name": "empty"
-            }
-          ],
-          "superclass": {
-            "name": "LitElement",
-            "package": "lit"
-          },
-          "tagName": "prism-badge",
-          "customElement": true
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "PrismBadge",
-          "declaration": {
-            "name": "PrismBadge",
-            "module": "src/badge/badge.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
       "path": "src/button/button.ts",
       "declarations": [
         {
@@ -3647,7 +3296,7 @@
               },
               "privacy": "private",
               "default": "''",
-              "description": "A clickable or choice card presses by about 1% (it is a big target). It\nmoves the `scale` property of the base, so the pointer tilt on the host\n(a `transform`) stacks with it. Controls inside the card keep their own."
+              "description": "A clickable or choice card presses by about 1% (it is a big target). It\nmoves the `scale` property of the base, so it stacks with any `transform`\non the host. Controls inside the card keep their own."
             },
             {
               "kind": "field",
@@ -4532,6 +4181,185 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/badge/badge.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A small label that sits on another control, for one of two jobs (the Badge\npage): a **count** (how many) or a process **status** (Live, Running,\nStopped). For words on a row (priority, keywords, workflow) use Tag.\n\n- `job=\"count\"` (default): `count` is the number; above `max` (default 99)\n  it reads \"99+\". A zero count is hidden unless `show-zero`. The badge is\n  not a button: you click the parent. Put it inside the control it counts,\n  so the control reads \"Updates 48\".\n- `job=\"status\"`: `status` is `live`, `running` or `stopped` and the badge\n  says the word. A small prefix dot shows by default (a soft pulse for Live,\n  which stops under reduced motion); put your own icon in the `icon` slot.\n  The word is always there, so colour and pulse are never the only signal.\n\n`tone` is NAME PROVISIONAL for Badge (Design maps tone; Tag's enum is used).\nDefaults: count `accent`, live `success`, running `info`, stopped `neutral`.",
+          "name": "PrismBadge",
+          "cssParts": [
+            {
+              "description": "The badge box.",
+              "name": "base"
+            },
+            {
+              "description": "The default status dot.",
+              "name": "dot"
+            }
+          ],
+          "slots": [
+            {
+              "description": "Status only. Replaces the default dot. Decorative.",
+              "name": "icon"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "job",
+              "type": {
+                "text": "'count' | 'status'"
+              },
+              "default": "'count'",
+              "attribute": "job",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "count",
+              "type": {
+                "text": "number"
+              },
+              "default": "0",
+              "description": "Count: the number.",
+              "attribute": "count"
+            },
+            {
+              "kind": "field",
+              "name": "max",
+              "type": {
+                "text": "number"
+              },
+              "default": "99",
+              "description": "Count: above this it reads \"{max}+\". Use one cap across the product.",
+              "attribute": "max"
+            },
+            {
+              "kind": "field",
+              "name": "showZero",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Count: show a zero. Off by default (a zero badge is hidden).",
+              "attribute": "show-zero"
+            },
+            {
+              "kind": "field",
+              "name": "status",
+              "type": {
+                "text": "BadgeStatus | undefined"
+              },
+              "description": "Status: live, running or stopped.",
+              "attribute": "status",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "tone",
+              "type": {
+                "text": "TagTone | undefined"
+              },
+              "description": "Colour family. Defaults follow the job (see the class doc).",
+              "attribute": "tone",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "#internals",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "effectiveTone",
+              "type": {
+                "text": "TagTone"
+              },
+              "description": "The tone in effect.",
+              "readonly": true
+            }
+          ],
+          "attributes": [
+            {
+              "name": "job",
+              "type": {
+                "text": "'count' | 'status'"
+              },
+              "default": "'count'",
+              "fieldName": "job"
+            },
+            {
+              "name": "count",
+              "type": {
+                "text": "number"
+              },
+              "default": "0",
+              "description": "Count: the number.",
+              "fieldName": "count"
+            },
+            {
+              "name": "max",
+              "type": {
+                "text": "number"
+              },
+              "default": "99",
+              "description": "Count: above this it reads \"{max}+\". Use one cap across the product.",
+              "fieldName": "max"
+            },
+            {
+              "name": "show-zero",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Count: show a zero. Off by default (a zero badge is hidden).",
+              "fieldName": "showZero"
+            },
+            {
+              "name": "status",
+              "type": {
+                "text": "BadgeStatus | undefined"
+              },
+              "description": "Status: live, running or stopped.",
+              "fieldName": "status"
+            },
+            {
+              "name": "tone",
+              "type": {
+                "text": "TagTone | undefined"
+              },
+              "description": "Colour family. Defaults follow the job (see the class doc).",
+              "fieldName": "tone"
+            }
+          ],
+          "cssStates": [
+            {
+              "description": "A zero count that is hidden.",
+              "name": "empty"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "prism-badge",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "PrismBadge",
+          "declaration": {
+            "name": "PrismBadge",
+            "module": "src/badge/badge.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/checkbox/checkbox.ts",
       "declarations": [
         {
@@ -5182,6 +5010,178 @@
           "declaration": {
             "name": "PrismCheckbox",
             "module": "src/checkbox/checkbox.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/avatar/avatar.ts",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "initialsOf",
+          "return": {
+            "type": {
+              "text": "string"
+            }
+          },
+          "parameters": [
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "description": "Up to two initials: first letter of the first and last word."
+        },
+        {
+          "kind": "class",
+          "description": "A picture or initials that stands for a person or thing. Common props:\n`name`, `src`, `size`, `shape`. NAMES PROVISIONAL.\n\n- With `src` it shows the image, and falls back to initials if the image\n  fails to load. With no `src` it shows the initials of `name`.\n- The accessible name is `name` (role `img`). When the name is already\n  written next to the avatar (a card title, a list row), set `decorative`\n  so it is hidden from assistive tech instead of read twice.\n- Sizes are 24 / 32 / 40 / 48 / 64px: `xs`, `sm`, `md` (default), `lg`, `xl`.\n- Initials sit on a neutral fill; the picture or letters carry the meaning,\n  never a colour per person.",
+          "name": "PrismAvatar",
+          "cssParts": [
+            {
+              "description": "The circle or square.",
+              "name": "base"
+            },
+            {
+              "description": "The picture.",
+              "name": "image"
+            },
+            {
+              "description": "The initials.",
+              "name": "initials"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Required. The person or thing: names the avatar and makes the initials.",
+              "attribute": "name"
+            },
+            {
+              "kind": "field",
+              "name": "src",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Picture URL.",
+              "attribute": "src"
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "type": {
+                "text": "AvatarSize"
+              },
+              "default": "'md'",
+              "attribute": "size",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "shape",
+              "type": {
+                "text": "'circle' | 'square'"
+              },
+              "default": "'circle'",
+              "attribute": "shape",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "decorative",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "The name is written beside it: hide the avatar from assistive tech.",
+              "attribute": "decorative",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "failed",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Required. The person or thing: names the avatar and makes the initials.",
+              "fieldName": "name"
+            },
+            {
+              "name": "src",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Picture URL.",
+              "fieldName": "src"
+            },
+            {
+              "name": "size",
+              "type": {
+                "text": "AvatarSize"
+              },
+              "default": "'md'",
+              "fieldName": "size"
+            },
+            {
+              "name": "shape",
+              "type": {
+                "text": "'circle' | 'square'"
+              },
+              "default": "'circle'",
+              "fieldName": "shape"
+            },
+            {
+              "name": "decorative",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "The name is written beside it: hide the avatar from assistive tech.",
+              "fieldName": "decorative"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "prism-avatar",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "initialsOf",
+          "declaration": {
+            "name": "initialsOf",
+            "module": "src/avatar/avatar.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "PrismAvatar",
+          "declaration": {
+            "name": "PrismAvatar",
+            "module": "src/avatar/avatar.ts"
           }
         }
       ]
@@ -9928,6 +9928,319 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/message-box/message-box.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A short text box that tucks against a neighbor on one side. The host is\nthe painted box; there is no inner part. Error uses a fill and on-fill\ntext. Info uses a neutral tint and muted text. Neither intent draws a\nborder. The box tucks under the neighbor by the field corner radius.",
+          "name": "PrismMessageBox",
+          "cssProperties": [
+            {
+              "description": "Info fill (a neutral wash).",
+              "name": "--prism-color-message-box-tint"
+            },
+            {
+              "description": "Info text (secondary / supporting).",
+              "name": "--prism-color-text-muted"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The message text only. Required to show the box.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "placement",
+              "type": {
+                "text": "MessageBoxPlacement"
+              },
+              "default": "'bottom'",
+              "description": "Which edge tucks against the neighbor. `top` goes before the neighbor\nin the DOM; `bottom` (the default) goes after.",
+              "attribute": "placement",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "intent",
+              "type": {
+                "text": "MessageBoxIntent"
+              },
+              "default": "'error'",
+              "description": "Colour family for the box: `error` (default) or `info`.",
+              "attribute": "intent",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "announce",
+              "type": {
+                "text": "MessageBoxAnnounce"
+              },
+              "default": "'polite'",
+              "description": "How (or whether) a live region announces the text.",
+              "attribute": "announce",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "message",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "private",
+              "default": "''"
+            },
+            {
+              "kind": "field",
+              "name": "#internals",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "#onSlotChange",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "event",
+                  "type": {
+                    "text": "Event"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#readSlot",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "slot",
+                  "type": {
+                    "text": "HTMLSlotElement"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#syncEmpty",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "text",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            }
+          ],
+          "attributes": [
+            {
+              "name": "placement",
+              "type": {
+                "text": "MessageBoxPlacement"
+              },
+              "default": "'bottom'",
+              "description": "Which edge tucks against the neighbor. `top` goes before the neighbor\nin the DOM; `bottom` (the default) goes after.",
+              "fieldName": "placement"
+            },
+            {
+              "name": "intent",
+              "type": {
+                "text": "MessageBoxIntent"
+              },
+              "default": "'error'",
+              "description": "Colour family for the box: `error` (default) or `info`.",
+              "fieldName": "intent"
+            },
+            {
+              "name": "announce",
+              "type": {
+                "text": "MessageBoxAnnounce"
+              },
+              "default": "'polite'",
+              "description": "How (or whether) a live region announces the text.",
+              "fieldName": "announce"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "prism-message-box",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "PrismMessageBox",
+          "declaration": {
+            "name": "PrismMessageBox",
+            "module": "src/message-box/message-box.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/option/option.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "One choice inside `prism-select`. It draws nothing: the select reads its\n`value`, text and flags and renders a native `<option>` for it.",
+          "name": "PrismOption",
+          "slots": [
+            {
+              "description": "The option label.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Submitted value. Falls back to the text content.",
+              "attribute": "value"
+            },
+            {
+              "kind": "field",
+              "name": "selected",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Initial selection (like native).",
+              "attribute": "selected",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "disabled",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Display label override; defaults to the text content.",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "resolvedValue",
+              "type": {
+                "text": "string"
+              },
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "text",
+              "type": {
+                "text": "string"
+              },
+              "readonly": true
+            }
+          ],
+          "events": [
+            {
+              "name": "prism-option-change",
+              "type": {
+                "text": "Event"
+              }
+            }
+          ],
+          "attributes": [
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Submitted value. Falls back to the text content.",
+              "fieldName": "value"
+            },
+            {
+              "name": "selected",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Initial selection (like native).",
+              "fieldName": "selected"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "disabled"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Display label override; defaults to the text content.",
+              "fieldName": "label"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "prism-option",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "PrismOption",
+          "declaration": {
+            "name": "PrismOption",
+            "module": "src/option/option.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/otp-input/otp-input.ts",
       "declarations": [
         {
@@ -11063,319 +11376,6 @@
     },
     {
       "kind": "javascript-module",
-      "path": "src/message-box/message-box.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "A short text box that tucks against a neighbor on one side. The host is\nthe painted box; there is no inner part. Error uses a fill and on-fill\ntext. Info uses a neutral tint and muted text. Neither intent draws a\nborder. The box tucks under the neighbor by the field corner radius.",
-          "name": "PrismMessageBox",
-          "cssProperties": [
-            {
-              "description": "Info fill (a neutral wash).",
-              "name": "--prism-color-message-box-tint"
-            },
-            {
-              "description": "Info text (secondary / supporting).",
-              "name": "--prism-color-text-muted"
-            }
-          ],
-          "slots": [
-            {
-              "description": "The message text only. Required to show the box.",
-              "name": ""
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "placement",
-              "type": {
-                "text": "MessageBoxPlacement"
-              },
-              "default": "'bottom'",
-              "description": "Which edge tucks against the neighbor. `top` goes before the neighbor\nin the DOM; `bottom` (the default) goes after.",
-              "attribute": "placement",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "intent",
-              "type": {
-                "text": "MessageBoxIntent"
-              },
-              "default": "'error'",
-              "description": "Colour family for the box: `error` (default) or `info`.",
-              "attribute": "intent",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "announce",
-              "type": {
-                "text": "MessageBoxAnnounce"
-              },
-              "default": "'polite'",
-              "description": "How (or whether) a live region announces the text.",
-              "attribute": "announce",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "message",
-              "type": {
-                "text": "string"
-              },
-              "privacy": "private",
-              "default": "''"
-            },
-            {
-              "kind": "field",
-              "name": "#internals",
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "method",
-              "name": "#onSlotChange",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "event",
-                  "type": {
-                    "text": "Event"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "#readSlot",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "slot",
-                  "type": {
-                    "text": "HTMLSlotElement"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "#syncEmpty",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "text",
-                  "type": {
-                    "text": "string"
-                  }
-                }
-              ]
-            }
-          ],
-          "attributes": [
-            {
-              "name": "placement",
-              "type": {
-                "text": "MessageBoxPlacement"
-              },
-              "default": "'bottom'",
-              "description": "Which edge tucks against the neighbor. `top` goes before the neighbor\nin the DOM; `bottom` (the default) goes after.",
-              "fieldName": "placement"
-            },
-            {
-              "name": "intent",
-              "type": {
-                "text": "MessageBoxIntent"
-              },
-              "default": "'error'",
-              "description": "Colour family for the box: `error` (default) or `info`.",
-              "fieldName": "intent"
-            },
-            {
-              "name": "announce",
-              "type": {
-                "text": "MessageBoxAnnounce"
-              },
-              "default": "'polite'",
-              "description": "How (or whether) a live region announces the text.",
-              "fieldName": "announce"
-            }
-          ],
-          "superclass": {
-            "name": "LitElement",
-            "package": "lit"
-          },
-          "tagName": "prism-message-box",
-          "customElement": true
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "PrismMessageBox",
-          "declaration": {
-            "name": "PrismMessageBox",
-            "module": "src/message-box/message-box.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "src/option/option.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "One choice inside `prism-select`. It draws nothing: the select reads its\n`value`, text and flags and renders a native `<option>` for it.",
-          "name": "PrismOption",
-          "slots": [
-            {
-              "description": "The option label.",
-              "name": ""
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "value",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "description": "Submitted value. Falls back to the text content.",
-              "attribute": "value"
-            },
-            {
-              "kind": "field",
-              "name": "selected",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Initial selection (like native).",
-              "attribute": "selected",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "disabled",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "attribute": "disabled",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "label",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "description": "Display label override; defaults to the text content.",
-              "attribute": "label"
-            },
-            {
-              "kind": "field",
-              "name": "resolvedValue",
-              "type": {
-                "text": "string"
-              },
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "text",
-              "type": {
-                "text": "string"
-              },
-              "readonly": true
-            }
-          ],
-          "events": [
-            {
-              "name": "prism-option-change",
-              "type": {
-                "text": "Event"
-              }
-            }
-          ],
-          "attributes": [
-            {
-              "name": "value",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "description": "Submitted value. Falls back to the text content.",
-              "fieldName": "value"
-            },
-            {
-              "name": "selected",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Initial selection (like native).",
-              "fieldName": "selected"
-            },
-            {
-              "name": "disabled",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "fieldName": "disabled"
-            },
-            {
-              "name": "label",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "description": "Display label override; defaults to the text content.",
-              "fieldName": "label"
-            }
-          ],
-          "superclass": {
-            "name": "LitElement",
-            "package": "lit"
-          },
-          "tagName": "prism-option",
-          "customElement": true
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "PrismOption",
-          "declaration": {
-            "name": "PrismOption",
-            "module": "src/option/option.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
       "path": "src/password-input/password-input.ts",
       "declarations": [
         {
@@ -12462,40 +12462,6 @@
           "declaration": {
             "name": "PrismPasswordInput",
             "module": "src/password-input/password-input.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "src/polish/polish.ts",
-      "declarations": [
-        {
-          "kind": "function",
-          "name": "enablePolish",
-          "return": {
-            "type": {
-              "text": "() => void"
-            }
-          },
-          "parameters": [
-            {
-              "name": "doc",
-              "default": "document",
-              "type": {
-                "text": "Document"
-              }
-            }
-          ]
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "enablePolish",
-          "declaration": {
-            "name": "enablePolish",
-            "module": "src/polish/polish.ts"
           }
         }
       ]
@@ -16717,6 +16683,478 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/switch/switch.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A switch: an on/off control that takes effect right away, like a light\nswitch. Use it for a setting (\"Auto-refresh\"), not for a choice that is only\nsaved when a form is submitted (use a checkbox there).\n\n- A native `<input type=\"checkbox\" switch>` in shadow DOM, labelled only by\n  a `<label for>`. Where the `switch` attribute is not supported, it stays\n  a labelled checkbox (the accessible fallback). Space toggles it; it takes\n  part in the tab order. The track keeps a 24px minimum target.\n- Named by `label` (and any default-slot content). The label is visible by\n  default; `hide-label` hides it from sight only.\n- Joins the surrounding form: submits `value` (default \"on\") under `name`\n  while on, and nothing while off. Resets to its starting state with the form.\n- Fires `input` and `change` after each user toggle.\n- Default look is still and readable: a flat track and pill thumb, the\n  thumb at the start when off and at the end when on, the accent fill\n  on or off at once. Stretch, glint, press-grow, springs and drag live in\n  the polish layer and play only inside a polish motion scope\n  (`data-prism-polish` with `motion`, `all`, or an empty attribute). Under\n  `prefers-reduced-motion: reduce` the thumb jumps and the colour changes\n  over 120ms.\n- State is never colour alone: the thumb sits at the start when off and at\n  the end when on.\n- The hover, selected and pressed fills come from the shared state layer.",
+          "name": "PrismSwitch",
+          "cssProperties": [
+            {
+              "description": "Time the move takes to settle (both directions). Defaults to `--prism-motion-switch`.",
+              "name": "--prism-switch-duration",
+              "default": "400ms"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "Wraps the control and its label.",
+              "name": "container"
+            },
+            {
+              "description": "The track. The native checkbox fills it for hits and focus.",
+              "name": "base"
+            },
+            {
+              "description": "The accent fill that spreads across the track when on.",
+              "name": "wash"
+            },
+            {
+              "description": "The sliding pill.",
+              "name": "thumb"
+            },
+            {
+              "description": "The visible label.",
+              "name": "label"
+            }
+          ],
+          "slots": [
+            {
+              "description": "Extra label content, shown after `label`.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "shadowRootOptions",
+              "type": {
+                "text": "ShadowRootInit"
+              },
+              "static": true,
+              "default": "{ ...LitElement.shadowRootOptions, delegatesFocus: true, }"
+            },
+            {
+              "kind": "field",
+              "name": "checked",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "On when set. Reflected.",
+              "attribute": "checked",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "default": "'on'",
+              "description": "Value submitted with the form while on.",
+              "attribute": "value"
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Required. What the switch controls: \"Auto-refresh\".",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "hideLabel",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Hides the label from sight (it still names the switch).",
+              "attribute": "hide-label"
+            },
+            {
+              "kind": "field",
+              "name": "labelPosition",
+              "type": {
+                "text": "'start' | 'end'"
+              },
+              "default": "'end'",
+              "description": "Where the label sits: after the switch (`end`, default) or before it.",
+              "attribute": "label-position",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "type": {
+                "text": "'sm' | 'md' | 'lg'"
+              },
+              "default": "'md'",
+              "description": "Size: sm, md or lg.",
+              "attribute": "size",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "input",
+              "type": {
+                "text": "HTMLInputElement"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#defaultChecked",
+              "privacy": "private",
+              "type": {
+                "text": "boolean | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#motion",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new SwitchMotion(this)"
+            },
+            {
+              "kind": "method",
+              "name": "focus",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "options",
+                  "optional": true,
+                  "type": {
+                    "text": "FocusOptions"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "click",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Toggles the switch as if the user had pressed it."
+            },
+            {
+              "kind": "method",
+              "name": "formResetCallback",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "formStateRestoreCallback",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "state",
+                  "type": {
+                    "text": "string | File | FormData | null"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "#onInput",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onChange",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "formAssociated",
+              "type": {
+                "text": "boolean"
+              },
+              "static": true,
+              "default": "true",
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "module": "src/internal/form-associated.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "internals",
+              "type": {
+                "text": "ElementInternals"
+              },
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "module": "src/internal/form-associated.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Disables the control. Reflected.",
+              "attribute": "disabled",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "module": "src/internal/form-associated.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Name used when the owning form is submitted.",
+              "attribute": "name",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "module": "src/internal/form-associated.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#fieldsetDisabled",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "module": "src/internal/form-associated.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "form",
+              "type": {
+                "text": "HTMLFormElement | null"
+              },
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "module": "src/internal/form-associated.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "isDisabled",
+              "type": {
+                "text": "boolean"
+              },
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "module": "src/internal/form-associated.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "formDisabledCallback",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "disabled",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ],
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "module": "src/internal/form-associated.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "setState",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "state",
+                  "type": {
+                    "text": "string"
+                  }
+                },
+                {
+                  "name": "on",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ],
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "module": "src/internal/form-associated.ts"
+              }
+            }
+          ],
+          "events": [
+            {
+              "description": "After the user toggles the switch.",
+              "name": "input"
+            },
+            {
+              "description": "After the user toggles the switch.",
+              "name": "change"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "checked",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "On when set. Reflected.",
+              "fieldName": "checked"
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "default": "'on'",
+              "description": "Value submitted with the form while on.",
+              "fieldName": "value"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Required. What the switch controls: \"Auto-refresh\".",
+              "fieldName": "label"
+            },
+            {
+              "name": "hide-label",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Hides the label from sight (it still names the switch).",
+              "fieldName": "hideLabel"
+            },
+            {
+              "name": "label-position",
+              "type": {
+                "text": "'start' | 'end'"
+              },
+              "default": "'end'",
+              "description": "Where the label sits: after the switch (`end`, default) or before it.",
+              "fieldName": "labelPosition"
+            },
+            {
+              "name": "size",
+              "type": {
+                "text": "'sm' | 'md' | 'lg'"
+              },
+              "default": "'md'",
+              "description": "Size: sm, md or lg.",
+              "fieldName": "size"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Disables the control. Reflected.",
+              "fieldName": "disabled",
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "module": "src/internal/form-associated.ts"
+              }
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Name used when the owning form is submitted.",
+              "fieldName": "name",
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "module": "src/internal/form-associated.ts"
+              }
+            }
+          ],
+          "cssStates": [
+            {
+              "description": "The switch is on.",
+              "name": "checked"
+            },
+            {
+              "description": "The switch is disabled.",
+              "name": "disabled"
+            }
+          ],
+          "mixins": [
+            {
+              "name": "FormAssociated",
+              "module": "/src/internal/form-associated.js"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "prism-switch",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "PrismSwitch",
+          "declaration": {
+            "name": "PrismSwitch",
+            "module": "src/switch/switch.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/tag/tag.ts",
       "declarations": [
         {
@@ -17198,478 +17636,6 @@
     },
     {
       "kind": "javascript-module",
-      "path": "src/switch/switch.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "A switch: an on/off control that takes effect right away, like a light\nswitch. Use it for a setting (\"Auto-refresh\"), not for a choice that is only\nsaved when a form is submitted (use a checkbox there).\n\n- A native `<input type=\"checkbox\" switch>` in shadow DOM, labelled only by\n  a `<label for>`. Where the `switch` attribute is not supported, it stays\n  a labelled checkbox (the accessible fallback). Space toggles it; it takes\n  part in the tab order. The track keeps a 24px minimum target.\n- Named by `label` (and any default-slot content). The label is visible by\n  default; `hide-label` hides it from sight only.\n- Joins the surrounding form: submits `value` (default \"on\") under `name`\n  while on, and nothing while off. Resets to its starting state with the form.\n- Fires `input` and `change` after each user toggle.\n- Default look is still and readable: a flat track and pill thumb, the\n  thumb at the start when off and at the end when on, the accent fill\n  on or off at once. Stretch, glint, press-grow, springs and drag live in\n  the polish layer and play only inside a polish motion scope\n  (`data-prism-polish` with `motion`, `all`, or an empty attribute). Under\n  `prefers-reduced-motion: reduce` the thumb jumps and the colour changes\n  over 120ms.\n- State is never colour alone: the thumb sits at the start when off and at\n  the end when on.\n- The hover, selected and pressed fills come from the shared state layer.",
-          "name": "PrismSwitch",
-          "cssProperties": [
-            {
-              "description": "Time the move takes to settle (both directions). Defaults to `--prism-motion-switch`.",
-              "name": "--prism-switch-duration",
-              "default": "400ms"
-            }
-          ],
-          "cssParts": [
-            {
-              "description": "Wraps the control and its label.",
-              "name": "container"
-            },
-            {
-              "description": "The track. The native checkbox fills it for hits and focus.",
-              "name": "base"
-            },
-            {
-              "description": "The accent fill that spreads across the track when on.",
-              "name": "wash"
-            },
-            {
-              "description": "The sliding pill.",
-              "name": "thumb"
-            },
-            {
-              "description": "The visible label.",
-              "name": "label"
-            }
-          ],
-          "slots": [
-            {
-              "description": "Extra label content, shown after `label`.",
-              "name": ""
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "shadowRootOptions",
-              "type": {
-                "text": "ShadowRootInit"
-              },
-              "static": true,
-              "default": "{ ...LitElement.shadowRootOptions, delegatesFocus: true, }"
-            },
-            {
-              "kind": "field",
-              "name": "checked",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "On when set. Reflected.",
-              "attribute": "checked",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "value",
-              "type": {
-                "text": "string"
-              },
-              "default": "'on'",
-              "description": "Value submitted with the form while on.",
-              "attribute": "value"
-            },
-            {
-              "kind": "field",
-              "name": "label",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "description": "Required. What the switch controls: \"Auto-refresh\".",
-              "attribute": "label"
-            },
-            {
-              "kind": "field",
-              "name": "hideLabel",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Hides the label from sight (it still names the switch).",
-              "attribute": "hide-label"
-            },
-            {
-              "kind": "field",
-              "name": "labelPosition",
-              "type": {
-                "text": "'start' | 'end'"
-              },
-              "default": "'end'",
-              "description": "Where the label sits: after the switch (`end`, default) or before it.",
-              "attribute": "label-position",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "size",
-              "type": {
-                "text": "'sm' | 'md' | 'lg'"
-              },
-              "default": "'md'",
-              "description": "Size: sm, md or lg.",
-              "attribute": "size",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "input",
-              "type": {
-                "text": "HTMLInputElement"
-              },
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "#defaultChecked",
-              "privacy": "private",
-              "type": {
-                "text": "boolean | undefined"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "#motion",
-              "privacy": "private",
-              "readonly": true,
-              "default": "new SwitchMotion(this)"
-            },
-            {
-              "kind": "method",
-              "name": "focus",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "options",
-                  "optional": true,
-                  "type": {
-                    "text": "FocusOptions"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "click",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "description": "Toggles the switch as if the user had pressed it."
-            },
-            {
-              "kind": "method",
-              "name": "formResetCallback",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "formStateRestoreCallback",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "state",
-                  "type": {
-                    "text": "string | File | FormData | null"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "field",
-              "name": "#onInput",
-              "privacy": "private"
-            },
-            {
-              "kind": "field",
-              "name": "#onChange",
-              "privacy": "private"
-            },
-            {
-              "kind": "field",
-              "name": "formAssociated",
-              "type": {
-                "text": "boolean"
-              },
-              "static": true,
-              "default": "true",
-              "inheritedFrom": {
-                "name": "FormAssociated",
-                "module": "src/internal/form-associated.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "internals",
-              "type": {
-                "text": "ElementInternals"
-              },
-              "readonly": true,
-              "inheritedFrom": {
-                "name": "FormAssociated",
-                "module": "src/internal/form-associated.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "disabled",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Disables the control. Reflected.",
-              "attribute": "disabled",
-              "reflects": true,
-              "inheritedFrom": {
-                "name": "FormAssociated",
-                "module": "src/internal/form-associated.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "name",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "description": "Name used when the owning form is submitted.",
-              "attribute": "name",
-              "reflects": true,
-              "inheritedFrom": {
-                "name": "FormAssociated",
-                "module": "src/internal/form-associated.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "#fieldsetDisabled",
-              "privacy": "private",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "inheritedFrom": {
-                "name": "FormAssociated",
-                "module": "src/internal/form-associated.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "form",
-              "type": {
-                "text": "HTMLFormElement | null"
-              },
-              "readonly": true,
-              "inheritedFrom": {
-                "name": "FormAssociated",
-                "module": "src/internal/form-associated.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "isDisabled",
-              "type": {
-                "text": "boolean"
-              },
-              "readonly": true,
-              "inheritedFrom": {
-                "name": "FormAssociated",
-                "module": "src/internal/form-associated.ts"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "formDisabledCallback",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "disabled",
-                  "type": {
-                    "text": "boolean"
-                  }
-                }
-              ],
-              "inheritedFrom": {
-                "name": "FormAssociated",
-                "module": "src/internal/form-associated.ts"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "setState",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "state",
-                  "type": {
-                    "text": "string"
-                  }
-                },
-                {
-                  "name": "on",
-                  "type": {
-                    "text": "boolean"
-                  }
-                }
-              ],
-              "inheritedFrom": {
-                "name": "FormAssociated",
-                "module": "src/internal/form-associated.ts"
-              }
-            }
-          ],
-          "events": [
-            {
-              "description": "After the user toggles the switch.",
-              "name": "input"
-            },
-            {
-              "description": "After the user toggles the switch.",
-              "name": "change"
-            }
-          ],
-          "attributes": [
-            {
-              "name": "checked",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "On when set. Reflected.",
-              "fieldName": "checked"
-            },
-            {
-              "name": "value",
-              "type": {
-                "text": "string"
-              },
-              "default": "'on'",
-              "description": "Value submitted with the form while on.",
-              "fieldName": "value"
-            },
-            {
-              "name": "label",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "description": "Required. What the switch controls: \"Auto-refresh\".",
-              "fieldName": "label"
-            },
-            {
-              "name": "hide-label",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Hides the label from sight (it still names the switch).",
-              "fieldName": "hideLabel"
-            },
-            {
-              "name": "label-position",
-              "type": {
-                "text": "'start' | 'end'"
-              },
-              "default": "'end'",
-              "description": "Where the label sits: after the switch (`end`, default) or before it.",
-              "fieldName": "labelPosition"
-            },
-            {
-              "name": "size",
-              "type": {
-                "text": "'sm' | 'md' | 'lg'"
-              },
-              "default": "'md'",
-              "description": "Size: sm, md or lg.",
-              "fieldName": "size"
-            },
-            {
-              "name": "disabled",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Disables the control. Reflected.",
-              "fieldName": "disabled",
-              "inheritedFrom": {
-                "name": "FormAssociated",
-                "module": "src/internal/form-associated.ts"
-              }
-            },
-            {
-              "name": "name",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "description": "Name used when the owning form is submitted.",
-              "fieldName": "name",
-              "inheritedFrom": {
-                "name": "FormAssociated",
-                "module": "src/internal/form-associated.ts"
-              }
-            }
-          ],
-          "cssStates": [
-            {
-              "description": "The switch is on.",
-              "name": "checked"
-            },
-            {
-              "description": "The switch is disabled.",
-              "name": "disabled"
-            }
-          ],
-          "mixins": [
-            {
-              "name": "FormAssociated",
-              "module": "/src/internal/form-associated.js"
-            }
-          ],
-          "superclass": {
-            "name": "LitElement",
-            "package": "lit"
-          },
-          "tagName": "prism-switch",
-          "customElement": true
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "PrismSwitch",
-          "declaration": {
-            "name": "PrismSwitch",
-            "module": "src/switch/switch.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
       "path": "src/tag-group/tag-group.ts",
       "declarations": [
         {
@@ -17953,6 +17919,1155 @@
           "declaration": {
             "name": "PrismTagGroup",
             "module": "src/tag-group/tag-group.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/text-area/text-area.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A multi-line text input. `autosize` grows it with its content (from\n`rows`). With `maxlength` and `counter`, shows \"n / max\"; the visible\ncounter is aria-hidden and a polite live region announces only when the\nremaining count gets low (≤ 10% or ≤ 20) and at the limit, debounced, so\ntyping isn't drowned in announcements.",
+          "name": "PrismTextArea",
+          "cssParts": [
+            {
+              "description": "The label.",
+              "name": "label"
+            },
+            {
+              "description": "Wrapper around the textarea.",
+              "name": "control"
+            },
+            {
+              "description": "The native textarea.",
+              "name": "input"
+            },
+            {
+              "description": "The visible character counter.",
+              "name": "counter"
+            },
+            {
+              "description": "Wrapper around the description slot.",
+              "name": "description"
+            },
+            {
+              "description": "MessageBox.",
+              "name": "message-box"
+            }
+          ],
+          "slots": [
+            {
+              "description": "Helper text.",
+              "name": "description"
+            },
+            {
+              "description": "Error text, shown in the MessageBox when invalid.",
+              "name": "error"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "rows",
+              "type": {
+                "text": "number"
+              },
+              "default": "3",
+              "description": "Visible rows (the minimum when autosizing).",
+              "attribute": "rows"
+            },
+            {
+              "kind": "field",
+              "name": "autosize",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Grow with the content instead of scrolling.",
+              "attribute": "autosize",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "counter",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Show a character counter (needs maxlength).",
+              "attribute": "counter"
+            },
+            {
+              "kind": "field",
+              "name": "announcement",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "private",
+              "default": "''"
+            },
+            {
+              "kind": "field",
+              "name": "#announceTimer",
+              "privacy": "private",
+              "type": {
+                "text": "ReturnType<typeof setTimeout> | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#lastBand",
+              "privacy": "private",
+              "type": {
+                "text": "string"
+              },
+              "default": "''"
+            },
+            {
+              "kind": "field",
+              "name": "implicitSubmit",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "protected",
+              "default": "false",
+              "description": "Single-line controls submit their form on Enter.",
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#resize",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#announce",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "renderControl",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "TemplateResult"
+                }
+              },
+              "description": "Render the native control. It must carry id `${fieldId}-input`.",
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "renderAfter",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "TemplateResult | typeof nothing"
+                }
+              },
+              "description": "Extra content rendered after the error box (e.g. a counter).",
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "formAssociated",
+              "type": {
+                "text": "boolean"
+              },
+              "static": true,
+              "default": "true",
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "internals",
+              "type": {
+                "text": "ElementInternals"
+              },
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Disables the control. Reflected.",
+              "attribute": "disabled",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Name used when the owning form is submitted.",
+              "attribute": "name",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#fieldsetDisabled",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "form",
+              "type": {
+                "text": "HTMLFormElement | null"
+              },
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "isDisabled",
+              "type": {
+                "text": "boolean"
+              },
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "formDisabledCallback",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "disabled",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ],
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "setState",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "state",
+                  "type": {
+                    "text": "string"
+                  }
+                },
+                {
+                  "name": "on",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ],
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "shadowRootOptions",
+              "type": {
+                "text": "ShadowRootInit"
+              },
+              "static": true,
+              "default": "{ ...LitElement.shadowRootOptions, delegatesFocus: true, }",
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "type": {
+                "text": "'sm' | 'md' | 'lg'"
+              },
+              "default": "'md'",
+              "description": "Control height: sm, md or lg. Follows density.",
+              "attribute": "size",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Visible label text. Required for an accessible name.",
+              "attribute": "label",
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Current value. The `value` attribute sets the initial (and reset) value; it is never reflected back.",
+              "attribute": "value",
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "placeholder",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "attribute": "placeholder",
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "required",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "readonly",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "readonly",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "autocomplete",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Passed through to the native control (omitted when empty).",
+              "attribute": "autocomplete",
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "minlength",
+              "type": {
+                "text": "number | undefined"
+              },
+              "attribute": "minlength",
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "maxlength",
+              "type": {
+                "text": "number | undefined"
+              },
+              "attribute": "maxlength",
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "floating",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "The label rests inside the field and floats onto its top edge on focus or\nonce there is a value. Only the components that support it use it.",
+              "attribute": "floating",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "supportsFloating",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "protected",
+              "default": "false",
+              "description": "Whether this component can float its label.",
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "labelPinned",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "protected",
+              "default": "false",
+              "description": "Keeps the label floated, e.g. when something sits where it would rest.",
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "validityCtl",
+              "privacy": "protected",
+              "readonly": true,
+              "default": "new FieldValidityController(this)",
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "fieldId",
+              "privacy": "protected",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#defaultValue",
+              "privacy": "private",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#focused",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#wasInvalid",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#painted",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Set a frame after the first render: until then, changes are not moves.",
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#label",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new SpringMotion<'l', 'label' | 'patch'>( ['l'], { label: { el: () => this.#labelEl }, patch: { el: () => this.#labelEl, pseudo: '::before' }, }, (pose) => { const { transform, patch } = labelLook(pose); return { label: { transform }, patch: { opacity: String(patch) } }; }, )",
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#nudge",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new SpringMotion<'n', 'field'>( ['n'], { field: { el: () => this.renderRoot?.querySelector('[part=\"control\"]') } }, (pose) => ({ field: { transform: nudgeLook(pose) } }), )",
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#trackFocus",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "focused",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ],
+              "description": "Focus only changes what is drawn when the label floats.",
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#labelEl",
+              "privacy": "private",
+              "type": {
+                "text": "HTMLElement | null"
+              },
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#isFloating",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#lifted",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Whether the floating label sits on the edge (focus, a value, or pinned).",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "requiredMessage",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "protected",
+              "default": "'Please fill out this field.'",
+              "description": "Message for an empty required field.",
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "validate",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "[ValidityStateFlags, string] | null"
+                }
+              },
+              "description": "Component-specific constraint beyond native validity.",
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "control",
+              "type": {
+                "text": "NativeControl | null"
+              },
+              "privacy": "protected",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "validity",
+              "type": {
+                "text": "ValidityState"
+              },
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "validationMessage",
+              "type": {
+                "text": "string"
+              },
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "checkValidity",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "reportValidity",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "setCustomValidity",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "message",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "Custom error, like the native setCustomValidity().",
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#custom",
+              "privacy": "private",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "focus",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "options",
+                  "optional": true,
+                  "type": {
+                    "text": "FocusOptions"
+                  }
+                }
+              ],
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "select",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "formResetCallback",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "formStateRestoreCallback",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "state",
+                  "type": {
+                    "text": "string | File | FormData | null"
+                  }
+                }
+              ],
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "formValue",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              },
+              "description": "Value submitted with the form (subclasses may normalise).",
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#moveLabel",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Floats or rests the label: on springs, from where it is, never on first paint.",
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "onInput",
+              "privacy": "protected",
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "onChange",
+              "privacy": "protected",
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "onBlur",
+              "privacy": "protected",
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "onKeydown",
+              "privacy": "protected",
+              "description": "A shadow input can't reach the outer form: do implicit submission.",
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "a11yAttrs",
+              "privacy": "protected",
+              "description": "Shared attributes for the native control.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#labelRest",
+              "privacy": "private",
+              "description": "The label's inline rest style: the pose it is moving to.",
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            }
+          ],
+          "events": [
+            {
+              "description": "Native input event (composed).",
+              "name": "input"
+            },
+            {
+              "description": "Committed value change.",
+              "name": "change"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "rows",
+              "type": {
+                "text": "number"
+              },
+              "default": "3",
+              "description": "Visible rows (the minimum when autosizing).",
+              "fieldName": "rows"
+            },
+            {
+              "name": "autosize",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Grow with the content instead of scrolling.",
+              "fieldName": "autosize"
+            },
+            {
+              "name": "counter",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Show a character counter (needs maxlength).",
+              "fieldName": "counter"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Disables the control. Reflected.",
+              "fieldName": "disabled",
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Name used when the owning form is submitted.",
+              "fieldName": "name",
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "name": "size",
+              "type": {
+                "text": "'sm' | 'md' | 'lg'"
+              },
+              "default": "'md'",
+              "description": "Control height: sm, md or lg. Follows density.",
+              "fieldName": "size",
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Visible label text. Required for an accessible name.",
+              "fieldName": "label",
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Current value. The `value` attribute sets the initial (and reset) value; it is never reflected back.",
+              "fieldName": "value",
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "name": "placeholder",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "fieldName": "placeholder",
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "required",
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "name": "readonly",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "readonly",
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "name": "autocomplete",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Passed through to the native control (omitted when empty).",
+              "fieldName": "autocomplete",
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "name": "minlength",
+              "type": {
+                "text": "number | undefined"
+              },
+              "fieldName": "minlength",
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "name": "maxlength",
+              "type": {
+                "text": "number | undefined"
+              },
+              "fieldName": "maxlength",
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "name": "floating",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "The label rests inside the field and floats onto its top edge on focus or\nonce there is a value. Only the components that support it use it.",
+              "fieldName": "floating",
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            }
+          ],
+          "cssStates": [
+            {
+              "description": "Fails validation.",
+              "name": "invalid"
+            },
+            {
+              "description": "Disabled.",
+              "name": "disabled"
+            },
+            {
+              "description": "The value has reached maxlength.",
+              "name": "at-limit"
+            }
+          ],
+          "superclass": {
+            "name": "TextControl",
+            "module": "/src/internal/text-control.js"
+          },
+          "tagName": "prism-text-area",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "PrismTextArea",
+          "declaration": {
+            "name": "PrismTextArea",
+            "module": "src/text-area/text-area.ts"
           }
         }
       ]
@@ -20654,1155 +21769,6 @@
           "declaration": {
             "name": "PrismTextInput",
             "module": "src/text-input/text-input.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "src/text-area/text-area.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "A multi-line text input. `autosize` grows it with its content (from\n`rows`). With `maxlength` and `counter`, shows \"n / max\"; the visible\ncounter is aria-hidden and a polite live region announces only when the\nremaining count gets low (≤ 10% or ≤ 20) and at the limit, debounced, so\ntyping isn't drowned in announcements.",
-          "name": "PrismTextArea",
-          "cssParts": [
-            {
-              "description": "The label.",
-              "name": "label"
-            },
-            {
-              "description": "Wrapper around the textarea.",
-              "name": "control"
-            },
-            {
-              "description": "The native textarea.",
-              "name": "input"
-            },
-            {
-              "description": "The visible character counter.",
-              "name": "counter"
-            },
-            {
-              "description": "Wrapper around the description slot.",
-              "name": "description"
-            },
-            {
-              "description": "MessageBox.",
-              "name": "message-box"
-            }
-          ],
-          "slots": [
-            {
-              "description": "Helper text.",
-              "name": "description"
-            },
-            {
-              "description": "Error text, shown in the MessageBox when invalid.",
-              "name": "error"
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "rows",
-              "type": {
-                "text": "number"
-              },
-              "default": "3",
-              "description": "Visible rows (the minimum when autosizing).",
-              "attribute": "rows"
-            },
-            {
-              "kind": "field",
-              "name": "autosize",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Grow with the content instead of scrolling.",
-              "attribute": "autosize",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "counter",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Show a character counter (needs maxlength).",
-              "attribute": "counter"
-            },
-            {
-              "kind": "field",
-              "name": "announcement",
-              "type": {
-                "text": "string"
-              },
-              "privacy": "private",
-              "default": "''"
-            },
-            {
-              "kind": "field",
-              "name": "#announceTimer",
-              "privacy": "private",
-              "type": {
-                "text": "ReturnType<typeof setTimeout> | undefined"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "#lastBand",
-              "privacy": "private",
-              "type": {
-                "text": "string"
-              },
-              "default": "''"
-            },
-            {
-              "kind": "field",
-              "name": "implicitSubmit",
-              "type": {
-                "text": "boolean"
-              },
-              "privacy": "protected",
-              "default": "false",
-              "description": "Single-line controls submit their form on Enter.",
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "#resize",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "#announce",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "renderControl",
-              "privacy": "protected",
-              "return": {
-                "type": {
-                  "text": "TemplateResult"
-                }
-              },
-              "description": "Render the native control. It must carry id `${fieldId}-input`.",
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "renderAfter",
-              "privacy": "protected",
-              "return": {
-                "type": {
-                  "text": "TemplateResult | typeof nothing"
-                }
-              },
-              "description": "Extra content rendered after the error box (e.g. a counter).",
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "formAssociated",
-              "type": {
-                "text": "boolean"
-              },
-              "static": true,
-              "default": "true",
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "internals",
-              "type": {
-                "text": "ElementInternals"
-              },
-              "readonly": true,
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "disabled",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Disables the control. Reflected.",
-              "attribute": "disabled",
-              "reflects": true,
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "name",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "description": "Name used when the owning form is submitted.",
-              "attribute": "name",
-              "reflects": true,
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "#fieldsetDisabled",
-              "privacy": "private",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "form",
-              "type": {
-                "text": "HTMLFormElement | null"
-              },
-              "readonly": true,
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "isDisabled",
-              "type": {
-                "text": "boolean"
-              },
-              "readonly": true,
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "formDisabledCallback",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "disabled",
-                  "type": {
-                    "text": "boolean"
-                  }
-                }
-              ],
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "setState",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "state",
-                  "type": {
-                    "text": "string"
-                  }
-                },
-                {
-                  "name": "on",
-                  "type": {
-                    "text": "boolean"
-                  }
-                }
-              ],
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "shadowRootOptions",
-              "type": {
-                "text": "ShadowRootInit"
-              },
-              "static": true,
-              "default": "{ ...LitElement.shadowRootOptions, delegatesFocus: true, }",
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "size",
-              "type": {
-                "text": "'sm' | 'md' | 'lg'"
-              },
-              "default": "'md'",
-              "description": "Control height: sm, md or lg. Follows density.",
-              "attribute": "size",
-              "reflects": true,
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "label",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "description": "Visible label text. Required for an accessible name.",
-              "attribute": "label",
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "value",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "description": "Current value. The `value` attribute sets the initial (and reset) value; it is never reflected back.",
-              "attribute": "value",
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "placeholder",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "attribute": "placeholder",
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "required",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "attribute": "required",
-              "reflects": true,
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "readonly",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "attribute": "readonly",
-              "reflects": true,
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "autocomplete",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "description": "Passed through to the native control (omitted when empty).",
-              "attribute": "autocomplete",
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "minlength",
-              "type": {
-                "text": "number | undefined"
-              },
-              "attribute": "minlength",
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "maxlength",
-              "type": {
-                "text": "number | undefined"
-              },
-              "attribute": "maxlength",
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "floating",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "The label rests inside the field and floats onto its top edge on focus or\nonce there is a value. Only the components that support it use it.",
-              "attribute": "floating",
-              "reflects": true,
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "supportsFloating",
-              "type": {
-                "text": "boolean"
-              },
-              "privacy": "protected",
-              "default": "false",
-              "description": "Whether this component can float its label.",
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "labelPinned",
-              "type": {
-                "text": "boolean"
-              },
-              "privacy": "protected",
-              "default": "false",
-              "description": "Keeps the label floated, e.g. when something sits where it would rest.",
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "validityCtl",
-              "privacy": "protected",
-              "readonly": true,
-              "default": "new FieldValidityController(this)",
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "fieldId",
-              "privacy": "protected",
-              "readonly": true,
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "#defaultValue",
-              "privacy": "private",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "#focused",
-              "privacy": "private",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "#wasInvalid",
-              "privacy": "private",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "#painted",
-              "privacy": "private",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Set a frame after the first render: until then, changes are not moves.",
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "#label",
-              "privacy": "private",
-              "readonly": true,
-              "default": "new SpringMotion<'l', 'label' | 'patch'>( ['l'], { label: { el: () => this.#labelEl }, patch: { el: () => this.#labelEl, pseudo: '::before' }, }, (pose) => { const { transform, patch } = labelLook(pose); return { label: { transform }, patch: { opacity: String(patch) } }; }, )",
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "#nudge",
-              "privacy": "private",
-              "readonly": true,
-              "default": "new SpringMotion<'n', 'field'>( ['n'], { field: { el: () => this.renderRoot?.querySelector('[part=\"control\"]') } }, (pose) => ({ field: { transform: nudgeLook(pose) } }), )",
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "#trackFocus",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "focused",
-                  "type": {
-                    "text": "boolean"
-                  }
-                }
-              ],
-              "description": "Focus only changes what is drawn when the label floats.",
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "#labelEl",
-              "privacy": "private",
-              "type": {
-                "text": "HTMLElement | null"
-              },
-              "readonly": true,
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "#isFloating",
-              "privacy": "private",
-              "type": {
-                "text": "boolean"
-              },
-              "readonly": true,
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "#lifted",
-              "privacy": "private",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Whether the floating label sits on the edge (focus, a value, or pinned).",
-              "readonly": true,
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "requiredMessage",
-              "type": {
-                "text": "string"
-              },
-              "privacy": "protected",
-              "default": "'Please fill out this field.'",
-              "description": "Message for an empty required field.",
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "validate",
-              "privacy": "protected",
-              "return": {
-                "type": {
-                  "text": "[ValidityStateFlags, string] | null"
-                }
-              },
-              "description": "Component-specific constraint beyond native validity.",
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "control",
-              "type": {
-                "text": "NativeControl | null"
-              },
-              "privacy": "protected",
-              "readonly": true,
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "validity",
-              "type": {
-                "text": "ValidityState"
-              },
-              "readonly": true,
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "validationMessage",
-              "type": {
-                "text": "string"
-              },
-              "readonly": true,
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "checkValidity",
-              "return": {
-                "type": {
-                  "text": "boolean"
-                }
-              },
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "reportValidity",
-              "return": {
-                "type": {
-                  "text": "boolean"
-                }
-              },
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "setCustomValidity",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "message",
-                  "type": {
-                    "text": "string"
-                  }
-                }
-              ],
-              "description": "Custom error, like the native setCustomValidity().",
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "#custom",
-              "privacy": "private",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "focus",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "options",
-                  "optional": true,
-                  "type": {
-                    "text": "FocusOptions"
-                  }
-                }
-              ],
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "select",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "formResetCallback",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "formStateRestoreCallback",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "state",
-                  "type": {
-                    "text": "string | File | FormData | null"
-                  }
-                }
-              ],
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "formValue",
-              "privacy": "protected",
-              "return": {
-                "type": {
-                  "text": "string"
-                }
-              },
-              "description": "Value submitted with the form (subclasses may normalise).",
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "#moveLabel",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "description": "Floats or rests the label: on springs, from where it is, never on first paint.",
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "onInput",
-              "privacy": "protected",
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "onChange",
-              "privacy": "protected",
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "onBlur",
-              "privacy": "protected",
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "onKeydown",
-              "privacy": "protected",
-              "description": "A shadow input can't reach the outer form: do implicit submission.",
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "a11yAttrs",
-              "privacy": "protected",
-              "description": "Shared attributes for the native control.",
-              "readonly": true,
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "#labelRest",
-              "privacy": "private",
-              "description": "The label's inline rest style: the pose it is moving to.",
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            }
-          ],
-          "events": [
-            {
-              "description": "Native input event (composed).",
-              "name": "input"
-            },
-            {
-              "description": "Committed value change.",
-              "name": "change"
-            }
-          ],
-          "attributes": [
-            {
-              "name": "rows",
-              "type": {
-                "text": "number"
-              },
-              "default": "3",
-              "description": "Visible rows (the minimum when autosizing).",
-              "fieldName": "rows"
-            },
-            {
-              "name": "autosize",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Grow with the content instead of scrolling.",
-              "fieldName": "autosize"
-            },
-            {
-              "name": "counter",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Show a character counter (needs maxlength).",
-              "fieldName": "counter"
-            },
-            {
-              "name": "disabled",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Disables the control. Reflected.",
-              "fieldName": "disabled",
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "name": "name",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "description": "Name used when the owning form is submitted.",
-              "fieldName": "name",
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "name": "size",
-              "type": {
-                "text": "'sm' | 'md' | 'lg'"
-              },
-              "default": "'md'",
-              "description": "Control height: sm, md or lg. Follows density.",
-              "fieldName": "size",
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "name": "label",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "description": "Visible label text. Required for an accessible name.",
-              "fieldName": "label",
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "name": "value",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "description": "Current value. The `value` attribute sets the initial (and reset) value; it is never reflected back.",
-              "fieldName": "value",
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "name": "placeholder",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "fieldName": "placeholder",
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "name": "required",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "fieldName": "required",
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "name": "readonly",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "fieldName": "readonly",
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "name": "autocomplete",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "description": "Passed through to the native control (omitted when empty).",
-              "fieldName": "autocomplete",
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "name": "minlength",
-              "type": {
-                "text": "number | undefined"
-              },
-              "fieldName": "minlength",
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "name": "maxlength",
-              "type": {
-                "text": "number | undefined"
-              },
-              "fieldName": "maxlength",
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "name": "floating",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "The label rests inside the field and floats onto its top edge on focus or\nonce there is a value. Only the components that support it use it.",
-              "fieldName": "floating",
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            }
-          ],
-          "cssStates": [
-            {
-              "description": "Fails validation.",
-              "name": "invalid"
-            },
-            {
-              "description": "Disabled.",
-              "name": "disabled"
-            },
-            {
-              "description": "The value has reached maxlength.",
-              "name": "at-limit"
-            }
-          ],
-          "superclass": {
-            "name": "TextControl",
-            "module": "/src/internal/text-control.js"
-          },
-          "tagName": "prism-text-area",
-          "customElement": true
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "PrismTextArea",
-          "declaration": {
-            "name": "PrismTextArea",
-            "module": "src/text-area/text-area.ts"
           }
         }
       ]

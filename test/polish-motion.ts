@@ -5,8 +5,8 @@ import type { Page } from '@playwright/test';
  * nudges, check-mark draw, choice squish, the segmented indicator, and the
  * switch's stretch, glint, press-grow, springs and drag).
  * Sets `data-prism-polish` on the document element. Springs do not need
- * polish.css or enablePolish(); the switch glint styles do, so this also
- * loads that sheet once.
+ * polish.css; the switch glint styles do, so this also loads that sheet
+ * once.
  */
 export async function polishMotion(
   page: Page,

@@ -409,8 +409,8 @@ export class PrismCard extends LitElement {
 
   /**
    * A clickable or choice card presses by about 1% (it is a big target). It
-   * moves the `scale` property of the base, so the pointer tilt on the host
-   * (a `transform`) stacks with it. Controls inside the card keep their own.
+   * moves the `scale` property of the base, so it stacks with any `transform`
+   * on the host. Controls inside the card keep their own.
    */
   @state() private pageRange = '';
 

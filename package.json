@@ -124,10 +124,6 @@
     "./theme.css": "./dist/theme/theme.css",
     "./accent.css": "./dist/theme/theme-accent.css",
     "./polish.css": "./dist/theme/polish.css",
-    "./polish": {
-      "types": "./dist/polish/polish.d.ts",
-      "import": "./dist/polish/polish.js"
-    },
     "./tokens.json": "./tokens/prism.tokens.resolved.json",
     "./custom-elements.json": "./custom-elements.json",
     "./package.json": "./package.json",

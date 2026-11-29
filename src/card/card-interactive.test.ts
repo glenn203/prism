@@ -412,17 +412,11 @@ import { axe } from '../../test/axe.js';
 
 // --- card-press.test.ts ---
 {
-  async function setup(page: Page, markup: string, polish = false) {
+  async function setup(page: Page, markup: string) {
     await mount(page, markup);
     await page.addStyleTag({ path: 'src/tokens/tokens.css' });
     await page.addStyleTag({ path: 'src/theme/theme.css' });
     await polishMotion(page);
-    if (polish) {
-      await page.addStyleTag({ path: 'src/theme/polish.css' });
-      await page.evaluate(() =>
-        (window as unknown as { __enablePolish: () => void }).__enablePolish(),
-      );
-    }
     await wait(page, 600);
   }
 
@@ -492,31 +486,6 @@ import { axe } from '../../test/axe.js';
       await page.keyboard.up('Enter');
       await wait(page, 500);
       expect(await scaleOf(c(page), '[part="base"]')).toBe(1);
-    });
-
-    test('coexists with the polish tilt: the host keeps its tilt transform while the base scales', async ({
-      page,
-    }) => {
-      await setup(
-        page,
-        `<div data-prism-polish="tilt motion" style="padding:40px">${LINK}</div>`,
-        true,
-      );
-      const b = (await body(page).boundingBox())!;
-      await page.mouse.move(b.x + b.width - 8, b.y + 8, { steps: 5 });
-      await wait(page, 150);
-      await page.mouse.down();
-      await wait(page, 300);
-      const r = await c(page).evaluate((e) => ({
-        tilt: getComputedStyle(e).transform,
-        scale: getComputedStyle(e.shadowRoot!.querySelector('[part="base"]')!)
-          .scale,
-        tilting: e.hasAttribute('data-prism-tilting'),
-      }));
-      expect(r.tilting).toBe(true);
-      expect(r.tilt).not.toBe('none');
-      expect(parseFloat(r.scale)).toBeCloseTo(0.99, 3);
-      await page.mouse.up();
     });
 
     test('reduced motion: no scale', async ({ page }) => {

@@ -19,7 +19,6 @@ const SHARED_DIRS = [
   'src/tokens/',
   'src/theme/',
   'src/internal/',
-  'src/polish/',
   'tokens/',
   'scripts/',
 ];
@@ -30,12 +29,7 @@ const SHARED_FILES = new Set([
   'src/define.ts',
   '.github/workflows/ci.yml',
 ]);
-const SHARED_COMPONENT_DIRS = new Set([
-  'tokens',
-  'theme',
-  'internal',
-  'polish',
-]);
+const SHARED_COMPONENT_DIRS = new Set(['tokens', 'theme', 'internal']);
 
 export const isNonePath = (file) => {
   if (file.endsWith('.md')) return true;
