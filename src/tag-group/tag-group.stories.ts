@@ -78,19 +78,23 @@ export const Empty: Story = {
 export const WrappingAndTruncation: Story = {
   ...reference,
   render: () => html`
-    <div style="max-inline-size: 16rem; display: grid; gap: 1.5rem">
-      <prism-tag-group label="Bands">
-        <prism-tag>Visible</prism-tag>
-        <prism-tag>Infrared</prism-tag>
-        <prism-tag>Ultraviolet</prism-tag>
-        <prism-tag>Polarized</prism-tag>
-        <prism-tag>Diffusion</prism-tag>
-        <prism-tag>Refraction</prism-tag>
-      </prism-tag-group>
-      <prism-tag-group label="Report">
-        <prism-tag>Optical spectrum report.pdf</prism-tag>
-        <prism-tag dismissible>ana@optics.example</prism-tag>
-      </prism-tag-group>
+    <div style="display: grid; gap: 1.5rem">
+      <div style="inline-size: 16rem">
+        <prism-tag-group label="Bands">
+          <prism-tag>Visible</prism-tag>
+          <prism-tag>Infrared</prism-tag>
+          <prism-tag>Ultraviolet</prism-tag>
+          <prism-tag>Polarized</prism-tag>
+          <prism-tag>Diffusion</prism-tag>
+          <prism-tag>Refraction</prism-tag>
+        </prism-tag-group>
+      </div>
+      <div style="inline-size: 6rem">
+        <prism-tag-group label="Report">
+          <prism-tag>Optical spectrum report.pdf</prism-tag>
+          <prism-tag dismissible>ana@optics.example</prism-tag>
+        </prism-tag-group>
+      </div>
     </div>
   `,
 };

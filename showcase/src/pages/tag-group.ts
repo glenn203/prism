@@ -65,6 +65,8 @@ export const tagGroupPage = () => html`
           <prism-tag>Diffusion</prism-tag>
           <prism-tag>Refraction</prism-tag>
         </prism-tag-group>
+      </div>
+      <div class="tg-truncate">
         <prism-tag-group label="Report" @prism-tag-remove=${remove}>
           <prism-tag>Optical spectrum report.pdf</prism-tag>
           <prism-tag dismissible>ana@optics.example</prism-tag>

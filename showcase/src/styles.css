@@ -514,7 +514,8 @@ code {
   max-inline-size: 40rem;
 }
 .tg-narrow {
-  display: grid;
-  gap: var(--prism-space-6);
-  max-inline-size: 16rem;
+  inline-size: 16rem;
+}
+.tg-truncate {
+  inline-size: 6rem;
 }

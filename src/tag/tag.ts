@@ -74,6 +74,7 @@ export class PrismTag extends LitElement {
         --_tag-font-weight: var(--prism-font-weight-medium, 500);
         --_tag-height: 1.5rem;
         display: inline-flex;
+        min-inline-size: 0;
         max-inline-size: min(var(--prism-tag-max-inline-size, 16rem), 100%);
         vertical-align: middle;
       }

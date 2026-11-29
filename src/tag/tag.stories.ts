@@ -123,7 +123,9 @@ export const Trigger: Story = {
 export const Truncation: Story = {
   ...reference,
   render: () =>
-    html`<div style="max-inline-size: 10rem; display:grid; gap:8px">
+    html`<div
+      style="inline-size: 6rem; display:flex; flex-direction:column; gap:8px"
+    >
       <prism-tag>Optical spectrum report.pdf</prism-tag>
       <prism-tag dismissible>ana@optics.example</prism-tag>
       <prism-tag>Prism</prism-tag>
