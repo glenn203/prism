@@ -1123,10 +1123,10 @@
   },
   "message-box": {
     "$type": "dimension",
-    "$description": "MessageBox layout. Inset is 0 by default, so the box is flush with the neighbor. Fillets are min(inset, radius-5).",
+    "$description": "MessageBox layout. The attached box is flush with the field and tucks under it by the field corner radius.",
     "inset": {
       "$value": "0",
-      "$description": "How far the box sits inside the neighbor. 0 is flush with the neighbor's outer edge."
+      "$description": "Unused. Kept at 0 so existing themes that set this token stay flush. The attached box is always the width of the field."
     }
   },
   "tag": {

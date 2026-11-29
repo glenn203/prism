@@ -42,7 +42,7 @@ const meta: Meta<Args> = {
           : nothing
       }
       <div
-        style="padding: 0.75rem; border: 1px solid var(--prism-color-border-strong); border-radius: 5px"
+        style="position: relative; z-index: 1; padding: 0.75rem; border: 1px solid var(--prism-color-border-strong); border-radius: 5px; background: var(--prism-color-bg)"
       >
         Optical plate
       </div>
@@ -75,14 +75,14 @@ export const Placement: Story = {
           >Aperture is wide.</prism-message-box
         >
         <div
-          style="padding:0.75rem;border:1px solid var(--prism-color-border-strong);border-radius:5px"
+          style="position:relative;z-index:1;padding:0.75rem;border:1px solid var(--prism-color-border-strong);border-radius:5px;background:var(--prism-color-bg)"
         >
           Optical plate
         </div>
       </div>
       <div>
         <div
-          style="padding:0.75rem;border:1px solid var(--prism-color-border-strong);border-radius:5px"
+          style="position:relative;z-index:1;padding:0.75rem;border:1px solid var(--prism-color-border-strong);border-radius:5px;background:var(--prism-color-bg)"
         >
           Optical plate
         </div>
@@ -94,14 +94,14 @@ export const Placement: Story = {
   `,
 };
 
-/** Error uses the error surface. Info uses the neutral tint and muted text, with no border. */
+/** Error uses the error surface. Info uses the neutral tint and muted text. Neither draws a border. */
 export const Intent: Story = {
   ...reference,
   render: () => html`
     <div style="display:grid;gap:24px;max-inline-size:20rem">
       <div>
         <div
-          style="padding:0.75rem;border:1px solid var(--prism-color-border-strong);border-radius:5px"
+          style="position:relative;z-index:1;padding:0.75rem;border:1px solid var(--prism-color-border-strong);border-radius:5px;background:var(--prism-color-bg)"
         >
           Optical plate
         </div>
@@ -109,7 +109,7 @@ export const Intent: Story = {
       </div>
       <div>
         <div
-          style="padding:0.75rem;border:1px solid var(--prism-color-border-strong);border-radius:5px"
+          style="position:relative;z-index:1;padding:0.75rem;border:1px solid var(--prism-color-border-strong);border-radius:5px;background:var(--prism-color-bg)"
         >
           Optical plate
         </div>

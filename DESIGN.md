@@ -556,13 +556,16 @@ three are built. (2) Tag `size` and Badge `tone` are not in the specs.
 A short text box that tucks against a neighbor. The host is the painted box;
 there is no inner part. Put it before the neighbor (`placement="top"`) or after
 it (`placement="bottom"`, the default). `intent` is `error` (default) or
-`info`. Error uses the error surface, the text on that surface, and a border
-that matches the fill. Info uses the shared message-box tint and muted
-(supporting) text, with no border.
+`info`. Error uses the error surface and the text on that surface. Info uses
+the shared message-box tint and muted (supporting) text. Neither intent draws
+a border.
 
-`--prism-message-box-inset` is 0 by default, so the box is flush with the
-neighbor. A theme can set a non-zero inset to pull it in and show the fillets,
-which collapse when the inset is 0.
+The box is flush with the neighbor and tucks under it by the field corner
+radius (`--prism-radius-5`, capped at half the medium control height so a
+pill radius cannot swallow the box). The overlap is added to the joining-edge
+padding so the text still has 12px (`--prism-space-3`) on every side. The
+neighbor keeps an opaque fill and stacks above the box, so the tint never
+shows through the rounded corners. There is no mask and no fillet.
 
 `announce` is `polite` (default), `assertive`, or `off`. Fields set it to
 `off` and rely on `aria-invalid` and `aria-describedby`. An empty default slot
