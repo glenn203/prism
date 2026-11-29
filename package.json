@@ -211,6 +211,14 @@
     "./message-box/define": {
       "types": "./dist/message-box/define.d.ts",
       "import": "./dist/message-box/define.js"
+    },
+    "./tag-group": {
+      "types": "./dist/tag-group/tag-group.d.ts",
+      "import": "./dist/tag-group/tag-group.js"
+    },
+    "./tag-group/define": {
+      "types": "./dist/tag-group/define.d.ts",
+      "import": "./dist/tag-group/define.js"
     }
   },
   "customElements": "./custom-elements.json",

@@ -9,6 +9,7 @@ import './select/define.js';
 import './icon-button/define.js';
 import './menu/define.js';
 import './tag/define.js';
+import './tag-group/define.js';
 import './badge/define.js';
 import './message-box/define.js';
 import './avatar/define.js';

@@ -72,11 +72,13 @@ customElements.define('lumen-button', class extends PrismButton {});
 
 ## Components
 
-| Tag                 | Parts                                          | States                | Slots                   |
-| ------------------- | ---------------------------------------------- | --------------------- | ----------------------- |
-| `prism-button`      | `base`, `label`                                | `disabled`, `pressed` | default, `start`, `end` |
-| `prism-text-input`  | `label`, `input`, `description`, `message-box` | `invalid`, `disabled` | `description`, `error`  |
-| `prism-message-box` | host (no inner part)                           | `empty`               | default                 |
+| Tag                 | Parts                                          | States                                | Slots                       |
+| ------------------- | ---------------------------------------------- | ------------------------------------- | --------------------------- |
+| `prism-button`      | `base`, `label`                                | `disabled`, `pressed`                 | default, `start`, `end`     |
+| `prism-text-input`  | `label`, `input`, `description`, `message-box` | `invalid`, `disabled`                 | `description`, `error`      |
+| `prism-message-box` | host (no inner part)                           | `empty`                               | default                     |
+| `prism-tag`         | `base`, `label`, `remove`                      | `selected`, `interactive`, `disabled` | default, `icon`, `trailing` |
+| `prism-tag-group`   | `label`, `list`, `item`, `empty`, `status`     | `empty`                               | default, `empty`            |
 
 The full API is in `custom-elements.json`. `prism-text-field` is a
 deprecated alias of `prism-text-input` and will be removed before 1.0.

@@ -2,7 +2,13 @@ import { html, render, type TemplateResult } from 'lit';
 import { applyTheme, getTheme, type ShowcaseTheme } from './theme.js';
 
 export type ShowcasePage =
-  'home' | 'polish' | 'recipes' | 'accent' | 'motion' | 'message-box';
+  | 'home'
+  | 'polish'
+  | 'recipes'
+  | 'accent'
+  | 'motion'
+  | 'message-box'
+  | 'tag-group';
 
 const PAGES: { id: ShowcasePage; label: string }[] = [
   { id: 'home', label: 'Home' },
@@ -11,6 +17,7 @@ const PAGES: { id: ShowcasePage; label: string }[] = [
   { id: 'accent', label: 'Accent' },
   { id: 'motion', label: 'Motion' },
   { id: 'message-box', label: 'MessageBox' },
+  { id: 'tag-group', label: 'Tag Group' },
 ];
 
 export const baseUrl = import.meta.env.BASE_URL;

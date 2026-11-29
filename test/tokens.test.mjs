@@ -699,6 +699,12 @@ test('message-box tokens: flush inset, tint, and muted text contrast', () => {
   }
 });
 
+test('tag and tag-group layout tokens', () => {
+  assert.equal(resolved.modes.default['tag.max-inline-size'].value, 256);
+  assert.equal(resolved.modes.default['tag.truncate-tail'].value, 6);
+  assert.equal(resolved.modes.default['tag-group.gap'].value, 8);
+});
+
 test('elevation and focus halo are built from roles with exact former values', () => {
   assert.equal(tok('color.shadow'), tok('neutral.950'));
   assert.equal(tok('color.slate.950'), tok('neutral.950'));

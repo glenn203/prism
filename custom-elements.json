@@ -596,185 +596,6 @@
     },
     {
       "kind": "javascript-module",
-      "path": "src/badge/badge.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "A small label that sits on another control, for one of two jobs (the Badge\npage): a **count** (how many) or a process **status** (Live, Running,\nStopped). For words on a row (priority, keywords, workflow) use Tag.\n\n- `job=\"count\"` (default): `count` is the number; above `max` (default 99)\n  it reads \"99+\". A zero count is hidden unless `show-zero`. The badge is\n  not a button: you click the parent. Put it inside the control it counts,\n  so the control reads \"Updates 48\".\n- `job=\"status\"`: `status` is `live`, `running` or `stopped` and the badge\n  says the word. A small prefix dot shows by default (a soft pulse for Live,\n  which stops under reduced motion); put your own icon in the `icon` slot.\n  The word is always there, so colour and pulse are never the only signal.\n\n`tone` is NAME PROVISIONAL for Badge (Design maps tone; Tag's enum is used).\nDefaults: count `accent`, live `success`, running `info`, stopped `neutral`.",
-          "name": "PrismBadge",
-          "cssParts": [
-            {
-              "description": "The badge box.",
-              "name": "base"
-            },
-            {
-              "description": "The default status dot.",
-              "name": "dot"
-            }
-          ],
-          "slots": [
-            {
-              "description": "Status only. Replaces the default dot. Decorative.",
-              "name": "icon"
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "job",
-              "type": {
-                "text": "'count' | 'status'"
-              },
-              "default": "'count'",
-              "attribute": "job",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "count",
-              "type": {
-                "text": "number"
-              },
-              "default": "0",
-              "description": "Count: the number.",
-              "attribute": "count"
-            },
-            {
-              "kind": "field",
-              "name": "max",
-              "type": {
-                "text": "number"
-              },
-              "default": "99",
-              "description": "Count: above this it reads \"{max}+\". Use one cap across the product.",
-              "attribute": "max"
-            },
-            {
-              "kind": "field",
-              "name": "showZero",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Count: show a zero. Off by default (a zero badge is hidden).",
-              "attribute": "show-zero"
-            },
-            {
-              "kind": "field",
-              "name": "status",
-              "type": {
-                "text": "BadgeStatus | undefined"
-              },
-              "description": "Status: live, running or stopped.",
-              "attribute": "status",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "tone",
-              "type": {
-                "text": "TagTone | undefined"
-              },
-              "description": "Colour family. Defaults follow the job (see the class doc).",
-              "attribute": "tone",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "#internals",
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "effectiveTone",
-              "type": {
-                "text": "TagTone"
-              },
-              "description": "The tone in effect.",
-              "readonly": true
-            }
-          ],
-          "attributes": [
-            {
-              "name": "job",
-              "type": {
-                "text": "'count' | 'status'"
-              },
-              "default": "'count'",
-              "fieldName": "job"
-            },
-            {
-              "name": "count",
-              "type": {
-                "text": "number"
-              },
-              "default": "0",
-              "description": "Count: the number.",
-              "fieldName": "count"
-            },
-            {
-              "name": "max",
-              "type": {
-                "text": "number"
-              },
-              "default": "99",
-              "description": "Count: above this it reads \"{max}+\". Use one cap across the product.",
-              "fieldName": "max"
-            },
-            {
-              "name": "show-zero",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Count: show a zero. Off by default (a zero badge is hidden).",
-              "fieldName": "showZero"
-            },
-            {
-              "name": "status",
-              "type": {
-                "text": "BadgeStatus | undefined"
-              },
-              "description": "Status: live, running or stopped.",
-              "fieldName": "status"
-            },
-            {
-              "name": "tone",
-              "type": {
-                "text": "TagTone | undefined"
-              },
-              "description": "Colour family. Defaults follow the job (see the class doc).",
-              "fieldName": "tone"
-            }
-          ],
-          "cssStates": [
-            {
-              "description": "A zero count that is hidden.",
-              "name": "empty"
-            }
-          ],
-          "superclass": {
-            "name": "LitElement",
-            "package": "lit"
-          },
-          "tagName": "prism-badge",
-          "customElement": true
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "PrismBadge",
-          "declaration": {
-            "name": "PrismBadge",
-            "module": "src/badge/badge.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
       "path": "src/checkbox/checkbox.ts",
       "declarations": [
         {
@@ -1431,11 +1252,190 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/badge/badge.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A small label that sits on another control, for one of two jobs (the Badge\npage): a **count** (how many) or a process **status** (Live, Running,\nStopped). For words on a row (priority, keywords, workflow) use Tag.\n\n- `job=\"count\"` (default): `count` is the number; above `max` (default 99)\n  it reads \"99+\". A zero count is hidden unless `show-zero`. The badge is\n  not a button: you click the parent. Put it inside the control it counts,\n  so the control reads \"Updates 48\".\n- `job=\"status\"`: `status` is `live`, `running` or `stopped` and the badge\n  says the word. A small prefix dot shows by default (a soft pulse for Live,\n  which stops under reduced motion); put your own icon in the `icon` slot.\n  The word is always there, so colour and pulse are never the only signal.\n\n`tone` is NAME PROVISIONAL for Badge (Design maps tone; Tag's enum is used).\nDefaults: count `accent`, live `success`, running `info`, stopped `neutral`.",
+          "name": "PrismBadge",
+          "cssParts": [
+            {
+              "description": "The badge box.",
+              "name": "base"
+            },
+            {
+              "description": "The default status dot.",
+              "name": "dot"
+            }
+          ],
+          "slots": [
+            {
+              "description": "Status only. Replaces the default dot. Decorative.",
+              "name": "icon"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "job",
+              "type": {
+                "text": "'count' | 'status'"
+              },
+              "default": "'count'",
+              "attribute": "job",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "count",
+              "type": {
+                "text": "number"
+              },
+              "default": "0",
+              "description": "Count: the number.",
+              "attribute": "count"
+            },
+            {
+              "kind": "field",
+              "name": "max",
+              "type": {
+                "text": "number"
+              },
+              "default": "99",
+              "description": "Count: above this it reads \"{max}+\". Use one cap across the product.",
+              "attribute": "max"
+            },
+            {
+              "kind": "field",
+              "name": "showZero",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Count: show a zero. Off by default (a zero badge is hidden).",
+              "attribute": "show-zero"
+            },
+            {
+              "kind": "field",
+              "name": "status",
+              "type": {
+                "text": "BadgeStatus | undefined"
+              },
+              "description": "Status: live, running or stopped.",
+              "attribute": "status",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "tone",
+              "type": {
+                "text": "TagTone | undefined"
+              },
+              "description": "Colour family. Defaults follow the job (see the class doc).",
+              "attribute": "tone",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "#internals",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "effectiveTone",
+              "type": {
+                "text": "TagTone"
+              },
+              "description": "The tone in effect.",
+              "readonly": true
+            }
+          ],
+          "attributes": [
+            {
+              "name": "job",
+              "type": {
+                "text": "'count' | 'status'"
+              },
+              "default": "'count'",
+              "fieldName": "job"
+            },
+            {
+              "name": "count",
+              "type": {
+                "text": "number"
+              },
+              "default": "0",
+              "description": "Count: the number.",
+              "fieldName": "count"
+            },
+            {
+              "name": "max",
+              "type": {
+                "text": "number"
+              },
+              "default": "99",
+              "description": "Count: above this it reads \"{max}+\". Use one cap across the product.",
+              "fieldName": "max"
+            },
+            {
+              "name": "show-zero",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Count: show a zero. Off by default (a zero badge is hidden).",
+              "fieldName": "showZero"
+            },
+            {
+              "name": "status",
+              "type": {
+                "text": "BadgeStatus | undefined"
+              },
+              "description": "Status: live, running or stopped.",
+              "fieldName": "status"
+            },
+            {
+              "name": "tone",
+              "type": {
+                "text": "TagTone | undefined"
+              },
+              "description": "Colour family. Defaults follow the job (see the class doc).",
+              "fieldName": "tone"
+            }
+          ],
+          "cssStates": [
+            {
+              "description": "A zero count that is hidden.",
+              "name": "empty"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "prism-badge",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "PrismBadge",
+          "declaration": {
+            "name": "PrismBadge",
+            "module": "src/badge/badge.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/card/card-actions.ts",
       "declarations": [
         {
           "kind": "class",
-          "description": "A group of card actions. NAME PROVISIONAL.\n\nWhere it sits decides its rules (from its `slot`):\n- `slot=\"header\"`: up to two ghost `prism-icon-button`s, or one overflow\n  `prism-menu`. No text buttons. On a narrow card the icon buttons fold into\n  one overflow menu (\u2020 narrow rule: page says \"about 280px or less\").\n- `slot=\"footer\"`: up to two `prism-button`s, ghost or secondary (soft),\n  plus one primary only on a `standalone` card. A \"View all\" link counts as\n  one. Medium size (small in a widget footer), 8px apart, at the end (mirrors in right-to-left).\n- no slot (content-only card): the last row of the content, at the end,\n  medium size, 8px apart, ghost and secondary only. Soft goes on the right,\n  ghost to its left (put the ghost button first in the DOM). The row wraps\n  to the next line on the end side and sits at the bottom of the card.\n\nInvalid children are hidden with a dev error.",
+          "description": "A group of card actions. NAME PROVISIONAL.\n\nWhere it sits decides its rules (from its `slot`):\n- `slot=\"header\"`: up to two ghost `prism-icon-button`s, or one overflow\n  `prism-menu`. No text buttons. On a narrow card the icon buttons fold into\n  one overflow menu († narrow rule: page says \"about 280px or less\").\n- `slot=\"footer\"`: up to two `prism-button`s, ghost or secondary (soft),\n  plus one primary only on a `standalone` card. A \"View all\" link counts as\n  one. Medium size (small in a widget footer), 8px apart, at the end (mirrors in right-to-left).\n- no slot (content-only card): the last row of the content, at the end,\n  medium size, 8px apart, ghost and secondary only. Soft goes on the right,\n  ghost to its left (put the ghost button first in the DOM). The row wraps\n  to the next line on the end side and sits at the bottom of the card.\n\nInvalid children are hidden with a dev error.",
           "name": "PrismCardActions",
           "slots": [
             {
@@ -1568,7 +1568,7 @@
                   "text": "void"
                 }
               },
-              "description": "\u2020 Narrow header: icon buttons fold into one overflow menu."
+              "description": "† Narrow header: icon buttons fold into one overflow menu."
             },
             {
               "kind": "method",
@@ -2070,7 +2070,7 @@
         },
         {
           "kind": "class",
-          "description": "A grid or single-column list of cards, with paging, selection that is kept\nacross pages, and the loading, empty and error states. NAME PROVISIONAL. Section owns these states on a real page; this element\ngives them a default look and fires events so a Section can take over.\n\n```html\n<prism-card-list label=\"Resources\" selection=\"multi\" total=\"120\" page=\"2\">\n  <prism-card type=\"selectable\" kind=\"collection\" value=\"h-13\">\u2026</prism-card>\n</prism-card-list>\n```\n\n- **Layout.** Columns follow the list's own width (a container query), not\n  the screen: under 640px one column, 640 to 1023 two, 1024 to 1279 three,\n  1280 and up four. Cards stay at least 280px wide, the gap is space-4 (16px)\n  and cards in a row share a height. `columns=\"1\"` pins one column (Aside,\n  Drawer, Modal). No masonry.\n- **Semantics.** An inner wrapper around the cards is the labelled `list` and\n  each card a `listitem` (the card sets its own role). The host has no role,\n  so the selected count, pager and status region sit outside the list. Titles stay real headings: give every card\n  the same `level`, one below the Section heading. With `total` set, each\n  card gets `aria-posinset` and `aria-setsize` from the data, not from what\n  is on the page.\n- **Paging.** Server-side: you swap the children when `prism-card-list-page`\n  fires. `page-size` is 12, 24 or 48 (default 24). The pager shows even when\n  there is one page. A `pagination` slot replaces it with a real Pagination\n  component; `load-more` shows a \"Load more\" button instead.\n- **Selection** uses the same cards, `value` ids and controller as\n  `prism-card-group`, multi only (use a group for a single choice). Ids not\n  on screen stay selected when the page changes; a visible \"N selected\" and\n  \"Clear selection\" sit above the cards unless `hide-selection-bar` is set\n  or you fill the `toolbar` slot.\n- **States** (`state`): `loading` (skeleton cards, list busy, polite\n  \"Loading\"), `refreshing` (cards stay, quiet busy line), `empty` (fill the\n  `empty` slot), `no-matches` (\"No matches\" and Clear filters), `error`\n  (what failed and Retry). A single failed card uses `state=\"error\"` on the\n  card itself.",
+          "description": "A grid or single-column list of cards, with paging, selection that is kept\nacross pages, and the loading, empty and error states. NAME PROVISIONAL. Section owns these states on a real page; this element\ngives them a default look and fires events so a Section can take over.\n\n```html\n<prism-card-list label=\"Resources\" selection=\"multi\" total=\"120\" page=\"2\">\n  <prism-card type=\"selectable\" kind=\"collection\" value=\"h-13\">…</prism-card>\n</prism-card-list>\n```\n\n- **Layout.** Columns follow the list's own width (a container query), not\n  the screen: under 640px one column, 640 to 1023 two, 1024 to 1279 three,\n  1280 and up four. Cards stay at least 280px wide, the gap is space-4 (16px)\n  and cards in a row share a height. `columns=\"1\"` pins one column (Aside,\n  Drawer, Modal). No masonry.\n- **Semantics.** An inner wrapper around the cards is the labelled `list` and\n  each card a `listitem` (the card sets its own role). The host has no role,\n  so the selected count, pager and status region sit outside the list. Titles stay real headings: give every card\n  the same `level`, one below the Section heading. With `total` set, each\n  card gets `aria-posinset` and `aria-setsize` from the data, not from what\n  is on the page.\n- **Paging.** Server-side: you swap the children when `prism-card-list-page`\n  fires. `page-size` is 12, 24 or 48 (default 24). The pager shows even when\n  there is one page. A `pagination` slot replaces it with a real Pagination\n  component; `load-more` shows a \"Load more\" button instead.\n- **Selection** uses the same cards, `value` ids and controller as\n  `prism-card-group`, multi only (use a group for a single choice). Ids not\n  on screen stay selected when the page changes; a visible \"N selected\" and\n  \"Clear selection\" sit above the cards unless `hide-selection-bar` is set\n  or you fill the `toolbar` slot.\n- **States** (`state`): `loading` (skeleton cards, list busy, polite\n  \"Loading\"), `refreshing` (cards stay, quiet busy line), `empty` (fill the\n  `empty` slot), `no-matches` (\"No matches\" and Clear filters), `error`\n  (what failed and Retry). A single failed card uses `state=\"error\"` on the\n  card itself.",
           "name": "PrismCardList",
           "cssParts": [
             {
@@ -4075,7 +4075,7 @@
             "text": "number"
           },
           "default": "280",
-          "description": "PROPOSED (page: \"about 280px or less \u2020\"): the narrow breakpoint."
+          "description": "PROPOSED (page: \"about 280px or less †\"): the narrow breakpoint."
         },
         {
           "kind": "variable",
@@ -7750,6 +7750,58 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/internal/roving-focus.ts",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "rovingStep",
+          "return": {
+            "type": {
+              "text": "number | null"
+            }
+          },
+          "parameters": [
+            {
+              "name": "index",
+              "type": {
+                "text": "number"
+              }
+            },
+            {
+              "name": "key",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "length",
+              "type": {
+                "text": "number"
+              }
+            },
+            {
+              "name": "rtl",
+              "type": {
+                "text": "boolean"
+              }
+            }
+          ],
+          "description": "Horizontal roving-focus step, shared by Tag Group and (later) Tag Input.\nArrow keys flip in right-to-left text. There is no wrap at the ends.\nReturns the next index, or null when the key is not a roving key."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "rovingStep",
+          "declaration": {
+            "name": "rovingStep",
+            "module": "src/internal/roving-focus.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/internal/spring-motion.ts",
       "declarations": [
         {
@@ -8491,6 +8543,31 @@
           "declaration": {
             "name": "SwitchMotion",
             "module": "src/internal/switch-motion.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/internal/tag-messages.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "tagMessages",
+          "type": {
+            "text": "object"
+          },
+          "default": "{ removed: (text: string, remaining: number): string => { const left = remaining === 0 ? 'No tags left.' : remaining === 1 ? '1 tag left.' : `${String(remaining)} tags left.`; return `Removed tag: ${text}. ${left}`; }, }",
+          "description": "Tag and Tag Group announcements, in one place so they can be localized.\nOne visually hidden polite live region says each of these once."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "tagMessages",
+          "declaration": {
+            "name": "tagMessages",
+            "module": "src/internal/tag-messages.ts"
           }
         }
       ]
@@ -10207,7 +10284,7 @@
           ],
           "slots": [
             {
-              "description": "Helper text (e.g. \"Sent to \u2022\u2022\u2022\u2022 1234\").",
+              "description": "Helper text (e.g. \"Sent to •••• 1234\").",
               "name": "description"
             },
             {
@@ -13860,6 +13937,1128 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/segmented-control/indicator-motion.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "REF",
+          "type": {
+            "text": "number"
+          },
+          "default": "100",
+          "description": "The indicator's own width in CSS (px); `scaleX` stretches it to the segment."
+        },
+        {
+          "kind": "function",
+          "name": "indicatorLook",
+          "return": {
+            "type": {
+              "text": "Keyframe"
+            }
+          },
+          "parameters": [
+            {
+              "name": "{ l, r, o }",
+              "type": {
+                "text": "IndicatorPose"
+              }
+            },
+            {
+              "name": "{ min, max }",
+              "type": {
+                "text": "Bounds"
+              }
+            }
+          ]
+        },
+        {
+          "kind": "variable",
+          "name": "NOMINAL_MS",
+          "type": {
+            "text": "number"
+          },
+          "default": "350",
+          "description": "Ms a move takes with the tunes below as they are. A longer or shorter\nduration scales their frequencies by this over the duration."
+        },
+        {
+          "kind": "variable",
+          "name": "LEAD",
+          "type": {
+            "text": "Tune"
+          },
+          "default": "{ w: 44, z: 0.74 }",
+          "description": "The edge the indicator moves toward: springy."
+        },
+        {
+          "kind": "variable",
+          "name": "TRAIL",
+          "type": {
+            "text": "Tune"
+          },
+          "default": "{ w: 34, z: 0.9 }",
+          "description": "The edge it leaves behind: softer, a little slower, so the shape stretches."
+        },
+        {
+          "kind": "variable",
+          "name": "FADE",
+          "type": {
+            "text": "Tune"
+          },
+          "default": "{ w: 40, z: 1 }"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "REF",
+          "declaration": {
+            "name": "REF",
+            "module": "src/segmented-control/indicator-motion.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "indicatorLook",
+          "declaration": {
+            "name": "indicatorLook",
+            "module": "src/segmented-control/indicator-motion.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "NOMINAL_MS",
+          "declaration": {
+            "name": "NOMINAL_MS",
+            "module": "src/segmented-control/indicator-motion.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "LEAD",
+          "declaration": {
+            "name": "LEAD",
+            "module": "src/segmented-control/indicator-motion.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "TRAIL",
+          "declaration": {
+            "name": "TRAIL",
+            "module": "src/segmented-control/indicator-motion.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "FADE",
+          "declaration": {
+            "name": "FADE",
+            "module": "src/segmented-control/indicator-motion.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/segmented-control/segment.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "One choice in a `prism-segmented-control`: `<prism-segment value=\"week\">Week</prism-segment>`.\nThe control draws the native radio input and a real `<label>` for it, owns\nthe selected value, the form value and the sliding indicator, and puts this\nelement inside that label. A segment on its own selects nothing.\n\n- It holds what the choice says: its text and an optional icon. The text\n  names the input. An icon-only segment needs `label`, which is then read as\n  its name; where there is text, the text is the name and `label` is not used.\n- Segments must be direct children of the control.\n- `checked` is set by the control from its `value`. Set the control's\n  `value`, not this.\n- Pressing, colours, motion and forced colors belong to the control (see\n  `prism-segmented-control`).",
+          "name": "PrismSegment",
+          "cssParts": [
+            {
+              "description": "Wraps the icon slot.",
+              "name": "icon"
+            },
+            {
+              "description": "Wraps the label.",
+              "name": "label"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The label.",
+              "name": ""
+            },
+            {
+              "description": "An icon before the label.",
+              "name": "icon"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Value the control takes when this segment is picked.",
+              "attribute": "value"
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The accessible name, for a segment with only an icon. Optional when there is text.",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "checked",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Picked. Set by the control from its `value`. Reflected.",
+              "attribute": "checked",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "disabled",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "input",
+              "type": {
+                "text": "HTMLInputElement | null"
+              },
+              "default": "null",
+              "description": "Set by the control: its native input, for `focus()` and `click()`."
+            },
+            {
+              "kind": "field",
+              "name": "hasIcon",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "hasText",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "#internals",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "focus",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "options",
+                  "optional": true,
+                  "type": {
+                    "text": "FocusOptions"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "click",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Picks this segment as if the user had pressed it."
+            }
+          ],
+          "events": [
+            {
+              "name": "prism-segment-change",
+              "type": {
+                "text": "Event"
+              }
+            }
+          ],
+          "attributes": [
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Value the control takes when this segment is picked.",
+              "fieldName": "value"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The accessible name, for a segment with only an icon. Optional when there is text.",
+              "fieldName": "label"
+            },
+            {
+              "name": "checked",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Picked. Set by the control from its `value`. Reflected.",
+              "fieldName": "checked"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "disabled"
+            }
+          ],
+          "cssStates": [
+            {
+              "description": "This segment is picked.",
+              "name": "checked"
+            },
+            {
+              "description": "This segment is disabled.",
+              "name": "disabled"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "prism-segment",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "PrismSegment",
+          "declaration": {
+            "name": "PrismSegment",
+            "module": "src/segmented-control/segment.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/segmented-control/segmented-control.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A row of mutually exclusive choices that share one sliding indicator, like a\nset of radio buttons drawn as a switch between views: `<prism-segmented-control\nlabel=\"Range\"><prism-segment value=\"day\">Day</prism-segment>…`.\n\n- A native `<fieldset>` with a `<legend>` carrying `label` (`hide-label`\n  keeps it for screen readers only). Put help text in the `description` slot\n  and the message for a failed check in the `error` slot.\n- Each child `prism-segment` is drawn as a native `<input type=\"radio\">` inside\n  a real `<label>`, all in this one shadow root so they share a name. Tab\n  stop, arrow keys (all four, skipping disabled segments) and Space are the\n  browser's, with no key handling here. Chrome and Firefox also wrap round at\n  the ends and flip Left and Right in right-to-left text; WebKit does\n  neither, as for any native radios.\n- `value` is the picked segment's `value` (empty: none, and no indicator).\n  It is what is submitted under `name`. `required` fails validation while\n  none is picked. A segment with `checked` in the markup sets the starting\n  value. Resets to the starting value with the form.\n- Fires `input` and `change` after each user pick.\n- Disabling the control disables every segment in it.\n- With polish motion on, pressing scales the segment evenly (about 3%) and\n  it eases back. Otherwise, and under `prefers-reduced-motion: reduce`, only\n  the press colour shows.\n- Each segment's parts also carry `checked` and `disabled` while they apply,\n  so a theme can target `::part(segment checked)`.\n- Sizes `sm`, `md`, `lg` follow the control heights and density. `full-width`\n  shares the row equally.\n- With polish motion on, the indicator slides to the picked segment on two\n  springs (one per edge) so it stretches on the way, about 325ms\n  (`--prism-motion-segmented`), with a small overshoot that never leaves the\n  track. A new pick during the move turns it round from where it is.\n  Transform and opacity only. Nothing moves on first paint, on a resize, or\n  when the width of a segment changes: the indicator just follows. A change\n  from code moves the same way as a click. Without polish motion, and under\n  `prefers-reduced-motion: reduce`, the indicator jumps to a static selected\n  surface and the colours change at once.",
+          "name": "PrismSegmentedControl",
+          "cssProperties": [
+            {
+              "description": "Time the indicator takes to settle on a segment. Defaults to `--prism-motion-segmented`.",
+              "name": "--prism-segmented-duration",
+              "default": "325ms"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The fieldset.",
+              "name": "group"
+            },
+            {
+              "description": "The control's legend.",
+              "name": "label"
+            },
+            {
+              "description": "The help text.",
+              "name": "description"
+            },
+            {
+              "description": "The rounded row that holds the segments.",
+              "name": "track"
+            },
+            {
+              "description": "The sliding shape under the picked segment.",
+              "name": "indicator"
+            },
+            {
+              "description": "One segment's label: it holds the input and the segment, and scales while pressed.",
+              "name": "segment"
+            },
+            {
+              "description": "A segment's native radio input, laid over it; it carries the focus ring.",
+              "name": "base"
+            },
+            {
+              "description": "The error message.",
+              "name": "message-box"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The `prism-segment` choices.",
+              "name": ""
+            },
+            {
+              "description": "Help text under the label.",
+              "name": "description"
+            },
+            {
+              "description": "Message shown while the control is invalid.",
+              "name": "error"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The picked segment's `value`; empty when none is picked.",
+              "attribute": "value",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Required. What the choice is: \"Range\".",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "hideLabel",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Keeps the label for screen readers only.",
+              "attribute": "hide-label"
+            },
+            {
+              "kind": "field",
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "A pick is required for the form to submit.",
+              "attribute": "required",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "type": {
+                "text": "'sm' | 'md' | 'lg'"
+              },
+              "default": "'md'",
+              "description": "Control height: sm, md or lg. Follows density.",
+              "attribute": "size",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "fullWidth",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Share the row equally and fill the width.",
+              "attribute": "full-width",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "group",
+              "type": {
+                "text": "HTMLFieldSetElement"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "track",
+              "type": {
+                "text": "HTMLElement"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "indicator",
+              "type": {
+                "text": "HTMLElement"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#id",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#validity",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new FieldValidityController(this)"
+            },
+            {
+              "kind": "field",
+              "name": "#motion",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new SpringMotion<'l' | 'r' | 'o', 'ind'>( ['l', 'r', 'o'], { ind: { el: () => this.indicator } }, (pose) => ({ ind: indicatorLook(pose, this.#bounds) }), )"
+            },
+            {
+              "kind": "field",
+              "name": "#sizes",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new ResizeObserver(() => this.#follow())"
+            },
+            {
+              "kind": "field",
+              "name": "#presses",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new Map<PrismSegment, PressScale>()"
+            },
+            {
+              "kind": "field",
+              "name": "#authorSlots",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new Map<PrismSegment, string | null>()",
+              "description": "What each segment's `slot` attribute was before the control took it over."
+            },
+            {
+              "kind": "field",
+              "name": "#segments",
+              "privacy": "private",
+              "type": {
+                "text": "PrismSegment[]"
+              },
+              "default": "[]"
+            },
+            {
+              "kind": "field",
+              "name": "#bounds",
+              "privacy": "private",
+              "type": {
+                "text": "Bounds"
+              },
+              "default": "{ min: 0, max: 0 }"
+            },
+            {
+              "kind": "field",
+              "name": "#defaultValue",
+              "privacy": "private",
+              "type": {
+                "text": "string"
+              },
+              "default": "''"
+            },
+            {
+              "kind": "field",
+              "name": "#adopted",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "validity",
+              "type": {
+                "text": "ValidityState"
+              },
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "checkValidity",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "reportValidity",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "formResetCallback",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "formStateRestoreCallback",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "state",
+                  "type": {
+                    "text": "string | File | FormData | null"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#readSegments",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Reads the child segments: gives each a slot of its own (the control puts\nit inside that segment's `<label>`), pushes the picked state into it, gives\nit a press, and sets the starting value from a segment marked `checked` in\nthe markup, once."
+            },
+            {
+              "kind": "method",
+              "name": "#addSegment",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "segment",
+                  "type": {
+                    "text": "PrismSegment"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#releaseSlot",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "segment",
+                  "type": {
+                    "text": "PrismSegment"
+                  }
+                }
+              ],
+              "description": "A segment that leaves the control gets its own `slot` back."
+            },
+            {
+              "kind": "method",
+              "name": "#labelOf",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "HTMLElement | null"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "segment",
+                  "type": {
+                    "text": "PrismSegment"
+                  }
+                }
+              ],
+              "description": "The segment's `<label>` in this shadow root: the parent of the slot it fills."
+            },
+            {
+              "kind": "method",
+              "name": "#isPicked",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "segment",
+                  "type": {
+                    "text": "PrismSegment"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#isOff",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "segment",
+                  "type": {
+                    "text": "PrismSegment"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "#redraw",
+              "privacy": "private",
+              "description": "A segment was added, removed or changed: draw again."
+            },
+            {
+              "kind": "method",
+              "name": "#pose",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "IndicatorPose | undefined"
+                }
+              },
+              "description": "The pose that has the indicator on the picked segment (or hidden)."
+            },
+            {
+              "kind": "method",
+              "name": "#rest",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Puts the indicator where the stylesheet cannot: the pose it rests at."
+            },
+            {
+              "kind": "method",
+              "name": "#follow",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Layout changed (a resize, a font, a new segment): no move, just follow."
+            },
+            {
+              "kind": "method",
+              "name": "#slide",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "The value changed: slide (or fade) to the new segment."
+            },
+            {
+              "kind": "method",
+              "name": "#duration",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "number"
+                }
+              },
+              "description": "Ms the slide takes: `--prism-segmented-duration`, or the token's 325."
+            },
+            {
+              "kind": "method",
+              "name": "#leadingEdge",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "'l' | 'r'"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "from",
+                  "type": {
+                    "text": "IndicatorPose"
+                  }
+                },
+                {
+                  "name": "to",
+                  "type": {
+                    "text": "IndicatorPose"
+                  }
+                }
+              ],
+              "description": "The edge that goes first: the right one moving right, the left one moving left."
+            },
+            {
+              "kind": "method",
+              "name": "#onInput",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "segment",
+                  "type": {
+                    "text": "PrismSegment"
+                  }
+                }
+              ],
+              "description": "The native `input` event reaches the host as it is; take the value first."
+            },
+            {
+              "kind": "method",
+              "name": "#onChange",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "A native `change` stays inside the shadow root, so say it again on the host."
+            },
+            {
+              "kind": "field",
+              "name": "#onFocusOut",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#renderSegment",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "segment",
+                  "type": {
+                    "text": "PrismSegment"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "formAssociated",
+              "type": {
+                "text": "boolean"
+              },
+              "static": true,
+              "default": "true",
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "module": "src/internal/form-associated.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "internals",
+              "type": {
+                "text": "ElementInternals"
+              },
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "module": "src/internal/form-associated.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Disables the control. Reflected.",
+              "attribute": "disabled",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "module": "src/internal/form-associated.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Name used when the owning form is submitted.",
+              "attribute": "name",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "module": "src/internal/form-associated.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#fieldsetDisabled",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "module": "src/internal/form-associated.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "form",
+              "type": {
+                "text": "HTMLFormElement | null"
+              },
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "module": "src/internal/form-associated.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "isDisabled",
+              "type": {
+                "text": "boolean"
+              },
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "module": "src/internal/form-associated.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "formDisabledCallback",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "disabled",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ],
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "module": "src/internal/form-associated.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "setState",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "state",
+                  "type": {
+                    "text": "string"
+                  }
+                },
+                {
+                  "name": "on",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ],
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "module": "src/internal/form-associated.ts"
+              }
+            }
+          ],
+          "events": [
+            {
+              "name": "change",
+              "type": {
+                "text": "Event"
+              },
+              "description": "After the user picks a segment."
+            },
+            {
+              "description": "After the user picks a segment.",
+              "name": "input"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The picked segment's `value`; empty when none is picked.",
+              "fieldName": "value"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Required. What the choice is: \"Range\".",
+              "fieldName": "label"
+            },
+            {
+              "name": "hide-label",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Keeps the label for screen readers only.",
+              "fieldName": "hideLabel"
+            },
+            {
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "A pick is required for the form to submit.",
+              "fieldName": "required"
+            },
+            {
+              "name": "size",
+              "type": {
+                "text": "'sm' | 'md' | 'lg'"
+              },
+              "default": "'md'",
+              "description": "Control height: sm, md or lg. Follows density.",
+              "fieldName": "size"
+            },
+            {
+              "name": "full-width",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Share the row equally and fill the width.",
+              "fieldName": "fullWidth"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Disables the control. Reflected.",
+              "fieldName": "disabled",
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "module": "src/internal/form-associated.ts"
+              }
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Name used when the owning form is submitted.",
+              "fieldName": "name",
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "module": "src/internal/form-associated.ts"
+              }
+            }
+          ],
+          "cssStates": [
+            {
+              "description": "The control is disabled.",
+              "name": "disabled"
+            },
+            {
+              "description": "Fails validation (after interaction or submit).",
+              "name": "invalid"
+            }
+          ],
+          "mixins": [
+            {
+              "name": "FormAssociated",
+              "module": "/src/internal/form-associated.js"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "prism-segmented-control",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "PrismSegmentedControl",
+          "declaration": {
+            "name": "PrismSegmentedControl",
+            "module": "src/segmented-control/segmented-control.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/search-input/search-input.ts",
       "declarations": [
         {
@@ -14948,1128 +16147,6 @@
     },
     {
       "kind": "javascript-module",
-      "path": "src/segmented-control/indicator-motion.ts",
-      "declarations": [
-        {
-          "kind": "variable",
-          "name": "REF",
-          "type": {
-            "text": "number"
-          },
-          "default": "100",
-          "description": "The indicator's own width in CSS (px); `scaleX` stretches it to the segment."
-        },
-        {
-          "kind": "function",
-          "name": "indicatorLook",
-          "return": {
-            "type": {
-              "text": "Keyframe"
-            }
-          },
-          "parameters": [
-            {
-              "name": "{ l, r, o }",
-              "type": {
-                "text": "IndicatorPose"
-              }
-            },
-            {
-              "name": "{ min, max }",
-              "type": {
-                "text": "Bounds"
-              }
-            }
-          ]
-        },
-        {
-          "kind": "variable",
-          "name": "NOMINAL_MS",
-          "type": {
-            "text": "number"
-          },
-          "default": "350",
-          "description": "Ms a move takes with the tunes below as they are. A longer or shorter\nduration scales their frequencies by this over the duration."
-        },
-        {
-          "kind": "variable",
-          "name": "LEAD",
-          "type": {
-            "text": "Tune"
-          },
-          "default": "{ w: 44, z: 0.74 }",
-          "description": "The edge the indicator moves toward: springy."
-        },
-        {
-          "kind": "variable",
-          "name": "TRAIL",
-          "type": {
-            "text": "Tune"
-          },
-          "default": "{ w: 34, z: 0.9 }",
-          "description": "The edge it leaves behind: softer, a little slower, so the shape stretches."
-        },
-        {
-          "kind": "variable",
-          "name": "FADE",
-          "type": {
-            "text": "Tune"
-          },
-          "default": "{ w: 40, z: 1 }"
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "REF",
-          "declaration": {
-            "name": "REF",
-            "module": "src/segmented-control/indicator-motion.ts"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "indicatorLook",
-          "declaration": {
-            "name": "indicatorLook",
-            "module": "src/segmented-control/indicator-motion.ts"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "NOMINAL_MS",
-          "declaration": {
-            "name": "NOMINAL_MS",
-            "module": "src/segmented-control/indicator-motion.ts"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "LEAD",
-          "declaration": {
-            "name": "LEAD",
-            "module": "src/segmented-control/indicator-motion.ts"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "TRAIL",
-          "declaration": {
-            "name": "TRAIL",
-            "module": "src/segmented-control/indicator-motion.ts"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "FADE",
-          "declaration": {
-            "name": "FADE",
-            "module": "src/segmented-control/indicator-motion.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "src/segmented-control/segment.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "One choice in a `prism-segmented-control`: `<prism-segment value=\"week\">Week</prism-segment>`.\nThe control draws the native radio input and a real `<label>` for it, owns\nthe selected value, the form value and the sliding indicator, and puts this\nelement inside that label. A segment on its own selects nothing.\n\n- It holds what the choice says: its text and an optional icon. The text\n  names the input. An icon-only segment needs `label`, which is then read as\n  its name; where there is text, the text is the name and `label` is not used.\n- Segments must be direct children of the control.\n- `checked` is set by the control from its `value`. Set the control's\n  `value`, not this.\n- Pressing, colours, motion and forced colors belong to the control (see\n  `prism-segmented-control`).",
-          "name": "PrismSegment",
-          "cssParts": [
-            {
-              "description": "Wraps the icon slot.",
-              "name": "icon"
-            },
-            {
-              "description": "Wraps the label.",
-              "name": "label"
-            }
-          ],
-          "slots": [
-            {
-              "description": "The label.",
-              "name": ""
-            },
-            {
-              "description": "An icon before the label.",
-              "name": "icon"
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "value",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "description": "Value the control takes when this segment is picked.",
-              "attribute": "value"
-            },
-            {
-              "kind": "field",
-              "name": "label",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "description": "The accessible name, for a segment with only an icon. Optional when there is text.",
-              "attribute": "label"
-            },
-            {
-              "kind": "field",
-              "name": "checked",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Picked. Set by the control from its `value`. Reflected.",
-              "attribute": "checked",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "disabled",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "attribute": "disabled",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "input",
-              "type": {
-                "text": "HTMLInputElement | null"
-              },
-              "default": "null",
-              "description": "Set by the control: its native input, for `focus()` and `click()`."
-            },
-            {
-              "kind": "field",
-              "name": "hasIcon",
-              "type": {
-                "text": "boolean"
-              },
-              "privacy": "private",
-              "default": "false"
-            },
-            {
-              "kind": "field",
-              "name": "hasText",
-              "type": {
-                "text": "boolean"
-              },
-              "privacy": "private",
-              "default": "false"
-            },
-            {
-              "kind": "field",
-              "name": "#internals",
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "method",
-              "name": "focus",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "options",
-                  "optional": true,
-                  "type": {
-                    "text": "FocusOptions"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "click",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "description": "Picks this segment as if the user had pressed it."
-            }
-          ],
-          "events": [
-            {
-              "name": "prism-segment-change",
-              "type": {
-                "text": "Event"
-              }
-            }
-          ],
-          "attributes": [
-            {
-              "name": "value",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "description": "Value the control takes when this segment is picked.",
-              "fieldName": "value"
-            },
-            {
-              "name": "label",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "description": "The accessible name, for a segment with only an icon. Optional when there is text.",
-              "fieldName": "label"
-            },
-            {
-              "name": "checked",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Picked. Set by the control from its `value`. Reflected.",
-              "fieldName": "checked"
-            },
-            {
-              "name": "disabled",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "fieldName": "disabled"
-            }
-          ],
-          "cssStates": [
-            {
-              "description": "This segment is picked.",
-              "name": "checked"
-            },
-            {
-              "description": "This segment is disabled.",
-              "name": "disabled"
-            }
-          ],
-          "superclass": {
-            "name": "LitElement",
-            "package": "lit"
-          },
-          "tagName": "prism-segment",
-          "customElement": true
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "PrismSegment",
-          "declaration": {
-            "name": "PrismSegment",
-            "module": "src/segmented-control/segment.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "src/segmented-control/segmented-control.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "A row of mutually exclusive choices that share one sliding indicator, like a\nset of radio buttons drawn as a switch between views: `<prism-segmented-control\nlabel=\"Range\"><prism-segment value=\"day\">Day</prism-segment>\u2026`.\n\n- A native `<fieldset>` with a `<legend>` carrying `label` (`hide-label`\n  keeps it for screen readers only). Put help text in the `description` slot\n  and the message for a failed check in the `error` slot.\n- Each child `prism-segment` is drawn as a native `<input type=\"radio\">` inside\n  a real `<label>`, all in this one shadow root so they share a name. Tab\n  stop, arrow keys (all four, skipping disabled segments) and Space are the\n  browser's, with no key handling here. Chrome and Firefox also wrap round at\n  the ends and flip Left and Right in right-to-left text; WebKit does\n  neither, as for any native radios.\n- `value` is the picked segment's `value` (empty: none, and no indicator).\n  It is what is submitted under `name`. `required` fails validation while\n  none is picked. A segment with `checked` in the markup sets the starting\n  value. Resets to the starting value with the form.\n- Fires `input` and `change` after each user pick.\n- Disabling the control disables every segment in it.\n- With polish motion on, pressing scales the segment evenly (about 3%) and\n  it eases back. Otherwise, and under `prefers-reduced-motion: reduce`, only\n  the press colour shows.\n- Each segment's parts also carry `checked` and `disabled` while they apply,\n  so a theme can target `::part(segment checked)`.\n- Sizes `sm`, `md`, `lg` follow the control heights and density. `full-width`\n  shares the row equally.\n- With polish motion on, the indicator slides to the picked segment on two\n  springs (one per edge) so it stretches on the way, about 325ms\n  (`--prism-motion-segmented`), with a small overshoot that never leaves the\n  track. A new pick during the move turns it round from where it is.\n  Transform and opacity only. Nothing moves on first paint, on a resize, or\n  when the width of a segment changes: the indicator just follows. A change\n  from code moves the same way as a click. Without polish motion, and under\n  `prefers-reduced-motion: reduce`, the indicator jumps to a static selected\n  surface and the colours change at once.",
-          "name": "PrismSegmentedControl",
-          "cssProperties": [
-            {
-              "description": "Time the indicator takes to settle on a segment. Defaults to `--prism-motion-segmented`.",
-              "name": "--prism-segmented-duration",
-              "default": "325ms"
-            }
-          ],
-          "cssParts": [
-            {
-              "description": "The fieldset.",
-              "name": "group"
-            },
-            {
-              "description": "The control's legend.",
-              "name": "label"
-            },
-            {
-              "description": "The help text.",
-              "name": "description"
-            },
-            {
-              "description": "The rounded row that holds the segments.",
-              "name": "track"
-            },
-            {
-              "description": "The sliding shape under the picked segment.",
-              "name": "indicator"
-            },
-            {
-              "description": "One segment's label: it holds the input and the segment, and scales while pressed.",
-              "name": "segment"
-            },
-            {
-              "description": "A segment's native radio input, laid over it; it carries the focus ring.",
-              "name": "base"
-            },
-            {
-              "description": "The error message.",
-              "name": "message-box"
-            }
-          ],
-          "slots": [
-            {
-              "description": "The `prism-segment` choices.",
-              "name": ""
-            },
-            {
-              "description": "Help text under the label.",
-              "name": "description"
-            },
-            {
-              "description": "Message shown while the control is invalid.",
-              "name": "error"
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "value",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "description": "The picked segment's `value`; empty when none is picked.",
-              "attribute": "value",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "label",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "description": "Required. What the choice is: \"Range\".",
-              "attribute": "label"
-            },
-            {
-              "kind": "field",
-              "name": "hideLabel",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Keeps the label for screen readers only.",
-              "attribute": "hide-label"
-            },
-            {
-              "kind": "field",
-              "name": "required",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "A pick is required for the form to submit.",
-              "attribute": "required",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "size",
-              "type": {
-                "text": "'sm' | 'md' | 'lg'"
-              },
-              "default": "'md'",
-              "description": "Control height: sm, md or lg. Follows density.",
-              "attribute": "size",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "fullWidth",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Share the row equally and fill the width.",
-              "attribute": "full-width",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "group",
-              "type": {
-                "text": "HTMLFieldSetElement"
-              },
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "track",
-              "type": {
-                "text": "HTMLElement"
-              },
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "indicator",
-              "type": {
-                "text": "HTMLElement"
-              },
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "#id",
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "#validity",
-              "privacy": "private",
-              "readonly": true,
-              "default": "new FieldValidityController(this)"
-            },
-            {
-              "kind": "field",
-              "name": "#motion",
-              "privacy": "private",
-              "readonly": true,
-              "default": "new SpringMotion<'l' | 'r' | 'o', 'ind'>( ['l', 'r', 'o'], { ind: { el: () => this.indicator } }, (pose) => ({ ind: indicatorLook(pose, this.#bounds) }), )"
-            },
-            {
-              "kind": "field",
-              "name": "#sizes",
-              "privacy": "private",
-              "readonly": true,
-              "default": "new ResizeObserver(() => this.#follow())"
-            },
-            {
-              "kind": "field",
-              "name": "#presses",
-              "privacy": "private",
-              "readonly": true,
-              "default": "new Map<PrismSegment, PressScale>()"
-            },
-            {
-              "kind": "field",
-              "name": "#authorSlots",
-              "privacy": "private",
-              "readonly": true,
-              "default": "new Map<PrismSegment, string | null>()",
-              "description": "What each segment's `slot` attribute was before the control took it over."
-            },
-            {
-              "kind": "field",
-              "name": "#segments",
-              "privacy": "private",
-              "type": {
-                "text": "PrismSegment[]"
-              },
-              "default": "[]"
-            },
-            {
-              "kind": "field",
-              "name": "#bounds",
-              "privacy": "private",
-              "type": {
-                "text": "Bounds"
-              },
-              "default": "{ min: 0, max: 0 }"
-            },
-            {
-              "kind": "field",
-              "name": "#defaultValue",
-              "privacy": "private",
-              "type": {
-                "text": "string"
-              },
-              "default": "''"
-            },
-            {
-              "kind": "field",
-              "name": "#adopted",
-              "privacy": "private",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false"
-            },
-            {
-              "kind": "field",
-              "name": "validity",
-              "type": {
-                "text": "ValidityState"
-              },
-              "readonly": true
-            },
-            {
-              "kind": "method",
-              "name": "checkValidity",
-              "return": {
-                "type": {
-                  "text": "boolean"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "reportValidity",
-              "return": {
-                "type": {
-                  "text": "boolean"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "formResetCallback",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "formStateRestoreCallback",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "state",
-                  "type": {
-                    "text": "string | File | FormData | null"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "#readSegments",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "description": "Reads the child segments: gives each a slot of its own (the control puts\nit inside that segment's `<label>`), pushes the picked state into it, gives\nit a press, and sets the starting value from a segment marked `checked` in\nthe markup, once."
-            },
-            {
-              "kind": "method",
-              "name": "#addSegment",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "segment",
-                  "type": {
-                    "text": "PrismSegment"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "#releaseSlot",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "segment",
-                  "type": {
-                    "text": "PrismSegment"
-                  }
-                }
-              ],
-              "description": "A segment that leaves the control gets its own `slot` back."
-            },
-            {
-              "kind": "method",
-              "name": "#labelOf",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "HTMLElement | null"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "segment",
-                  "type": {
-                    "text": "PrismSegment"
-                  }
-                }
-              ],
-              "description": "The segment's `<label>` in this shadow root: the parent of the slot it fills."
-            },
-            {
-              "kind": "method",
-              "name": "#isPicked",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "boolean"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "segment",
-                  "type": {
-                    "text": "PrismSegment"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "#isOff",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "boolean"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "segment",
-                  "type": {
-                    "text": "PrismSegment"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "field",
-              "name": "#redraw",
-              "privacy": "private",
-              "description": "A segment was added, removed or changed: draw again."
-            },
-            {
-              "kind": "method",
-              "name": "#pose",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "IndicatorPose | undefined"
-                }
-              },
-              "description": "The pose that has the indicator on the picked segment (or hidden)."
-            },
-            {
-              "kind": "method",
-              "name": "#rest",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "description": "Puts the indicator where the stylesheet cannot: the pose it rests at."
-            },
-            {
-              "kind": "method",
-              "name": "#follow",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "description": "Layout changed (a resize, a font, a new segment): no move, just follow."
-            },
-            {
-              "kind": "method",
-              "name": "#slide",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "description": "The value changed: slide (or fade) to the new segment."
-            },
-            {
-              "kind": "method",
-              "name": "#duration",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "number"
-                }
-              },
-              "description": "Ms the slide takes: `--prism-segmented-duration`, or the token's 325."
-            },
-            {
-              "kind": "method",
-              "name": "#leadingEdge",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "'l' | 'r'"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "from",
-                  "type": {
-                    "text": "IndicatorPose"
-                  }
-                },
-                {
-                  "name": "to",
-                  "type": {
-                    "text": "IndicatorPose"
-                  }
-                }
-              ],
-              "description": "The edge that goes first: the right one moving right, the left one moving left."
-            },
-            {
-              "kind": "method",
-              "name": "#onInput",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "segment",
-                  "type": {
-                    "text": "PrismSegment"
-                  }
-                }
-              ],
-              "description": "The native `input` event reaches the host as it is; take the value first."
-            },
-            {
-              "kind": "method",
-              "name": "#onChange",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "description": "A native `change` stays inside the shadow root, so say it again on the host."
-            },
-            {
-              "kind": "field",
-              "name": "#onFocusOut",
-              "privacy": "private"
-            },
-            {
-              "kind": "method",
-              "name": "#renderSegment",
-              "privacy": "private",
-              "parameters": [
-                {
-                  "name": "segment",
-                  "type": {
-                    "text": "PrismSegment"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "field",
-              "name": "formAssociated",
-              "type": {
-                "text": "boolean"
-              },
-              "static": true,
-              "default": "true",
-              "inheritedFrom": {
-                "name": "FormAssociated",
-                "module": "src/internal/form-associated.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "internals",
-              "type": {
-                "text": "ElementInternals"
-              },
-              "readonly": true,
-              "inheritedFrom": {
-                "name": "FormAssociated",
-                "module": "src/internal/form-associated.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "disabled",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Disables the control. Reflected.",
-              "attribute": "disabled",
-              "reflects": true,
-              "inheritedFrom": {
-                "name": "FormAssociated",
-                "module": "src/internal/form-associated.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "name",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "description": "Name used when the owning form is submitted.",
-              "attribute": "name",
-              "reflects": true,
-              "inheritedFrom": {
-                "name": "FormAssociated",
-                "module": "src/internal/form-associated.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "#fieldsetDisabled",
-              "privacy": "private",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "inheritedFrom": {
-                "name": "FormAssociated",
-                "module": "src/internal/form-associated.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "form",
-              "type": {
-                "text": "HTMLFormElement | null"
-              },
-              "readonly": true,
-              "inheritedFrom": {
-                "name": "FormAssociated",
-                "module": "src/internal/form-associated.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "isDisabled",
-              "type": {
-                "text": "boolean"
-              },
-              "readonly": true,
-              "inheritedFrom": {
-                "name": "FormAssociated",
-                "module": "src/internal/form-associated.ts"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "formDisabledCallback",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "disabled",
-                  "type": {
-                    "text": "boolean"
-                  }
-                }
-              ],
-              "inheritedFrom": {
-                "name": "FormAssociated",
-                "module": "src/internal/form-associated.ts"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "setState",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "state",
-                  "type": {
-                    "text": "string"
-                  }
-                },
-                {
-                  "name": "on",
-                  "type": {
-                    "text": "boolean"
-                  }
-                }
-              ],
-              "inheritedFrom": {
-                "name": "FormAssociated",
-                "module": "src/internal/form-associated.ts"
-              }
-            }
-          ],
-          "events": [
-            {
-              "name": "change",
-              "type": {
-                "text": "Event"
-              },
-              "description": "After the user picks a segment."
-            },
-            {
-              "description": "After the user picks a segment.",
-              "name": "input"
-            }
-          ],
-          "attributes": [
-            {
-              "name": "value",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "description": "The picked segment's `value`; empty when none is picked.",
-              "fieldName": "value"
-            },
-            {
-              "name": "label",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "description": "Required. What the choice is: \"Range\".",
-              "fieldName": "label"
-            },
-            {
-              "name": "hide-label",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Keeps the label for screen readers only.",
-              "fieldName": "hideLabel"
-            },
-            {
-              "name": "required",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "A pick is required for the form to submit.",
-              "fieldName": "required"
-            },
-            {
-              "name": "size",
-              "type": {
-                "text": "'sm' | 'md' | 'lg'"
-              },
-              "default": "'md'",
-              "description": "Control height: sm, md or lg. Follows density.",
-              "fieldName": "size"
-            },
-            {
-              "name": "full-width",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Share the row equally and fill the width.",
-              "fieldName": "fullWidth"
-            },
-            {
-              "name": "disabled",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Disables the control. Reflected.",
-              "fieldName": "disabled",
-              "inheritedFrom": {
-                "name": "FormAssociated",
-                "module": "src/internal/form-associated.ts"
-              }
-            },
-            {
-              "name": "name",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "description": "Name used when the owning form is submitted.",
-              "fieldName": "name",
-              "inheritedFrom": {
-                "name": "FormAssociated",
-                "module": "src/internal/form-associated.ts"
-              }
-            }
-          ],
-          "cssStates": [
-            {
-              "description": "The control is disabled.",
-              "name": "disabled"
-            },
-            {
-              "description": "Fails validation (after interaction or submit).",
-              "name": "invalid"
-            }
-          ],
-          "mixins": [
-            {
-              "name": "FormAssociated",
-              "module": "/src/internal/form-associated.js"
-            }
-          ],
-          "superclass": {
-            "name": "LitElement",
-            "package": "lit"
-          },
-          "tagName": "prism-segmented-control",
-          "customElement": true
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "PrismSegmentedControl",
-          "declaration": {
-            "name": "PrismSegmentedControl",
-            "module": "src/segmented-control/segmented-control.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
       "path": "src/select/select.ts",
       "declarations": [
         {
@@ -17125,7 +17202,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "A short label on an item: a category, a keyword or a property, so people can\nfind and tell things apart. Names and values follow the Tag page: `job`,\n`emphasis` and `tone`. `size` is NAME PROVISIONAL.\n\nFour behaviors, split by what a person can do (not by colour):\n- read-only (default): a label, no click.\n- `dismissible`: a remove button (\"Remove {text}\"); fires `prism-tag-remove`.\n  The tag does not remove itself: the app decides.\n- `selectable`: a toggle button (`aria-pressed`); fires `prism-tag-select`.\n- `trigger`: a button that opens something (a Select) and shows a caret in\n  the trailing slot; fires `prism-tag-trigger`. It looks like any other Tag.\n\nA Tag never navigates. For a link use a link. For a count or Live / Running\n/ Stopped use Badge.\n\nAccessibility: the text is the name and the meaning, so colour is never the\nonly signal. Put a short word in the tag (a few words, no wrapping). An\nicon only helps reading. Interactive tags are at least 24px high even at\n`size=\"sm\"` (WCAG 2.5.8).",
+          "description": "A short label on an item: a category, a keyword or a property, so people can\nfind and tell things apart. Names and values follow the Tag page: `job`,\n`emphasis` and `tone`. `size` is NAME PROVISIONAL.\n\nFour behaviors, split by what a person can do (not by colour):\n- read-only (default): a label, no click.\n- `dismissible`: a remove button (\"Remove tag: {text}\"); fires\n  `prism-tag-remove` with `detail: { source }`. The tag does not remove\n  itself: the app decides.\n- `selectable`: a toggle button (`aria-pressed`); fires `prism-tag-select`.\n- `trigger`: a button that opens something (a Select) and shows a caret in\n  the trailing slot; fires `prism-tag-trigger`. It looks like any other Tag.\n\nA long label never wraps. It shrinks to fit, capped at\n`min(var(--prism-tag-max-inline-size), 100%)`, and truncates in the middle\nso the start and the last `--prism-tag-truncate-tail` characters stay\nvisible. The full label is always the accessible name. Short labels are\nnot cut.\n\nA Tag never navigates. For a link use a link. For a count or Live / Running\n/ Stopped use Badge.\n\nAccessibility: the text is the name and the meaning, so colour is never the\nonly signal. An icon only helps reading. Interactive tags are at least 24px\nhigh even at `size=\"sm\"` (WCAG 2.5.8).",
           "name": "PrismTag",
           "cssParts": [
             {
@@ -17270,8 +17347,18 @@
                 "text": "string"
               },
               "default": "''",
-              "description": "Label for the remove button's name, after \"Remove\". Defaults to the text.",
+              "description": "Label for the remove button's name, after \"Remove tag:\". Defaults to the text.",
               "attribute": "remove-label"
+            },
+            {
+              "kind": "field",
+              "name": "tabbable",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "true",
+              "description": "Whether this tag's button is in the tab order. Tag Group sets exactly one\nfocusable tag to true so the group is a single tab stop.",
+              "attribute": "tabbable"
             },
             {
               "kind": "field",
@@ -17281,6 +17368,15 @@
               },
               "privacy": "private",
               "default": "''"
+            },
+            {
+              "kind": "field",
+              "name": "tail",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "private",
+              "default": "6"
             },
             {
               "kind": "field",
@@ -17311,6 +17407,27 @@
                   }
                 }
               ]
+            },
+            {
+              "kind": "method",
+              "name": "#syncTail",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Reads the themable tail length; no layout measurement."
+            },
+            {
+              "kind": "method",
+              "name": "#split",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "{ start: string; end: string } | null"
+                }
+              }
             },
             {
               "kind": "method",
@@ -17366,6 +17483,16 @@
               "privacy": "private"
             },
             {
+              "kind": "field",
+              "name": "#onRemove",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onRemoveKey",
+              "privacy": "private"
+            },
+            {
               "kind": "method",
               "name": "focus",
               "return": {
@@ -17382,6 +17509,11 @@
                   }
                 }
               ]
+            },
+            {
+              "kind": "method",
+              "name": "#label",
+              "privacy": "private"
             }
           ],
           "events": [
@@ -17392,7 +17524,7 @@
               }
             },
             {
-              "description": "The remove button was pressed.",
+              "description": "The remove button was pressed. `detail: { source }`.",
               "name": "prism-tag-remove"
             },
             {
@@ -17499,8 +17631,17 @@
                 "text": "string"
               },
               "default": "''",
-              "description": "Label for the remove button's name, after \"Remove\". Defaults to the text.",
+              "description": "Label for the remove button's name, after \"Remove tag:\". Defaults to the text.",
               "fieldName": "removeLabel"
+            },
+            {
+              "name": "tabbable",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "true",
+              "description": "Whether this tag's button is in the tab order. Tag Group sets exactly one\nfocusable tag to true so the group is a single tab stop.",
+              "fieldName": "tabbable"
             }
           ],
           "cssStates": [
@@ -17538,11 +17679,300 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/tag-group/tag-group.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A labelled list of Tags. It adds list semantics, one tab stop with arrow-key\nmovement, focus that never gets lost after a removal, and a polite status\nmessage when a tag is removed. Each Tag still owns its look, state and\nevents. The group does not own selection and does not remove tags itself:\nthe app removes; the group then moves focus and announces.\n\nThe list wraps. There is no row cap in this version. A future `max-rows`\nlimit will show a \"+N\" button that fires `prism-tag-group-overflow` with\nthe hidden count; the app will choose what happens next.",
+          "name": "PrismTagGroup",
+          "cssParts": [
+            {
+              "description": "The group's label.",
+              "name": "label"
+            },
+            {
+              "description": "The tag list.",
+              "name": "list"
+            },
+            {
+              "description": "One list item.",
+              "name": "item"
+            },
+            {
+              "description": "Wrapper around the empty slot.",
+              "name": "empty"
+            },
+            {
+              "description": "The live status region.",
+              "name": "status"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The `prism-tag` children.",
+              "name": ""
+            },
+            {
+              "description": "Shown when there are no tags. No default text.",
+              "name": "empty"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The group's accessible name, and its visible label.",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "hideLabel",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Hides the label visually, keeps it for screen readers.",
+              "attribute": "hide-label",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "#id",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#authorSlots",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new Map<PrismTag, string | null>()"
+            },
+            {
+              "kind": "field",
+              "name": "#tags",
+              "privacy": "private",
+              "type": {
+                "text": "PrismTag[]"
+              },
+              "default": "[]"
+            },
+            {
+              "kind": "field",
+              "name": "#stop",
+              "privacy": "private",
+              "type": {
+                "text": "PrismTag | null"
+              },
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "#pending",
+              "privacy": "private",
+              "type": {
+                "text": "{ tag: PrismTag; text: string; index: number } | null"
+              },
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "#released",
+              "privacy": "private",
+              "type": {
+                "text": "{ tag: PrismTag; text: string; index: number } | null"
+              },
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "#internals",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#state",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "name",
+                  "type": {
+                    "text": "string"
+                  }
+                },
+                {
+                  "name": "on",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#adopt",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#focusable",
+              "privacy": "private",
+              "type": {
+                "text": "PrismTag[]"
+              },
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "#syncTabbable",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#activate",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "tag",
+                  "type": {
+                    "text": "PrismTag"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#focusAfter",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "index",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#announce",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "message",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "#onSlot",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onTagRemove",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onFocusIn",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onKeydown",
+              "privacy": "private"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The group's accessible name, and its visible label.",
+              "fieldName": "label"
+            },
+            {
+              "name": "hide-label",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Hides the label visually, keeps it for screen readers.",
+              "fieldName": "hideLabel"
+            }
+          ],
+          "cssStates": [
+            {
+              "description": "There are no tags.",
+              "name": "empty"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "prism-tag-group",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "PrismTagGroup",
+          "declaration": {
+            "name": "PrismTagGroup",
+            "module": "src/tag-group/tag-group.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/text-area/text-area.ts",
       "declarations": [
         {
           "kind": "class",
-          "description": "A multi-line text input. `autosize` grows it with its content (from\n`rows`). With `maxlength` and `counter`, shows \"n / max\"; the visible\ncounter is aria-hidden and a polite live region announces only when the\nremaining count gets low (\u2264 10% or \u2264 20) and at the limit, debounced, so\ntyping isn't drowned in announcements.",
+          "description": "A multi-line text input. `autosize` grows it with its content (from\n`rows`). With `maxlength` and `counter`, shows \"n / max\"; the visible\ncounter is aria-hidden and a polite live region announces only when the\nremaining count gets low (≤ 10% or ≤ 20) and at the limit, debounced, so\ntyping isn't drowned in announcements.",
           "name": "PrismTextArea",
           "cssParts": [
             {

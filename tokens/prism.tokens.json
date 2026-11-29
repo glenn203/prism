@@ -1129,6 +1129,27 @@
       "$description": "How far the box sits inside the neighbor. 0 is flush with the neighbor's outer edge."
     }
   },
+  "tag": {
+    "$description": "Tag layout. A long label truncates in the middle; the tail is a character count.",
+    "max-inline-size": {
+      "$type": "dimension",
+      "$value": "{unit} * 64",
+      "$description": "Cap on a Tag's width (16rem). The used value is min(token, 100%)."
+    },
+    "truncate-tail": {
+      "$type": "number",
+      "$value": 6,
+      "$description": "How many characters stay visible at the end of a truncated label."
+    }
+  },
+  "tag-group": {
+    "$type": "dimension",
+    "$description": "Tag Group layout.",
+    "gap": {
+      "$value": "{space.2}",
+      "$description": "Row and column gap between tags. Default 8px."
+    }
+  },
   "gradient": {
     "$type": "gradient",
     "$description": "Prism light. Interpolated in oklch where supported; a plain linear-gradient elsewhere. Backgrounds only: never put text on spectrum or refract without checking contrast.",

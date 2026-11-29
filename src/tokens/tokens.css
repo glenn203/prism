@@ -253,6 +253,9 @@
   --prism-elevation-urgent: 0 1px 2px color-mix(in oklch, var(--prism-color-shadow-urgent) 12%, transparent), 0 4px 12px -2px color-mix(in oklch, var(--prism-color-shadow-urgent) 24%, transparent);
   --prism-elevation-track: inset 0 0 2px 0 var(--prism-color-track-shadow);
   --prism-message-box-inset: 0;
+  --prism-tag-max-inline-size: calc(var(--prism-unit) * 64);
+  --prism-tag-truncate-tail: 6;
+  --prism-tag-group-gap: var(--prism-space-2);
   --prism-gradient-spectrum: linear-gradient(90deg, var(--prism-color-violet-500), var(--prism-color-blue-500), var(--prism-color-cyan-500), var(--prism-color-green-500), var(--prism-color-amber-500), var(--prism-color-red-500), var(--prism-color-magenta-500));
   --prism-gradient-refract: linear-gradient(135deg, var(--prism-color-violet-600), var(--prism-color-blue-500) 55%, var(--prism-color-cyan-500));
   --prism-gradient-mist: linear-gradient(120deg, var(--prism-color-violet-100), var(--prism-color-blue-50) 40%, var(--prism-color-cyan-100) 70%, var(--prism-color-magenta-50));

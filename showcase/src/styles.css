@@ -502,3 +502,20 @@ code {
   max-inline-size: min(360px, 100%);
   min-inline-size: 0;
 }
+
+/* ---------- Tag Group page ---------- */
+.tg-page {
+  display: grid;
+  gap: var(--prism-space-8);
+}
+.tg-note {
+  margin: 0 0 var(--prism-space-3);
+  color: var(--prism-color-text-muted);
+  max-inline-size: 40rem;
+}
+.tg-narrow {
+  inline-size: 16rem;
+}
+.tg-truncate {
+  inline-size: 6rem;
+}

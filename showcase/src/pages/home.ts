@@ -57,6 +57,15 @@ export const homePage = () => html`
       >
     </prism-card>
     <prism-card type="clickable">
+      <prism-card-title slot="header" level="2" href=${href('tag-group')}
+        >Tag Group</prism-card-title
+      >
+      <prism-card-description slot="header"
+        >A labelled, wrapping list of Tags, with one tab stop and a polite
+        status message when a tag is removed.</prism-card-description
+      >
+    </prism-card>
+    <prism-card type="clickable">
       <prism-card-title slot="header" level="2" href=${href('motion')}
         >Motion</prism-card-title
       >

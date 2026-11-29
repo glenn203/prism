@@ -11,6 +11,7 @@ import { motionPage } from './pages/motion.js';
 import { polishPage } from './pages/polish.js';
 import { recipesPage } from './pages/recipes.js';
 import { messageBoxPage } from './pages/message-box.js';
+import { tagGroupPage } from './pages/tag-group.js';
 import { mount } from './layout.js';
 
 initTheme();
@@ -28,6 +29,8 @@ const view =
           ? motionPage()
           : page === 'message-box'
             ? messageBoxPage()
-            : homePage();
+            : page === 'tag-group'
+              ? tagGroupPage()
+              : homePage();
 
 mount(view);
