@@ -20,6 +20,7 @@ export default defineConfig({
         accent: page('accent/index.html'),
         motion: page('motion/index.html'),
         'message-box': page('message-box/index.html'),
+        'tag-group': page('tag-group/index.html'),
       },
     },
   },

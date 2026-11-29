@@ -166,7 +166,7 @@ import { polishMotion } from '../../test/polish-motion.js';
       );
     });
 
-    test('dismissible: "Remove {text}" button fires prism-tag-remove and does not remove itself', async ({
+    test('dismissible: "Remove tag: {text}" button fires prism-tag-remove and does not remove itself', async ({
       page,
     }) => {
       await setup(
@@ -179,7 +179,9 @@ import { polishMotion } from '../../test/polish-motion.js';
           (window as unknown as { n: number }).n++;
         });
       });
-      const btn = page.getByRole('button', { name: 'Remove Refraction-7' });
+      const btn = page.getByRole('button', {
+        name: 'Remove tag: Refraction-7',
+      });
       await expect(btn).toHaveCount(1);
       const box = await btn.boundingBox();
       expect(box!.width).toBeGreaterThanOrEqual(24);
@@ -302,6 +304,129 @@ import { polishMotion } from '../../test/polish-motion.js';
       const h = (await paint(page, '#t')).h;
       expect(h).toBe(24);
     });
+
+    test('dismissible click names the source as pointer', async ({ page }) => {
+      await setup(page, '<prism-tag id="t" dismissible>Aperture</prism-tag>');
+      await page.evaluate(() => {
+        (window as unknown as { src: string[] }).src = [];
+        document.addEventListener('prism-tag-remove', (e) => {
+          (window as unknown as { src: string[] }).src.push(
+            (e as CustomEvent<{ source: string }>).detail.source,
+          );
+        });
+      });
+      await page.getByRole('button', { name: 'Remove tag: Aperture' }).click();
+      expect(
+        await page.evaluate(() => (window as unknown as { src: string[] }).src),
+      ).toEqual(['pointer']);
+    });
+
+    test('Delete or Backspace on the remove button fires with source keyboard', async ({
+      page,
+    }) => {
+      await setup(page, '<prism-tag id="t" dismissible>Aperture</prism-tag>');
+      await page.evaluate(() => {
+        (window as unknown as { src: string[] }).src = [];
+        document.addEventListener('prism-tag-remove', (e) => {
+          (window as unknown as { src: string[] }).src.push(
+            (e as CustomEvent<{ source: string }>).detail.source,
+          );
+        });
+      });
+      await page.getByRole('button', { name: 'Remove tag: Aperture' }).focus();
+      await page.keyboard.press('Delete');
+      expect(
+        await page.evaluate(() => (window as unknown as { src: string[] }).src),
+      ).toEqual(['keyboard']);
+    });
+
+    test('tabbable=false takes the button out of the tab order', async ({
+      page,
+    }) => {
+      await setup(
+        page,
+        '<prism-tag id="a" dismissible>Aperture</prism-tag><prism-tag id="b" dismissible>Prism</prism-tag>',
+      );
+      await page.locator('#a').evaluate((el) => {
+        (el as HTMLElement & { tabbable: boolean }).tabbable = false;
+      });
+      await page.keyboard.press('Tab');
+      expect(await page.evaluate(() => document.activeElement?.id)).toBe('b');
+    });
+
+    test('a long label truncates in the middle and keeps the full accessible name', async ({
+      page,
+    }) => {
+      const label = 'Optical spectrum report.pdf';
+      await setup(
+        page,
+        `<div style="width:80px"><prism-tag id="t">${label}</prism-tag></div>`,
+      );
+      const r = await page.locator('#t').evaluate((el) => {
+        const root = el.shadowRoot!;
+        const start = root.querySelector('.start');
+        const end = root.querySelector('.end');
+        const slot = root.querySelector<HTMLSlotElement>(
+          '[part="label"] slot:not([name])',
+        );
+        const hidden = root.querySelector('[part="label"] .visually-hidden');
+        const face = root.querySelector('.truncate');
+        const name = (slot?.assignedNodes({ flatten: true }) ?? [])
+          .map((n) => n.textContent ?? '')
+          .join('')
+          .replace(/\s+/g, ' ')
+          .trim();
+        return {
+          end: end?.textContent ?? '',
+          overflow: start ? getComputedStyle(start).textOverflow : '',
+          name,
+          hidden: !!hidden && !hidden.hasAttribute('aria-hidden'),
+          faceHidden: face?.getAttribute('aria-hidden') === 'true',
+          width: el.getBoundingClientRect().width,
+        };
+      });
+      expect(r.end).toBe('rt.pdf');
+      expect(r.overflow).toBe('ellipsis');
+      expect(r.name).toBe(label);
+      expect(r.hidden).toBe(true);
+      expect(r.faceHidden).toBe(true);
+      expect(r.width).toBeLessThanOrEqual(80);
+    });
+
+    test('a short label is not split', async ({ page }) => {
+      await setup(page, '<prism-tag id="t">Prism</prism-tag>');
+      expect(
+        await page
+          .locator('#t')
+          .evaluate((el) => !!el.shadowRoot!.querySelector('.truncate')),
+      ).toBe(false);
+      await expect(page.getByText('Prism')).toBeVisible();
+    });
+
+    test('the width cap is min(token, 100%) and the label does not wrap', async ({
+      page,
+    }) => {
+      const label = 'Optical spectrum calibration report for refraction-7.pdf';
+      await setup(
+        page,
+        `<div style="width:40rem"><prism-tag id="t">${label}</prism-tag></div>
+         <div style="width:80px"><prism-tag id="n">${label}</prism-tag></div>`,
+      );
+      const r = await page.evaluate(() => {
+        const wide = document.querySelector('#t')!.getBoundingClientRect();
+        const narrow = document.querySelector('#n')!.getBoundingClientRect();
+        return {
+          wide: wide.width,
+          wideH: wide.height,
+          narrow: narrow.width,
+          narrowH: narrow.height,
+        };
+      });
+      expect(r.wide).toBeLessThanOrEqual(256);
+      expect(r.wideH).toBe(24);
+      expect(r.narrow).toBeLessThanOrEqual(80);
+      expect(r.narrowH).toBe(24);
+    });
   });
 }
 
@@ -364,7 +489,7 @@ import { polishMotion } from '../../test/polish-motion.js';
       page,
     }) => {
       await setup(page, TAGS);
-      const remove = page.getByRole('button', { name: 'Remove Review' });
+      const remove = page.getByRole('button', { name: 'Remove tag: Review' });
       await mouseDown(page, remove);
       await wait(page, 300);
       expect(await scaleOf(h(page, '#dis'), '[part="remove"]')).toBeCloseTo(

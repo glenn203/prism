@@ -119,4 +119,15 @@ export const Trigger: Story = {
   render: () => html`<prism-tag trigger job="status">In progress</prism-tag>`,
 };
 
+/** A long label truncates in the middle. The full text is still the accessible name. */
+export const Truncation: Story = {
+  ...reference,
+  render: () =>
+    html`<div style="max-inline-size: 10rem; display:grid; gap:8px">
+      <prism-tag>Optical spectrum report.pdf</prism-tag>
+      <prism-tag dismissible>ana@optics.example</prism-tag>
+      <prism-tag>Prism</prism-tag>
+    </div>`,
+};
+
 export const Playground: Story = {};

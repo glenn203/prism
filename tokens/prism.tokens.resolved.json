@@ -1462,6 +1462,21 @@
         "type": "dimension",
         "value": 0
       },
+      "tag.max-inline-size": {
+        "cssVar": "--prism-tag-max-inline-size",
+        "type": "dimension",
+        "value": 256
+      },
+      "tag.truncate-tail": {
+        "cssVar": "--prism-tag-truncate-tail",
+        "type": "number",
+        "value": 6
+      },
+      "tag-group.gap": {
+        "cssVar": "--prism-tag-group-gap",
+        "type": "dimension",
+        "value": 8
+      },
       "gradient.spectrum": {
         "cssVar": "--prism-gradient-spectrum",
         "type": "gradient",
@@ -2938,6 +2953,21 @@
         "type": "dimension",
         "value": 0
       },
+      "tag.max-inline-size": {
+        "cssVar": "--prism-tag-max-inline-size",
+        "type": "dimension",
+        "value": 256
+      },
+      "tag.truncate-tail": {
+        "cssVar": "--prism-tag-truncate-tail",
+        "type": "number",
+        "value": 6
+      },
+      "tag-group.gap": {
+        "cssVar": "--prism-tag-group-gap",
+        "type": "dimension",
+        "value": 8
+      },
       "gradient.spectrum": {
         "cssVar": "--prism-gradient-spectrum",
         "type": "gradient",
@@ -4413,6 +4443,21 @@
         "cssVar": "--prism-message-box-inset",
         "type": "dimension",
         "value": 0
+      },
+      "tag.max-inline-size": {
+        "cssVar": "--prism-tag-max-inline-size",
+        "type": "dimension",
+        "value": 256
+      },
+      "tag.truncate-tail": {
+        "cssVar": "--prism-tag-truncate-tail",
+        "type": "number",
+        "value": 6
+      },
+      "tag-group.gap": {
+        "cssVar": "--prism-tag-group-gap",
+        "type": "dimension",
+        "value": 8
       },
       "gradient.spectrum": {
         "cssVar": "--prism-gradient-spectrum",

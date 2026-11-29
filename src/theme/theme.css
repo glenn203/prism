@@ -1385,6 +1385,15 @@ prism-tag:state(disabled)::part(base) {
   opacity: 0.6;
 }
 
+/* ---------- Tag Group ---------- */
+prism-tag-group::part(label) {
+  margin-block-end: calc(var(--prism-space-1) / 2);
+  color: var(--prism-color-text);
+}
+prism-tag-group::part(empty) {
+  color: var(--prism-color-text-muted);
+}
+
 /* ---------- Badge (count, status) ---------- */
 prism-badge::part(base) {
   background-color: var(--_tone-high-bg);
