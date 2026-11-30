@@ -7,8 +7,12 @@ Read this before adding or changing a component. Variant names are
 
 - Elements: `prism-*` (`prism-button`, `prism-select`).
 - CSS variables: `--prism-*`. Private, component-internal variables start
-  with `--_` (`--_bg`, `--_on`).
-- Data attributes: `data-prism-*` (`data-prism-density`).
+  with `--_` (`--_bg`, `--_on`). Shared library internals use `--_prism-*`
+  (`--_prism-state-overlay`).
+- Data attributes: `data-prism-*` (`data-prism-density`, `data-prism-pressed`).
+- Events: reuse `input` and `change` when the control behaves like a form
+  control, and `search` only on a search field. Every other event is
+  `prism-{component}-{verb}` (`prism-menu-select`, `prism-otp-complete`).
 - There are no aliases for old names.
 
 ## Tokens, density, grid
@@ -21,7 +25,10 @@ Read this before adding or changing a component. Variant names are
   `radius-7`).
 - Colours are OKLCH. Components and the theme use **roles only**
   (`--prism-color-text`, `--prism-color-accent` …), never palette primitives
-  or literals. A test enforces this.
+  (`--prism-neutral-*` or a spectrum step) or literals. A test enforces this.
+  Defaults map surfaces, text, borders and controls to the hued neutral band,
+  so the everyday look is near black and white. Colour is reserved for meaning
+  (error and focus). The spectral accent is opt-in: `prism/accent.css`.
 - Vivid colours are written for Display P3. `tokens.css` declares the
   gamut-mapped sRGB value first, the full-chroma value inside
   `@media (color-gamut: p3)`, and a hex value inside
@@ -47,7 +54,7 @@ element's own text colour `--_on` on top as an alpha overlay:
 | State          | Overlay of `--_on`                   | Trigger                                                                   |
 | -------------- | ------------------------------------ | ------------------------------------------------------------------------- |
 | hover          | 6% (`--prism-state-hover`)           | `:hover` **only under `@media (hover: hover)`**, or host `:state(active)` |
-| pressed        | 12% (`--prism-state-pressed`)        | `:active` or `[data-pressed]`                                             |
+| pressed        | 12% (`--prism-state-pressed`)        | `:active` or `[data-prism-pressed]`                                       |
 | selected       | 11% (`--prism-state-selected`)       | `aria-selected/pressed/checked=true`, `aria-current`, `:state(selected)`  |
 | selected+hover | 15% (`--prism-state-selected-hover`) | both                                                                      |
 | disabled       | no change (inert)                    | `:disabled`, `aria-disabled=true`, `:state(disabled)`                     |
@@ -118,7 +125,7 @@ prism-tab::part(base) {
 All variants use the shared state layer, the same focus ring and the same
 inert disabled look.
 
-## Card family (M1: shared Card, names provisional)
+## Card family (Milestone 1: shared Card, names provisional)
 
 Settled names: Card, CardTitle, CardDescription, TimeRangeInput. Everything else here is **provisional**: `prism-card-actions`, `prism-card-meta`,
 `prism-icon-button`, `prism-menu`, `prism-menu-item`, the `type`, `raised` and
@@ -171,7 +178,7 @@ the bottom of cards in the same row. Never position it with absolute placement.
 - A dragged copy (later milestone) uses `--prism-elevation-default`.
 - Interactive cards (later) take `color-border-strong` so the edge meets 3:1.
 
-### Interactive cards (M2, names provisional)
+### Interactive cards (Milestone 2, names provisional)
 
 | Type                      | Whole-card click | Title                         | Control                                | Tab stops                                    |
 | ------------------------- | ---------------- | ----------------------------- | -------------------------------------- | -------------------------------------------- |
@@ -192,7 +199,7 @@ the bottom of cards in the same row. Never position it with absolute placement.
   flat. Raised keeps a transparent border and its shadow.
 - **State layer.** Clickable and choice cards tint 6% hover, 12% pressed. Other
   cards only use the layer for selected (11%, 15% on hover). While the pointer
-  is over a nested control the card shows no tint (`data-nested` on the base).
+  is over a nested control the card shows no tint (`data-prism-nested` on the base).
   Hover never lifts.
 - **Focus.** Focus on the title (or a choice card's control) draws the ring
   around the whole card (`:state(focus-ring)`); the title and the choice radio
@@ -209,13 +216,13 @@ the bottom of cards in the same row. Never position it with absolute placement.
   `group.selected` (ids), `clear()`, listen for `prism-selection-change`. Ids of
   cards that are not on screen stay selected. `SelectionController` is the
   plain, reusable store behind it. The visible count and "Clear selection"
-  button belong to the card list (M3).
+  button belong to the card list (Milestone 3).
 - **Control labels.** IDs cannot cross shadow roots, so the select's name and
   description are copied from the title and description. A disabled card's
   reason must be in its description (dev error otherwise). A nested control's
   label must include the card title (dev error otherwise).
 
-### Widget, collapsible and card list (M3, names provisional)
+### Widget, collapsible and card list (Milestone 3, names provisional)
 
 - **Widget** (`type="widget"`, a Card in a Grid; there is no Widget component).
   Header: title, a scope description, up to two actions (refresh icon button,
@@ -276,7 +283,7 @@ the bottom of cards in the same row. Never position it with absolute placement.
   `no-matches` ("No matches", Clear filters), `error` (what failed, Retry). One
   failed card uses `state="error"` on that card.
 
-### Reorder (M4, names provisional)
+### Reorder (Milestone 4, names provisional)
 
 `prism-card-list[reorderable]` lets people reorder cards. Every card gets a
 `prism-card-handle` in its header (the grip). The handle is the pointer way; the
@@ -325,13 +332,13 @@ where it exists: **Tag** (`job`, `emphasis`, `tone`), **Badge** (`job`
 count or status), **Description list** (label/value pairs). Avatar and Progress have no
 settled spec yet, so those names and props are provisional.
 
-| Element                  | Role and props                                                                                                                                                            |
-| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `prism-tag`              | Short word with meaning. `job`, `emphasis` (high, low, ghost), `tone`, `size` (sm 20px, md 24px). Behaviors: read-only, `dismissible`, `selectable`, `trigger`.           |
-| `prism-badge`            | `job="count"` (`count`, `max` 99, `show-zero`) or `job="status"` (`status` live, running, stopped). Not clickable. The parent carries the name, the badge the number.     |
-| `prism-avatar`           | Person or entity. `name` (initials fallback, accessible name), `src`, `size` xs to xl (24, 32, 40, 48, 64px), `shape`, `decorative` when the name is written beside it.   |
-| `prism-progress`         | `role=progressbar` with `aria-valuemin/max/now/valuetext`. `label` (required), `value`, `max`, `value-text`, `show-value`, `hide-label`, `tone`. No value: indeterminate. |
-| `prism-description-list` | Label/value list. `label`, `orientation` (horizontal, vertical). Children `prism-description-list-item` with `label`. Roles: list, listitem, term, definition.            |
+| Element                  | Role and props                                                                                                                                                                     |
+| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `prism-tag`              | Short word with meaning. `job`, `emphasis` (high, low, ghost), `tone`, `size` (sm 20px, md 24px). Behaviors: read-only, `dismissible`, `selectable`, `trigger`.                    |
+| `prism-badge`            | `job="count"` (`count`, `max` 99, `show-zero`) or `job="status"` (`status` live, running, stopped). Not clickable. The parent carries the name, the badge the number.              |
+| `prism-avatar`           | Person or entity. `name` (initials fallback, accessible name), `src`, `size` xs to xl (24, 32, 40, 48, 64px), `shape`, `decorative` when the name is written beside it.            |
+| `prism-progress`         | Native `<progress>` named by `<label for>`. `label` (required), `value`, `max`, `value-text` (also `aria-valuetext`), `show-value`, `hide-label`, `tone`. No value: indeterminate. |
+| `prism-description-list` | Native `<dl>` of `<dt>`/`<dd>` pairs. `label`, `orientation` (horizontal, vertical). Children `prism-description-list-item` with `label`.                                          |
 
 Rules: the word carries the meaning, never colour alone (Tag text, Badge status
 word, Progress value text, Description list labels). Tag selected shows a solid border;
@@ -365,10 +372,10 @@ and Badge `status`; status stays as words) and **prism-icon**
 
 ### Switch and Running indicator (names provisional)
 
-| Element                   | Role and props                                                                                                                                                                                                          |
-| ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `prism-switch`            | On/off setting that applies at once. Native `button role="switch"` with `aria-checked`. `label` (required), `checked`, `disabled`, `name`, `value` (default "on"), `size` (sm, md, lg), `hide-label`, `label-position`. |
-| `prism-running-indicator` | Something is running now. `role="status"`. `label` (default "Running"), `show-label`, `size` (sm 16px, md 24px, lg 40px), `tone` (default accent).                                                                      |
+| Element                   | Role and props                                                                                                                                                                                                                                                                                   |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `prism-switch`            | On/off setting that applies at once. Native `input type="checkbox" switch` (a labelled checkbox where `switch` is not supported), named only by a `<label for>`. `label` (required), `checked`, `disabled`, `name`, `value` (default "on"), `size` (sm, md, lg), `hide-label`, `label-position`. |
+| `prism-running-indicator` | Something is running now. `role="status"`. `label` (default "Running"), `show-label`, `size` (sm 16px, md 24px, lg 40px), `tone` (default accent).                                                                                                                                               |
 
 **Switch.**
 
@@ -381,7 +388,7 @@ and Badge `status`; status stays as words) and **prism-icon**
 - State layer: the track uses `stateLayer()` like every clickable surface, with the
   overlay drawn above the wash and below the thumb. Off: hover 6%, pressed 12%. On
   (selected): 11%, and 15% when hovered. Disabled: no change.
-- Motion (`--prism-motion-switch`, about 400ms, the same on and off). Two springs,
+- Motion is opt-in polish motion (`data-prism-polish` with `motion`, `all`, or an empty attribute). Without it the thumb jumps and the fill and colours change at once. With it on (`--prism-motion-switch`, about 400ms, the same on and off), two springs,
   one per thumb edge, move the thumb: the edge heading for the destination leads
   (natural frequency 25, damping 0.7, about 4% overshoot) and the other follows
   (16, 0.78), so the thumb stretches to about 28% wider around 100ms and is back in
@@ -401,7 +408,7 @@ and Badge `status`; status stays as words) and **prism-icon**
   it turns on the side it is nearest, or where a flick over 260px/s sends it, and
   carries on with the speed it had. The click that follows a drag, or a press that
   ends outside the track, does not toggle. `touch-action: pan-y` keeps vertical
-  scrolling. Pointer-driven only: Space and Enter toggle with no press stretch.
+  scrolling. Pointer-driven only: Space toggles with no press stretch.
 - Reduced motion (`prefers-reduced-motion: reduce`): no travel, stretch, press or
   drag motion and no glint. The thumb jumps and the colours change over 120ms.
   (`--prism-ease-spring` already means the critically damped focus-ring curve; the
@@ -473,7 +480,7 @@ three are built. (2) Tag `size` and Badge `tone` are not in the specs.
 - State layer: `stateLayer()` on the hit area, with the overlay drawn by the box above
   the fill and below the mark. Off: hover 6%, pressed 12%. Selected (checked,
   indeterminate or the picked radio): 11%, 15% when hovered. Disabled: no change.
-- Motion is a pose of a few numbers, each on its own spring (`internal/spring.ts`,
+- Motion (opt-in polish motion; without it the box, fill and mark snap to rest) is a pose of a few numbers, each on its own spring (`internal/spring.ts`,
   the switch's closed-form maths), drawn by one pure function and played by the Web
   Animations API on every layer at once (`internal/spring-motion.ts`). One clock, so
   the box, fill, mark and light pass cannot drift apart. A new target takes a move over
@@ -544,6 +551,26 @@ three are built. (2) Tag `size` and Badge `tone` are not in the specs.
   Both start on the same frame, so a pick, an arrow-key move and a change from code all
   look the same.
 
+### MessageBox
+
+A short text box that tucks against a neighbor. The host is the painted box;
+there is no inner part. Put it before the neighbor (`placement="top"`) or after
+it (`placement="bottom"`, the default). `intent` is `error` (default) or
+`info`. Error uses the error surface and the text on that surface. Info uses
+the shared message-box tint and muted (supporting) text. Neither intent draws
+a border.
+
+The box is flush with the neighbor and tucks under it by the field corner
+radius (`--prism-radius-5`, capped at half the medium control height so a
+pill radius cannot swallow the box). The overlap is added to the joining-edge
+padding so the text still has 12px (`--prism-space-3`) on every side. The
+neighbor keeps an opaque fill and stacks above the box, so the tint never
+shows through the rounded corners. There is no mask and no fillet.
+
+`announce` is `polite` (default), `assertive`, or `off`. Fields set it to
+`off` and rely on `aria-invalid` and `aria-describedby`. An empty default slot
+hides the box.
+
 ### Text input and Select motion (names provisional)
 
 Same rules as the switch, checkbox and radio: transform and opacity only, one spring driver
@@ -566,19 +593,19 @@ a change from code moves like a user's, and reduced motion changes state at once
 - **Clear button** (`clearable`, name set with `clear-label`) shows while there is an
   editable value, pops in on a spring, clears, fires `input` and `change`, and returns
   focus to the input. Not shown when read-only, disabled or empty.
-- **Field focus.** On focus the border turns the full focus colour (`--prism-color-focus-border`,
-  the accent) and gains an inset line, so it reads 2px without moving the content. The ring
+- **Field focus.** On focus the border turns the full focus colour (`--prism-color-focus-border`)
+  and gains an inset line, so it reads 2px without moving the content. The ring
   keeps its geometry (1px gap, 2px ring, 1px halo, 4px reach) in that colour at 50% and 12%
   (`--prism-focus-ring-color`, `--prism-focus-halo-color`, both derived with `color-mix()` from
-  the one source, so swapping the accent recolours all three). The border carries the
-  contrast; the 50% ring alone is about 2.4:1 to 2.8:1 on the page and is a soft outline, not
-  the indicator. Invalid fields do the same from the error colour. No bloom or soft shadow, so
-  the floating label stays crisp on the edge. The polish layer adds the light-following ring
-  to the field's control and the select's trigger on hover and focus.
+  the one source, so swapping the focus border recolours all three). The border carries the
+  contrast; the 50% ring is a soft outline, not the indicator. Invalid fields do the same
+  from the error colour. No bloom or soft shadow, so
+  the floating label stays crisp on the edge.
 - **Error.** On the change to invalid the field makes one small sideways nudge (`n`, spring
   46 and 0.3, up to 5px, about two swings, transform only). Not on focus, and not again
-  while it stays invalid. The attached error box, `aria-invalid` and `aria-describedby`
-  work as before; the error text is on the error surface at AA.
+  while it stays invalid. The field renders a MessageBox inside its own shadow
+  root (`announce="off"`, part `message-box`) and points `aria-describedby` at
+  it, together with `aria-invalid`. The error text is on the error surface at AA.
 - **Read-only** uses the surface fill and keeps its ring and focus; disabled is inert.
 - **Select.** A native `select` in shadow DOM, named by a real `label`, with a native
   `option` for each `prism-option` child (a data carrier: `value`, `disabled`, `selected`,
@@ -605,16 +632,17 @@ a change from code moves like a user's, and reduced motion changes state at once
 ### Press, check draw and Segmented control (names provisional)
 
 **Press (shared).** `pressScale()` (`src/internal/press-scale.ts`) animates the CSS
-`scale` property of the pressed element, so it stacks with any `transform` (card tilt).
-One uniform scale on both axes: nothing squishes unevenly.
+`scale` property of the pressed element, so it stacks with any `transform`.
+One uniform scale on both axes: nothing squishes unevenly. The scale only plays inside a
+polish motion scope; without it, only the pressed colour shows (when marked).
 
-| Control                                    | Depth                   |
-| ------------------------------------------ | ----------------------- |
-| Small button, icon button, tag, segment    | 3%                      |
-| Medium button, card toggle                 | 2.5%                    |
-| Large button                               | 2%                      |
-| Wide (240px and over) small, medium, large | 2.5%, 2%, 1.5%          |
-| Clickable or choice card                   | 1% (coexists with tilt) |
+| Control                                    | Depth          |
+| ------------------------------------------ | -------------- |
+| Small button, icon button, tag, segment    | 3%             |
+| Medium button, card toggle                 | 2.5%           |
+| Large button                               | 2%             |
+| Wide (240px and over) small, medium, large | 2.5%, 2%, 1.5% |
+| Clickable or choice card                   | 1%             |
 
 - Press in: spring `PRESS_IN` (about 100ms to the pressed size). Release: `PRESS_OUT`,
   critically damped, so it eases back to full size and never passes it (the scale never
@@ -632,7 +660,7 @@ One uniform scale on both axes: nothing squishes unevenly.
 **Check draw (shared).** `CheckMark` (`src/internal/check-mark.ts`) draws a tick by
 stroke offset on a spring and takes over mid-flight. Used by a
 `checkable` `prism-menu-item` and the `prism-card-select` check. It snaps on first paint,
-while hidden and under reduced motion. A "done" confirmation is not provided: it would
+while hidden, without polish motion, and under reduced motion. A "done" confirmation is not provided: it would
 need its own timing and placement per component.
 
 - `prism-menu-item[checkable]` is `menuitemcheckbox` with `aria-checked` (`checked`).
@@ -682,7 +710,7 @@ untouched. They wait for approval.
 | Private property   | Value                                   | Where                                                                     |
 | ------------------ | --------------------------------------- | ------------------------------------------------------------------------- |
 | `--_title-*`       | 14px / 20px / 600 sans                  | `prism-card-title` (component title style)                                |
-| `--_supporting-*`  | 12px / 20px / 400 sans                  | description and meta (spec says 12/20; token `caption` is 12/16)          |
+| `--_supporting-*`  | 12px / 20px / 400 sans                  | description and meta (spec says 12/20; token `supporting` is 12/16)       |
 | `--_pad`           | density pad units + 2 (12 / 16 / 20px)  | `prism-card`                                                              |
 | `--_metric-*`      | 28px / 36px / 600 sans, tabular figures | `prism-card-metric` (metric text style; the spec leaves it to Typography) |
 | `CARD_LIST_MIN_PX` | 280                                     | card list minimum card width (spec: "at least 280px")                     |
@@ -700,15 +728,13 @@ untouched. They wait for approval.
 
 ## Polish layer (opt-in)
 
-An optional layer for demos and products that want a slightly more finished feel. It changes corners and adds two pointer effects. It never changes layout, type, colour roles or focus visibility, and it does nothing unless an ancestor carries `data-prism-polish`.
+An optional layer for demos and products that want a slightly more finished feel. It changes corners and holds the springy motion that used to be on by default. It never changes layout, type, colour roles or focus visibility, and it does nothing unless an ancestor carries `data-prism-polish`.
 
-- **Switch.** `data-prism-polish` on any ancestor (the page root for a global switch): empty or `all` turns on all three, or list `squircle`, `light`, `tilt`. `off` (or `none`) turns it off again inside a scope. Load `@glenn203/prism/polish.css` after the theme, and call `enablePolish()` once for the two pointer effects. The Storybook toolbar sets the attribute for you.
+- **On and off.** `data-prism-polish` on any ancestor (the page root for a global setting): empty or `all` turns on every effect, or list `squircle`, `motion`. `off` (or `none`) turns it off again inside a scope. Load `@glenn203/prism/polish.css` after the theme. Motion springs also read the attribute directly. The Storybook toolbar sets the attribute for you.
 - **Squircle corners.** `--prism-corner-shape` becomes `squircle`, and radii on buttons, icon buttons, tags, text fields, checkbox boxes, cards, menus and menu items are multiplied by `--prism-corner-scale` (1.5). Both are gated by `@supports (corner-shape: squircle)`; where it is not supported nothing changes, so the normal radius stays. The scale is there because a squircle at the same radius reads tighter than a round corner. Pills and the switch track are left alone.
-- **Light-following border.** On hover and keyboard focus, buttons and clickable, selectable or raised cards draw a 1px gradient ring (the spectrum hues at their 600 level in light, 300 in dark) whose highlight follows the pointer through `--x` and `--y`. It is a mask over the border box, so it sits on top of the existing border and focus ring and never replaces them; the border keeps its 3:1 contrast. Disabled and borderless cards, touch (`hover: none`, `pointer: coarse`) and forced colours get no ring.
-- **Card tilt.** Cards only, at most `--prism-tilt-max` (2.5 degrees) under `--prism-tilt-perspective`, easing back on leave. Transform only. Never on buttons, on a dragged card, on touch, or when motion is reduced.
-- **Fields.** Text inputs and the select trigger get the same ring on hover and while focus is inside (measured on the control or trigger, not on the label above). It sits under the floating label and is not drawn on disabled or invalid fields.
-- **Reduced motion.** Corners still apply. The ring has no fade, the pointer is not tracked, nothing tilts.
-- **Support.** `corner-shape` is new and not in every browser yet; where it is missing the corners stay round. The ring needs `mask-composite` and `light-dark()`.
+- **Motion.** Press-scale (button, icon button, tag, card, card title, segment), the invalid-field nudge, the floating-label spring, checkbox and radio squish, the check-mark draw, and the segmented indicator springs. Off, the default stays still and readable: the segmented control keeps a static selected surface, and a check mark simply appears. The switch is not part of this effect.
+- **Reduced motion.** Corners still apply, and the motion springs do not play.
+- **Support.** `corner-shape` is new and not in every browser yet; where it is missing the corners stay round.
 
 ## Design file mapping
 

@@ -3,6 +3,7 @@ import { property, state } from 'lit/decorators.js';
 import { live } from 'lit/directives/live.js';
 import { TextControl } from '../internal/text-control.js';
 import { textRole } from '../internal/control-styles.js';
+import { visuallyHidden } from '../internal/visually-hidden.js';
 
 /**
  * A multi-line text input. `autosize` grows it with its content (from
@@ -13,13 +14,13 @@ import { textRole } from '../internal/control-styles.js';
  *
  * @tag prism-text-area
  * @slot description - Helper text.
- * @slot error - Error text, shown in the attached status box when invalid.
+ * @slot error - Error text, shown in the MessageBox when invalid.
  * @csspart label - The label.
  * @csspart control - Wrapper around the textarea.
  * @csspart input - The native textarea.
  * @csspart counter - The visible character counter.
  * @csspart description - Wrapper around the description slot.
- * @csspart error - Attached error status box.
+ * @csspart message-box - MessageBox.
  * @cssstate invalid - Fails validation.
  * @cssstate disabled - Disabled.
  * @cssstate at-limit - The value has reached maxlength.
@@ -29,6 +30,7 @@ import { textRole } from '../internal/control-styles.js';
 export class PrismTextArea extends TextControl {
   static override styles: CSSResultGroup = [
     TextControl.styles,
+    visuallyHidden,
     css`
       [part='input'] {
         block-size: auto;
@@ -49,24 +51,16 @@ export class PrismTextArea extends TextControl {
         resize: none;
         overflow-y: hidden;
       }
-      /* Shares the caption row with the description, aligned to the end. */
+      /* Shares the supporting row with the description, aligned to the end. */
       [part='counter'] {
         float: inline-end;
         margin-block-start: calc(
-          -1 * var(--prism-text-caption-line-height, 1rem)
+          -1 * var(--prism-text-supporting-line-height, 1rem)
         );
         padding-inline-start: var(--prism-space-2, 0.5rem);
-        ${textRole('caption')}
+        ${textRole('supporting')}
         text-align: end;
         font-variant-numeric: tabular-nums;
-      }
-      .sr-only {
-        position: absolute;
-        inline-size: 1px;
-        block-size: 1px;
-        overflow: hidden;
-        clip-path: inset(50%);
-        white-space: nowrap;
       }
     `,
   ];
@@ -152,7 +146,7 @@ export class PrismTextArea extends TextControl {
     return html`<div part="counter" aria-hidden="true">
         ${this.value.length} / ${this.maxlength}
       </div>
-      <div class="sr-only" role="status" aria-live="polite">
+      <div class="visually-hidden" role="status" aria-live="polite">
         ${this.announcement}
       </div>`;
   }

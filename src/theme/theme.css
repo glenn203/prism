@@ -1,18 +1,21 @@
 /*
- * Prism default theme. Opt-in: import 'prism/tokens.css' and 'prism/theme.css'.
- * Components stay headless; everything here goes through ::part() and :state().
- * Fonts: uses Inter / JetBrains Mono via --prism-font-family-* if installed or
- * loaded by the app. No font files are bundled.
+ * Default look: maps token variables onto each element's ::part() hooks.
+ * This is the everyday theme, not the whole library: you can skip it and
+ * bring your own look, or swap it for a different one. Load this after
+ * tokens.css (already included if you imported from 'prism/theme.css').
+ * Complement with polish.css if you want the occasional flourish
+ * (progress comet and the like).
+ *
+ * Assembled from theme-fields.css (field chrome) and theme-components.css
+ * (per-component look). Run `node scripts/build-theme.mjs` after editing
+ * a part; do not edit the assembled file by hand.
  */
 
-/* ---------- Shared state layer ----------
- * Implemented once in src/internal/state-layer.ts (inside each component's
- * shadow root). The theme only names each surface's colours:
- *   --_bg / --_on                 resting fill and its text/icon colour
- *   --_bg-hover/-pressed/-selected  fixed fills used only without color-mix()
- * States paint an alpha overlay of --_on (6/12/11/15%: hover, pressed, selected, selected+hover) over --_bg.
- * Hover/pressed/selected/disabled behaviour comes from the utility, so new
- * surfaces (tabs, tree rows, cards…) only set these variables.
+/* ---------- Shared state layers (hover, press, selected) ----------
+ * The mechanics live in src/internal/state-layer.ts (imported by each
+ * component). Values come from --prism-state-hover / pressed / selected
+ * in tokens.css. Opt out with data-prism-no-state-layer, or override
+ * --_prism-state-overlay in a :host rule.
  */
 
 /* ---------- Button ---------- */
@@ -208,7 +211,7 @@ prism-button[variant='ghost']:state(disabled)::part(base) {
   margin-block-start: var(--prism-space-1);
   color: var(--prism-color-text-muted);
 }
-/* Text field error: see the shared attached error box below. */
+/* Text field error: see the shared MessageBox below. */
 :is(
     prism-text-input,
     prism-password-input,
@@ -283,8 +286,8 @@ prism-select:state(placeholder)::part(trigger),
 prism-select::part(trigger)::picker-icon {
   color: var(--prism-color-text-muted);
 }
-/* The popup is the browser's own, drawn in Prism's look; it grows out of the
- * trigger (the component's motion). */
+/* The popup is the browser's own, drawn in Prism's look; it sits under the
+ * field like a traditional select (placement lives in the component). */
 prism-select::part(trigger)::picker(select) {
   /* 4px block, 2px inline (half unit). */
   padding: var(--prism-space-1) calc(var(--prism-space-1) / 2);
@@ -319,7 +322,7 @@ prism-select:state(invalid)::part(trigger) {
   border-color: var(--prism-color-error);
 }
 /* ---------- Field focus (text-style inputs and select) ----------
- * The border turns the full focus colour (the accent) and gains an inset line
+ * The border turns the full focus colour and gains an inset line
  * so it reads 2px without moving the content. The ring keeps its 1px gap, 2px
  * band and 1px halo (4px reach) in that colour at 50% and 12%. The border
  * carries the contrast, so the ring can be translucent. Invalid fields do the
@@ -373,9 +376,15 @@ prism-select::part(trigger):focus {
       var(--_focus-halo),
     inset 0 0 0 var(--prism-border-width, 1px) var(--_focus-border);
 }
-/* ---------- Shared attached error box (text field + select) ----------
- * Attached to the field: 8px side margins and Prism's font family. No shadow;
- * --prism-elevation-urgent is reserved, unused. Replaces helper text. */
+/* ---------- Shared MessageBox ----------
+ * Standalone prism-message-box and the field message-box share this look.
+ * The box is flush with the neighbor and tucks under it by the field
+ * corner radius, so the box's square joining corners stay hidden. The
+ * overlap is added to the joining-edge padding so the text still has
+ * 12px (--prism-space-3) on every side. The neighbor keeps an opaque
+ * fill and stacks above the box; there is no mask and no fillet. No
+ * border on any intent. No shadow; --prism-elevation-urgent is reserved,
+ * unused. Replaces helper text. */
 :is(
   prism-text-input,
   prism-password-input,
@@ -388,103 +397,76 @@ prism-select::part(trigger) {
   position: relative;
   z-index: 1;
 }
-/* Select trigger sits above the attached error box. */
+/* Select trigger sits above the MessageBox. */
 prism-select::part(trigger) {
   z-index: 2;
 }
-:is(
-  prism-text-input,
-  prism-password-input,
-  prism-search-input,
-  prism-text-area,
-  prism-text-field
-)::part(error),
-prism-select::part(error) {
-  /* 2px tuck (half unit). Visible: 5px + 16px line + 3px = 24px. The line
-   * box starts 5px below the control (clears the 4px focus reach by 1px);
-   * cap tops sit ~8px down and the baseline 7px from the bottom, so the
-   * text reads optically centered. */
-  --_prism-status-overlap: calc(var(--prism-space-1) / 2);
-  margin-block-start: calc(-1 * var(--_prism-status-overlap));
-  margin-inline: var(--prism-space-2);
-  padding-block: calc(var(--_prism-status-overlap) + 5px) 3px;
-  padding-inline: var(--prism-space-2);
-  border-radius: 0 0 8px 8px; /* element radius; not on Prism's odd ramp */
+prism-message-box {
+  /* Tuck by the field radius. Cap at half the control height so a pill
+   * radius cannot pull the box through the field. */
+  --_prism-status-overlap: min(
+    var(--prism-radius-5),
+    calc(var(--prism-control-height-md) / 2)
+  );
+  box-sizing: border-box;
+  border: none;
   background: var(--prism-color-error-surface);
   color: var(--prism-color-on-error-surface);
-  font-size: var(--prism-font-size-12);
-  font-weight: var(--prism-font-weight-regular);
-  line-height: var(--prism-font-line-height-16);
-  letter-spacing: normal;
-  text-transform: none;
   box-shadow: none;
-  pointer-events: none; /* overlap is visual only */
+  pointer-events: none;
 }
-/* Tuck cue: concave fillets (radius-5) flare the box's top corners into the
- * control's flat bottom edge, so it reads as growing out from under the input
- * despite the 8px side margins. Same fill token, no shadow. */
+prism-message-box[intent='info'] {
+  background: var(--prism-color-message-box-tint);
+  color: var(--prism-color-text-muted);
+}
+prism-message-box:not([placement]),
+prism-message-box[placement='bottom'] {
+  margin-block-start: calc(-1 * var(--_prism-status-overlap));
+  margin-inline: 0;
+  padding-block: calc(var(--_prism-status-overlap) + var(--prism-space-3))
+    var(--prism-space-3);
+  padding-inline: var(--prism-space-3);
+  border-start-start-radius: 0;
+  border-start-end-radius: 0;
+  border-end-start-radius: var(--prism-radius-5);
+  border-end-end-radius: var(--prism-radius-5);
+}
+prism-message-box[placement='top'] {
+  margin-block-end: calc(-1 * var(--_prism-status-overlap));
+  margin-inline: 0;
+  padding-block: var(--prism-space-3)
+    calc(var(--_prism-status-overlap) + var(--prism-space-3));
+  padding-inline: var(--prism-space-3);
+  border-start-start-radius: var(--prism-radius-5);
+  border-start-end-radius: var(--prism-radius-5);
+  border-end-start-radius: 0;
+  border-end-end-radius: 0;
+}
+/* Fields expose the box as ::part(message-box). Theme type selectors do
+ * not enter a field's shadow, so the attached look is painted here. */
 :is(
   prism-text-input,
   prism-password-input,
   prism-search-input,
   prism-text-area,
   prism-text-field
-)::part(error),
-prism-select::part(error) {
-  position: relative;
-}
-:is(
-    prism-text-input,
-    prism-password-input,
-    prism-search-input,
-    prism-text-area,
-    prism-text-field
-  )::part(error)::before,
-:is(
-    prism-text-input,
-    prism-password-input,
-    prism-search-input,
-    prism-text-area,
-    prism-text-field
-  )::part(error)::after,
-prism-select::part(error)::before,
-prism-select::part(error)::after {
-  content: '';
-  position: absolute;
-  inset-block-start: var(--_prism-status-overlap);
-  inline-size: var(--prism-radius-5);
-  block-size: var(--prism-radius-5);
+)::part(message-box),
+prism-select::part(message-box) {
+  --_prism-status-overlap: min(
+    var(--prism-radius-5),
+    calc(var(--prism-control-height-md) / 2)
+  );
+  margin-block-start: calc(-1 * var(--_prism-status-overlap));
+  margin-inline: 0;
+  padding-block: calc(var(--_prism-status-overlap) + var(--prism-space-3))
+    var(--prism-space-3);
+  padding-inline: var(--prism-space-3);
+  border: none;
+  border-radius: 0 0 var(--prism-radius-5) var(--prism-radius-5);
   background: var(--prism-color-error-surface);
-}
-:is(
-    prism-text-input,
-    prism-password-input,
-    prism-search-input,
-    prism-text-area,
-    prism-text-field
-  )::part(error)::before,
-prism-select::part(error)::before {
-  inset-inline-start: calc(-1 * var(--prism-radius-5));
-  mask: radial-gradient(
-    circle at 0 100%,
-    transparent var(--prism-radius-5),
-    #000 calc(var(--prism-radius-5) + 0.5px)
-  );
-}
-:is(
-    prism-text-input,
-    prism-password-input,
-    prism-search-input,
-    prism-text-area,
-    prism-text-field
-  )::part(error)::after,
-prism-select::part(error)::after {
-  inset-inline-end: calc(-1 * var(--prism-radius-5));
-  mask: radial-gradient(
-    circle at 100% 100%,
-    transparent var(--prism-radius-5),
-    #000 calc(var(--prism-radius-5) + 0.5px)
-  );
+  color: var(--prism-color-on-error-surface);
+  box-shadow: none;
+  pointer-events: none;
 }
 /* Error-only: runs when the box is un-hidden (invalid), never on focus. */
 :is(
@@ -493,9 +475,9 @@ prism-select::part(error)::after {
     prism-search-input,
     prism-text-area,
     prism-text-field
-  ):state(invalid)::part(error),
-prism-select:state(invalid)::part(error) {
-  /* Standard ease, never a spring (no bounce on the error box). */
+  ):state(invalid)::part(message-box),
+prism-select:state(invalid)::part(message-box) {
+  /* Standard ease, never a spring (no bounce on the MessageBox). */
   animation: prism-error-in var(--prism-duration-default)
     var(--prism-ease-standard) backwards;
 }
@@ -519,7 +501,7 @@ prism-select:state(disabled)::part(trigger) {
     prism-text-input,
     prism-password-input,
     prism-text-field
-  )[data-floating]::part(label) {
+  )[data-prism-floating]::part(label) {
   margin: 0;
   color: var(--prism-color-text-muted);
   transition: color var(--prism-duration-fast) var(--prism-ease-standard);
@@ -528,14 +510,14 @@ prism-select:state(disabled)::part(trigger) {
     prism-text-input,
     prism-password-input,
     prism-text-field
-  )[data-floating]::part(label)::before {
+  )[data-prism-floating]::part(label)::before {
   background: var(--prism-color-bg);
 }
 :is(
     prism-text-input,
     prism-password-input,
     prism-text-field
-  )[data-floating]:state(floated):not(:state(invalid)):focus-within::part(
+  )[data-prism-floating]:state(floated):not(:state(invalid)):focus-within::part(
     label
   ) {
   color: var(--prism-color-accent-text);
@@ -544,19 +526,19 @@ prism-select:state(disabled)::part(trigger) {
     prism-text-input,
     prism-password-input,
     prism-text-field
-  )[data-floating]:state(disabled)::part(label)::before,
+  )[data-prism-floating]:state(disabled)::part(label)::before,
 :is(
     prism-text-input,
     prism-password-input,
     prism-text-field
-  )[data-floating][readonly]::part(label)::before {
+  )[data-prism-floating][readonly]::part(label)::before {
   background: var(--prism-color-surface);
 }
 :is(
     prism-text-input,
     prism-password-input,
     prism-text-field
-  )[data-floating]::part(input)::placeholder {
+  )[data-prism-floating]::part(input)::placeholder {
   transition: opacity var(--prism-duration-fast) var(--prism-ease-standard);
 }
 :is(prism-text-input, prism-text-field)::part(prefix),
@@ -645,22 +627,27 @@ prism-text-area:state(at-limit)::part(counter) {
 }
 
 /* ---------- OTP error: red text only ----------
- * No fill, inset, tuck, flares or box. Sits where the description sits, but
- * 5px below the boxes: the active box's focus ring reaches 4px, and a 4px gap
- * would leave 0px clearance; 5px clears it by 1px. */
-prism-otp-input::part(error) {
+ * No fill or tuck. Sits where the description sits, but 5px below the
+ * boxes: the active box's focus ring reaches 4px, and a 4px gap would
+ * leave 0px clearance; 5px clears it by 1px. */
+prism-otp-input::part(message-box) {
+  margin: 0;
   margin-block-start: calc(
     var(--prism-focus-ring-offset) + var(--prism-focus-ring-width) +
       var(--prism-focus-halo-width) + 1px
   );
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
   color: var(--prism-color-on-error-surface);
-  font-size: var(--prism-font-size-12);
-  font-weight: var(--prism-font-weight-regular);
-  line-height: var(--prism-font-line-height-16);
-  letter-spacing: normal;
-  text-transform: none;
+  box-shadow: none;
 }
-prism-otp-input:state(invalid)::part(error) {
+prism-otp-input::part(message-box)::before,
+prism-otp-input::part(message-box)::after {
+  content: none;
+}
+prism-otp-input:state(invalid)::part(message-box) {
   animation: prism-fade-in var(--prism-duration-default)
     var(--prism-ease-standard) backwards;
 }
@@ -747,7 +734,6 @@ prism-otp-input:state(disabled)::part(cell) {
   prism-select::part(trigger)::picker(select) {
     transform: none; /* opacity only, no translate/scale */
   }
-  prism-button::part(base),
   :is(
     prism-text-input,
     prism-password-input,
@@ -768,10 +754,18 @@ prism-otp-input:state(disabled)::part(cell) {
     prism-search-input,
     prism-text-area,
     prism-text-field
-  )::part(error),
-  prism-select::part(error),
-  prism-otp-input::part(error) {
-    animation: none !important; /* error appears instantly */
+  )::part(message-box),
+  prism-select::part(message-box),
+  prism-otp-input::part(message-box) {
+    /* stylelint-disable-next-line declaration-no-important --
+       reduced motion must cancel the error-box reveal on the part. */
+    animation: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  prism-button::part(base) {
+    transition: none; /* ring appears instantly */
   }
 }
 
@@ -946,7 +940,7 @@ prism-card-meta {
   }
 }
 
-/* ---------- Widget, collapsible, metric, skeleton, card list (M3) ----------
+/* ---------- Widget, collapsible, metric, skeleton, card list (Milestone 3) ----------
  * Names provisional. Colours, borders and radii only; layout is in the
  * components. Skeleton lines are decorative (aria-hidden, the state is text). */
 /* Widget: the range line under the description. "Overridden" is text, so the
@@ -1050,16 +1044,24 @@ prism-card-skeleton[variant='card']::part(base) {
   gap: var(--prism-space-2);
   color: var(--prism-color-text-muted);
 }
-[data-prism-page-size] select {
+[data-prism-page-size] select,
+[data-prism-select] {
+  box-sizing: border-box;
   min-block-size: 1.5rem;
+  min-inline-size: 1.5rem;
+  padding-block: var(--prism-space-1);
   padding-inline: var(--prism-space-2);
   color: var(--prism-color-text);
   background: var(--prism-color-bg);
   border: var(--prism-border-width) solid var(--prism-color-border-strong);
   border-radius: var(--prism-radius-5);
-  font: inherit;
+  font-family: var(--prism-font-family-sans);
+  font-size: var(--prism-text-label-font-size);
+  font-weight: var(--prism-text-label-font-weight);
+  line-height: 1;
 }
-[data-prism-page-size] select:focus-visible {
+[data-prism-page-size] select:focus-visible,
+[data-prism-select]:focus-visible {
   outline: 2px solid var(--prism-color-focus-ring);
   outline-offset: var(--prism-focus-ring-offset);
 }
@@ -1088,7 +1090,7 @@ prism-card-list::part(busy) {
   }
 }
 
-/* ---------- Reorder: handle, dragging, drop line, copy (M4) ----------
+/* ---------- Reorder: handle, dragging, drop line, copy (Milestone 4) ----------
  * Names provisional. The handle is a ghost icon button with a grab cursor and a
  * tint on hover. The original dims to 40% while its copy follows the pointer at
  * the predefined default elevation (the copy is never rotated). The drop line
@@ -1156,7 +1158,7 @@ prism-card[data-prism-dragging] {
   border-radius: var(--prism-radius-7);
   box-shadow: var(--prism-elevation-default);
   font-family: var(--prism-font-family-sans);
-  font-size: var(--prism-font-size-12);
+  font-size: var(--prism-text-supporting-font-size);
   line-height: var(--prism-font-line-height-20);
   overflow: hidden;
 }
@@ -1166,7 +1168,7 @@ prism-card[data-prism-dragging] {
   text-overflow: ellipsis;
 }
 [data-prism-drag-copy] [data-prism-drag-copy-line='title'] {
-  font-size: var(--prism-font-size-14);
+  font-size: var(--prism-text-body-font-size);
   font-weight: var(--prism-font-weight-semibold);
 }
 [data-prism-drag-copy] [data-prism-drag-copy-line='text'] {
@@ -1269,6 +1271,15 @@ prism-tag::part(remove):focus-visible {
 }
 prism-tag:state(disabled)::part(base) {
   opacity: 0.6;
+}
+
+/* ---------- Tag Group ---------- */
+prism-tag-group::part(label) {
+  margin-block-end: calc(var(--prism-space-1) / 2);
+  color: var(--prism-color-text);
+}
+prism-tag-group::part(empty) {
+  color: var(--prism-color-text-muted);
 }
 
 /* ---------- Badge (count, status) ---------- */
@@ -1456,7 +1467,7 @@ prism-switch:state(checked)::part(base) {
 prism-switch:state(checked)::part(thumb) {
   background: var(--prism-color-on-accent);
 }
-prism-switch::part(base):focus-visible {
+prism-switch::part(base):has(:focus-visible) {
   box-shadow:
     0 0 0 var(--prism-focus-ring-offset) var(--prism-color-bg),
     0 0 var(--prism-focus-ring-blur)
@@ -1580,9 +1591,19 @@ prism-radio-group::part(dot) {
 :is(prism-checkbox, prism-radio-group):state(invalid)::part(edge) {
   border-color: var(--prism-color-error);
 }
-:is(prism-checkbox, prism-radio-group)::part(error) {
+:is(prism-checkbox, prism-radio-group)::part(message-box) {
+  margin: 0;
   margin-block-start: var(--prism-space-1);
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
   color: var(--prism-color-error-text);
+  box-shadow: none;
+}
+:is(prism-checkbox, prism-radio-group)::part(message-box)::before,
+:is(prism-checkbox, prism-radio-group)::part(message-box)::after {
+  content: none;
 }
 :is(prism-checkbox, prism-radio-group)::part(description),
 prism-radio-group::part(option-description) {
@@ -1685,9 +1706,19 @@ prism-segmented-control::part(description) {
   margin-block-start: var(--prism-space-1);
   color: var(--prism-color-text-muted);
 }
-prism-segmented-control::part(error) {
+prism-segmented-control::part(message-box) {
+  margin: 0;
   margin-block-start: var(--prism-space-1);
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
   color: var(--prism-color-error-text);
+  box-shadow: none;
+}
+prism-segmented-control::part(message-box)::before,
+prism-segmented-control::part(message-box)::after {
+  content: none;
 }
 prism-segmented-control::part(segment) {
   --_bg: transparent;
@@ -1753,16 +1784,15 @@ prism-segmented-control::part(base):focus-visible {
   }
 }
 
-/* ---------- Forced colours: focus outline only while focused ----------
+/* ---------- Forced colours: field focus outline only while focused ----------
  * Most controls rest with a transparent 2px outline so a focus ring can grow
  * in. Forced colours paints a transparent outline in the text colour, so every
  * control would wear a stray second border. Here the outline is off at rest and
  * drawn in Highlight while focused (box shadows are dropped in this mode, so
- * the outline is the focus indicator). Keep this block last. */
+ * the outline is the focus indicator). The assembler keeps forced-colours
+ * blocks last in theme.css.
+ */
 @media (forced-colors: active) {
-  prism-button::part(base),
-  prism-icon-button::part(base),
-  prism-menu::part(trigger-base),
   :is(
     prism-text-input,
     prism-password-input,
@@ -1770,18 +1800,9 @@ prism-segmented-control::part(base):focus-visible {
     prism-text-area,
     prism-text-field
   )::part(input),
-  prism-select::part(trigger),
-  prism-card-title::part(toggle),
-  prism-card-handle::part(base),
-  prism-tag::part(base),
-  prism-tag::part(remove),
-  prism-switch::part(base),
-  prism-segmented-control::part(base) {
+  prism-select::part(trigger) {
     outline-style: none;
   }
-  prism-button::part(base):focus-visible,
-  prism-icon-button::part(base):focus-visible,
-  prism-menu::part(trigger-base):focus-visible,
   :is(
       prism-text-input,
       prism-password-input,
@@ -1789,22 +1810,9 @@ prism-segmented-control::part(base):focus-visible {
       prism-text-area,
       prism-text-field
     )::part(input):focus,
-  prism-select::part(trigger):focus,
-  prism-card-title::part(toggle):focus-visible,
-  prism-card-handle::part(base):focus-visible,
-  prism-tag::part(base):focus-visible,
-  prism-tag::part(remove):focus-visible,
-  prism-switch::part(base):focus-visible {
+  prism-select::part(trigger):focus {
     outline: 2px solid Highlight;
     outline-offset: var(--prism-focus-ring-offset);
-  }
-  /* Inside the segment: on the Highlight indicator when picked, so it is HighlightText. */
-  prism-segmented-control::part(base):focus-visible {
-    outline: 2px solid Highlight;
-    outline-offset: -3px;
-  }
-  prism-segmented-control::part(base checked):focus-visible {
-    outline-color: HighlightText;
   }
   prism-select:state(disabled)::part(trigger) {
     border-color: GrayText;
@@ -1817,5 +1825,51 @@ prism-segmented-control::part(base):focus-visible {
     forced-color-adjust: none;
     background: Highlight;
     color: HighlightText;
+  }
+}
+
+/* ---------- Forced colours: focus outline only while focused ----------
+ * Most controls rest with a transparent 2px outline so a focus ring can grow
+ * in. Forced colours paints a transparent outline in the text colour, so every
+ * control would wear a stray second border. Here the outline is off at rest and
+ * drawn in Highlight while focused (box shadows are dropped in this mode, so
+ * the outline is the focus indicator). The assembler keeps forced-colours
+ * blocks last in theme.css.
+ */
+@media (forced-colors: active) {
+  prism-button::part(base),
+  prism-icon-button::part(base),
+  prism-menu::part(trigger-base),
+  prism-card-title::part(toggle),
+  prism-card-handle::part(base),
+  prism-tag::part(base),
+  prism-tag::part(remove),
+  prism-switch::part(base),
+  prism-segmented-control::part(base) {
+    outline-style: none;
+  }
+  prism-button::part(base):focus-visible,
+  prism-icon-button::part(base):focus-visible,
+  prism-menu::part(trigger-base):focus-visible,
+  prism-card-title::part(toggle):focus-visible,
+  prism-card-handle::part(base):focus-visible,
+  prism-tag::part(base):focus-visible,
+  prism-tag::part(remove):focus-visible,
+  prism-switch::part(base):focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: var(--prism-focus-ring-offset);
+  }
+  /* The track is a span; with delegatesFocus the host is :focus, not always :focus-visible. */
+  prism-switch:focus::part(base) {
+    outline: 2px solid Highlight;
+    outline-offset: var(--prism-focus-ring-offset);
+  }
+  /* Inside the segment: on the Highlight indicator when picked, so it is HighlightText. */
+  prism-segmented-control::part(base):focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: -3px;
+  }
+  prism-segmented-control::part(base checked):focus-visible {
+    outline-color: HighlightText;
   }
 }

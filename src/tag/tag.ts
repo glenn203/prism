@@ -4,6 +4,7 @@ import { iconChevronDown, iconX } from '../internal/icons.js';
 import { tonePalette } from '../internal/tones.js';
 import { pressDepth, pressScale } from '../internal/press-scale.js';
 import { stateLayer } from '../internal/state-layer.js';
+import { visuallyHidden } from '../internal/visually-hidden.js';
 
 export type TagTone =
   'neutral' | 'info' | 'success' | 'warning' | 'danger' | 'accent';
@@ -18,6 +19,8 @@ export type TagJob =
   | 'diffusion'
   | 'keyword';
 
+export type TagRemoveSource = 'pointer' | 'keyboard';
+
 /**
  * A short label on an item: a category, a keyword or a property, so people can
  * find and tell things apart. Names and values follow the Tag page: `job`,
@@ -25,19 +28,25 @@ export type TagJob =
  *
  * Four behaviors, split by what a person can do (not by colour):
  * - read-only (default): a label, no click.
- * - `dismissible`: a remove button ("Remove {text}"); fires `prism-tag-remove`.
- *   The tag does not remove itself: the app decides.
+ * - `dismissible`: a remove button ("Remove tag: {text}"); fires
+ *   `prism-tag-remove` with `detail: { source }`. The tag does not remove
+ *   itself: the app decides.
  * - `selectable`: a toggle button (`aria-pressed`); fires `prism-tag-select`.
  * - `trigger`: a button that opens something (a Select) and shows a caret in
  *   the trailing slot; fires `prism-tag-trigger`. It looks like any other Tag.
+ *
+ * A long label never wraps. It shrinks to fit, capped at
+ * `min(var(--prism-tag-max-inline-size), 100%)`, and truncates in the middle
+ * so the start and the last `--prism-tag-truncate-tail` characters stay
+ * visible. The full label is always the accessible name. Short labels are
+ * not cut.
  *
  * A Tag never navigates. For a link use a link. For a count or Live / Running
  * / Stopped use Badge.
  *
  * Accessibility: the text is the name and the meaning, so colour is never the
- * only signal. Put a short word in the tag (a few words, no wrapping). An
- * icon only helps reading. Interactive tags are at least 24px high even at
- * `size="sm"` (WCAG 2.5.8).
+ * only signal. An icon only helps reading. Interactive tags are at least 24px
+ * high even at `size="sm"` (WCAG 2.5.8).
  *
  * @tag prism-tag
  * @slot - The text. Required, short.
@@ -46,7 +55,7 @@ export type TagJob =
  * @csspart base - The tag box (a span, or a button when interactive).
  * @csspart label - The text.
  * @csspart remove - The remove button of a dismissible tag.
- * @fires prism-tag-remove - The remove button was pressed.
+ * @fires prism-tag-remove - The remove button was pressed. `detail: { source }`.
  * @fires prism-tag-select - A selectable tag toggled. `detail: { selected }`.
  * @fires prism-tag-trigger - A trigger tag was pressed.
  * @cssstate selected - A selectable tag that is on.
@@ -56,15 +65,17 @@ export type TagJob =
 export class PrismTag extends LitElement {
   static override styles = [
     tonePalette('tone'),
+    visuallyHidden,
     css`
       :host {
         /* PROPOSED tag text: 12/16, weight 500, built from existing primitives. */
-        --_tag-font-size: var(--prism-font-size-12, 0.75rem);
+        --_tag-font-size: var(--prism-text-supporting-font-size, 0.75rem);
         --_tag-line-height: var(--prism-font-line-height-16, 1rem);
         --_tag-font-weight: var(--prism-font-weight-medium, 500);
         --_tag-height: 1.5rem;
         display: inline-flex;
-        max-inline-size: 100%;
+        min-inline-size: 0;
+        max-inline-size: min(var(--prism-tag-max-inline-size, 16rem), 100%);
         vertical-align: middle;
       }
       :host([size='sm']) {
@@ -91,9 +102,25 @@ export class PrismTag extends LitElement {
         white-space: nowrap;
       }
       [part='label'] {
+        display: inline-flex;
+        min-inline-size: 0;
+        max-inline-size: 100%;
+        white-space: nowrap;
+      }
+      .truncate {
+        display: inline-flex;
+        min-inline-size: 0;
+        max-inline-size: 100%;
+      }
+      .start {
         min-inline-size: 0;
         overflow: hidden;
         text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .end {
+        flex: none;
+        white-space: nowrap;
       }
       button[part='base'] {
         cursor: var(--prism-button-cursor, pointer);
@@ -157,10 +184,16 @@ export class PrismTag extends LitElement {
   /** Trigger: whether what it opens is open. */
   @property({ type: Boolean }) expanded = false;
   @property({ type: Boolean, reflect: true }) disabled = false;
-  /** Label for the remove button's name, after "Remove". Defaults to the text. */
+  /** Label for the remove button's name, after "Remove tag:". Defaults to the text. */
   @property({ attribute: 'remove-label' }) removeLabel = '';
+  /**
+   * Whether this tag's button is in the tab order. Tag Group sets exactly one
+   * focusable tag to true so the group is a single tab stop.
+   */
+  @property({ type: Boolean }) tabbable = true;
 
   @state() private text = '';
+  @state() private tail = 6;
   readonly #internals = this.attachInternals();
 
   constructor() {
@@ -191,9 +224,11 @@ export class PrismTag extends LitElement {
     const slot =
       this.renderRoot.querySelector<HTMLSlotElement>('slot:not([name])');
     if (slot) this.#readText(slot);
+    this.#syncTail();
   }
 
   override updated(): void {
+    this.#syncTail();
     if (this.selectable && this.trigger)
       console.error(
         '[prism-tag] `selectable` and `trigger` are different behaviors; use one.',
@@ -208,6 +243,24 @@ export class PrismTag extends LitElement {
     } catch {
       /* :state() unsupported */
     }
+  }
+
+  /** Reads the themable tail length; no layout measurement. */
+  #syncTail(): void {
+    const raw = getComputedStyle(this)
+      .getPropertyValue('--prism-tag-truncate-tail')
+      .trim();
+    const n = Number.parseInt(raw, 10);
+    const tail = Number.isFinite(n) && n > 0 ? n : 6;
+    if (tail !== this.tail) this.tail = tail;
+  }
+
+  #split(): { start: string; end: string } | null {
+    if (this.text.length <= this.tail) return null;
+    return {
+      start: this.text.slice(0, -this.tail),
+      end: this.text.slice(-this.tail),
+    };
   }
 
   #readText(slot: HTMLSlotElement): void {
@@ -240,17 +293,42 @@ export class PrismTag extends LitElement {
     this.#fire('prism-tag-select', { selected: this.selected });
   };
 
+  #onRemove = (source: TagRemoveSource): void => {
+    this.#fire('prism-tag-remove', { source });
+  };
+
+  #onRemoveKey = (event: KeyboardEvent): void => {
+    if (event.key !== 'Backspace' && event.key !== 'Delete') return;
+    event.preventDefault();
+    this.#onRemove('keyboard');
+  };
+
   override focus(options?: FocusOptions): void {
     this.shadowRoot?.querySelector<HTMLElement>('button')?.focus(options);
   }
 
+  #label() {
+    const split = this.#split();
+    const slot = html`<span class=${split ? 'visually-hidden' : nothing}
+      ><slot @slotchange=${this.#onSlot}></slot
+    ></span>`;
+    const face = split
+      ? html`<span class="truncate" aria-hidden="true"
+          ><span class="start">${split.start}</span
+          ><span class="end">${split.end}</span></span
+        >`
+      : nothing;
+    return html`<span part="label">${slot}${face}</span>`;
+  }
+
   override render() {
-    const content = html`<slot name="icon"></slot
-      ><span part="label"><slot @slotchange=${this.#onSlot}></slot></span>`;
+    const content = html`<slot name="icon"></slot>${this.#label()}`;
+    const tab = this.tabbable ? nothing : -1;
     if (this.selectable)
       return html`<button
         part="base"
         type="button"
+        tabindex=${tab}
         aria-pressed=${this.selected ? 'true' : 'false'}
         ?disabled=${this.disabled}
         @click=${this.#onSelect}
@@ -261,6 +339,7 @@ export class PrismTag extends LitElement {
       return html`<button
         part="base"
         type="button"
+        tabindex=${tab}
         aria-haspopup="listbox"
         aria-expanded=${this.expanded ? 'true' : 'false'}
         ?disabled=${this.disabled}
@@ -274,8 +353,10 @@ export class PrismTag extends LitElement {
           ? html`<button
               part="remove"
               type="button"
-              aria-label=${`Remove ${this.removeLabel || this.text}`.trim()}
-              @click=${() => this.#fire('prism-tag-remove')}
+              tabindex=${tab}
+              aria-label=${`Remove tag: ${this.removeLabel || this.text}`.trim()}
+              @click=${() => this.#onRemove('pointer')}
+              @keydown=${this.#onRemoveKey}
             >
               ${iconX()}
             </button>`

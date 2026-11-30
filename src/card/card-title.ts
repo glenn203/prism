@@ -51,7 +51,7 @@ export class PrismCardTitle extends LitElement {
           system-ui,
           sans-serif
         );
-        --_title-font-size: var(--prism-font-size-14, 0.875rem);
+        --_title-font-size: var(--prism-text-label-font-size, 0.875rem);
         --_title-line-height: var(--prism-font-line-height-20, 1.25rem);
         --_title-font-weight: var(--prism-font-weight-semibold, 600);
         display: block;
@@ -76,6 +76,14 @@ export class PrismCardTitle extends LitElement {
         text-decoration: none;
         /* The card shows the focus ring around itself (rule 4). */
       }
+      /* Unstretched title links must meet the 24px target. A stretched
+         link uses ::after over the whole card, so the card is the target. */
+      :host(:not([stretch])) [part='link'] {
+        box-sizing: border-box;
+        display: flex;
+        align-items: center;
+        min-block-size: 1.5rem;
+      }
       [part='link']:focus-visible {
         outline: none;
       }
@@ -98,10 +106,11 @@ export class PrismCardTitle extends LitElement {
         all: unset;
         box-sizing: border-box;
         display: flex;
-        align-items: flex-start;
+        align-items: center;
         gap: var(--prism-space-1, 0.25rem);
         cursor: pointer;
         color: inherit;
+        min-block-size: 1.5rem;
         /* A little room for the hover tint without moving the chevron. */
         padding-inline: var(--prism-space-1, 0.25rem);
         /* Only the start side pulls back, so the toggle still fits its text. */
