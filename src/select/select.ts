@@ -175,11 +175,12 @@ export class PrismSelect extends FormControl(LitElement) {
   @property() placeholder = '';
   @property({ type: Boolean, reflect: true }) required = false;
 
-  @query('[part="trigger"]') private readonly trigger!: HTMLSelectElement;
+  @query('[part="trigger"]')
+  private readonly trigger: HTMLSelectElement | null = null;
 
   readonly #nudge: SpringMotion<'n', 'anchor'> = new SpringMotion(
     ['n'],
-    { anchor: { el: () => this.renderRoot?.querySelector('[part="anchor"]') } },
+    { anchor: { el: () => this.renderRoot.querySelector('[part="anchor"]') } },
     (pose) => ({ anchor: { transform: nudgeLook(pose) } }),
   );
 
@@ -266,14 +267,15 @@ export class PrismSelect extends FormControl(LitElement) {
       this.internals.setValidity(
         { valueMissing: true },
         'Please select an item in the list.',
-        this.trigger,
+        this.trigger ?? undefined,
       );
     else this.internals.setValidity({});
     const invalid = this.#validity.sync();
     // Error replaces helper text: describe by the error only while invalid.
-    syncFieldA11y(this.renderRoot, this.trigger, this.#id, invalid, {
-      hideDescriptionWhenInvalid: true,
-    });
+    if (this.trigger)
+      syncFieldA11y(this.renderRoot, this.trigger, this.#id, invalid, {
+        hideDescriptionWhenInvalid: true,
+      });
     this.renderRoot
       .querySelector('[part="description"]')
       ?.toggleAttribute('hidden', invalid);
@@ -286,12 +288,13 @@ export class PrismSelect extends FormControl(LitElement) {
   #canMove(): boolean {
     return canPolishAnimate(
       this,
-      this.renderRoot?.querySelector('[part="anchor"]'),
+      this.renderRoot.querySelector('[part="anchor"]'),
     );
   }
 
   /** The native `input` event reaches the host as it is; take the value first. */
   #onInput(): void {
+    if (!this.trigger) return;
     this.value = this.trigger.value;
     this.#validity.touch();
   }
@@ -299,6 +302,10 @@ export class PrismSelect extends FormControl(LitElement) {
   /** A native `change` stays inside the shadow root, so say it again on the host. */
   #onChange(): void {
     this.dispatchEvent(new Event('change', { bubbles: true }));
+  }
+
+  #onBlur(): void {
+    this.#validity.touch();
   }
 
   override render() {
@@ -313,9 +320,9 @@ export class PrismSelect extends FormControl(LitElement) {
             id="control"
             ?required=${this.required}
             ?disabled=${this.isDisabled}
-            @input=${() => this.#onInput()}
-            @change=${() => this.#onChange()}
-            @blur=${() => this.#validity.touch()}
+            @input=${this.#onInput}
+            @change=${this.#onChange}
+            @blur=${this.#onBlur}
           >
             ${
               picked

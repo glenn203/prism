@@ -424,26 +424,6 @@
           "members": [
             {
               "kind": "field",
-              "name": "shadowRootOptions",
-              "type": {
-                "text": "ShadowRootInit"
-              },
-              "static": true,
-              "default": "{ ...LitElement.shadowRootOptions, delegatesFocus: true, }"
-            },
-            {
-              "kind": "field",
-              "name": "size",
-              "type": {
-                "text": "'sm' | 'md' | 'lg'"
-              },
-              "default": "'md'",
-              "description": "Control height: sm, md or lg. Follows density.",
-              "attribute": "size",
-              "reflects": true
-            },
-            {
-              "kind": "field",
               "name": "variant",
               "type": {
                 "text": "'primary' | 'secondary' | 'ghost' | 'outline' | 'destructive' | undefined"
@@ -451,74 +431,6 @@
               "description": "Visual emphasis. Unset = `primary`. Headless: only the opt-in theme\npaints variants. VARIANT NAMES PROVISIONAL.\n- `primary` solid accent (default)\n- `secondary` accent tint with accent text\n- `ghost` transparent, no border\n- `outline` transparent with a border\n- `destructive` error-box tint with dark red text",
               "attribute": "variant",
               "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "type",
-              "type": {
-                "text": "'button' | 'submit' | 'reset'"
-              },
-              "default": "'submit'",
-              "description": "What the button does in a form.",
-              "attribute": "type",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "value",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "description": "Value submitted with the form when this button submits it.",
-              "attribute": "value"
-            },
-            {
-              "kind": "field",
-              "name": "pressed",
-              "type": {
-                "text": "boolean | undefined"
-              },
-              "description": "Makes this a toggle button when set. `undefined` means not a toggle.",
-              "attribute": "pressed",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "button",
-              "type": {
-                "text": "HTMLButtonElement"
-              },
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "method",
-              "name": "focus",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "options",
-                  "optional": true,
-                  "type": {
-                    "text": "FocusOptions"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "#onClick",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
             },
             {
               "kind": "field",
@@ -659,6 +571,138 @@
                 "name": "FormAssociated",
                 "module": "src/internal/form-associated.ts"
               }
+            },
+            {
+              "kind": "field",
+              "name": "shadowRootOptions",
+              "type": {
+                "text": "ShadowRootInit"
+              },
+              "static": true,
+              "default": "{ ...LitElement.shadowRootOptions, delegatesFocus: true, }",
+              "inheritedFrom": {
+                "name": "ButtonBase",
+                "module": "src/internal/button-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "type": {
+                "text": "'sm' | 'md' | 'lg'"
+              },
+              "default": "'md'",
+              "description": "Control height: sm, md or lg. Follows density.",
+              "attribute": "size",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "ButtonBase",
+                "module": "src/internal/button-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "type",
+              "type": {
+                "text": "'button' | 'submit' | 'reset'"
+              },
+              "default": "'submit'",
+              "description": "What the button does in a form.",
+              "attribute": "type",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "ButtonBase",
+                "module": "src/internal/button-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Value submitted with the form when this button submits it.",
+              "attribute": "value",
+              "inheritedFrom": {
+                "name": "ButtonBase",
+                "module": "src/internal/button-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "pressed",
+              "type": {
+                "text": "boolean | undefined"
+              },
+              "description": "Makes this a toggle button when set. `undefined` means not a toggle.",
+              "attribute": "pressed",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "ButtonBase",
+                "module": "src/internal/button-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "button",
+              "type": {
+                "text": "HTMLButtonElement | null"
+              },
+              "privacy": "private",
+              "readonly": true,
+              "default": "null",
+              "inheritedFrom": {
+                "name": "ButtonBase",
+                "module": "src/internal/button-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#onClick",
+              "privacy": "private",
+              "description": "Toggle, then submit or reset the owning form when `type` asks for it.",
+              "inheritedFrom": {
+                "name": "ButtonBase",
+                "module": "src/internal/button-base.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "focus",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "options",
+                  "optional": true,
+                  "type": {
+                    "text": "FocusOptions"
+                  }
+                }
+              ],
+              "inheritedFrom": {
+                "name": "ButtonBase",
+                "module": "src/internal/button-base.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "pressScaleDepth",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "number"
+                }
+              },
+              "description": "Press depth as a fraction of the control's size.",
+              "inheritedFrom": {
+                "name": "ButtonBase",
+                "module": "src/internal/button-base.ts"
+              }
             }
           ],
           "events": [
@@ -669,47 +713,12 @@
           ],
           "attributes": [
             {
-              "name": "size",
-              "type": {
-                "text": "'sm' | 'md' | 'lg'"
-              },
-              "default": "'md'",
-              "description": "Control height: sm, md or lg. Follows density.",
-              "fieldName": "size"
-            },
-            {
               "name": "variant",
               "type": {
                 "text": "'primary' | 'secondary' | 'ghost' | 'outline' | 'destructive' | undefined"
               },
               "description": "Visual emphasis. Unset = `primary`. Headless: only the opt-in theme\npaints variants. VARIANT NAMES PROVISIONAL.\n- `primary` solid accent (default)\n- `secondary` accent tint with accent text\n- `ghost` transparent, no border\n- `outline` transparent with a border\n- `destructive` error-box tint with dark red text",
               "fieldName": "variant"
-            },
-            {
-              "name": "type",
-              "type": {
-                "text": "'button' | 'submit' | 'reset'"
-              },
-              "default": "'submit'",
-              "description": "What the button does in a form.",
-              "fieldName": "type"
-            },
-            {
-              "name": "value",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "description": "Value submitted with the form when this button submits it.",
-              "fieldName": "value"
-            },
-            {
-              "name": "pressed",
-              "type": {
-                "text": "boolean | undefined"
-              },
-              "description": "Makes this a toggle button when set. `undefined` means not a toggle.",
-              "fieldName": "pressed"
             },
             {
               "name": "disabled",
@@ -736,6 +745,57 @@
                 "name": "FormAssociated",
                 "module": "src/internal/form-associated.ts"
               }
+            },
+            {
+              "name": "size",
+              "type": {
+                "text": "'sm' | 'md' | 'lg'"
+              },
+              "default": "'md'",
+              "description": "Control height: sm, md or lg. Follows density.",
+              "fieldName": "size",
+              "inheritedFrom": {
+                "name": "ButtonBase",
+                "module": "src/internal/button-base.ts"
+              }
+            },
+            {
+              "name": "type",
+              "type": {
+                "text": "'button' | 'submit' | 'reset'"
+              },
+              "default": "'submit'",
+              "description": "What the button does in a form.",
+              "fieldName": "type",
+              "inheritedFrom": {
+                "name": "ButtonBase",
+                "module": "src/internal/button-base.ts"
+              }
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Value submitted with the form when this button submits it.",
+              "fieldName": "value",
+              "inheritedFrom": {
+                "name": "ButtonBase",
+                "module": "src/internal/button-base.ts"
+              }
+            },
+            {
+              "name": "pressed",
+              "type": {
+                "text": "boolean | undefined"
+              },
+              "description": "Makes this a toggle button when set. `undefined` means not a toggle.",
+              "fieldName": "pressed",
+              "inheritedFrom": {
+                "name": "ButtonBase",
+                "module": "src/internal/button-base.ts"
+              }
             }
           ],
           "cssStates": [
@@ -748,15 +808,9 @@
               "name": "pressed"
             }
           ],
-          "mixins": [
-            {
-              "name": "FormAssociated",
-              "module": "/src/internal/form-associated.js"
-            }
-          ],
           "superclass": {
-            "name": "LitElement",
-            "package": "lit"
+            "name": "ButtonBase",
+            "module": "/src/internal/button-base.js"
           },
           "tagName": "prism-button",
           "customElement": true
@@ -2836,10 +2890,11 @@
               "kind": "field",
               "name": "input",
               "type": {
-                "text": "HTMLInputElement"
+                "text": "HTMLInputElement | null"
               },
               "privacy": "private",
-              "readonly": true
+              "readonly": true,
+              "default": "null"
             },
             {
               "kind": "field",
@@ -4655,10 +4710,11 @@
               "kind": "field",
               "name": "base",
               "type": {
-                "text": "HTMLInputElement"
+                "text": "HTMLInputElement | null"
               },
               "privacy": "private",
-              "readonly": true
+              "readonly": true,
+              "default": "null"
             },
             {
               "kind": "field",
@@ -5479,7 +5535,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "A square, icon-only button. NAME PROVISIONAL.\n\nAlways ghost in the theme: transparent fill, text-colour overlay on hover and\npress. Not form-associated: it never submits. `label` is required because\nthere is no visible text; it becomes the accessible name. When the button\nlives in a card, put the card's title in the label (\"More options for\nOnboarding guide\").",
+          "description": "A square, icon-only button. NAME PROVISIONAL.\n\nAlways ghost in the theme: transparent fill, text-colour overlay on hover and\npress. Joins the surrounding form through ElementInternals: it respects a\ndisabled fieldset and can submit or reset when `type` is set. `type`\ndefaults to `button` so it does not submit unless you ask. `label` is\nrequired because there is no visible text; it becomes the accessible name.\nWhen the button lives in a card, put the card's title in the label (\"More\noptions for Onboarding guide\").",
           "name": "PrismIconButton",
           "cssParts": [
             {
@@ -5496,15 +5552,6 @@
           "members": [
             {
               "kind": "field",
-              "name": "shadowRootOptions",
-              "type": {
-                "text": "ShadowRootInit"
-              },
-              "static": true,
-              "default": "{ ...LitElement.shadowRootOptions, delegatesFocus: true, }"
-            },
-            {
-              "kind": "field",
               "name": "label",
               "type": {
                 "text": "string"
@@ -5515,34 +5562,18 @@
             },
             {
               "kind": "field",
-              "name": "size",
+              "name": "type",
               "type": {
-                "text": "'sm' | 'md' | 'lg'"
+                "text": "'button' | 'submit' | 'reset'"
               },
-              "default": "'md'",
-              "description": "Target size: sm, md or lg. Follows density (sm is 24px at compact).",
-              "attribute": "size",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "disabled",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "attribute": "disabled",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "pressed",
-              "type": {
-                "text": "boolean | undefined"
-              },
-              "description": "Makes this a toggle when set.",
-              "attribute": "pressed",
-              "reflects": true
+              "default": "'button'",
+              "description": "What the button does in a form. Defaults to `button` so an icon button\ndoes not submit unless you ask.",
+              "attribute": "type",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "ButtonBase",
+                "module": "src/internal/button-base.ts"
+              }
             },
             {
               "kind": "field",
@@ -5563,19 +5594,239 @@
               "attribute": "expanded"
             },
             {
-              "kind": "field",
-              "name": "button",
-              "type": {
-                "text": "HTMLButtonElement"
+              "kind": "method",
+              "name": "pressScaleDepth",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "number"
+                }
               },
-              "privacy": "private",
-              "readonly": true
+              "description": "Press depth as a fraction of the control's size.",
+              "inheritedFrom": {
+                "name": "ButtonBase",
+                "module": "src/internal/button-base.ts"
+              }
             },
             {
               "kind": "field",
-              "name": "#internals",
+              "name": "formAssociated",
+              "type": {
+                "text": "boolean"
+              },
+              "static": true,
+              "default": "true",
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "module": "src/internal/form-associated.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "internals",
+              "type": {
+                "text": "ElementInternals"
+              },
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "module": "src/internal/form-associated.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Disables the control. Reflected.",
+              "attribute": "disabled",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "module": "src/internal/form-associated.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Name used when the owning form is submitted.",
+              "attribute": "name",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "module": "src/internal/form-associated.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#fieldsetDisabled",
               "privacy": "private",
-              "readonly": true
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "module": "src/internal/form-associated.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "form",
+              "type": {
+                "text": "HTMLFormElement | null"
+              },
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "module": "src/internal/form-associated.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "isDisabled",
+              "type": {
+                "text": "boolean"
+              },
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "module": "src/internal/form-associated.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "formDisabledCallback",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "disabled",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ],
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "module": "src/internal/form-associated.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "setState",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "state",
+                  "type": {
+                    "text": "string"
+                  }
+                },
+                {
+                  "name": "on",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ],
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "module": "src/internal/form-associated.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "shadowRootOptions",
+              "type": {
+                "text": "ShadowRootInit"
+              },
+              "static": true,
+              "default": "{ ...LitElement.shadowRootOptions, delegatesFocus: true, }",
+              "inheritedFrom": {
+                "name": "ButtonBase",
+                "module": "src/internal/button-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "type": {
+                "text": "'sm' | 'md' | 'lg'"
+              },
+              "default": "'md'",
+              "description": "Control height: sm, md or lg. Follows density.",
+              "attribute": "size",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "ButtonBase",
+                "module": "src/internal/button-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Value submitted with the form when this button submits it.",
+              "attribute": "value",
+              "inheritedFrom": {
+                "name": "ButtonBase",
+                "module": "src/internal/button-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "pressed",
+              "type": {
+                "text": "boolean | undefined"
+              },
+              "description": "Makes this a toggle button when set. `undefined` means not a toggle.",
+              "attribute": "pressed",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "ButtonBase",
+                "module": "src/internal/button-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "button",
+              "type": {
+                "text": "HTMLButtonElement | null"
+              },
+              "privacy": "private",
+              "readonly": true,
+              "default": "null",
+              "inheritedFrom": {
+                "name": "ButtonBase",
+                "module": "src/internal/button-base.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#onClick",
+              "privacy": "private",
+              "description": "Toggle, then submit or reset the owning form when `type` asks for it.",
+              "inheritedFrom": {
+                "name": "ButtonBase",
+                "module": "src/internal/button-base.ts"
+              }
             },
             {
               "kind": "method",
@@ -5593,16 +5844,10 @@
                     "text": "FocusOptions"
                   }
                 }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "#onClick",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
+              ],
+              "inheritedFrom": {
+                "name": "ButtonBase",
+                "module": "src/internal/button-base.ts"
               }
             }
           ],
@@ -5623,29 +5868,17 @@
               "fieldName": "label"
             },
             {
-              "name": "size",
+              "name": "type",
               "type": {
-                "text": "'sm' | 'md' | 'lg'"
+                "text": "'button' | 'submit' | 'reset'"
               },
-              "default": "'md'",
-              "description": "Target size: sm, md or lg. Follows density (sm is 24px at compact).",
-              "fieldName": "size"
-            },
-            {
-              "name": "disabled",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "fieldName": "disabled"
-            },
-            {
-              "name": "pressed",
-              "type": {
-                "text": "boolean | undefined"
-              },
-              "description": "Makes this a toggle when set.",
-              "fieldName": "pressed"
+              "default": "'button'",
+              "description": "What the button does in a form. Defaults to `button` so an icon button\ndoes not submit unless you ask.",
+              "fieldName": "type",
+              "inheritedFrom": {
+                "name": "ButtonBase",
+                "module": "src/internal/button-base.ts"
+              }
             },
             {
               "name": "haspopup",
@@ -5662,6 +5895,70 @@
               },
               "description": "Menu buttons: whether the popup is open (sets aria-expanded).",
               "fieldName": "expanded"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Disables the control. Reflected.",
+              "fieldName": "disabled",
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "module": "src/internal/form-associated.ts"
+              }
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Name used when the owning form is submitted.",
+              "fieldName": "name",
+              "inheritedFrom": {
+                "name": "FormAssociated",
+                "module": "src/internal/form-associated.ts"
+              }
+            },
+            {
+              "name": "size",
+              "type": {
+                "text": "'sm' | 'md' | 'lg'"
+              },
+              "default": "'md'",
+              "description": "Control height: sm, md or lg. Follows density.",
+              "fieldName": "size",
+              "inheritedFrom": {
+                "name": "ButtonBase",
+                "module": "src/internal/button-base.ts"
+              }
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Value submitted with the form when this button submits it.",
+              "fieldName": "value",
+              "inheritedFrom": {
+                "name": "ButtonBase",
+                "module": "src/internal/button-base.ts"
+              }
+            },
+            {
+              "name": "pressed",
+              "type": {
+                "text": "boolean | undefined"
+              },
+              "description": "Makes this a toggle button when set. `undefined` means not a toggle.",
+              "fieldName": "pressed",
+              "inheritedFrom": {
+                "name": "ButtonBase",
+                "module": "src/internal/button-base.ts"
+              }
             }
           ],
           "cssStates": [
@@ -5675,8 +5972,8 @@
             }
           ],
           "superclass": {
-            "name": "LitElement",
-            "package": "lit"
+            "name": "ButtonBase",
+            "module": "/src/internal/button-base.js"
           },
           "tagName": "prism-icon-button",
           "customElement": true
@@ -9002,19 +9299,21 @@
               "kind": "field",
               "name": "trigger",
               "type": {
-                "text": "HTMLElement"
+                "text": "HTMLElement | null"
               },
               "privacy": "private",
-              "readonly": true
+              "readonly": true,
+              "default": "null"
             },
             {
               "kind": "field",
               "name": "popup",
               "type": {
-                "text": "HTMLElement"
+                "text": "HTMLElement | null"
               },
               "privacy": "private",
-              "readonly": true
+              "readonly": true,
+              "default": "null"
             },
             {
               "kind": "field",
@@ -9741,6 +10040,16 @@
               "privacy": "private"
             },
             {
+              "kind": "field",
+              "name": "#onFocus",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onBlur",
+              "privacy": "private"
+            },
+            {
               "kind": "method",
               "name": "renderControl",
               "privacy": "protected",
@@ -10373,7 +10682,7 @@
               "name": "#nudge",
               "privacy": "private",
               "readonly": true,
-              "default": "new SpringMotion<'n', 'field'>( ['n'], { field: { el: () => this.renderRoot?.querySelector('[part=\"control\"]') } }, (pose) => ({ field: { transform: nudgeLook(pose) } }), )",
+              "default": "new SpringMotion<'n', 'field'>( ['n'], { field: { el: () => this.renderRoot.querySelector('[part=\"control\"]') } }, (pose) => ({ field: { transform: nudgeLook(pose) } }), )",
               "inheritedFrom": {
                 "name": "TextControl",
                 "module": "src/internal/text-control.ts"
@@ -11524,7 +11833,7 @@
               "name": "#nudge",
               "privacy": "private",
               "readonly": true,
-              "default": "new SpringMotion<'n', 'field'>( ['n'], { field: { el: () => this.renderRoot?.querySelector('[part=\"control\"]') } }, (pose) => ({ field: { transform: nudgeLook(pose) } }), )",
+              "default": "new SpringMotion<'n', 'field'>( ['n'], { field: { el: () => this.renderRoot.querySelector('[part=\"control\"]') } }, (pose) => ({ field: { transform: nudgeLook(pose) } }), )",
               "inheritedFrom": {
                 "name": "TextControl",
                 "module": "src/internal/text-control.ts"
@@ -12377,10 +12686,11 @@
               "kind": "field",
               "name": "group",
               "type": {
-                "text": "HTMLFieldSetElement"
+                "text": "HTMLFieldSetElement | null"
               },
               "privacy": "private",
-              "readonly": true
+              "readonly": true,
+              "default": "null"
             },
             {
               "kind": "field",
@@ -14280,7 +14590,7 @@
               "name": "#nudge",
               "privacy": "private",
               "readonly": true,
-              "default": "new SpringMotion<'n', 'field'>( ['n'], { field: { el: () => this.renderRoot?.querySelector('[part=\"control\"]') } }, (pose) => ({ field: { transform: nudgeLook(pose) } }), )",
+              "default": "new SpringMotion<'n', 'field'>( ['n'], { field: { el: () => this.renderRoot.querySelector('[part=\"control\"]') } }, (pose) => ({ field: { transform: nudgeLook(pose) } }), )",
               "inheritedFrom": {
                 "name": "TextControl",
                 "module": "src/internal/text-control.ts"
@@ -15189,28 +15499,31 @@
               "kind": "field",
               "name": "group",
               "type": {
-                "text": "HTMLFieldSetElement"
+                "text": "HTMLFieldSetElement | null"
               },
               "privacy": "private",
-              "readonly": true
+              "readonly": true,
+              "default": "null"
             },
             {
               "kind": "field",
               "name": "track",
               "type": {
-                "text": "HTMLElement"
+                "text": "HTMLElement | null"
               },
               "privacy": "private",
-              "readonly": true
+              "readonly": true,
+              "default": "null"
             },
             {
               "kind": "field",
               "name": "indicator",
               "type": {
-                "text": "HTMLElement"
+                "text": "HTMLElement | null"
               },
               "privacy": "private",
-              "readonly": true
+              "readonly": true,
+              "default": "null"
             },
             {
               "kind": "field",
@@ -16135,10 +16448,11 @@
               "kind": "field",
               "name": "trigger",
               "type": {
-                "text": "HTMLSelectElement"
+                "text": "HTMLSelectElement | null"
               },
               "privacy": "private",
-              "readonly": true
+              "readonly": true,
+              "default": "null"
             },
             {
               "kind": "field",
@@ -16148,7 +16462,7 @@
                 "text": "SpringMotion<'n', 'anchor'>"
               },
               "readonly": true,
-              "default": "new SpringMotion( ['n'], { anchor: { el: () => this.renderRoot?.querySelector('[part=\"anchor\"]') } }, (pose) => ({ anchor: { transform: nudgeLook(pose) } }), )"
+              "default": "new SpringMotion( ['n'], { anchor: { el: () => this.renderRoot.querySelector('[part=\"anchor\"]') } }, (pose) => ({ anchor: { transform: nudgeLook(pose) } }), )"
             },
             {
               "kind": "field",
@@ -16331,6 +16645,16 @@
                 }
               },
               "description": "A native `change` stays inside the shadow root, so say it again on the host."
+            },
+            {
+              "kind": "method",
+              "name": "#onBlur",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
             },
             {
               "kind": "field",
@@ -16896,10 +17220,11 @@
               "kind": "field",
               "name": "input",
               "type": {
-                "text": "HTMLInputElement"
+                "text": "HTMLInputElement | null"
               },
               "privacy": "private",
-              "readonly": true
+              "readonly": true,
+              "default": "null"
             },
             {
               "kind": "field",
@@ -18960,7 +19285,7 @@
               "name": "#nudge",
               "privacy": "private",
               "readonly": true,
-              "default": "new SpringMotion<'n', 'field'>( ['n'], { field: { el: () => this.renderRoot?.querySelector('[part=\"control\"]') } }, (pose) => ({ field: { transform: nudgeLook(pose) } }), )",
+              "default": "new SpringMotion<'n', 'field'>( ['n'], { field: { el: () => this.renderRoot.querySelector('[part=\"control\"]') } }, (pose) => ({ field: { transform: nudgeLook(pose) } }), )",
               "inheritedFrom": {
                 "name": "TextControl",
                 "module": "src/internal/text-control.ts"
@@ -19862,7 +20187,7 @@
               "name": "#clearPop",
               "privacy": "private",
               "readonly": true,
-              "default": "new SpringMotion<'s', 'button'>( ['s'], { button: { el: () => this.renderRoot?.querySelector('[part=\"clear\"]') } }, (pose) => ({ button: popLook(pose) }), )",
+              "default": "new SpringMotion<'s', 'button'>( ['s'], { button: { el: () => this.renderRoot.querySelector('[part=\"clear\"]') } }, (pose) => ({ button: popLook(pose) }), )",
               "inheritedFrom": {
                 "name": "PrismTextInput",
                 "module": "src/text-input/text-input.ts"
@@ -20604,7 +20929,7 @@
               "name": "#nudge",
               "privacy": "private",
               "readonly": true,
-              "default": "new SpringMotion<'n', 'field'>( ['n'], { field: { el: () => this.renderRoot?.querySelector('[part=\"control\"]') } }, (pose) => ({ field: { transform: nudgeLook(pose) } }), )",
+              "default": "new SpringMotion<'n', 'field'>( ['n'], { field: { el: () => this.renderRoot.querySelector('[part=\"control\"]') } }, (pose) => ({ field: { transform: nudgeLook(pose) } }), )",
               "inheritedFrom": {
                 "name": "TextControl",
                 "module": "src/internal/text-control.ts"
@@ -21074,7 +21399,7 @@
               "name": "#clearPop",
               "privacy": "private",
               "readonly": true,
-              "default": "new SpringMotion<'s', 'button'>( ['s'], { button: { el: () => this.renderRoot?.querySelector('[part=\"clear\"]') } }, (pose) => ({ button: popLook(pose) }), )"
+              "default": "new SpringMotion<'s', 'button'>( ['s'], { button: { el: () => this.renderRoot.querySelector('[part=\"clear\"]') } }, (pose) => ({ button: popLook(pose) }), )"
             },
             {
               "kind": "field",
@@ -21788,7 +22113,7 @@
               "name": "#nudge",
               "privacy": "private",
               "readonly": true,
-              "default": "new SpringMotion<'n', 'field'>( ['n'], { field: { el: () => this.renderRoot?.querySelector('[part=\"control\"]') } }, (pose) => ({ field: { transform: nudgeLook(pose) } }), )",
+              "default": "new SpringMotion<'n', 'field'>( ['n'], { field: { el: () => this.renderRoot.querySelector('[part=\"control\"]') } }, (pose) => ({ field: { transform: nudgeLook(pose) } }), )",
               "inheritedFrom": {
                 "name": "TextControl",
                 "module": "src/internal/text-control.ts"

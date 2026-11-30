@@ -73,7 +73,7 @@ export class CheckMark {
     if (
       !this.#motion.target ||
       !canPolishAnimate(this.host, box ?? null) ||
-      !this.host.checkVisibility?.()
+      !this.host.checkVisibility()
     )
       this.#motion.snap(to);
     else this.#motion.go(to, () => (on ? CHECK_ON_TUNE : CHECK_OFF_TUNE));

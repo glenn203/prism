@@ -149,6 +149,16 @@ export class PrismOtpInput extends TextControl {
     );
   };
 
+  #onFocus = (): void => {
+    this.focused = true;
+    this.#syncCaret();
+  };
+
+  #onBlur = (): void => {
+    this.focused = false;
+    this.validityCtl.touch();
+  };
+
   protected renderControl() {
     const id = this.fieldId;
     const chars = [...this.value];
@@ -176,14 +186,8 @@ export class PrismOtpInput extends TextControl {
         @change=${this.onChange}
         @keydown=${this.onKeydown}
         @paste=${this.#onPaste}
-        @focus=${() => {
-          this.focused = true;
-          this.#syncCaret();
-        }}
-        @blur=${() => {
-          this.focused = false;
-          this.validityCtl.touch();
-        }}
+        @focus=${this.#onFocus}
+        @blur=${this.#onBlur}
         @click=${this.#syncCaret}
         @select=${this.#syncCaret}
         @keyup=${this.#syncCaret}

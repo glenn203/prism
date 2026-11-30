@@ -90,8 +90,10 @@ export class PrismCardActions extends LitElement {
     });
     const card = this.#card;
     if (card && this.placement === 'header') {
-      this.#resize = new ResizeObserver(([entry]) => {
-        const w = entry?.borderBoxSize?.[0]?.inlineSize ?? card.offsetWidth;
+      this.#resize = new ResizeObserver((entries) => {
+        const entry = entries[0];
+        if (!entry) return;
+        const w = entry.borderBoxSize[0]?.inlineSize ?? card.offsetWidth;
         this.narrow = w > 0 && w <= CARD_NARROW_PX;
         this.#fold();
       });

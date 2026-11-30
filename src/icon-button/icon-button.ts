@@ -1,20 +1,22 @@
-import { LitElement, css, html } from 'lit';
-import { property, query } from 'lit/decorators.js';
+import { css, html } from 'lit';
+import { property } from 'lit/decorators.js';
 import { ifDefined } from 'lit/directives/if-defined.js';
+import { ButtonBase } from '../internal/button-base.js';
 import { controlSize } from '../internal/control-styles.js';
-import { pressDepth, pressScale } from '../internal/press-scale.js';
-import { stateLayer } from '../internal/state-layer.js';
-import { toggleState } from '../internal/states.js';
 import { devError } from '../internal/dev.js';
+import { pressDepth } from '../internal/press-scale.js';
+import { stateLayer } from '../internal/state-layer.js';
 
 /**
  * A square, icon-only button. NAME PROVISIONAL.
  *
  * Always ghost in the theme: transparent fill, text-colour overlay on hover and
- * press. Not form-associated: it never submits. `label` is required because
- * there is no visible text; it becomes the accessible name. When the button
- * lives in a card, put the card's title in the label ("More options for
- * Onboarding guide").
+ * press. Joins the surrounding form through ElementInternals: it respects a
+ * disabled fieldset and can submit or reset when `type` is set. `type`
+ * defaults to `button` so it does not submit unless you ask. `label` is
+ * required because there is no visible text; it becomes the accessible name.
+ * When the button lives in a card, put the card's title in the label ("More
+ * options for Onboarding guide").
  *
  * @tag prism-icon-button
  * @slot - The icon (decorative; hidden from assistive tech by the component).
@@ -23,12 +25,7 @@ import { devError } from '../internal/dev.js';
  * @cssstate pressed - A toggle button is pressed.
  * @fires click - Native click; suppressed while disabled.
  */
-export class PrismIconButton extends LitElement {
-  static override shadowRootOptions: ShadowRootInit = {
-    ...LitElement.shadowRootOptions,
-    delegatesFocus: true,
-  };
-
+export class PrismIconButton extends ButtonBase {
   static override styles = [
     controlSize,
     css`
@@ -67,47 +64,19 @@ export class PrismIconButton extends LitElement {
 
   /** Required accessible name. Say what it does and for which item. */
   @property() label = '';
-  /** Target size: sm, md or lg. Follows density (sm is 24px at compact). */
-  @property({ reflect: true }) size: 'sm' | 'md' | 'lg' = 'md';
-  @property({ type: Boolean, reflect: true }) disabled = false;
-  /** Makes this a toggle when set. */
-  @property({ type: Boolean, reflect: true }) pressed?: boolean;
+  /**
+   * What the button does in a form. Defaults to `button` so an icon button
+   * does not submit unless you ask.
+   */
+  @property({ reflect: true }) override type: 'button' | 'submit' | 'reset' =
+    'button';
   /** Menu buttons: the kind of popup this opens (sets aria-haspopup). */
   @property() haspopup?: 'menu' | 'dialog' | 'listbox';
   /** Menu buttons: whether the popup is open (sets aria-expanded). */
   @property({ type: Boolean }) expanded?: boolean;
 
-  @query('button') private readonly button!: HTMLButtonElement;
-
-  readonly #internals = this.attachInternals();
-
-  override focus(options?: FocusOptions): void {
-    this.button?.focus(options);
-  }
-
-  constructor() {
-    super();
-    pressScale(this, {
-      target: () => this.button,
-      depth: () => pressDepth('sm', 0),
-      enabled: () => !this.disabled,
-      mark: true,
-    });
-    this.addEventListener(
-      'click',
-      (event) => {
-        if (this.disabled) {
-          event.preventDefault();
-          event.stopImmediatePropagation();
-        }
-      },
-      { capture: true },
-    );
-  }
-
-  override willUpdate(): void {
-    toggleState(this.#internals, 'disabled', this.disabled);
-    toggleState(this.#internals, 'pressed', this.pressed === true);
+  override willUpdate(changed: Map<PropertyKey, unknown>): void {
+    super.willUpdate(changed);
     if (!this.label && !this.hasAttribute('aria-label'))
       devError(
         this,
@@ -115,9 +84,8 @@ export class PrismIconButton extends LitElement {
       );
   }
 
-  #onClick(): void {
-    if (this.disabled) return;
-    if (this.pressed !== undefined) this.pressed = !this.pressed;
+  protected override pressScaleDepth(): number {
+    return pressDepth('sm', 0);
   }
 
   override render() {
@@ -132,8 +100,7 @@ export class PrismIconButton extends LitElement {
       aria-pressed=${ifDefined(
         this.pressed === undefined ? undefined : String(this.pressed),
       )}
-      ?disabled=${this.disabled}
-      @click=${this.#onClick}
+      ?disabled=${this.isDisabled}
     >
       <slot></slot>
     </button>`;

@@ -104,7 +104,7 @@ export class PrismTextInput extends TextControl {
   #clearShown = false;
   readonly #clearPop = new SpringMotion<'s', 'button'>(
     ['s'],
-    { button: { el: () => this.renderRoot?.querySelector('[part="clear"]') } },
+    { button: { el: () => this.renderRoot.querySelector('[part="clear"]') } },
     (pose) => ({ button: popLook(pose) }),
   );
   readonly #sizes = new ResizeObserver(() => this.#measure());
@@ -154,7 +154,7 @@ export class PrismTextInput extends TextControl {
   }
 
   #part(name: string): HTMLElement | null {
-    return this.renderRoot?.querySelector<HTMLElement>(`[part="${name}"]`);
+    return this.renderRoot.querySelector<HTMLElement>(`[part="${name}"]`);
   }
 
   #onAffix(side: 'prefix' | 'suffix', event: Event): void {

@@ -263,7 +263,8 @@ export class PrismSwitch extends FormControl(LitElement) {
   /** Size: sm, md or lg. */
   @property({ reflect: true }) size: 'sm' | 'md' | 'lg' = 'md';
 
-  @query('[part="base"] > input') private readonly input!: HTMLInputElement;
+  @query('[part="base"] > input')
+  private readonly input: HTMLInputElement | null = null;
 
   #defaultChecked?: boolean;
   readonly #validity = new FieldValidityController(this);
@@ -313,6 +314,7 @@ export class PrismSwitch extends FormControl(LitElement) {
   }
 
   override updated(): void {
+    if (!this.input) return;
     this.internals.setValidity(
       this.required && !this.checked ? { valueMissing: true } : {},
       'Turn this on to continue.',
@@ -324,6 +326,7 @@ export class PrismSwitch extends FormControl(LitElement) {
 
   #onInput = (): void => {
     // The native `input` event is composed, so it already reaches the host.
+    if (!this.input) return;
     this.checked = this.input.checked;
     this.#validity.touch();
   };

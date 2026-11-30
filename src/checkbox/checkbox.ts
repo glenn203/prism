@@ -257,7 +257,7 @@ export class PrismCheckbox extends FormControl(LitElement) {
   /** Size: sm, md or lg. */
   @property({ reflect: true }) size: 'sm' | 'md' | 'lg' = 'md';
 
-  @query('[part="base"]') private readonly base!: HTMLInputElement;
+  @query('[part="base"]') private readonly base: HTMLInputElement | null = null;
 
   readonly #id = uniqueId('prism-checkbox');
   readonly #validity = new FieldValidityController(this);
@@ -336,6 +336,7 @@ export class PrismCheckbox extends FormControl(LitElement) {
   }
 
   override updated(changed: Map<PropertyKey, unknown>): void {
+    if (!this.base) return;
     this.internals.setValidity(
       this.required && !this.checked ? { valueMissing: true } : {},
       'Check this box to continue.',
@@ -354,6 +355,7 @@ export class PrismCheckbox extends FormControl(LitElement) {
 
   /** Takes the native input's new state; its own `input` event reaches the host as it is. */
   #onInput(): void {
+    if (!this.base) return;
     this.checked = this.base.checked;
     this.indeterminate = this.base.indeterminate;
     this.#validity.touch();

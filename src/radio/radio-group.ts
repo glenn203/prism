@@ -164,7 +164,8 @@ export class PrismRadioGroup extends FormControl(LitElement) {
   /** Size of every radio: sm, md or lg. */
   @property({ reflect: true }) size: 'sm' | 'md' | 'lg' = 'md';
 
-  @query('[part~="group"]') private readonly group!: HTMLFieldSetElement;
+  @query('[part~="group"]') private readonly group: HTMLFieldSetElement | null =
+    null;
 
   readonly #id = uniqueId('prism-radio-group');
   readonly #validity = new FieldValidityController(this);
@@ -211,20 +212,24 @@ export class PrismRadioGroup extends FormControl(LitElement) {
   }
 
   override updated(): void {
+    const anchor = this.#radios.length
+      ? (this.#radios[0]?.input ?? this.group)
+      : this.group;
     this.internals.setValidity(
       this.required && !this.value ? { valueMissing: true } : {},
       'Pick one of these choices to continue.',
-      this.#radios.length ? (this.#radios[0]?.input ?? this.group) : this.group,
+      anchor ?? undefined,
     );
-    syncFieldA11y(
-      this.renderRoot,
-      this.group,
-      this.#id,
-      this.#validity.sync(),
-      {
-        ariaInvalid: false,
-      },
-    );
+    if (this.group)
+      syncFieldA11y(
+        this.renderRoot,
+        this.group,
+        this.#id,
+        this.#validity.sync(),
+        {
+          ariaInvalid: false,
+        },
+      );
     for (const option of this.#options.values()) option.settle();
   }
 
@@ -300,7 +305,7 @@ export class PrismRadioGroup extends FormControl(LitElement) {
   }
 
   #onFocusOut = (event: FocusEvent): void => {
-    if (!this.group.contains(event.relatedTarget as Node | null))
+    if (!this.group?.contains(event.relatedTarget as Node | null))
       this.#validity.touch();
   };
 
