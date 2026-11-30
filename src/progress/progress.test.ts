@@ -428,6 +428,7 @@ test.describe('prism-progress', () => {
 });
 
 axeInThemes(
+  'progress',
   `<prism-progress value="40" label="Export"></prism-progress>
    <prism-progress label="Syncing"></prism-progress>`,
   setup,

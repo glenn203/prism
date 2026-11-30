@@ -227,6 +227,7 @@ test.describe('prism-message-box', () => {
 });
 
 axeInThemes(
+  'message box',
   `<prism-message-box>Enter a focal length.</prism-message-box>
    <prism-message-box intent="info">The catalogue is up to date.</prism-message-box>`,
   setup,

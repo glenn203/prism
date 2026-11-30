@@ -750,6 +750,7 @@ const isHidden = (page: Page, sel: string) =>
       expect(overflow).toBe(false);
     });
     axeInThemes(
+      'card',
       `<prism-card>
       <prism-card-title slot="header" level="3">Lumen Board</prism-card-title>
       <prism-card-description slot="header">Owner: Iris Vale</prism-card-description>

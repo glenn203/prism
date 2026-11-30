@@ -37,12 +37,15 @@ export function themed(theme: 'light' | 'dark', markup: string): string {
 
 /** axe (light) and axe (dark) cases for a representative fixture. */
 export function axeInThemes(
+  name: string,
   markup: string,
   setup: (page: Page, html: string) => Promise<unknown>,
   rules: AxeRules = {},
 ): void {
   for (const theme of ['light', 'dark'] as const) {
-    test(`axe: no WCAG A/AA violations (${theme})`, async ({ page }) => {
+    test(`axe ${name}: no WCAG A/AA violations (${theme})`, async ({
+      page,
+    }) => {
       await setup(page, themed(theme, markup));
       expect(await axe(page, rules)).toEqual([]);
     });

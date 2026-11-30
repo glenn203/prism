@@ -67,6 +67,7 @@ test('SearchInput: cancelling search skips form submit', async ({ page }) => {
 });
 
 axeInThemes(
+  'search input',
   `<form><prism-search-input label="Search the catalogue" name="q"></prism-search-input></form>`,
   setup,
 );

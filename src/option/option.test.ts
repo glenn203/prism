@@ -82,6 +82,7 @@ test("disabling an option updates the select's native option", async ({
 });
 
 axeInThemes(
+  'option',
   `<prism-select label="Focal length">${LENSES}</prism-select>`,
   setup,
 );

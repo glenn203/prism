@@ -101,6 +101,7 @@ test('form reset restores the initial value', async ({ page }) => {
 });
 
 axeInThemes(
+  'text field',
   `<prism-text-field label="Aperture name" name="name"></prism-text-field>`,
   setup,
 );

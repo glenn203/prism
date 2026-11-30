@@ -637,6 +637,7 @@ import { axBusy, axRole, cardListPosition, menuItem } from '../../test/ax.js';
   // axe-core computes roles from content attributes, so it misses
   // ElementInternals listitem on the cards (Chrome's accessibility tree does not).
   axeInThemes(
+    'card list',
     `<prism-card-list id="l" label="Resources" style="width:640px">
       <prism-card type="selectable" kind="collection" value="h-1">
         <prism-card-select slot="header"></prism-card-select>
