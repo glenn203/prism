@@ -22,7 +22,7 @@ element it stands for. You bring the design.
 ## Browser support
 
 Prism uses CustomStateSet (`:state()`) and `element.checkVisibility()`, which
-need Safari 17.4, Chrome 105, or Firefox 126 and later.
+need Safari 17.4, Chrome 125, or Firefox 126 and later.
 
 ## Install
 
