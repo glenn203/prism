@@ -245,6 +245,22 @@ const isHidden = (page: Page, sel: string) =>
       await expect(page.getByText('Stray')).toBeHidden();
     });
 
+    test('an author display rule does not show an unapproved child', async ({
+      page,
+    }) => {
+      const errors = await setup(
+        page,
+        `<style>.flexy{display:flex}</style>
+         <prism-card><prism-card-title slot="header" level="3">T</prism-card-title>
+         <div slot="header" id="stray" class="flexy">Stray</div></prism-card>`,
+      );
+      expect(await hidden(page, '#stray')).toBe(true);
+      expect(await page.locator('#stray').getAttribute('hidden')).toBeNull();
+      expect(
+        errors.some((e) => e.includes('not an approved header part')),
+      ).toBe(true);
+    });
+
     test('one title, one description, one tag, one icon at most', async ({
       page,
     }) => {

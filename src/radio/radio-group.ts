@@ -27,6 +27,8 @@ import { devError } from '../internal/dev.js';
  * @slot - The `prism-radio` choices.
  * @slot description - Help text under the label.
  * @slot error - Message shown while the group is invalid.
+ * @cssprop [--prism-choice-cursor=pointer] - Cursor on a radio.
+ * @cssprop [--prism-choice-cursor-disabled=default] - Cursor when a radio is disabled.
  * @csspart group - The fieldset.
  * @csspart label - The group's legend.
  * @csspart description - The group's help text.

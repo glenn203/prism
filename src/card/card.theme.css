@@ -5,10 +5,10 @@
  */
 
 /* prism-theme-section: default */
-/* ---------- Card (names provisional except Card, CardTitle, CardDescription) ----------
+/* ---------- Card ----------
  * Colours, border, radius and elevation only; padding and layout live in the
  * component. Elevation uses the predefined levels (hover = raised at rest,
- * default = the dragged copy in a later milestone, urgent is never used).
+ * default = the dragged copy, urgent is never used).
  * A card is either bordered or raised, never both; borderless has neither. */
 prism-card::part(base) {
   /* Fill and text come through the shared state layer: a clickable or choice
@@ -90,8 +90,8 @@ prism-card-meta {
   }
 }
 
-/* ---------- Widget, collapsible, metric, skeleton, card list (Milestone 3) ----------
- * Names provisional. Colours, borders and radii only; layout is in the
+/* ---------- Widget, collapsible, metric, skeleton, card list ----------
+ * Colours, borders and radii only; layout is in the
  * components. Skeleton lines are decorative (aria-hidden, the state is text). */
 /* Widget: the range line under the description. "Overridden" is text, so the
    override never relies on colour alone. */
@@ -152,11 +152,15 @@ prism-card-title::part(toggle):focus-visible {
 }
 /* Skeleton */
 prism-card-skeleton::part(line) {
-  background: var(--prism-color-surface-pressed);
+  background: var(
+    --prism-card-skeleton-fill,
+    var(--prism-color-surface-pressed)
+  );
   border-radius: var(--prism-radius-3);
   animation: prism-card-pulse 1.6s var(--prism-ease-standard) infinite;
 }
-prism-card-skeleton[variant='card']::part(base) {
+prism-card-skeleton[variant='card']::part(base),
+prism-card-skeleton[shape='card']::part(base) {
   border: var(--prism-border-width) solid var(--prism-color-border);
   border-radius: var(--prism-radius-7);
 }
@@ -229,7 +233,8 @@ prism-card-list::part(busy) {
   prism-card-skeleton::part(line) {
     background: GrayText;
   }
-  prism-card-skeleton[variant='card']::part(base) {
+  prism-card-skeleton[variant='card']::part(base),
+  prism-card-skeleton[shape='card']::part(base) {
     border-color: CanvasText;
   }
   prism-card-list::part(busy) {
@@ -240,8 +245,8 @@ prism-card-list::part(busy) {
   }
 }
 
-/* ---------- Reorder: handle, dragging, drop line, copy (Milestone 4) ----------
- * Names provisional. The handle is a ghost icon button with a grab cursor and a
+/* ---------- Reorder: handle, dragging, drop line, copy ----------
+ * The handle is a ghost icon button with a grab cursor and a
  * tint on hover. The original dims to 40% while its copy follows the pointer at
  * the predefined default elevation (the copy is never rotated). The drop line
  * is 2px in the accent colour with an 8px dot at the start. A moved card

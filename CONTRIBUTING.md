@@ -104,11 +104,15 @@ and look live in `<name>.theme.css`, using `--prism-*` tokens through
 `::part()` and `:state()`. Public custom properties are `--prism-*`; shared
 internals are `--_prism-*`; component-private variables are `--_*`.
 
-Document every `::part`, `:state()`, and component-level
-`--prism-<component>-*` property with `@csspart`, `@cssstate`, and
-`@cssprop`. `pnpm lint` runs `scripts/check-cssprop.mjs`, which fails when a
-component file uses `var(--prism-<component>-*)` (or reads or writes that
-name) without a matching `@cssprop`.
+Document every `::part`, `:state()`, and non-global `--prism-*` property a
+component reads with `@csspart`, `@cssstate`, and `@cssprop`. Global tokens
+(`--prism-color-*`, `--prism-space-*`, and the other Foundations tokens) are
+documented under Foundations, not here. Shared properties such as
+`--prism-button-cursor` must be documented on every component that reads
+them. `pnpm lint` runs `scripts/check-cssprop.mjs`, which fails when a
+component, `src/internal`, or `src/theme` (except the assembled `theme.css`)
+uses `var(--prism-*)` (or reads or writes that name) without a matching
+`@cssprop` in that folder.
 
 Do not use `!important` except for the documented reduced-motion overrides.
 Animate only `transform` and `opacity`. Every element styles

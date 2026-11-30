@@ -11,9 +11,8 @@
  * Everything here reads tokens that default to "off", so with the layer loaded
  * but no attribute set, nothing changes.
  *
- *   --prism-corner-shape      round (default) or squircle
- *   --prism-corner-scale      1 (default); 1.5 under squircle, so the curve reads
- *                             as round as it did before
+ * @cssprop [--prism-corner-shape=round] - Corner shape: `round` (default) or `squircle`.
+ * @cssprop [--prism-corner-scale=1] - Multiplier on corner radii. Defaults to 1; 1.5 under squircle, so the curve reads as round as it did before.
  *   --prism-polish-motion     0 (default) or 1: press-scale, label springs,
  *                             invalid nudges, check-mark draw, choice squish,
  *                             the segmented indicator springs, and the

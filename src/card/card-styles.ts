@@ -1,8 +1,10 @@
 /** @internal */
 import { css } from 'lit';
 import { stateLayer } from '../internal/state-layer.js';
+import { shadowControlTheme } from './shadow-theme.js';
 
 export const cardStyles = [
+  shadowControlTheme,
   css`
     :host {
       /* Not in tokens/*.json: card padding is space-4 (16px) at
@@ -181,6 +183,12 @@ export const cardStyles = [
     }
     [part='footer'] ::slotted(prism-card-actions) {
       margin-inline-start: auto;
+    }
+    /* A violation is never rendered (see card-slots.ts). */
+    ::slotted([data-prism-invalid]) {
+      /* stylelint-disable-next-line declaration-no-important --
+         the only rule that beats author display on a slotted node */
+      display: none !important;
     }
     /* Narrow: everything stacks, actions stay at the end. */
     :host(:state(narrow)) [part='footer'] {

@@ -276,6 +276,7 @@
     "check": "pnpm lint && pnpm format:check && node --test test/tokens.test.mjs",
     "test": "node --test test/tokens.test.mjs && playwright test --project=chromium",
     "test:browsers": "playwright test --project=firefox --project=webkit",
+    "test:docs": "playwright test --config test/docs-pages.config.ts --project=chromium",
     "storybook": "storybook dev -p 6006 --no-open",
     "build-storybook": "storybook build --disable-telemetry -o storybook-static && node scripts/storybook-title.mjs",
     "changeset": "changeset",

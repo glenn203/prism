@@ -102,8 +102,9 @@ export const axIgnored = async (locator: Locator): Promise<boolean> => {
   return !node || !!node.ignored;
 };
 
-/** Position stored on a card's ElementInternals. Chrome's CDP tree does not
- *  yet expose posinset/setsize from internals, so tests read this instead. */
+/** Position stored on a card's ElementInternals. CDP's AX properties never
+ *  include posinset/setsize, even from content attributes, so tests read this
+ *  instead. Exposure was checked in the platform accessibility tree. */
 export const cardListPosition = (
   locator: Locator,
 ): Promise<{ pos?: number; size?: number }> =>
