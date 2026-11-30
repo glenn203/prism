@@ -4,8 +4,8 @@
  * source; this file only encodes it.
  *
  * An unapproved element is NOT rendered (`data-prism-invalid` plus the
- * `hidden` attribute, so the child's own `:host([hidden])` can hide it)
- * and one `console.error` explains why. The content slot is free.
+ * card CSS `::slotted` rule) and one `console.error` explains why. The
+ * content slot is free.
  */
 
 import { devError } from '../internal/dev.js';
@@ -46,9 +46,7 @@ export function applyViolations(
     const v = bad.get(el);
     if (v && v.hide !== false) {
       el.setAttribute(INVALID_ATTR, v.message);
-      el.setAttribute('hidden', '');
     } else {
-      if (el.hasAttribute(INVALID_ATTR)) el.removeAttribute('hidden');
       el.removeAttribute(INVALID_ATTR);
     }
   }
