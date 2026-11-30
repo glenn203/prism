@@ -312,12 +312,14 @@ export class PrismSwitch extends FormControl(LitElement) {
       devError(this, '`label` is required: a switch needs an accessible name.');
   }
 
+  protected override validate(): [ValidityStateFlags, string] | null {
+    return this.required && !this.isDisabled && !this.checked
+      ? [{ valueMissing: true }, 'Turn this on to continue.']
+      : null;
+  }
+
   override updated(): void {
-    this.internals.setValidity(
-      this.required && !this.checked ? { valueMissing: true } : {},
-      'Turn this on to continue.',
-      this.input,
-    );
+    this.syncValidity(this.input);
     this.#validity.sync();
     this.#motion.sync();
   }

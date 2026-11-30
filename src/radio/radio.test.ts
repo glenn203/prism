@@ -3,6 +3,7 @@ import { anims, drawn, optionOf, wait } from '../../test/choice.js';
 import { polishMotion } from '../../test/polish-motion.js';
 import { axe } from '../../test/axe.js';
 import { captureSubmit, mount, submitted } from '../../test/fixture.js';
+import { formContract } from '../../test/form.js';
 
 async function setup(page: Page, markup: string, motion = false) {
   const errors: string[] = [];
@@ -772,3 +773,11 @@ for (const theme of ['light', 'dark']) {
     expect(await axe(page)).toEqual([]);
   });
 }
+
+formContract({
+  tag: 'prism-radio-group',
+  set: 'value',
+  value: 'a',
+  inner:
+    '<prism-radio value="a" label="A"></prism-radio><prism-radio value="b" label="B"></prism-radio>',
+});

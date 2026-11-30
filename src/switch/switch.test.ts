@@ -1,6 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { readdirSync } from 'node:fs';
 import { captureSubmit, mount, submitted } from '../../test/fixture.js';
+import { formContract } from '../../test/form.js';
 import { polishMotion } from '../../test/polish-motion.js';
 
 async function setup(page: Page, markup: string, motion = false) {
@@ -1066,3 +1067,5 @@ for (const theme of ['light', 'dark']) {
     expect(await axe(page)).toEqual([]);
   });
 }
+
+formContract({ tag: 'prism-switch', set: 'checked', value: 'on' });

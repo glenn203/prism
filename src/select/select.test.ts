@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { captureSubmit, mount, submitted } from '../../test/fixture.js';
+import { formContract } from '../../test/form.js';
 import { needsBaseSelect } from '../../test/select.js';
 
 const OPTIONS = `
@@ -878,3 +879,10 @@ for (const tag of ['prism-text-field', 'prism-select']) {
     expect(geo.pseudo[1] === 'none' || geo.pseudo[3] === '0px').toBe(true);
   });
 }
+
+formContract({
+  tag: 'prism-select',
+  set: 'value',
+  value: 'banana',
+  inner: OPTIONS,
+});

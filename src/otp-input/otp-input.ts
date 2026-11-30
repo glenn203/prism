@@ -194,8 +194,8 @@ export class PrismOtpInput extends TextControl {
   // user edits natively.
   protected override validate(): [ValidityStateFlags, string] | null {
     const n = this.value.length;
-    return !this.isDisabled && n > 0 && n < this.length
-      ? [{ tooShort: true }, `Enter all ${this.length} digits.`]
-      : null;
+    if (!this.isDisabled && n > 0 && n < this.length)
+      return [{ tooShort: true }, `Enter all ${this.length} digits.`];
+    return super.validate();
   }
 }

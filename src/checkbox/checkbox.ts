@@ -335,12 +335,14 @@ export class PrismCheckbox extends FormControl(LitElement) {
       );
   }
 
+  protected override validate(): [ValidityStateFlags, string] | null {
+    return this.required && !this.isDisabled && !this.checked
+      ? [{ valueMissing: true }, 'Check this box to continue.']
+      : null;
+  }
+
   override updated(changed: Map<PropertyKey, unknown>): void {
-    this.internals.setValidity(
-      this.required && !this.checked ? { valueMissing: true } : {},
-      'Check this box to continue.',
-      this.base,
-    );
+    this.syncValidity(this.base);
     syncFieldA11y(this.renderRoot, this.base, this.#id, this.#validity.sync());
     if (!this.#ready) {
       // The first render lands at rest, with no move.
