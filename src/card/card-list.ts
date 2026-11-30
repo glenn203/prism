@@ -370,9 +370,7 @@ export class PrismCardList extends PrismCardGroup {
       );
     if (this.columns !== undefined && String(this.columns) !== '1')
       devError(this, '`columns` takes "1" only; other widths are automatic.');
-    this.toggleAttribute('aria-busy', false);
-    if (this.state === 'loading' || this.state === 'refreshing')
-      this.setAttribute('aria-busy', 'true');
+    this.setHostBusy(this.state === 'loading' || this.state === 'refreshing');
     if (changed.has('reorderable')) this.#setupDrag();
     this.synced();
     this.#renderBars();
@@ -990,8 +988,6 @@ export class PrismCardList extends PrismCardGroup {
       }
       <div part="pager"><slot name="pagination"></slot></div>
       ${this.#renderLine()}
-      <div part="status" role="status" aria-live="polite">
-        ${this.message}
-      </div>`;
+      <output part="status">${this.message}</output>`;
   }
 }

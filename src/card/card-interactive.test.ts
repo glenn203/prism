@@ -12,6 +12,7 @@ import {
 } from '../../test/press.js';
 import { polishMotion } from '../../test/polish-motion.js';
 import { axe } from '../../test/axe.js';
+import { axName, axRole } from '../../test/ax.js';
 
 // --- card-clickable.test.ts ---
 {
@@ -953,9 +954,8 @@ import { axe } from '../../test/axe.js';
       await page.getByRole('checkbox', { name: 'Resource B' }).focus();
       await page.keyboard.press(' ');
       expect(await selected(page)).toEqual(['a', 'b']);
-      const status = page.locator('#g').locator('[role="status"]');
+      const status = page.locator('#g').locator('output[part="status"]');
       await expect(status).toHaveText('2 selected');
-      await expect(status).toHaveAttribute('aria-live', 'polite');
       await page
         .locator('#g')
         .evaluate((el) => (el as unknown as { clear(): void }).clear());
@@ -1111,9 +1111,8 @@ import { axe } from '../../test/axe.js';
     }) => {
       const errors = await setup(page, PLANS());
       expect(errors).toEqual([]);
-      await expect(page.getByRole('radiogroup', { name: 'Plan' })).toHaveCount(
-        1,
-      );
+      expect(await axRole(page.locator('#g'))).toBe('radiogroup');
+      expect(await axName(page.locator('#g'))).toBe('Plan');
       const r = page.getByRole('radio', { name: 'Team plan' });
       await expect(r).toHaveAttribute('aria-posinset', '2');
       await expect(r).toHaveAttribute('aria-setsize', '3');
@@ -1223,9 +1222,9 @@ import { axe } from '../../test/axe.js';
     }) => {
       await setup(page, PLANS());
       await page.locator('#team').getByText('team details').click();
-      await expect(page.locator('#g').locator('[role="status"]')).toHaveText(
-        '',
-      );
+      await expect(
+        page.locator('#g').locator('output[part="status"]'),
+      ).toHaveText('');
     });
 
     test('the whole card shows the focus ring, not the radio', async ({

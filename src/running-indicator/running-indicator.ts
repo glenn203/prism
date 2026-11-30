@@ -10,7 +10,7 @@ import type { TagTone } from '../tag/tag.js';
  * beside a task or card title while a job is in progress, and remove it (or
  * swap it for a Tag that says "Done") when the job ends.
  *
- * - `role="status"` with a written label ("Running" by default). The label is
+ * - A live status (`<output>`) with a written label ("Running" by default). The label is
  *   always in the page for screen readers; `show-label` also shows it.
  *   Change `label` to say what is running: "Export running".
  * - Sizes: `sm` 16px, `md` 24px (default), `lg` 40px. The drawing is a 24 unit
@@ -139,7 +139,7 @@ export class PrismRunningIndicator extends LitElement {
   @property({ reflect: true }) tone: TagTone = 'accent';
 
   override render() {
-    return html`<span part="base" role="status">
+    return html`<output part="base">
       <svg
         part="graphic"
         viewBox="0 0 24 24"
@@ -152,6 +152,6 @@ export class PrismRunningIndicator extends LitElement {
       <span part="label" class=${this.showLabel ? '' : 'visually-hidden'}
         >${this.label}</span
       >
-    </span>`;
+    </output>`;
   }
 }

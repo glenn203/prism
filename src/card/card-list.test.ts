@@ -2,6 +2,7 @@
 
 import { expect, test, type Page } from '@playwright/test';
 import { mount } from '../../test/fixture.js';
+import { axBusy, axRole, menuItem } from '../../test/ax.js';
 
 // --- card-list.test.ts ---
 {
@@ -145,7 +146,10 @@ import { mount } from '../../test/fixture.js';
       await expect(page.getByRole('list', { name: 'Resources' })).toHaveCount(
         1,
       );
-      await expect(page.getByRole('listitem')).toHaveCount(3);
+      const cards = page.locator('#l prism-card:not([slot])');
+      await expect(cards).toHaveCount(3);
+      for (const card of await cards.all())
+        expect(await axRole(card)).toBe('listitem');
       await expect(page.getByRole('heading', { level: 3 })).toHaveCount(3);
       await expect(page.getByRole('region')).toHaveCount(0);
     });
@@ -453,7 +457,8 @@ import { mount } from '../../test/fixture.js';
         `<button id="filter">Filter</button>` +
           LIST(ids(1, 3), 'state="loading"'),
       );
-      await expect(stateOf(page)).toHaveAttribute('aria-busy', 'true');
+      expect(await axBusy(stateOf(page))).toBe(true);
+      expect(await stateOf(page).getAttribute('aria-busy')).toBeNull();
       await expect(page.locator('#l prism-card-skeleton')).toHaveCount(8);
       await expect(
         page.locator('#l prism-card-skeleton').first(),
@@ -475,7 +480,8 @@ import { mount } from '../../test/fixture.js';
       await setup(page, LIST(ids(1, 3), 'state="refreshing"'));
       await expect(page.locator('#l prism-card')).toHaveCount(3);
       await expect(page.locator('#l prism-card').first()).toBeVisible();
-      await expect(stateOf(page)).toHaveAttribute('aria-busy', 'true');
+      expect(await axBusy(stateOf(page))).toBe(true);
+      expect(await stateOf(page).getAttribute('aria-busy')).toBeNull();
       await expect(stateOf(page).locator('[part="busy"]')).toBeVisible();
       await expect.poll(() => listStatus(page)).toBe('Refreshing');
     });
@@ -829,7 +835,7 @@ import { mount } from '../../test/fixture.js';
       });
       await trigger.focus();
       await page.keyboard.press('Enter');
-      await page.getByRole('menuitem', { name: 'Move down, Alpha' }).focus();
+      await menuItem(page, 'Move down, Alpha').focus();
       await page.keyboard.press('Enter');
       await settle(page, 120);
       expect(await order(page)).toEqual(['Bravo', 'Alpha', 'Charlie', 'Delta']);
@@ -841,9 +847,7 @@ import { mount } from '../../test/fixture.js';
       ).toBeFocused();
       // Press it again.
       await page.keyboard.press('Enter');
-      await page
-        .getByRole('menuitem', { name: 'Move to bottom, Alpha' })
-        .focus();
+      await menuItem(page, 'Move to bottom, Alpha').focus();
       await page.keyboard.press('Enter');
       await settle(page, 120);
       expect(await order(page)).toEqual(['Bravo', 'Charlie', 'Delta', 'Alpha']);
@@ -859,20 +863,21 @@ import { mount } from '../../test/fixture.js';
       await page
         .getByRole('button', { name: 'More options for Delta' })
         .click();
-      await page.getByRole('menuitem', { name: 'Move to top, Delta' }).click();
+      await menuItem(page, 'Move to top, Delta').click();
       await settle(page, 120);
       expect(await order(page)).toEqual(['Delta', 'Alpha', 'Bravo', 'Charlie']);
       await page
         .getByRole('button', { name: 'More options for Delta' })
         .click();
-      await expect(
-        page.getByRole('menuitem', { name: 'Move up, Delta' }),
-      ).toHaveAttribute('aria-disabled', 'true');
+      await expect(menuItem(page, 'Move up, Delta')).toHaveAttribute(
+        'aria-disabled',
+        'true',
+      );
       await page.keyboard.press('Escape');
       await page
         .getByRole('button', { name: 'More options for Charlie' })
         .click();
-      await page.getByRole('menuitem', { name: 'Move up, Charlie' }).click();
+      await menuItem(page, 'Move up, Charlie').click();
       await settle(page, 120);
       expect(await order(page)).toEqual(['Delta', 'Alpha', 'Charlie', 'Bravo']);
     });
@@ -914,7 +919,7 @@ import { mount } from '../../test/fixture.js';
         });
       expect(info).toEqual({ menu: true, items: 4 });
       await handleBtn(page, 'Bravo').click();
-      await page.getByRole('menuitem', { name: 'Move up, Bravo' }).click();
+      await menuItem(page, 'Move up, Bravo').click();
       await settle(page, 120);
       expect(await order(page)).toEqual(['Bravo', 'Alpha', 'Charlie', 'Delta']);
       await expect(handleBtn(page, 'Bravo')).toBeFocused();
@@ -1336,9 +1341,7 @@ import { mount } from '../../test/fixture.js';
       await page
         .getByRole('button', { name: 'More options for Bravo' })
         .click();
-      await page
-        .getByRole('menuitem', { name: 'Move to bottom, Bravo' })
-        .click();
+      await menuItem(page, 'Move to bottom, Bravo').click();
       await settle(page, 120);
       expect(await order(page)).toEqual(['Alpha', 'Charlie', 'Delta', 'Bravo']);
       await page
@@ -1366,17 +1369,13 @@ import { mount } from '../../test/fixture.js';
         await page
           .locator('#l')
           .evaluate(
-            (el) => el.shadowRoot!.querySelectorAll('[role="status"]').length,
+            (el) =>
+              el.shadowRoot!.querySelectorAll('output[part="status"]').length,
           ),
       ).toBe(1);
-      const region = await page
-        .locator('#l')
-        .evaluate((el) =>
-          el
-            .shadowRoot!.querySelector('[role="status"]')!
-            .getAttribute('aria-live'),
-        );
-      expect(region).toBe('polite');
+      await expect(
+        page.locator('#l').locator('output[part="status"]'),
+      ).toHaveRole('status');
     });
   });
 }

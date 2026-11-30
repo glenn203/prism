@@ -233,10 +233,14 @@ export class PrismCardTitle extends LitElement {
         ><span class="label">${text}</span>
       </button>`;
     if (this.href !== undefined && !this.action) {
-      if (this.disabled)
-        return html`<span part="link" role="link" aria-disabled="true"
-          >${text}</span
+      if (this.disabled) {
+        // A disabled link must not be followable: no href, aria-disabled.
+        /* eslint-disable lit-a11y/anchor-is-valid -- no href by design */
+        return html`<a part="link" role="link" aria-disabled="true"
+          >${text}</a
         >`;
+        /* eslint-enable lit-a11y/anchor-is-valid */
+      }
       return html`<a
         part="link"
         href=${this.href}

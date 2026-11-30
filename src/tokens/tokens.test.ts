@@ -65,9 +65,13 @@ test('works without tokens.css (default-density fallbacks)', async ({
   expect(await heights(page)).toEqual([32, 36, 44]);
 });
 
-test('size reflects and defaults to md', async ({ page }) => {
+test('size is unset by default and paints medium', async ({ page }) => {
   await mount(page, `<prism-button>A</prism-button>`);
-  expect(await page.locator('prism-button').getAttribute('size')).toBe('md');
+  const btn = page.locator('prism-button');
+  expect(await btn.getAttribute('size')).toBeNull();
+  expect(await btn.evaluate((el) => el.getBoundingClientRect().height)).toBe(
+    36,
+  );
 });
 
 test('theme: label and description sit outside the focus ring', async ({

@@ -497,48 +497,34 @@ prism-select:state(disabled)::part(trigger) {
  * the top edge on focus or with a value. The patch behind it is the field's
  * own fill, so the edge reads as notched. The motion is the component's
  * (springs on transform and opacity); only colours are set here. */
-:is(
-    prism-text-input,
-    prism-password-input,
-    prism-text-field
-  )[data-prism-floating]::part(label) {
+:is(prism-text-input, prism-password-input, prism-text-field):state(
+    floating
+  )::part(label) {
   margin: 0;
   color: var(--prism-color-text-muted);
   transition: color var(--prism-duration-fast) var(--prism-ease-standard);
 }
-:is(
-    prism-text-input,
-    prism-password-input,
-    prism-text-field
-  )[data-prism-floating]::part(label)::before {
+:is(prism-text-input, prism-password-input, prism-text-field):state(
+    floating
+  )::part(label)::before {
   background: var(--prism-color-bg);
 }
-:is(
-    prism-text-input,
-    prism-password-input,
-    prism-text-field
-  )[data-prism-floating]:state(floated):not(:state(invalid)):focus-within::part(
-    label
-  ) {
+:is(prism-text-input, prism-password-input, prism-text-field):state(
+    floating
+  ):state(floated):not(:state(invalid)):focus-within::part(label) {
   color: var(--prism-color-accent-text);
 }
-:is(
-    prism-text-input,
-    prism-password-input,
-    prism-text-field
-  )[data-prism-floating]:state(disabled)::part(label)::before,
-:is(
-    prism-text-input,
-    prism-password-input,
-    prism-text-field
-  )[data-prism-floating][readonly]::part(label)::before {
+:is(prism-text-input, prism-password-input, prism-text-field):state(
+    floating
+  ):state(disabled)::part(label)::before,
+:is(prism-text-input, prism-password-input, prism-text-field):state(
+    floating
+  )[readonly]::part(label)::before {
   background: var(--prism-color-surface);
 }
-:is(
-    prism-text-input,
-    prism-password-input,
-    prism-text-field
-  )[data-prism-floating]::part(input)::placeholder {
+:is(prism-text-input, prism-password-input, prism-text-field):state(
+    floating
+  )::part(input)::placeholder {
   transition: opacity var(--prism-duration-fast) var(--prism-ease-standard);
 }
 :is(prism-text-input, prism-text-field)::part(prefix),

@@ -18,6 +18,33 @@ export const controlSize = css`
   }
 `;
 
+/** When `size` is unset, follow the surrounding trigger context (else medium).
+ *  Icon button and Menu include this. A card sets a small context for those
+ *  triggers, and must not shrink every other control.
+ *  @internal
+ */
+export const contextControlSize = css`
+  :host(:not([size])) {
+    --_prism-control-height: var(
+      --_prism-context-control-height,
+      var(--prism-control-height-md, 2.25rem)
+    );
+  }
+`;
+
+/** When `size` is unset, follow a button-row context (else medium).
+ *  Only Button includes this, so a text button in a card body stays medium.
+ *  @internal
+ */
+export const contextButtonSize = css`
+  :host(:not([size])) {
+    --_prism-control-height: var(
+      --_prism-button-context-height,
+      var(--prism-control-height-md, 2.25rem)
+    );
+  }
+`;
+
 export const controlBox = css`
   box-sizing: border-box;
   block-size: var(--_prism-control-height);

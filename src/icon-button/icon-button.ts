@@ -2,7 +2,7 @@ import { css, html } from 'lit';
 import { property } from 'lit/decorators.js';
 import { ifDefined } from 'lit/directives/if-defined.js';
 import { ButtonBase } from '../internal/button-base.js';
-import { controlSize } from '../internal/control-styles.js';
+import { contextControlSize, controlSize } from '../internal/control-styles.js';
 import { devError } from '../internal/dev.js';
 import { pressDepth } from '../internal/press-scale.js';
 import { stateLayer } from '../internal/state-layer.js';
@@ -28,6 +28,7 @@ import { stateLayer } from '../internal/state-layer.js';
 export class PrismIconButton extends ButtonBase {
   static override styles = [
     controlSize,
+    contextControlSize,
     css`
       :host {
         display: inline-block;

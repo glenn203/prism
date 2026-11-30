@@ -3,6 +3,7 @@ import { axe } from '../../test/axe.js';
 import { mount } from '../../test/fixture.js';
 import { maxStep, recordFrames, wait } from '../../test/field.js';
 import { polishMotion } from '../../test/polish-motion.js';
+import { menuItem } from '../../test/ax.js';
 
 const MENU = `
   <prism-menu id="m" label="View options">
@@ -50,15 +51,13 @@ test.describe('checkable menu items', () => {
   }) => {
     await setup(page);
     await open(page);
-    await expect(
-      page.getByRole('menuitemcheckbox', { name: 'Show grid' }),
-    ).toHaveAttribute('aria-checked', 'true');
-    await expect(
-      page.getByRole('menuitemcheckbox', { name: 'Show rulers' }),
-    ).toHaveAttribute('aria-checked', 'false');
-    await expect(
-      page.getByRole('menuitem', { name: 'Reset view' }),
-    ).toHaveCount(1);
+    const grid = menuItem(page, 'Show grid');
+    const rulers = menuItem(page, 'Show rulers');
+    await expect(grid).toBeVisible();
+    await expect(grid).toHaveJSProperty('checked', true);
+    await expect(rulers).toBeVisible();
+    await expect(rulers).toHaveJSProperty('checked', false);
+    await expect(menuItem(page, 'Reset view')).toHaveCount(1);
   });
 
   test('activating flips it, reports `checked`, and keeps the menu open; a plain item still closes it', async ({
@@ -66,17 +65,18 @@ test.describe('checkable menu items', () => {
   }) => {
     await setup(page);
     await open(page);
-    await page.getByRole('menuitemcheckbox', { name: 'Show rulers' }).click();
-    await expect(
-      page.getByRole('menuitemcheckbox', { name: 'Show rulers' }),
-    ).toHaveAttribute('aria-checked', 'true');
+    await menuItem(page, 'Show rulers').click();
+    await expect(menuItem(page, 'Show rulers')).toHaveJSProperty(
+      'checked',
+      true,
+    );
     expect(
       await page
         .locator('#m')
         .evaluate((e) => (e as unknown as { open: boolean }).open),
     ).toBe(true);
-    await page.getByRole('menuitemcheckbox', { name: 'Show grid' }).click();
-    await page.getByRole('menuitem', { name: 'Reset view' }).click();
+    await menuItem(page, 'Show grid').click();
+    await menuItem(page, 'Reset view').click();
     expect(
       await page
         .locator('#m')
@@ -189,7 +189,7 @@ test.describe('checkable menu items', () => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await setup(page);
     await open(page);
-    await page.getByRole('menuitemcheckbox', { name: 'Show rulers' }).click();
+    await menuItem(page, 'Show rulers').click();
     await wait(page, 20);
     expect(await markOf(page, '#rulers')).toEqual({
       offset: 0,
@@ -228,6 +228,10 @@ test.describe('checkable menu items', () => {
     }) => {
       await setup(page, theme);
       await open(page);
-      expect(await axe(page)).toEqual([]);
+      // axe-core computes roles from content attributes, so it misses
+      // ElementInternals on the items (Chrome's accessibility tree does not).
+      expect(
+        await axe(page, { 'aria-required-children': { enabled: false } }),
+      ).toEqual([]);
     });
 });

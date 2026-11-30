@@ -1,6 +1,7 @@
 import { LitElement } from 'lit';
 import { property, query } from 'lit/decorators.js';
 import { FormAssociated } from './form-associated.js';
+import { usedSize } from './control-size.js';
 import { pressDepth, pressScale } from './press-scale.js';
 
 /**
@@ -15,8 +16,8 @@ export abstract class ButtonBase extends FormAssociated(LitElement) {
     delegatesFocus: true,
   };
 
-  /** Control height: sm, md or lg. Follows density. */
-  @property({ reflect: true }) size: 'sm' | 'md' | 'lg' = 'md';
+  /** Control height: sm, md or lg. Unset follows the surrounding context, otherwise medium. */
+  @property({ reflect: true }) size?: 'sm' | 'md' | 'lg';
 
   /** What the button does in a form. */
   @property({ reflect: true }) type: 'button' | 'submit' | 'reset' = 'submit';
@@ -87,6 +88,6 @@ export abstract class ButtonBase extends FormAssociated(LitElement) {
 
   /** Press depth as a fraction of the control's size. */
   protected pressScaleDepth(): number {
-    return pressDepth(this.size, this.offsetWidth);
+    return pressDepth(usedSize(this), this.offsetWidth);
   }
 }
