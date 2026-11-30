@@ -1469,7 +1469,7 @@ import { axBusy, axName, axRole, menuItem } from '../../test/ax.js';
     }) => {
       await setup(page, WIDGET('range="Last 30 days"'));
       const flag = await page.locator('#w').evaluate((el) => {
-        const f = el.querySelector('prism-tag')!;
+        const f = el.shadowRoot!.querySelector('prism-tag')!;
         const cs = getComputedStyle(
           f.shadowRoot!.querySelector('[part="base"]')!,
         );

@@ -1022,6 +1022,64 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/card/card-constants.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "CARD_TYPES",
+          "type": {
+            "text": "[\n  'default',\n  'borderless',\n  'clickable',\n  'selectable',\n  'widget',\n  'collapsible',\n]"
+          },
+          "default": "[ 'default', 'borderless', 'clickable', 'selectable', 'widget', 'collapsible', ]"
+        },
+        {
+          "kind": "variable",
+          "name": "TIME_RANGE_ATTR",
+          "type": {
+            "text": "string"
+          },
+          "default": "'data-prism-time-range'",
+          "description": "Page-level time range contract: set this on the Toolbar or the page."
+        },
+        {
+          "kind": "variable",
+          "name": "COLLAPSIBLE_MAX_DEPTH",
+          "type": {
+            "text": "number"
+          },
+          "default": "2",
+          "description": "Collapsible cards nest at most two levels deep (card spec)."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "CARD_TYPES",
+          "declaration": {
+            "name": "CARD_TYPES",
+            "module": "src/card/card-constants.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "TIME_RANGE_ATTR",
+          "declaration": {
+            "name": "TIME_RANGE_ATTR",
+            "module": "src/card/card-constants.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "COLLAPSIBLE_MAX_DEPTH",
+          "declaration": {
+            "name": "COLLAPSIBLE_MAX_DEPTH",
+            "module": "src/card/card-constants.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/card/card-description.ts",
       "declarations": [
         {
@@ -1442,7 +1500,214 @@
     },
     {
       "kind": "javascript-module",
-      "path": "src/card/card-list.ts",
+      "path": "src/card/card-list-chrome.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "CARD_LIST_PAGE_SIZES",
+          "type": {
+            "text": "[12, 24, 48]"
+          },
+          "default": "[12, 24, 48]",
+          "description": "Page sizes the card spec names (\"Common page sizes are 12, 24 and 48\")."
+        },
+        {
+          "kind": "variable",
+          "name": "LIST_STATES",
+          "type": {
+            "text": "[\n  'loading',\n  'refreshing',\n  'empty',\n  'no-matches',\n  'error',\n]"
+          },
+          "default": "[ 'loading', 'refreshing', 'empty', 'no-matches', 'error', ]"
+        },
+        {
+          "kind": "function",
+          "name": "selectionBarTemplate",
+          "return": {
+            "type": {
+              "text": "TemplateResult"
+            }
+          },
+          "parameters": [
+            {
+              "name": "count",
+              "type": {
+                "text": "number"
+              }
+            },
+            {
+              "name": "onClear",
+              "type": {
+                "text": "() => void"
+              }
+            }
+          ]
+        },
+        {
+          "kind": "function",
+          "name": "skeletonTemplate",
+          "return": {
+            "type": {
+              "text": "TemplateResult"
+            }
+          },
+          "parameters": [
+            {
+              "name": "count",
+              "type": {
+                "text": "number"
+              }
+            }
+          ]
+        },
+        {
+          "kind": "function",
+          "name": "listStateTemplate",
+          "return": {
+            "type": {
+              "text": "{ state: TemplateResult | null; empty: TemplateResult | null }"
+            }
+          },
+          "parameters": [
+            {
+              "name": "state",
+              "type": {
+                "text": "ListState | undefined"
+              }
+            },
+            {
+              "name": "stateMessage",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "onClearFilters",
+              "type": {
+                "text": "() => void"
+              }
+            },
+            {
+              "name": "onRetry",
+              "type": {
+                "text": "() => void"
+              }
+            }
+          ]
+        },
+        {
+          "kind": "function",
+          "name": "pagerTemplate",
+          "return": {
+            "type": {
+              "text": "TemplateResult | null"
+            }
+          },
+          "parameters": [
+            {
+              "name": "loadMore",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "total",
+              "type": {
+                "text": "number | undefined"
+              }
+            },
+            {
+              "name": "page",
+              "type": {
+                "text": "number"
+              }
+            },
+            {
+              "name": "pageSize",
+              "type": {
+                "text": "number"
+              }
+            },
+            {
+              "name": "onLoadMore",
+              "type": {
+                "text": "() => void"
+              }
+            },
+            {
+              "name": "onPrev",
+              "type": {
+                "text": "(page: number) => void"
+              }
+            },
+            {
+              "name": "onNext",
+              "type": {
+                "text": "(page: number) => void"
+              }
+            },
+            {
+              "name": "onSize",
+              "type": {
+                "text": "(event: Event) => void"
+              }
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "CARD_LIST_PAGE_SIZES",
+          "declaration": {
+            "name": "CARD_LIST_PAGE_SIZES",
+            "module": "src/card/card-list-chrome.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "LIST_STATES",
+          "declaration": {
+            "name": "LIST_STATES",
+            "module": "src/card/card-list-chrome.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "selectionBarTemplate",
+          "declaration": {
+            "name": "selectionBarTemplate",
+            "module": "src/card/card-list-chrome.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "skeletonTemplate",
+          "declaration": {
+            "name": "skeletonTemplate",
+            "module": "src/card/card-list-chrome.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "listStateTemplate",
+          "declaration": {
+            "name": "listStateTemplate",
+            "module": "src/card/card-list-chrome.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "pagerTemplate",
+          "declaration": {
+            "name": "pagerTemplate",
+            "module": "src/card/card-list-chrome.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/card/card-list-reorder.ts",
       "declarations": [
         {
           "kind": "function",
@@ -1481,22 +1746,510 @@
           "description": "The Move menu items. Wording from the card spec; a grid reads start/end."
         },
         {
-          "kind": "variable",
-          "name": "CARD_LIST_PAGE_SIZES",
-          "type": {
-            "text": "[12, 24, 48]"
+          "kind": "function",
+          "name": "listReorder",
+          "return": {
+            "type": {
+              "text": "CardListReorderController | undefined"
+            }
           },
-          "default": "[12, 24, 48]",
-          "description": "Page sizes the card spec names (\"Common page sizes are 12, 24 and 48\")."
+          "parameters": [
+            {
+              "name": "list",
+              "type": {
+                "text": "CardListReorderHost"
+              }
+            }
+          ]
         },
+        {
+          "kind": "class",
+          "description": "",
+          "name": "CardListReorderController",
+          "members": [
+            {
+              "kind": "field",
+              "name": "#host",
+              "privacy": "private",
+              "type": {
+                "text": "CardListReorderHost"
+              },
+              "readonly": true,
+              "default": "host"
+            },
+            {
+              "kind": "field",
+              "name": "#drag",
+              "privacy": "private",
+              "type": {
+                "text": "ReorderDrag | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#history",
+              "privacy": "private",
+              "type": {
+                "text": "{ card: PrismCard; source: CardListReorderHost; index: number } | undefined"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "hostDisconnected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "detach",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "name": "offset",
+              "type": {
+                "text": "number"
+              },
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "position",
+              "return": {
+                "type": {
+                  "text": "number"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "i",
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ],
+              "description": "1-based position of the card at in-page index `i`, from the data."
+            },
+            {
+              "kind": "field",
+              "name": "count",
+              "type": {
+                "text": "number"
+              },
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "#isGrid",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "cards",
+                  "type": {
+                    "text": "PrismCard[]"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#hasOtherControls",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "card",
+                  "type": {
+                    "text": "PrismCard"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "sync",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Handles, Move items and the drag-anywhere flag, kept in step with the cards."
+            },
+            {
+              "kind": "method",
+              "name": "#syncMoveItems",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "menu",
+                  "type": {
+                    "text": "HTMLElement"
+                  }
+                },
+                {
+                  "name": "specs",
+                  "type": {
+                    "text": "MoveSpec[]"
+                  }
+                }
+              ],
+              "description": "Adds, updates or removes the Move items of an author's menu in place."
+            },
+            {
+              "kind": "method",
+              "name": "setupDrag",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#grab",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "PrismCard | null"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "path",
+                  "type": {
+                    "text": "EventTarget[]"
+                  }
+                }
+              ],
+              "description": "From the handle, or from anywhere on a card with no other controls."
+            },
+            {
+              "kind": "method",
+              "name": "#dropTargets",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "ReorderTarget[]"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#makeCopy",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "HTMLElement"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "card",
+                  "type": {
+                    "text": "PrismCard"
+                  }
+                }
+              ],
+              "description": "The simplified copy: at most three pieces of information, about 280px."
+            },
+            {
+              "kind": "method",
+              "name": "#showLine",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "info",
+                  "type": {
+                    "text": "DropIndicator | null"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "setLine",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "info",
+                  "type": {
+                    "text": "DropIndicator | null"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#onDragStart",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "card",
+                  "type": {
+                    "text": "PrismCard"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#onDrop",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "card",
+                  "type": {
+                    "text": "PrismCard"
+                  }
+                },
+                {
+                  "name": "to",
+                  "type": {
+                    "text": "DropPoint | null"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "announceStay",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "card",
+                  "type": {
+                    "text": "PrismCard"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "applyMove",
+              "return": {
+                "type": {
+                  "text": "Promise<void>"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "card",
+                  "type": {
+                    "text": "PrismCard"
+                  }
+                },
+                {
+                  "name": "target",
+                  "type": {
+                    "text": "CardListReorderHost"
+                  }
+                },
+                {
+                  "name": "index",
+                  "type": {
+                    "text": "number"
+                  }
+                },
+                {
+                  "name": "via",
+                  "type": {
+                    "text": "'handle' | 'menu'"
+                  }
+                }
+              ],
+              "description": "Moves `card` so it ends at `index` among `target`'s other cards."
+            },
+            {
+              "kind": "method",
+              "name": "moveCardTo",
+              "return": {
+                "type": {
+                  "text": "Promise<void>"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "card",
+                  "type": {
+                    "text": "PrismCard"
+                  }
+                },
+                {
+                  "name": "target",
+                  "type": {
+                    "text": "CardListReorderHost"
+                  }
+                },
+                {
+                  "name": "index",
+                  "optional": true,
+                  "type": {
+                    "text": "number"
+                  }
+                }
+              ],
+              "description": "Moves `card` into `target` (another list of the same `reorder-group`, or\nthis one) at `index` among the target's other cards, or to the end. Meant\nfor an app's own menu items such as \"Move to row 2\". It says what a drag\nsays (the card, both list labels and the new position), fires\n`prism-card-reorder` and flashes the card. Focus goes back to the control\nthe person used, the card's menu button, so they can press it again."
+            },
+            {
+              "kind": "method",
+              "name": "flash",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "card",
+                  "type": {
+                    "text": "PrismCard"
+                  }
+                }
+              ],
+              "description": "Flash the moved card once, unless reduced motion is on."
+            },
+            {
+              "kind": "method",
+              "name": "focusHandle",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "card",
+                  "type": {
+                    "text": "PrismCard"
+                  }
+                }
+              ],
+              "description": "Focus stays on the control that was used (the handle after a drag)."
+            },
+            {
+              "kind": "field",
+              "name": "onMenuSelect",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "rollback",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Saving the new order failed: put the card back and say so. Show a Toast\nfrom `prism-card-reorder-failed`. Undoes the latest move of this list."
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "moveSpecs",
+          "declaration": {
+            "name": "moveSpecs",
+            "module": "src/card/card-list-reorder.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "listReorder",
+          "declaration": {
+            "name": "listReorder",
+            "module": "src/card/card-list-reorder.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "CardListReorderController",
+          "declaration": {
+            "name": "CardListReorderController",
+            "module": "src/card/card-list-reorder.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/card/card-list-styles.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "cardListStyles",
+          "type": {
+            "text": "array"
+          },
+          "default": "[ css` :host { display: block; container-type: inline-size; } [part='grid'] { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--prism-space-4, 1rem); align-items: stretch; } /* Columns follow the list's width (same four widths as the page). */ @container (min-width: 640px) { [part='grid'] { grid-template-columns: repeat(2, minmax(0, 1fr)); } } @container (min-width: 1024px) { [part='grid'] { grid-template-columns: repeat(3, minmax(0, 1fr)); } } @container (min-width: 1280px) { [part='grid'] { grid-template-columns: repeat(4, minmax(0, 1fr)); } } :host([columns='1']) [part='grid'] { grid-template-columns: minmax(0, 1fr); } ::slotted(prism-card), ::slotted(prism-card-skeleton) { min-inline-size: 0; } [part='toolbar'], [part='pager'], [part='state'] { display: block; } [part='toolbar']:not(:has(::slotted(*))), [part='pager']:not(:has(::slotted(*))) { display: none; } [part='toolbar'] { margin-block-end: var(--prism-space-3, 0.75rem); } [part='pager'] { margin-block-start: var(--prism-space-4, 1rem); } [part='busy'] { display: block; block-size: 2px; margin-block-end: var(--prism-space-2, 0.5rem); } [part='busy'][hidden] { display: none; } :host { position: relative; } /* PROPOSED (page: a 2px line with an 8px dot): private sizes. */ [part='drop-line'] { --_drop-line-width: 2px; --_drop-dot-size: 8px; position: absolute; pointer-events: none; z-index: 2; } [part='drop-line'][hidden] { display: none; } [part='drop-line']:not([data-prism-vertical]) { block-size: var(--_drop-line-width); margin-block-start: calc(var(--_drop-line-width) / -2); } [part='drop-line'][data-prism-vertical] { inline-size: var(--_drop-line-width); margin-inline-start: calc(var(--_drop-line-width) / -2); } [part='drop-dot'] { position: absolute; inline-size: var(--_drop-dot-size); block-size: var(--_drop-dot-size); border-radius: 50%; } [part='drop-line']:not([data-prism-vertical]) [part='drop-dot'] { inset-inline-start: 0; inset-block-start: calc( (var(--_drop-line-width) - var(--_drop-dot-size)) / 2 ); } [part='drop-line'][data-prism-vertical] [part='drop-dot'] { inset-block-start: 0; inset-inline-start: calc( (var(--_drop-line-width) - var(--_drop-dot-size)) / 2 ); } `, css` [data-prism-list-state] { display: flex; flex-direction: column; align-items: center; text-align: center; gap: var(--prism-space-2, 0.5rem); padding-block: var(--prism-space-8, 2rem); color: var(--prism-color-text, inherit); } [data-prism-list-state] p { margin: 0; } [data-prism-selection-bar] { display: flex; align-items: center; gap: var(--prism-space-3, 0.75rem); color: var(--prism-color-text, inherit); } [data-prism-count] { font-weight: var(--prism-font-weight-semibold, 600); border-radius: var(--prism-radius-3, 0.25rem); } [data-prism-count]:focus-visible { outline: 2px solid var(--prism-color-focus-ring, currentColor); outline-offset: var(--prism-focus-ring-offset, 2px); } [data-prism-pager] { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--prism-space-3, 0.75rem); color: var(--prism-color-text, inherit); } [data-prism-page-size] { display: inline-flex; align-items: center; gap: var(--prism-space-2, 0.5rem); color: var(--prism-color-text-muted, inherit); } [data-prism-page-size] select { box-sizing: border-box; min-block-size: 1.5rem; min-inline-size: 1.5rem; padding-block: var(--prism-space-1, 0.25rem); padding-inline: var(--prism-space-2, 0.5rem); color: var(--prism-color-text, inherit); background: var(--prism-color-bg, Canvas); border: var(--prism-border-width, 1px) solid var(--prism-color-border-strong, currentColor); border-radius: var(--prism-radius-5, 0.5rem); font-family: var(--prism-font-family-sans, system-ui, sans-serif); font-size: var(--prism-text-label-font-size, 0.875rem); font-weight: var(--prism-text-label-font-weight, 500); line-height: 1; } [data-prism-page-size] select:focus-visible { outline: 2px solid var(--prism-color-focus-ring, currentColor); outline-offset: var(--prism-focus-ring-offset, 2px); } `, ]"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "cardListStyles",
+          "declaration": {
+            "name": "cardListStyles",
+            "module": "src/card/card-list-styles.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/card/card-list.ts",
+      "declarations": [
         {
           "kind": "variable",
           "name": "CARD_LIST_MIN_PX",
           "type": {
             "text": "number"
           },
-          "default": "280",
-          "description": "PROPOSED (page: \"Cards stay at least 280px wide\")."
+          "default": "280"
         },
         {
           "kind": "class",
@@ -1665,15 +2418,6 @@
             },
             {
               "kind": "field",
-              "name": "line",
-              "type": {
-                "text": "DropIndicator | null"
-              },
-              "privacy": "private",
-              "default": "null"
-            },
-            {
-              "kind": "field",
               "name": "#hadCards",
               "privacy": "private",
               "type": {
@@ -1700,14 +2444,6 @@
             },
             {
               "kind": "field",
-              "name": "#drag",
-              "privacy": "private",
-              "type": {
-                "text": "ReorderDrag | undefined"
-              }
-            },
-            {
-              "kind": "field",
               "name": "#resize",
               "privacy": "private",
               "type": {
@@ -1716,11 +2452,10 @@
             },
             {
               "kind": "field",
-              "name": "#history",
+              "name": "#reorder",
               "privacy": "private",
-              "type": {
-                "text": "{ card: PrismCard; source: PrismCardList; index: number } | undefined"
-              }
+              "readonly": true,
+              "default": "new CardListReorderController(this)"
             },
             {
               "kind": "method",
@@ -1769,17 +2504,6 @@
                 "text": "PrismCard[]"
               },
               "readonly": true
-            },
-            {
-              "kind": "method",
-              "name": "#renderBars",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "description": "Everything the list adds itself goes in the light DOM (see light-dom.ts)."
             },
             {
               "kind": "method",
@@ -1851,329 +2575,6 @@
               "description": "Clear selection: the button disappears, so focus moves to the count."
             },
             {
-              "kind": "field",
-              "name": "#offset",
-              "privacy": "private",
-              "type": {
-                "text": "number"
-              },
-              "readonly": true
-            },
-            {
-              "kind": "method",
-              "name": "#position",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "number"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "i",
-                  "type": {
-                    "text": "number"
-                  }
-                }
-              ],
-              "description": "1-based position of the card at in-page index `i`, from the data."
-            },
-            {
-              "kind": "field",
-              "name": "#count",
-              "privacy": "private",
-              "type": {
-                "text": "number"
-              },
-              "readonly": true
-            },
-            {
-              "kind": "method",
-              "name": "#isGrid",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "boolean"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "cards",
-                  "type": {
-                    "text": "PrismCard[]"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "#hasOtherControls",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "boolean"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "card",
-                  "type": {
-                    "text": "PrismCard"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "#syncReorder",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "description": "Handles, Move items and the drag-anywhere flag, kept in step with the cards."
-            },
-            {
-              "kind": "method",
-              "name": "#syncMoveItems",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "menu",
-                  "type": {
-                    "text": "HTMLElement"
-                  }
-                },
-                {
-                  "name": "specs",
-                  "type": {
-                    "text": "MoveSpec[]"
-                  }
-                }
-              ],
-              "description": "Adds, updates or removes the Move items of an author's menu in place."
-            },
-            {
-              "kind": "method",
-              "name": "#setupDrag",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "#grab",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "PrismCard | null"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "path",
-                  "type": {
-                    "text": "EventTarget[]"
-                  }
-                }
-              ],
-              "description": "From the handle, or from anywhere on a card with no other controls."
-            },
-            {
-              "kind": "method",
-              "name": "#dropTargets",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "ReorderTarget[]"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "#makeCopy",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "HTMLElement"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "card",
-                  "type": {
-                    "text": "PrismCard"
-                  }
-                }
-              ],
-              "description": "The simplified copy: at most three pieces of information, about 280px."
-            },
-            {
-              "kind": "method",
-              "name": "#showLine",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "info",
-                  "type": {
-                    "text": "DropIndicator | null"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "#setLine",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "info",
-                  "type": {
-                    "text": "DropIndicator | null"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "#renderLine",
-              "privacy": "private"
-            },
-            {
-              "kind": "method",
-              "name": "#onDragStart",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "card",
-                  "type": {
-                    "text": "PrismCard"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "#onDrop",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "card",
-                  "type": {
-                    "text": "PrismCard"
-                  }
-                },
-                {
-                  "name": "to",
-                  "type": {
-                    "text": "DropPoint | null"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "#announceStay",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "card",
-                  "type": {
-                    "text": "PrismCard"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "announce",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "text",
-                  "type": {
-                    "text": "string"
-                  }
-                }
-              ],
-              "description": "Visually hidden polite live region; clears first so a repeat is heard."
-            },
-            {
-              "kind": "method",
-              "name": "#applyMove",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "Promise<void>"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "card",
-                  "type": {
-                    "text": "PrismCard"
-                  }
-                },
-                {
-                  "name": "target",
-                  "type": {
-                    "text": "PrismCardList"
-                  }
-                },
-                {
-                  "name": "index",
-                  "type": {
-                    "text": "number"
-                  }
-                },
-                {
-                  "name": "via",
-                  "type": {
-                    "text": "'handle' | 'menu'"
-                  }
-                }
-              ],
-              "description": "Moves `card` so it ends at `index` among `target`'s other cards."
-            },
-            {
               "kind": "method",
               "name": "moveCardTo",
               "return": {
@@ -2201,52 +2602,7 @@
                     "text": "number"
                   }
                 }
-              ],
-              "description": "Moves `card` into `target` (another list of the same `reorder-group`, or\nthis one) at `index` among the target's other cards, or to the end. Meant\nfor an app's own menu items such as \"Move to row 2\". It says what a drag\nsays (the card, both list labels and the new position), fires\n`prism-card-reorder` and flashes the card. Focus goes back to the control\nthe person used, the card's menu button, so they can press it again."
-            },
-            {
-              "kind": "method",
-              "name": "#flash",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "card",
-                  "type": {
-                    "text": "PrismCard"
-                  }
-                }
-              ],
-              "description": "Flash the moved card once, unless reduced motion is on."
-            },
-            {
-              "kind": "method",
-              "name": "#focusHandle",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "card",
-                  "type": {
-                    "text": "PrismCard"
-                  }
-                }
-              ],
-              "description": "Focus stays on the control that was used (the handle after a drag)."
-            },
-            {
-              "kind": "field",
-              "name": "#onMenuSelect",
-              "privacy": "private",
-              "readonly": true
+              ]
             },
             {
               "kind": "method",
@@ -2255,8 +2611,35 @@
                 "type": {
                   "text": "void"
                 }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "announce",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
               },
-              "description": "Saving the new order failed: put the card back and say so. Show a Toast\nfrom `prism-card-reorder-failed`. Undoes the latest move of this list."
+              "parameters": [
+                {
+                  "name": "text",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "Visually hidden polite live region; clears first so a repeat is heard."
+            },
+            {
+              "kind": "field",
+              "name": "#onChromeSlot",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#renderLine",
+              "privacy": "private"
             },
             {
               "kind": "field",
@@ -2749,6 +3132,14 @@
         },
         {
           "kind": "js",
+          "name": "CardListPageSize",
+          "declaration": {
+            "name": "CardListPageSize",
+            "module": "src/card/card-list.ts"
+          }
+        },
+        {
+          "kind": "js",
           "name": "CARD_LIST_MIN_PX",
           "declaration": {
             "name": "CARD_LIST_MIN_PX",
@@ -3188,6 +3579,183 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/card/card-slots-controller.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Slot validation, host name/role, and child wiring.",
+          "name": "CardSlotsController",
+          "members": [
+            {
+              "kind": "field",
+              "name": "#host",
+              "privacy": "private",
+              "type": {
+                "text": "CardSlotsHost"
+              },
+              "readonly": true,
+              "default": "host"
+            },
+            {
+              "kind": "field",
+              "name": "#internals",
+              "privacy": "private",
+              "type": {
+                "text": "ElementInternals"
+              },
+              "readonly": true,
+              "default": "internals"
+            },
+            {
+              "kind": "field",
+              "name": "#childObserver",
+              "privacy": "private",
+              "type": {
+                "text": "MutationObserver | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#scheduled",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "method",
+              "name": "hostConnected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "hostDisconnected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "name": "schedule"
+            },
+            {
+              "kind": "method",
+              "name": "#watchChildren",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Attribute (and title text) changes on direct children only."
+            },
+            {
+              "kind": "method",
+              "name": "#slotted",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "Element[]"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "name",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "#title",
+              "privacy": "private",
+              "type": {
+                "text": "(PrismCardTitle & HTMLElement) | null"
+              },
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#select",
+              "privacy": "private",
+              "type": {
+                "text": "(PrismCardSelect & HTMLElement) | null"
+              },
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "#validate",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#syncName",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "header",
+                  "type": {
+                    "text": "Element[]"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#syncRole",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#syncInteraction",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "CardSlotsController",
+          "declaration": {
+            "name": "CardSlotsController",
+            "module": "src/card/card-slots-controller.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/card/card-slots.ts",
       "declarations": [
         {
@@ -3348,6 +3916,125 @@
           "declaration": {
             "name": "validateActions",
             "module": "src/card/card-slots.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/card/card-state.ts",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "cardStateTemplate",
+          "return": {
+            "type": {
+              "text": "TemplateResult | null"
+            }
+          },
+          "parameters": [
+            {
+              "name": "state",
+              "type": {
+                "text": "CardContentState | undefined"
+              }
+            },
+            {
+              "name": "stateMessage",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "widget",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "onRetry",
+              "type": {
+                "text": "() => void"
+              }
+            },
+            {
+              "name": "onChangeRange",
+              "type": {
+                "text": "() => void"
+              }
+            }
+          ],
+          "description": "Default content that replaces the card body for a loading, error or empty state."
+        },
+        {
+          "kind": "function",
+          "name": "cardStatusText",
+          "return": {
+            "type": {
+              "text": "string"
+            }
+          },
+          "parameters": [
+            {
+              "name": "state",
+              "type": {
+                "text": "CardContentState | undefined"
+              }
+            },
+            {
+              "name": "stateMessage",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "widget",
+              "type": {
+                "text": "boolean"
+              }
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "cardStateTemplate",
+          "declaration": {
+            "name": "cardStateTemplate",
+            "module": "src/card/card-state.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "cardStatusText",
+          "declaration": {
+            "name": "cardStatusText",
+            "module": "src/card/card-state.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/card/card-styles.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "cardStyles",
+          "type": {
+            "text": "array"
+          },
+          "default": "[ css` :host { /* PROPOSED (not in tokens/*.json): card padding is space-4 (16px) at default density, 12px compact, 20px comfortable. Built from the existing density pad units (compact 1, default 2, comfortable 3). */ --_pad: calc( var(--prism-unit, 0.25rem) * (var(--prism-density-pad-units, 2) + 2) ); /* Icon buttons and menus without a size follow this context (32px at default density, 24px compact, 40px comfortable; WCAG 2.5.8). */ --_prism-control-size: sm; --_prism-context-control-height: var(--prism-control-height-sm, 2rem); display: block; position: relative; box-sizing: border-box; min-inline-size: 0; } :host([hidden]) { display: none; } [part='base'] { box-sizing: border-box; display: flex; flex-direction: column; block-size: 100%; min-inline-size: 0; padding: var(--_pad); } [part='header'] { /* start items | title | tag | spacer | actions. The title column is max-content so a Tag sits right after the title text. */ display: grid; grid-template-columns: auto auto auto minmax(0, max-content) auto minmax(0, 1fr) auto; align-items: start; margin-block-end: var(--prism-space-3, 0.75rem); } [part='header'][hidden], [part='footer'][hidden] { display: none; } [part='header'] ::slotted(prism-card-handle) { grid-column: 1; grid-row: 1; margin-inline-end: var(--prism-space-2, 0.5rem); } /* Centre the 32px handle on the title's first line. */ [part='header'] ::slotted(prism-card-handle) { margin-block: calc( (var(--prism-font-line-height-20, 1.25rem) - 2rem) / 2 ); } [part='header'] ::slotted(prism-card-handle[menu]) { margin-block: calc( ( var(--prism-font-line-height-20, 1.25rem) - var( --prism-control-height-sm, 2rem ) ) / 2 ); } [part='header'] ::slotted(prism-card-select) { grid-column: 2; grid-row: 1; margin-inline-end: var(--prism-space-2, 0.5rem); } /* An avatar is taller than a line: it spans the title and description. */ [part='header'] ::slotted(prism-avatar) { grid-column: 3; grid-row: 1 / span 2; align-self: start; margin-inline-end: var(--prism-space-2, 0.5rem); } [part='header'] ::slotted(prism-icon), [part='header'] ::slotted([data-prism-card-icon]) { grid-column: 3; grid-row: 1; margin-inline-end: var(--prism-space-2, 0.5rem); /* Centre a 16px icon on the title's first line. */ margin-block-start: calc( (var(--prism-font-line-height-20, 1.25rem) - 1rem) / 2 ); } [part='header'] ::slotted(prism-card-title) { grid-column: 4; grid-row: 1; } [part='header'] ::slotted(prism-card-description) { grid-column: 4 / 7; grid-row: 2; } [part='header'] ::slotted(prism-tag), [part='header'] ::slotted(prism-badge) { grid-column: 5; grid-row: 1; margin-inline-start: var(--prism-space-2, 0.5rem); } [part='header'] ::slotted(prism-card-actions) { grid-column: 7; grid-row: 1 / span 2; margin-inline-start: var(--prism-space-2, 0.5rem); /* Centre a small icon button on the title's first line (20px). The button's hover fill may extend into the card padding, not over text. */ margin-block: calc( ( var(--prism-font-line-height-20, 1.25rem) - var( --prism-control-height-sm, 2rem ) ) / 2 ); } /* Widget range line, under the description (row 3, title column). */ [part='range'] { grid-column: 4 / 7; grid-row: 3; display: flex; flex-wrap: wrap; gap: var(--prism-space-2, 0.5rem); align-items: baseline; font-family: var(--prism-font-family-sans, system-ui, sans-serif); font-size: var(--prism-text-supporting-font-size, 0.75rem); line-height: var(--prism-font-line-height-20, 1.25rem); } [part='range'][hidden] { display: none; } [part='content'][hidden] { display: none; } :host(:state(collapsed)) [part='header'] { margin-block-end: 0; } [part='status'] { display: block; position: absolute; inline-size: 1px; block-size: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } /* States stay inside the card: only the content is replaced. */ [data-prism-card-state] { display: flex; flex-direction: column; align-items: flex-start; gap: var(--prism-space-2, 0.5rem); color: var(--prism-color-text, inherit); } [data-prism-card-state] p { margin: 0; } [part='content'] { flex: 1 1 auto; min-inline-size: 0; display: flex; flex-direction: column; } [part='footer'] { display: flex; flex-wrap: wrap; align-items: center; gap: var(--prism-space-2, 0.5rem); margin-block-start: var(--prism-space-3, 0.75rem); } [part='footer'] ::slotted(prism-card-meta) { flex: 1 1 0; min-inline-size: 0; } [part='footer'] ::slotted(prism-card-actions) { margin-inline-start: auto; } /* A violation is never rendered (see card-slots.ts). */ ::slotted([data-prism-invalid]) { display: none !important; } /* Narrow: everything stacks, actions stay at the end. */ :host(:state(narrow)) [part='footer'] { flex-direction: column; align-items: stretch; } :host(:state(narrow)) [part='footer'] ::slotted(prism-card-actions) { align-self: flex-end; } /* ---- Interactive cards (clickable, choice, collection) ---- */ /* Stretched link: the title's ::after covers the card (see card-title). Other controls sit above that layer and keep their own click areas. */ ::slotted( :is( a, button, input, select, textarea, prism-button, prism-icon-button, prism-menu, prism-card-actions, prism-card-select, prism-card-handle ) ) { position: relative; z-index: 1; } :host([type='clickable']) [part='base'], :host([type='selectable'][kind='choice']) [part='base'] { cursor: pointer; } :host(:state(disabled)) [part='base'] { cursor: default; } /* Only a clickable or choice card tints on hover or press. Every other card keeps the shared state layer for its selected look only (a selected card still goes 11% to 15% on hover, as the card spec says). */ :host(:not([type='clickable'], [type='selectable'][kind='choice'])) [part='base'] { --_prism-ov-hover: transparent; --_prism-ov-pressed: transparent; } /* Rule 3: no tint while the pointer is over a nested control. */ [part='base'][data-prism-nested] { --_prism-state-overlay: transparent !important; } :host(:state(selected):not(:state(disabled))) [part='base'][data-prism-nested] { --_prism-state-overlay: var(--_prism-ov-selected) !important; } `, css` /* Theme document selectors cannot reach a tag in this shadow. */ [part='range'] prism-tag::part(base) { --_bg: var(--_tone-low-bg); --_on: var(--_tone-low-fg); background-color: var(--_bg); color: var(--_on); outline: 2px solid transparent; outline-offset: var(--prism-focus-ring-offset, 2px); } `, stateLayer(\"[part='base']\"), ]"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "cardStyles",
+          "declaration": {
+            "name": "cardStyles",
+            "module": "src/card/card-styles.ts"
           }
         }
       ]
@@ -3525,33 +4212,6 @@
       "path": "src/card/card.ts",
       "declarations": [
         {
-          "kind": "variable",
-          "name": "CARD_NARROW_PX",
-          "type": {
-            "text": "number"
-          },
-          "default": "280",
-          "description": "PROPOSED (page: \"about 280px or less †\"): the narrow breakpoint."
-        },
-        {
-          "kind": "variable",
-          "name": "TIME_RANGE_ATTR",
-          "type": {
-            "text": "string"
-          },
-          "default": "'data-prism-time-range'",
-          "description": "Page-level time range contract: set this on the Toolbar or the page."
-        },
-        {
-          "kind": "variable",
-          "name": "COLLAPSIBLE_MAX_DEPTH",
-          "type": {
-            "text": "number"
-          },
-          "default": "2",
-          "description": "Collapsible cards nest at most two levels deep (card spec)."
-        },
-        {
           "kind": "class",
           "description": "One self-contained item with its own surface. NAMES PROVISIONAL except\nCard, CardTitle and CardDescription (settled names).\n\nThree slots: `header`, `content` and `footer`. Header and footer accept only\nthe approved parts (see card-slots.ts); anything else is hidden with a dev\nerror. Unslotted children go to `content`, which is free.\n\n```html\n<prism-card>\n  <prism-card-title slot=\"header\" level=\"3\">Onboarding guide</prism-card-title>\n  <prism-card-description slot=\"header\">Owner: Design</prism-card-description>\n  <p>Free content.</p>\n  <prism-card-meta slot=\"footer\">Updated 2 min ago</prism-card-meta>\n  <prism-card-actions slot=\"footer\">\n    <prism-button variant=\"ghost\">View all</prism-button>\n  </prism-card-actions>\n</prism-card>\n```\n\nAccessibility: the card has no role of its own beyond `group` (standalone),\n`listitem` (inside `prism-card-list`) or none (inside an `li`). Its name is\nthe CardTitle text, copied to `aria-label` because ID references cannot cross\nshadow roots. It is never a landmark. An author `role` or `aria-label` wins.\n\nTypes: `default`, `borderless`, `clickable`, `selectable` (`kind`),\n`widget` and `collapsible`. Draggable cards come later.\n\nWidget (a Card in a Grid; there is no Widget component): the header holds\nthe title, a scope description and up to two actions (plus a compact\nTimeRangeInput only when the widget overrides the page range). The time range\nis set at page level: put `data-prism-time-range=\"Last 24 hours\"` on the\nToolbar or page element; every widget below it follows it. A widget with its\nown `range` overrides it, shows that range in its header and is marked\n\"Overridden\" (text, not colour only). The card fires `prism-card-range` when\nits effective range changes. `state=\"loading|error|empty\"` replaces the\ncontent only; header and footer stay. There is no resize here.\n\nCollapsible: the title row is the toggle button (`aria-expanded`, and\n`aria-controls` pointing at the content), `open` is the state, and\n`storage-key` remembers it for the session. Header actions sit beside the\ntoggle. Nest at most two levels.",
           "name": "PrismCard",
@@ -3726,24 +4386,6 @@
             },
             {
               "kind": "field",
-              "name": "hasHeader",
-              "type": {
-                "text": "boolean"
-              },
-              "privacy": "private",
-              "default": "false"
-            },
-            {
-              "kind": "field",
-              "name": "hasFooter",
-              "type": {
-                "text": "boolean"
-              },
-              "privacy": "private",
-              "default": "false"
-            },
-            {
-              "kind": "field",
               "name": "nested",
               "type": {
                 "text": "boolean"
@@ -3753,27 +4395,30 @@
             },
             {
               "kind": "field",
-              "name": "pageRange",
-              "type": {
-                "text": "string"
-              },
-              "privacy": "private",
-              "default": "''",
-              "description": "A clickable or choice card presses by about 1% (it is a big target). It\nmoves the `scale` property of the base, so it stacks with any `transform`\non the host. Controls inside the card keep their own."
-            },
-            {
-              "kind": "field",
               "name": "#internals",
               "privacy": "private",
               "readonly": true
             },
             {
               "kind": "field",
-              "name": "#observer",
+              "name": "#slots",
               "privacy": "private",
-              "type": {
-                "text": "MutationObserver | undefined"
-              }
+              "readonly": true,
+              "default": "new CardSlotsController(this, this.#internals)"
+            },
+            {
+              "kind": "field",
+              "name": "#collapse",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new CollapseController(this)"
+            },
+            {
+              "kind": "field",
+              "name": "#timeRange",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new TimeRangeController(this)"
             },
             {
               "kind": "field",
@@ -3782,15 +4427,6 @@
               "type": {
                 "text": "ResizeObserver | undefined"
               }
-            },
-            {
-              "kind": "field",
-              "name": "#scheduled",
-              "privacy": "private",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false"
             },
             {
               "kind": "field",
@@ -3855,156 +4491,6 @@
               "readonly": true
             },
             {
-              "kind": "method",
-              "name": "#rangeSource",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "Element | null"
-                }
-              },
-              "description": "Nearest ancestor (also across shadow roots) with the page range."
-            },
-            {
-              "kind": "field",
-              "name": "#rangeObserver",
-              "privacy": "private",
-              "type": {
-                "text": "MutationObserver | undefined"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "#lastRange",
-              "privacy": "private",
-              "type": {
-                "text": "string | undefined"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "#syncPageRange",
-              "privacy": "private"
-            },
-            {
-              "kind": "method",
-              "name": "#watchPageRange",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
-            },
-            {
-              "kind": "field",
-              "name": "#storeKey",
-              "privacy": "private",
-              "type": {
-                "text": "string | null"
-              },
-              "description": "Session memory for a collapsible card.",
-              "readonly": true
-            },
-            {
-              "kind": "method",
-              "name": "#restoreOpen",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "#persistOpen",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
-            },
-            {
-              "kind": "field",
-              "name": "#onExpand",
-              "privacy": "private"
-            },
-            {
-              "kind": "method",
-              "name": "#renderState",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "description": "What replaces the content in a card state, as light DOM so the theme\nreaches its buttons. Loading is announced from the status region."
-            },
-            {
-              "kind": "field",
-              "name": "#statusText",
-              "privacy": "private",
-              "type": {
-                "text": "string"
-              },
-              "readonly": true
-            },
-            {
-              "kind": "method",
-              "name": "#slotted",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "Element[]"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "name",
-                  "type": {
-                    "text": "string"
-                  }
-                }
-              ],
-              "description": "Slot children, flattened one level: direct children with slot=name."
-            },
-            {
-              "kind": "field",
-              "name": "#schedule",
-              "privacy": "private"
-            },
-            {
-              "kind": "method",
-              "name": "#validate",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "#syncInteraction",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "header",
-                  "type": {
-                    "text": "Element[]"
-                  }
-                }
-              ],
-              "description": "Wires the title, the selection control and the interaction rules."
-            },
-            {
               "kind": "field",
               "name": "#onPointerOver",
               "privacy": "private",
@@ -4039,60 +4525,32 @@
               "description": "The control changed. Standalone cards flip; a group takes over."
             },
             {
-              "kind": "method",
-              "name": "#syncName",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "header",
-                  "type": {
-                    "text": "Element[]"
-                  }
-                }
-              ],
-              "description": "Role and name live on ElementInternals. An author-supplied `role` or\n`aria-label` content attribute still wins in the accessibility tree."
+              "kind": "field",
+              "name": "#emitRetry",
+              "privacy": "private"
             },
             {
-              "kind": "method",
-              "name": "#syncRole",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
+              "kind": "field",
+              "name": "#emitChangeRange",
+              "privacy": "private"
             }
           ],
           "events": [
             {
-              "name": "prism-card-range",
-              "type": {
-                "text": "CustomEvent"
-              },
-              "description": "A widget's effective time range changed. `detail: { range, overridden }`."
-            },
-            {
-              "name": "prism-card-retry",
-              "type": {
-                "text": "CustomEvent"
-              },
-              "description": "Retry was pressed in the error state."
-            },
-            {
-              "name": "prism-card-change-range",
-              "type": {
-                "text": "CustomEvent"
-              },
-              "description": "Change range was pressed in a widget's empty state."
-            },
-            {
               "description": "A collapsible card opened or closed. `detail: { open }`.",
               "name": "prism-card-open-change"
+            },
+            {
+              "description": "A widget's effective time range changed. `detail: { range, overridden }`.",
+              "name": "prism-card-range"
+            },
+            {
+              "description": "Retry was pressed in the error state.",
+              "name": "prism-card-retry"
+            },
+            {
+              "description": "Change range was pressed in a widget's empty state.",
+              "name": "prism-card-change-range"
             }
           ],
           "attributes": [
@@ -4252,6 +4710,14 @@
         },
         {
           "kind": "js",
+          "name": "COLLAPSIBLE_MAX_DEPTH",
+          "declaration": {
+            "name": "COLLAPSIBLE_MAX_DEPTH",
+            "module": "src/card/card.ts"
+          }
+        },
+        {
+          "kind": "js",
           "name": "TIME_RANGE_ATTR",
           "declaration": {
             "name": "TIME_RANGE_ATTR",
@@ -4260,9 +4726,9 @@
         },
         {
           "kind": "js",
-          "name": "COLLAPSIBLE_MAX_DEPTH",
+          "name": "CardType",
           "declaration": {
-            "name": "COLLAPSIBLE_MAX_DEPTH",
+            "name": "CardType",
             "module": "src/card/card.ts"
           }
         },
@@ -4272,6 +4738,89 @@
           "declaration": {
             "name": "PrismCard",
             "module": "src/card/card.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/card/collapse-controller.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Open state and session memory for a collapsible card.",
+          "name": "CollapseController",
+          "members": [
+            {
+              "kind": "field",
+              "name": "#host",
+              "privacy": "private",
+              "type": {
+                "text": "CollapseHost"
+              },
+              "readonly": true,
+              "default": "host"
+            },
+            {
+              "kind": "field",
+              "name": "#storeKey",
+              "privacy": "private",
+              "type": {
+                "text": "string | null"
+              },
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "hostConnected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "hostDisconnected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "restore",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "persist",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#onExpand",
+              "privacy": "private"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "CollapseController",
+          "declaration": {
+            "name": "CollapseController",
+            "module": "src/card/collapse-controller.ts"
           }
         }
       ]
@@ -4573,6 +5122,114 @@
           "declaration": {
             "name": "SelectionController",
             "module": "src/card/selection-controller.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/card/time-range-controller.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Page time-range lookup and the widget's `prism-card-range` event.",
+          "name": "TimeRangeController",
+          "members": [
+            {
+              "kind": "field",
+              "name": "#host",
+              "privacy": "private",
+              "type": {
+                "text": "TimeRangeHost"
+              },
+              "readonly": true,
+              "default": "host"
+            },
+            {
+              "kind": "field",
+              "name": "#observer",
+              "privacy": "private",
+              "type": {
+                "text": "MutationObserver | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#lastRange",
+              "privacy": "private",
+              "type": {
+                "text": "string | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "effectiveRange",
+              "type": {
+                "text": "string"
+              },
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "overridden",
+              "type": {
+                "text": "boolean"
+              },
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "hostConnected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "hostDisconnected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "watch",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#sync",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#source",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "Element | null"
+                }
+              },
+              "description": "Nearest ancestor (also across shadow roots) with the page range."
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "TimeRangeController",
+          "declaration": {
+            "name": "TimeRangeController",
+            "module": "src/card/time-range-controller.ts"
           }
         }
       ]
