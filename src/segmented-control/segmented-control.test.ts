@@ -522,17 +522,17 @@ test.describe('prism-segmented-control: motion', () => {
       await radio(page, to).click();
       await wait(page, 30);
       const [anim] = await animsOn(s(page), 'indicator');
-      await wait(page, 1000);
+      await wait(page, 2000);
       return anim!.ms;
     };
     // The settle time of a springs move runs a frame or two over the token.
     const normal = await slide('Month');
-    expect(normal).toBeGreaterThan(300);
-    expect(normal).toBeLessThan(360);
+    expect(normal).toBeGreaterThan(500);
+    expect(normal).toBeLessThan(560);
     await s(page).evaluate((e) =>
       (e as HTMLElement).style.setProperty(
         '--prism-segmented-duration',
-        '650ms',
+        '1050ms',
       ),
     );
     const slow = await slide('Week');
