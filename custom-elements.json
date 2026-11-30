@@ -5557,7 +5557,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "A square, icon-only button. NAME PROVISIONAL.\n\nAlways ghost in the theme: transparent fill, text-colour overlay on hover and\npress. Joins the surrounding form through ElementInternals: it respects a\ndisabled fieldset and can submit or reset when `type` is set. `type`\ndefaults to `button` so it does not submit unless you ask. `label` is\nrequired because there is no visible text; it becomes the accessible name.\nWhen the button lives in a card, put the card's title in the label (\"More\noptions for Onboarding guide\").",
+          "description": "A square, icon-only button. NAME PROVISIONAL.\n\nAlways ghost in the theme: transparent fill, text-colour overlay on hover and\npress. Joins the surrounding form through ElementInternals: it respects a\ndisabled fieldset and can submit or reset when `type` is set. `type`\ndefaults to `button` so it does not submit unless you ask. Size is sm, md\nor lg and follows density (sm is 24px at compact). `label` is required\nbecause there is no visible text; it becomes the accessible name.\nWhen the button lives in a card, put the card's title in the label (\"More\noptions for Onboarding guide\").",
           "name": "PrismIconButton",
           "cssParts": [
             {
@@ -10735,7 +10735,7 @@
               "name": "#nudge",
               "privacy": "private",
               "readonly": true,
-              "default": "new SpringMotion<'n', 'field'>( ['n'], { field: { el: () => this.renderRoot.querySelector('[part=\"control\"]') } }, (pose) => ({ field: { transform: nudgeLook(pose) } }), )",
+              "default": "new SpringMotion<'n', 'field'>( ['n'], { field: { el: () => this.shadowRoot?.querySelector('[part=\"control\"]') } }, (pose) => ({ field: { transform: nudgeLook(pose) } }), )",
               "inheritedFrom": {
                 "name": "TextControl",
                 "module": "src/internal/text-control.ts"
@@ -11925,7 +11925,7 @@
               "name": "#nudge",
               "privacy": "private",
               "readonly": true,
-              "default": "new SpringMotion<'n', 'field'>( ['n'], { field: { el: () => this.renderRoot.querySelector('[part=\"control\"]') } }, (pose) => ({ field: { transform: nudgeLook(pose) } }), )",
+              "default": "new SpringMotion<'n', 'field'>( ['n'], { field: { el: () => this.shadowRoot?.querySelector('[part=\"control\"]') } }, (pose) => ({ field: { transform: nudgeLook(pose) } }), )",
               "inheritedFrom": {
                 "name": "TextControl",
                 "module": "src/internal/text-control.ts"
@@ -14744,7 +14744,7 @@
               "name": "#nudge",
               "privacy": "private",
               "readonly": true,
-              "default": "new SpringMotion<'n', 'field'>( ['n'], { field: { el: () => this.renderRoot.querySelector('[part=\"control\"]') } }, (pose) => ({ field: { transform: nudgeLook(pose) } }), )",
+              "default": "new SpringMotion<'n', 'field'>( ['n'], { field: { el: () => this.shadowRoot?.querySelector('[part=\"control\"]') } }, (pose) => ({ field: { transform: nudgeLook(pose) } }), )",
               "inheritedFrom": {
                 "name": "TextControl",
                 "module": "src/internal/text-control.ts"
@@ -16636,7 +16636,7 @@
                 "text": "SpringMotion<'n', 'anchor'>"
               },
               "readonly": true,
-              "default": "new SpringMotion( ['n'], { anchor: { el: () => this.renderRoot.querySelector('[part=\"anchor\"]') } }, (pose) => ({ anchor: { transform: nudgeLook(pose) } }), )"
+              "default": "new SpringMotion( ['n'], { anchor: { el: () => this.shadowRoot?.querySelector('[part=\"anchor\"]') } }, (pose) => ({ anchor: { transform: nudgeLook(pose) } }), )"
             },
             {
               "kind": "field",
@@ -19575,7 +19575,7 @@
               "name": "#nudge",
               "privacy": "private",
               "readonly": true,
-              "default": "new SpringMotion<'n', 'field'>( ['n'], { field: { el: () => this.renderRoot.querySelector('[part=\"control\"]') } }, (pose) => ({ field: { transform: nudgeLook(pose) } }), )",
+              "default": "new SpringMotion<'n', 'field'>( ['n'], { field: { el: () => this.shadowRoot?.querySelector('[part=\"control\"]') } }, (pose) => ({ field: { transform: nudgeLook(pose) } }), )",
               "inheritedFrom": {
                 "name": "TextControl",
                 "module": "src/internal/text-control.ts"
@@ -20462,7 +20462,7 @@
               "name": "#clearPop",
               "privacy": "private",
               "readonly": true,
-              "default": "new SpringMotion<'s', 'button'>( ['s'], { button: { el: () => this.renderRoot.querySelector('[part=\"clear\"]') } }, (pose) => ({ button: popLook(pose) }), )",
+              "default": "new SpringMotion<'s', 'button'>( ['s'], { button: { el: () => this.shadowRoot?.querySelector('[part=\"clear\"]') } }, (pose) => ({ button: popLook(pose) }), )",
               "inheritedFrom": {
                 "name": "PrismTextInput",
                 "module": "src/text-input/text-input.ts"
@@ -21243,7 +21243,7 @@
               "name": "#nudge",
               "privacy": "private",
               "readonly": true,
-              "default": "new SpringMotion<'n', 'field'>( ['n'], { field: { el: () => this.renderRoot.querySelector('[part=\"control\"]') } }, (pose) => ({ field: { transform: nudgeLook(pose) } }), )",
+              "default": "new SpringMotion<'n', 'field'>( ['n'], { field: { el: () => this.shadowRoot?.querySelector('[part=\"control\"]') } }, (pose) => ({ field: { transform: nudgeLook(pose) } }), )",
               "inheritedFrom": {
                 "name": "TextControl",
                 "module": "src/internal/text-control.ts"
@@ -21698,7 +21698,7 @@
               "name": "#clearPop",
               "privacy": "private",
               "readonly": true,
-              "default": "new SpringMotion<'s', 'button'>( ['s'], { button: { el: () => this.renderRoot.querySelector('[part=\"clear\"]') } }, (pose) => ({ button: popLook(pose) }), )"
+              "default": "new SpringMotion<'s', 'button'>( ['s'], { button: { el: () => this.shadowRoot?.querySelector('[part=\"clear\"]') } }, (pose) => ({ button: popLook(pose) }), )"
             },
             {
               "kind": "field",
@@ -22451,7 +22451,7 @@
               "name": "#nudge",
               "privacy": "private",
               "readonly": true,
-              "default": "new SpringMotion<'n', 'field'>( ['n'], { field: { el: () => this.renderRoot.querySelector('[part=\"control\"]') } }, (pose) => ({ field: { transform: nudgeLook(pose) } }), )",
+              "default": "new SpringMotion<'n', 'field'>( ['n'], { field: { el: () => this.shadowRoot?.querySelector('[part=\"control\"]') } }, (pose) => ({ field: { transform: nudgeLook(pose) } }), )",
               "inheritedFrom": {
                 "name": "TextControl",
                 "module": "src/internal/text-control.ts"
