@@ -3505,8 +3505,14 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "A loading placeholder: grey lines where text will be. NAME PROVISIONAL (the Skeleton component is not\nbuilt yet, so this is card-private and swappable).\n\nIt is decorative: `aria-hidden`, never focusable. The loading state is\nannounced as text by whatever owns it (a card or a card list), so the\nskeleton never carries information on its own.\n\n- `variant=\"text\"` (default): `lines` lines of text.\n- `variant=\"card\"`: a whole card the same size as a real one (title line,\n  description line, two content lines, a footer line).\n\nColour and the shimmer live in the opt-in theme (reduced motion removes the\nshimmer there).",
+          "description": "A loading placeholder: grey lines where text will be. NAME PROVISIONAL (the Skeleton component is not\nbuilt yet, so this is card-private and swappable).\n\nIt is decorative: `aria-hidden`, never focusable. The loading state is\nannounced as text by whatever owns it (a card or a card list), so the\nskeleton never carries information on its own.\n\n- `variant=\"text\"` (default): `lines` lines of text.\n- `variant=\"card\"`: a whole card the same size as a real one (title line,\n  description line, two content lines, a footer line).\n\nLine fill comes from `--prism-card-skeleton-fill`, falling back to the\nsurface-pressed token so it paints inside a card or list shadow.",
           "name": "PrismCardSkeleton",
+          "cssProperties": [
+            {
+              "description": "Line fill. Defaults to the surface-pressed colour.",
+              "name": "--prism-card-skeleton-fill"
+            }
+          ],
           "cssParts": [
             {
               "description": "The skeleton surface.",
