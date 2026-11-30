@@ -541,12 +541,12 @@ import { axBusy, axRole, cardListPosition, menuItem } from '../../test/ax.js';
       ).toBe(1);
     });
 
-    test('error, one card: only that card shows an error and a Retry; the rest keep working', async ({
+    test('error, one card: only that card shows a state slot; the rest keep working', async ({
       page,
     }) => {
       await setup(
         page,
-        `<prism-card-list id="l" label="Resources">${card('a')}${card('b', 'state="error" state-message="This resource failed to load."')}${card('c')}</prism-card-list>`,
+        `<prism-card-list id="l" label="Resources">${card('a')}${card('b').replace('<p>Updated 4 min ago</p>', '<div slot="state"><p>This resource failed to load.</p><prism-button type="button" variant="secondary">Retry</prism-button></div>')}${card('c')}</prism-card-list>`,
       );
       await expect(page.getByRole('button', { name: 'Retry' })).toHaveCount(1);
       await expect(
@@ -736,11 +736,7 @@ import { axBusy, axRole, cardListPosition, menuItem } from '../../test/ax.js';
       expect(
         await page.locator('#h').evaluate((node) => {
           const el = node as HTMLElement;
-          return (
-            el.hidden ||
-            getComputedStyle(el).display === 'none' ||
-            !el.checkVisibility()
-          );
+          return el.checkVisibility();
         }),
       ).toBe(true);
       expect(
@@ -1361,7 +1357,7 @@ import { axBusy, axRole, cardListPosition, menuItem } from '../../test/ax.js';
       expect(await order(page, '#draft')).toEqual(['Alpha', 'Bravo']);
     });
 
-    test('a failed save: rollback puts the card back and says so; the event is for a Toast', async ({
+    test('a failed save: rollback puts the card back and says so; the event is for the page to announce', async ({
       page,
     }) => {
       await setup(page, LIST());

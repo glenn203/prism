@@ -519,3 +519,13 @@ code {
 .tg-truncate {
   inline-size: 6rem;
 }
+
+.recipe-metric-value {
+  font: 600 1.75rem/2.25rem var(--prism-font-family-sans, Inter, sans-serif);
+  font-variant-numeric: tabular-nums;
+  color: var(--prism-color-text);
+}
+.recipe-metric-label {
+  font: 400 0.75rem/1.25rem var(--prism-font-family-sans, Inter, sans-serif);
+  color: var(--prism-color-text-muted);
+}

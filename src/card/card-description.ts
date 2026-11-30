@@ -11,7 +11,7 @@ import { LitElement, css, html } from 'lit';
 export class PrismCardDescription extends LitElement {
   static override styles = css`
     :host {
-      /* Supporting style (decided 12/20) on the card (12/20/400, per the spec).
+      /* Supporting style (12/20, weight 400).
          The existing supporting token is 12/16, so this is not a token yet. */
       --_supporting-font-family: var(
         --prism-font-family-sans,

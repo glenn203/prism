@@ -1,25 +1,15 @@
 /**
- * What a Card's restricted slots accept. The card spec ("Header slot:
- * approved parts", "Footer slot: approved parts", "Content-only cards") is the
- * source; this file only encodes it.
+ * What a Card's restricted slots accept (header, footer, and actions).
  *
- * An unapproved element is NOT rendered (left unassigned from the slot)
- * and one `console.error` explains why. The content slot is free.
+ * An unapproved element still renders; one `console.error` explains why.
+ * The content slot is free.
  */
 
 import { devError } from '../internal/dev.js';
 
 export { devError };
 
-/** Children hidden by the last `applyViolations` pass. */
-const hiddenViolations = new WeakSet<Element>();
-
-/** @internal True when the card or actions group should not render this child. */
-export function isViolationHidden(el: Element): boolean {
-  return hiddenViolations.has(el);
-}
-
-/** What the card currently allows. Selectable, draggable, and widget cards turn more of these on. */
+/** What the card currently allows. Selectable and draggable cards turn more of these on. */
 export interface CardCapabilities {
   /** A standalone task card may hold one primary footer button. */
   standalone: boolean;
@@ -27,31 +17,17 @@ export interface CardCapabilities {
   selectable: boolean;
   /** Draggable cards show a drag handle first. */
   draggable: boolean;
-  /** Widget cards may add a compact TimeRangeInput to header actions. */
-  widget: boolean;
 }
 
 export interface Violation {
   element: Element;
   message: string;
-  /** Hide the element (default). Order problems only report. */
-  hide?: boolean;
 }
 
 export type ActionsPlacement = 'header' | 'footer' | 'content';
 
-/** @internal Records which candidates to leave unassigned, and logs once each. */
-export function applyViolations(
-  candidates: Iterable<Element>,
-  violations: Violation[],
-): void {
-  const bad = new Map<Element, Violation>();
-  for (const v of violations) if (!bad.has(v.element)) bad.set(v.element, v);
-  for (const el of candidates) {
-    const v = bad.get(el);
-    if (v && v.hide !== false) hiddenViolations.add(el);
-    else hiddenViolations.delete(el);
-  }
+/** @internal Logs one developer warning per violation. Content is not hidden. */
+export function applyViolations(violations: Violation[]): void {
   for (const v of violations) devError(v.element, v.message);
 }
 
@@ -127,7 +103,6 @@ export function validateHeader(
     out.push({
       element: card,
       message: 'The header slot needs a CardTitle (the card name).',
-      hide: false,
     });
   return out;
 }
@@ -166,7 +141,6 @@ export function validateActions(
   const out: Violation[] = [];
   if (placement === 'header') {
     let n = 0;
-    let range = 0;
     for (const el of children) {
       const t = tag(el);
       if (t === 'prism-icon-button' || t === 'prism-menu') {
@@ -175,14 +149,6 @@ export function validateActions(
             element: el,
             message: 'Header takes two actions at most.',
           });
-      } else if (t === 'prism-time-range-input') {
-        if (!caps.widget)
-          out.push({
-            element: el,
-            message: 'A TimeRangeInput is only for widget cards.',
-          });
-        else if (++range > 1)
-          out.push({ element: el, message: 'One TimeRangeInput at most.' });
       } else if (t === 'prism-button')
         out.push({
           element: el,
@@ -254,14 +220,11 @@ export function validateActions(
       });
   }
   if (placement === 'content') {
-    // Page marks "at most two" with a dagger (unconfirmed): report, do not hide.
     if (variants.length > 2)
       out.push({
         element: children[0] as Element,
         message: 'A content-only card should have two buttons at most.',
-        hide: false,
       });
-    // Soft button on the right, ghost to its left.
     const gi = variants.indexOf('ghost');
     const si = variants.indexOf('secondary');
     if (gi > -1 && si > -1 && gi > si)
@@ -269,7 +232,6 @@ export function validateActions(
         element: children[0] as Element,
         message:
           'Put the ghost button before the secondary one: soft goes on the right, ghost to its left.',
-        hide: false,
       });
   }
   return out;

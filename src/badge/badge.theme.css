@@ -5,13 +5,8 @@
  */
 
 /* prism-theme-section: default */
-/* ---------- Badge (count, status) ---------- */
+/* ---------- Badge ---------- */
 prism-badge::part(base) {
   background-color: var(--_tone-high-bg);
   color: var(--_tone-high-fg);
-}
-/* Process status is the quieter tint; a count is the solid pill. */
-prism-badge[job='status']::part(base) {
-  background-color: var(--_tone-low-bg);
-  color: var(--_tone-low-fg);
 }

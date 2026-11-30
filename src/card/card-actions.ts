@@ -4,7 +4,6 @@ import '../menu/define.js';
 import {
   applyViolations,
   assignSlot,
-  isViolationHidden,
   validateActions,
   type ActionsPlacement,
 } from './card-slots.js';
@@ -47,10 +46,6 @@ export class PrismCardActions extends LitElement {
     :host(:not([slot='header'])) {
       --_prism-button-size: md;
       --_prism-button-context-height: var(--prism-control-height-md, 2.25rem);
-    }
-    :host(:not([slot='header']):state(widget)) {
-      --_prism-button-size: sm;
-      --_prism-button-context-height: var(--prism-control-height-sm, 2rem);
     }
     :host(:state(folded)) ::slotted(prism-icon-button) {
       display: none;
@@ -134,23 +129,10 @@ export class PrismCardActions extends LitElement {
         standalone: false,
         selectable: false,
         draggable: false,
-        widget: false,
       },
     );
-    applyViolations(children, violations);
-    assignSlot(
-      this.shadowRoot,
-      '',
-      children.filter((c) => !isViolationHidden(c)),
-    );
-    // Footer and content rows are medium, except a widget footer ("View all"),
-    // which is small. Exposed as size context so we never write `size` on
-    // the author's buttons.
-    toggleState(
-      this.#internals,
-      'widget',
-      this.placement === 'footer' && !!card?.capabilities.widget,
-    );
+    applyViolations(violations);
+    assignSlot(this.shadowRoot, '', children);
     this.#applyOrder(children);
     this.#fold();
   }
@@ -164,11 +146,10 @@ export class PrismCardActions extends LitElement {
     }
   }
 
-  /** † Narrow header: icon buttons fold into one overflow menu. */
+  /** Narrow header: icon buttons fold into one overflow menu. */
   #fold(): void {
     const buttons = [...this.children].filter(
-      (c): c is HTMLElement =>
-        c.localName === 'prism-icon-button' && !isViolationHidden(c),
+      (c): c is HTMLElement => c.localName === 'prism-icon-button',
     );
     const hasMenu = [...this.children].some(
       (c) => c.localName === 'prism-menu',

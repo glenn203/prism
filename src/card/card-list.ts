@@ -24,9 +24,8 @@ export const CARD_LIST_MIN_PX = 280;
 
 /**
  * A grid or single-column list of cards, with paging, selection that is kept
- * across pages, and the loading, empty and error states. Section owns these
- * states on a real page; this element gives them a default look and fires
- * events so a Section can take over.
+ * across pages, and the loading, empty and error states. This element gives
+ * those states a default look and fires events so a page can take over.
  *
  * @tag prism-card-list
  * - **Reordering** (`reorderable`): cards get a drag handle first in the header
@@ -52,7 +51,7 @@ export const CARD_LIST_MIN_PX = 280;
  * @fires prism-card-list-retry - Retry pressed in the error state.
  * @fires prism-card-list-clear-filters - Clear filters pressed in no-matches.
  * @fires prism-card-reorder - A card moved. `detail: { value, card, from, to, fromList, toList }` (1-based positions).
- * @fires prism-card-reorder-failed - `rollback()` put a card back; show a Toast.
+ * @fires prism-card-reorder-failed - `rollback()` put a card back; the page can announce it.
  */
 export class PrismCardList extends PrismCardGroup {
   static override styles = [PrismCardGroup.styles, ...cardListStyles];
@@ -74,7 +73,7 @@ export class PrismCardList extends PrismCardGroup {
   @property({ attribute: 'state-message' }) stateMessage = '';
   /** How many skeleton cards to show while loading (about eight). */
   @property({ type: Number, attribute: 'skeleton-count' }) skeletonCount = 8;
-  /** Hides the built-in "N selected" bar (use your Toolbar instead). */
+  /** Hides the built-in "N selected" bar (use your own toolbar instead). */
   @property({ type: Boolean, attribute: 'hide-selection-bar' })
   hideSelectionBar = false;
 
@@ -136,7 +135,7 @@ export class PrismCardList extends PrismCardGroup {
     if (levels.size > 1)
       devError(
         this,
-        'Cards in a list share one title level (one below the Section heading); found ' +
+        'Cards in a list share one title level (one below the list or page heading); found ' +
           [...levels].join(', ') +
           '.',
       );

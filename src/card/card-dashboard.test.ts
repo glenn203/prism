@@ -28,7 +28,7 @@ import { menuItem } from '../../test/ax.js';
       reducedMotion: reduced ? 'reduce' : 'no-preference',
     });
     await page.evaluate(async () => {
-      const path = '/src/card/dashboard-rows.recipe.ts';
+      const path = '/showcase/recipes/dashboard-rows.ts';
       const m = (await import(/* @vite-ignore */ path)) as {
         createDashboardRows(): HTMLElement;
       };
@@ -463,7 +463,7 @@ import { menuItem } from '../../test/ax.js';
     await page.addStyleTag({ path: 'src/theme/theme.css' });
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.evaluate(async () => {
-      const path = '/src/card/dashboard-rows.recipe.ts';
+      const path = '/showcase/recipes/dashboard-rows.ts';
       const m = (await import(/* @vite-ignore */ path)) as {
         createDashboardRows(): HTMLElement;
       };

@@ -7,9 +7,11 @@ import * as Stories from './card.stories';
 
 One self-contained item with its own surface.
 
-Three slots: `header`, `content` and `footer`. Header and footer accept only
-the approved parts (see card-slots.ts); anything else is hidden with a dev
-error. Unslotted children go to `content`, which is free.
+Four slots: `header`, `content`, `state` and `footer`. Header and footer
+have approved parts; anything else still renders, with a dev error.
+Unslotted children go to `content`, which is free. Fill `slot="state"` to
+replace the content with an error or empty message you own. Set `busy` to
+show a skeleton and `aria-busy` instead; header and footer stay.
 
 ```html
 <prism-card>
@@ -30,18 +32,9 @@ Accessibility: the card has no role of its own beyond `group` (standalone),
 the CardTitle text, copied to `aria-label` because ID references cannot cross
 shadow roots. It is never a landmark. An author `role` or `aria-label` wins.
 
-Types: `default`, `borderless`, `clickable`, `selectable` (`kind`),
-`widget` and `collapsible`. Draggable cards come later.
-
-Widget (a Card in a Grid; there is no Widget component): the header holds
-the title, a scope description and up to two actions (plus a compact
-TimeRangeInput only when the widget overrides the page range). The time range
-is set at page level: put `data-prism-time-range="Last 24 hours"` on the
-Toolbar or page element; every widget below it follows it. A widget with its
-own `range` overrides it, shows that range in its header and is marked
-"Overridden" (text, not colour only). The card fires `prism-card-range` when
-its effective range changes. `state="loading|error|empty"` replaces the
-content only; header and footer stay. There is no resize here.
+Types: `default`, `borderless`, `clickable`, `selectable` (`kind`) and
+`collapsible`. Dashboard widgets, metrics and time-range patterns live in
+the showcase recipes, built on this card.
 
 Collapsible: the title row is the toggle button (`aria-expanded`, and
 `aria-controls` pointing at the content), `open` is the state, and
@@ -51,8 +44,8 @@ toggle. Nest at most two levels.
 ## Card list
 
 A grid or single-column list of cards, with paging, selection that is kept
-across pages, and the loading, empty and error states. Section owns these states on a real page; this element
-gives them a default look and fires events so a Section can take over.
+across pages, and the loading, empty and error states. This element gives
+those states a default look and fires events so a page can take over.
 
 ```html
 <prism-card-list label="Resources" selection="multi" total="120" page="2">
@@ -68,7 +61,7 @@ gives them a default look and fires events so a Section can take over.
 - **Semantics.** An inner wrapper around the cards is the labelled `list` and
   each card a `listitem` (the card sets its own role). The host has no role,
   so the selected count, pager and status region sit outside the list. Titles stay real headings: give every card
-  the same `level`, one below the Section heading. With `total` set, each
+  the same `level`, one below the list or page heading. With `total` set, each
   card gets its position and set size from the data, not from what
   is on the page, through ElementInternals.
 - **Paging.** Server-side: you swap the children when `prism-card-list-page`
@@ -83,8 +76,8 @@ gives them a default look and fires events so a Section can take over.
 - **States** (`state`): `loading` (skeleton cards, list busy, polite
   "Loading"), `refreshing` (cards stay, quiet busy line), `empty` (fill the
   `empty` slot), `no-matches` ("No matches" and Clear filters), `error`
-  (what failed and Retry). A single failed card uses `state="error"` on the
-  card itself.
+  (what failed and Retry). A single failed card fills `slot="state"` on
+  that card, with a message and actions the page owns.
 
 ## Card group
 
@@ -109,23 +102,23 @@ Where it sits decides its rules (from its `slot`):
 
 - `slot="header"`: up to two ghost `prism-icon-button`s, or one overflow
   `prism-menu`. No text buttons. On a narrow card the icon buttons fold into
-  one overflow menu († narrow rule: page says "about 280px or less").
+  one overflow menu (about 280px or less).
 - `slot="footer"`: up to two `prism-button`s, ghost or secondary (soft),
   plus one primary only on a `standalone` card. A "View all" link counts as
-  one. Medium size (small in a widget footer), 8px apart, at the end (mirrors in right-to-left).
+  one. Medium size, 8px apart, at the end (mirrors in right-to-left).
 - no slot (content-only card): the last row of the content, at the end,
   medium size, 8px apart, ghost and secondary only. Soft goes on the right,
   ghost to its left (put the ghost button first in the DOM). The row wraps
   to the next line on the end side and sits at the bottom of the card.
 
-Invalid children are hidden with a dev error.
+Invalid children still render; a dev error explains why.
 
 ## Card title
 
 The card's name, and always a real heading (h2 to h6), in a list too.
 
 `level` is required and has no default: pick it from the surrounding
-outline (one below the Section heading, never skipping a level). Without a
+outline (one below the list or page heading, never skipping a level). Without a
 valid level the text renders as plain text and a dev error is logged,
 because a wrong default heading would break the page outline.
 
@@ -186,31 +179,17 @@ Radios in separate shadow roots do not form a native group, so
 The target is at least 24 by 24px. The selected mark is a drawn check (checkbox)
 or the native dot, so selection never relies on colour alone.
 
-## Card metric
-
-A big number for a widget, with an optional label.
-
-The number uses the metric text style: 28px / 36px, weight 600,
-tabular figures, built from existing primitives. The spec leaves the
-real size, weight and line height to Typography, which has not been edited,
-so this is a stand-in set in component-private `--_metric-*` properties
-(never from outside). No Display style is used inside a card.
-
-Reading order is number first, then the label, so a screen reader says
-"1,284 items". Put a time range in the label only if the number is
-specific to it; the widget header already shows an overridden range.
-
 ## Card skeleton
 
 A loading placeholder: grey lines where text will be. The Skeleton
 component is not built yet, so this is card-private and swappable.
 
 It is decorative: `aria-hidden`, never focusable. The loading state is
-announced as text by whatever owns it (a card or a card list), so the
-skeleton never carries information on its own.
+announced by whatever owns it (`busy` on a card, or a list loading state),
+so the skeleton never carries information on its own.
 
-- `variant="text"` (default): `lines` lines of text.
-- `variant="card"`: a whole card the same size as a real one (title line,
+- `shape="text"` (default): `lines` lines of text.
+- `shape="card"`: a whole card the same size as a real one (title line,
   description line, two content lines, a footer line).
 
 Colour and the shimmer live in the opt-in theme (reduced motion removes the

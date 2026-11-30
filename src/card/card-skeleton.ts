@@ -25,7 +25,7 @@ export class PrismCardSkeleton extends LitElement {
       gap: var(--prism-space-2, 0.5rem);
       block-size: 100%;
     }
-    :host([variant='card']) [part='base'] {
+    :host([shape='card']) [part='base'] {
       /* Same padding as the card, so heights match a real one. */
       padding: calc(
         var(--prism-unit, 0.25rem) * (var(--prism-density-pad-units, 2) + 2)
@@ -41,18 +41,18 @@ export class PrismCardSkeleton extends LitElement {
     [part='line']:last-child {
       inline-size: 60%;
     }
-    :host([variant='card']) [part='line']:first-child {
+    :host([shape='card']) [part='line']:first-child {
       inline-size: 45%;
       block-size: 0.875rem;
     }
-    :host([variant='card']) [part='line'][data-prism-footer] {
+    :host([shape='card']) [part='line'][data-prism-footer] {
       margin-block-start: auto;
       inline-size: 30%;
     }
   `;
 
-  @property({ reflect: true }) variant: 'text' | 'card' = 'text';
-  /** Text variant only. */
+  @property({ reflect: true }) shape: 'text' | 'card' = 'text';
+  /** Text shape only. */
   @property({ type: Number }) lines = 3;
 
   readonly #internals = this.attachInternals();
@@ -63,7 +63,7 @@ export class PrismCardSkeleton extends LitElement {
   }
 
   override render() {
-    if (this.variant === 'card')
+    if (this.shape === 'card')
       return html`<div part="base">
         <span part="line"></span><span part="line"></span>
         <span part="line"></span><span part="line"></span>

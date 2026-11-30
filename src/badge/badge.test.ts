@@ -72,87 +72,6 @@ test.describe('prism-badge', () => {
     expect((await box(page, '#b')).w).toBeGreaterThan(0);
   });
 
-  test('status: the word, a dot, tones follow the status', async ({ page }) => {
-    await setup(
-      page,
-      ['live', 'running', 'stopped']
-        .map(
-          (s) =>
-            `<prism-badge id="${s}" job="status" status="${s}"></prism-badge>`,
-        )
-        .join(''),
-    );
-    for (const [s, word] of [
-      ['live', 'Live'],
-      ['running', 'Running'],
-      ['stopped', 'Stopped'],
-    ] as const) {
-      const r = await page.locator(`#${s}`).evaluate((el) => ({
-        text: el
-          .shadowRoot!.querySelector('[part="base"]')!
-          .textContent!.trim(),
-        dot: !!el.shadowRoot!.querySelector('[part="dot"][aria-hidden="true"]'),
-      }));
-      expect(r.text).toBe(word);
-      expect(r.dot).toBe(true);
-    }
-    expect(
-      await page
-        .locator('#live')
-        .evaluate((el) => el.matches(':state(tone-success)')),
-    ).toBe(true);
-    expect(
-      await page
-        .locator('#running')
-        .evaluate((el) => el.matches(':state(tone-info)')),
-    ).toBe(true);
-    expect(
-      await page
-        .locator('#stopped')
-        .evaluate((el) => el.matches(':state(tone-neutral)')),
-    ).toBe(true);
-    const [l, r, s] = [
-      await box(page, '#live'),
-      await box(page, '#running'),
-      await box(page, '#stopped'),
-    ];
-    expect(new Set([l.bg, r.bg, s.bg]).size).toBe(3);
-  });
-
-  test('Live pulses its dot; reduced motion stops it', async ({ page }) => {
-    await setup(
-      page,
-      '<prism-badge id="b" job="status" status="live"></prism-badge>',
-    );
-    const anim = () =>
-      page
-        .locator('#b')
-        .evaluate(
-          (el) =>
-            getComputedStyle(el.shadowRoot!.querySelector('[part="dot"]')!)
-              .animationName,
-        );
-    expect(await anim()).toBe('prism-badge-pulse');
-    await page.emulateMedia({ reducedMotion: 'reduce' });
-    expect(await anim()).toBe('none');
-  });
-
-  test('a custom prefix icon replaces the dot', async ({ page }) => {
-    await setup(
-      page,
-      '<prism-badge id="b" job="status" status="running"><svg slot="icon" id="i" width="16" height="16" aria-hidden="true"></svg></prism-badge>',
-    );
-    await expect(page.locator('#i')).toBeVisible();
-  });
-
-  test('status without a value is a dev error', async ({ page }) => {
-    const errors = await setup(
-      page,
-      '<prism-badge job="status"></prism-badge>',
-    );
-    expect(errors.some((e) => e.includes('`status` is required'))).toBe(true);
-  });
-
   test('tone overrides the default', async ({ page }) => {
     await setup(
       page,
@@ -169,7 +88,6 @@ test.describe('prism-badge', () => {
 
 axeInThemes(
   `<prism-button variant="ghost">Updates <prism-badge count="12"></prism-badge></prism-button>
-   <prism-badge job="status" status="live"></prism-badge>
-   <prism-badge job="status" status="stopped"></prism-badge>`,
+   <prism-badge count="3" tone="danger"></prism-badge>`,
   setup,
 );

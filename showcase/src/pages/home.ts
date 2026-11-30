@@ -17,7 +17,7 @@ export const homePage = () => html`
     <prism-button variant="outline">Preview</prism-button>
     <prism-tag tone="accent">Accent</prism-tag>
     <prism-tag tone="success" emphasis="high">Online</prism-tag>
-    <prism-badge job="status" status="live"></prism-badge>
+    <prism-tag tone="success" size="sm">Live</prism-tag>
   </div>
   <nav class="cards" aria-label="Showcase sections">
     <prism-card type="clickable">

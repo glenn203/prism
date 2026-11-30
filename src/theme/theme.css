@@ -921,22 +921,10 @@ prism-card-meta {
   }
 }
 
-/* ---------- Widget, collapsible, metric, skeleton, card list (Milestone 3) ----------
- * Names provisional. Colours, borders and radii only; layout is in the
- * components. Skeleton lines are decorative (aria-hidden, the state is text). */
-/* Widget: the range line under the description. "Overridden" is text, so the
-   override never relies on colour alone. */
-prism-card::part(range) {
-  color: var(--prism-color-text-muted);
-}
-prism-card-metric::part(value) {
-  color: var(--prism-color-text);
-}
-prism-card-metric::part(label) {
-  color: var(--prism-color-text-muted);
-}
-/* In-card states (loading, error, empty) and list states. */
-[data-prism-card-state],
+/* ---------- Collapsible, skeleton, card list ----------
+ * Colours, borders and radii only; layout is in the components. Skeleton
+ * lines are decorative (aria-hidden). */
+/* List states (empty, error, no-matches). */
 [data-prism-list-state] {
   display: flex;
   flex-direction: column;
@@ -944,7 +932,6 @@ prism-card-metric::part(label) {
   gap: var(--prism-space-2);
   color: var(--prism-color-text);
 }
-[data-prism-card-state] p,
 [data-prism-list-state] p {
   margin: 0;
 }
@@ -987,7 +974,7 @@ prism-card-skeleton::part(line) {
   border-radius: var(--prism-radius-3);
   animation: prism-card-pulse 1.6s var(--prism-ease-standard) infinite;
 }
-prism-card-skeleton[variant='card']::part(base) {
+prism-card-skeleton[shape='card']::part(base) {
   border: var(--prism-border-width) solid var(--prism-color-border);
   border-radius: var(--prism-radius-7);
 }
@@ -1060,7 +1047,7 @@ prism-card-list::part(busy) {
   prism-card-skeleton::part(line) {
     background: GrayText;
   }
-  prism-card-skeleton[variant='card']::part(base) {
+  prism-card-skeleton[shape='card']::part(base) {
     border-color: CanvasText;
   }
   prism-card-list::part(busy) {
@@ -1071,8 +1058,8 @@ prism-card-list::part(busy) {
   }
 }
 
-/* ---------- Reorder: handle, dragging, drop line, copy (Milestone 4) ----------
- * Names provisional. The handle is a ghost icon button with a grab cursor and a
+/* ---------- Reorder: handle, dragging, drop line, copy ----------
+ * The handle is a ghost icon button with a grab cursor and a
  * tint on hover. The original dims to 40% while its copy follows the pointer at
  * the predefined default elevation (the copy is never rotated). The drop line
  * is 2px in the accent colour with an 8px dot at the start. A moved card
@@ -1207,7 +1194,7 @@ prism-card[type='clickable']
 /* Tag, Badge and Progress read --_tone-low-bg, --_tone-low-fg, --_tone-high-bg
  * and --_tone-high-fg from their host. src/internal/tones.ts sets them from the
  * tone colour roles in the tokens, so they follow the theme. */
-/* ---------- Tag (job, emphasis, tone) ---------- */
+/* ---------- Tag (emphasis, tone) ---------- */
 prism-tag::part(base) {
   --_bg: var(--_tone-low-bg);
   --_on: var(--_tone-low-fg);
@@ -1260,15 +1247,10 @@ prism-tag-group::part(label) {
 prism-tag-group::part(empty) {
   color: var(--prism-color-text-muted);
 }
-/* ---------- Badge (count, status) ---------- */
+/* ---------- Badge ---------- */
 prism-badge::part(base) {
   background-color: var(--_tone-high-bg);
   color: var(--_tone-high-fg);
-}
-/* Process status is the quieter tint; a count is the solid pill. */
-prism-badge[job='status']::part(base) {
-  background-color: var(--_tone-low-bg);
-  color: var(--_tone-low-fg);
 }
 /* ---------- Avatar ---------- */
 prism-avatar::part(base) {

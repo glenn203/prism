@@ -44,15 +44,4 @@ export const CountCap: Story = {
     </div>`,
 };
 
-/** Process status: Live, Running, Stopped. The word is always there. */
-export const Status: Story = {
-  ...reference,
-  render: () =>
-    html`<div style="display:flex;gap:8px">
-      <prism-badge job="status" status="live"></prism-badge>
-      <prism-badge job="status" status="running"></prism-badge>
-      <prism-badge job="status" status="stopped"></prism-badge>
-    </div>`,
-};
-
 export const Playground: Story = {};

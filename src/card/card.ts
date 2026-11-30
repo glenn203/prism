@@ -1,4 +1,4 @@
-import { LitElement, html } from 'lit';
+import { LitElement, html, nothing } from 'lit';
 
 import { property, state } from 'lit/decorators.js';
 import { CARD_DEPTH, pressScale } from '../internal/press-scale.js';
@@ -7,25 +7,16 @@ import type { PrismCardTitle } from './card-title.js';
 import type { PrismCardSelect } from './card-select.js';
 import { devError, type CardCapabilities } from './card-slots.js';
 import { cardStyles } from './card-styles.js';
-import { authored } from './light-dom.js';
 import { CardSlotsController } from './card-slots-controller.js';
 import { CollapseController } from './collapse-controller.js';
-import { TimeRangeController } from './time-range-controller.js';
-import { cardStateTemplate, cardStatusText } from './card-state.js';
 import {
   CARD_NARROW_PX,
   CARD_TYPES,
   COLLAPSIBLE_MAX_DEPTH,
-  TIME_RANGE_ATTR,
   type CardType,
 } from './card-constants.js';
 
-export {
-  CARD_NARROW_PX,
-  COLLAPSIBLE_MAX_DEPTH,
-  TIME_RANGE_ATTR,
-  type CardType,
-};
+export { CARD_NARROW_PX, COLLAPSIBLE_MAX_DEPTH, type CardType };
 
 /**
  * One self-contained item with its own surface.
@@ -33,23 +24,21 @@ export {
  * @tag prism-card
  * @slot header - CardTitle (required), CardDescription, icon or avatar, Tag or Badge, CardActions.
  * @slot content - Free content. Unslotted children land here too.
+ * @slot state - Replaces the content when filled (error or empty UI the author owns).
  * @slot footer - CardMeta at the start, CardActions at the end.
  * @csspart base - The card surface (padding, border, fill).
  * @csspart header - Header row.
  * @csspart content - Content area; grows so footers align across a row.
+ * @csspart skeleton - The loading placeholder shown when `busy`.
  * @csspart footer - Footer row.
  * @cssstate narrow - The card is 280px wide or less.
  * @cssstate has-header - The header slot has content.
  * @cssstate has-footer - The footer slot has content.
  * @cssstate collapsed - A collapsible card that is closed.
- * @cssstate range-overridden - A widget with its own time range.
  * @cssstate grabbable - The card body can start a reorder drag.
  * @cssstate dragging - The card is the current reorder drag source.
  * @cssstate flash - The card just landed after a move.
  * @fires prism-card-open-change - A collapsible card opened or closed. `detail: { open }`.
- * @fires prism-card-range - A widget's effective time range changed. `detail: { range, overridden }`.
- * @fires prism-card-retry - Retry was pressed in the error state.
- * @fires prism-card-change-range - Change range was pressed in a widget's empty state.
  */
 export class PrismCard extends LitElement {
   static override shadowRootOptions: ShadowRootInit = {
@@ -63,8 +52,8 @@ export class PrismCard extends LitElement {
    * Surface type. `default` is bordered. `borderless` is a flat fill with no
    * border or shadow (replaces Panel); it is never clickable or selectable.
    * `clickable` makes the whole card one link or button through the stretched
-   * title. `selectable` needs `kind`. Widget and collapsible arrive later.
-   * Interactive types take the stronger edge so it meets 3:1.
+   * title. `selectable` needs `kind`. Interactive types take the stronger
+   * edge so it meets 3:1.
    */
   @property({ reflect: true }) type: CardType = 'default';
 
@@ -79,17 +68,10 @@ export class PrismCard extends LitElement {
   @property({ attribute: 'storage-key' }) storageKey?: string;
 
   /**
-   * Widget (and any card in a list): `loading` shows a skeleton, `error` says
-   * what failed with a Retry, `empty` says "No data for this range" and offers
-   * "Change range" on a widget. Only the content is replaced.
+   * Shows a skeleton in place of the content and sets `aria-busy`. Header and
+   * footer stay. For an error or empty message, fill `slot="state"` instead.
    */
-  @property({ reflect: true }) state?: 'loading' | 'error' | 'empty';
-
-  /** The reason for `state="error"` (what failed and why). */
-  @property({ attribute: 'state-message' }) stateMessage = '';
-
-  /** Widget only: this widget's own time range. Overrides the page's. */
-  @property() range = '';
+  @property({ type: Boolean, reflect: true }) busy = false;
 
   /**
    * Selectable cards only. `choice` (plan picker, option grid) toggles when you
@@ -138,15 +120,13 @@ export class PrismCard extends LitElement {
   @state() hasHeader = false;
   /** @internal */
   @state() hasFooter = false;
-  @state() private nested = false;
-
   /** @internal */
-  @state() pageRange = '';
+  @state() hasState = false;
+  @state() private nested = false;
 
   readonly #internals = this.attachInternals();
   readonly #slots = new CardSlotsController(this, this.#internals);
   readonly #collapse = new CollapseController(this);
-  readonly #timeRange = new TimeRangeController(this);
   #resize?: ResizeObserver;
 
   /**
@@ -162,7 +142,6 @@ export class PrismCard extends LitElement {
       standalone: this.standalone,
       selectable: this.type === 'selectable',
       draggable: this.reorderable,
-      widget: this.type === 'widget',
     };
   }
 
@@ -203,15 +182,6 @@ export class PrismCard extends LitElement {
         ?.textContent?.replace(/\s+/g, ' ')
         .trim() ?? ''
     );
-  }
-
-  /** The time range this widget shows: its own, else the page's. */
-  get effectiveRange(): string {
-    return this.range || this.pageRange;
-  }
-  /** True when the widget overrides the page range. */
-  get rangeOverridden(): boolean {
-    return this.type === 'widget' && !!this.range;
   }
 
   constructor() {
@@ -288,15 +258,13 @@ export class PrismCard extends LitElement {
       'collapsed',
       this.type === 'collapsible' && !this.open,
     );
-    toggleState(this.#internals, 'range-overridden', this.rangeOverridden);
-    this.#internals.ariaBusy = this.state === 'loading' ? 'true' : null;
+    this.#internals.ariaBusy = this.busy ? 'true' : null;
     this.#internals.ariaDisabled = this.disabled ? 'true' : null;
   }
 
   override updated(changed: Map<PropertyKey, unknown>): void {
     this.#slots.updated(changed);
     this.#collapse.updated(changed);
-    this.#timeRange.updated(changed);
   }
 
   /** Rule 3: the tint shows on the card surface, not over a nested control. */
@@ -385,67 +353,29 @@ export class PrismCard extends LitElement {
       this.selected = detail.checked;
   };
 
-  #emitRetry = (): void => {
-    this.dispatchEvent(
-      new CustomEvent('prism-card-retry', {
-        bubbles: true,
-        composed: true,
-      }),
-    );
-  };
-
-  #emitChangeRange = (): void => {
-    this.dispatchEvent(
-      new CustomEvent('prism-card-change-range', {
-        bubbles: true,
-        composed: true,
-      }),
-    );
-  };
-
   override render() {
+    const showState = !this.busy && this.hasState;
+    const showContent = !this.busy && !this.hasState;
     return html`<div part="base" ?data-prism-nested=${this.nested}>
       <div part="header" ?hidden=${!this.hasHeader}>
         <slot name="header"></slot>
-        <div part="range" ?hidden=${!this.rangeOverridden}>
-          <span part="range-text">${this.range}</span>
-          ${
-            this.rangeOverridden && !authored(this, 'range-flag')
-              ? html`<prism-tag size="sm" emphasis="low">Overridden</prism-tag>`
-              : null
-          }
-          <slot name="range-flag"></slot>
-        </div>
       </div>
       <div part="content" ?hidden=${this.type === 'collapsible' && !this.open}>
         ${
-          this.state
-            ? html`<slot name="state"
-                >${cardStateTemplate(
-                  this.state,
-                  this.stateMessage,
-                  this.type === 'widget',
-                  this.#emitRetry,
-                  this.#emitChangeRange,
-                )}</slot
-              >`
-            : html`<slot name="content"></slot><slot></slot>`
+          this.busy
+            ? html`<prism-card-skeleton
+                part="skeleton"
+                lines="3"
+              ></prism-card-skeleton>`
+            : nothing
         }
+        <slot name="state" ?hidden=${!showState}></slot>
+        <slot name="content" ?hidden=${!showContent}></slot>
+        <slot ?hidden=${!showContent}></slot>
       </div>
       <div part="footer" ?hidden=${!this.hasFooter}>
         <slot name="footer"></slot>
       </div>
-      ${
-        this.type === 'widget' || this.state
-          ? html`<output part="status"
-              >${cardStatusText(
-                this.state,
-                this.stateMessage,
-                this.type === 'widget',
-              )}</output
-            >`
-          : null
-      }
     </div>`;
   }
 }

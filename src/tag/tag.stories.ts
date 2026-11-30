@@ -49,24 +49,17 @@ export const TonesAndEmphasis: Story = {
     </div>`,
 };
 
-/** Jobs say what the word means. `job` has no colour of its own: pick the tone. */
-export const Jobs: Story = {
+/** Short status or keyword words: the text carries the meaning, `tone` the colour. */
+export const Words: Story = {
   ...reference,
   render: () =>
     html`<div style="display:flex;gap:8px;flex-wrap:wrap">
-      <prism-tag job="spectrum" tone="danger" emphasis="high"
-        >Spectrum</prism-tag
-      >
-      <prism-tag job="status">In progress</prism-tag>
-      <prism-tag job="presence" tone="success">Added</prism-tag>
-      <prism-tag job="clarity" tone="success">Clarity</prism-tag>
-      <prism-tag job="illusionary" tone="danger">Illusionary</prism-tag>
-      <prism-tag job="health" tone="warning">Needs update</prism-tag>
-      <prism-tag job="refractive-rules" tone="success"
-        >Refractive Rules</prism-tag
-      >
-      <prism-tag job="diffusion" tone="success">Diffusion</prism-tag>
-      <prism-tag job="keyword">Refraction-7</prism-tag>
+      <prism-tag tone="danger" emphasis="high">Spectrum</prism-tag>
+      <prism-tag>In progress</prism-tag>
+      <prism-tag tone="success">Live</prism-tag>
+      <prism-tag tone="success">Clarity</prism-tag>
+      <prism-tag tone="warning">Needs update</prism-tag>
+      <prism-tag>Refraction-7</prism-tag>
     </div>`,
 };
 
@@ -97,8 +90,8 @@ export const Dismissible: Story = {
       style="display:flex;gap:8px"
       @prism-tag-remove=${(e: Event) => (e.target as HTMLElement).remove()}
     >
-      <prism-tag dismissible job="keyword">Region</prism-tag>
-      <prism-tag dismissible job="keyword" tone="danger">Lumen Bloom</prism-tag>
+      <prism-tag dismissible>Region</prism-tag>
+      <prism-tag dismissible tone="danger">Lumen Bloom</prism-tag>
     </div>`,
 };
 
@@ -116,7 +109,7 @@ export const Selectable: Story = {
 /** Trigger: click opens a Select. It looks like any Tag, with a caret. */
 export const Trigger: Story = {
   ...reference,
-  render: () => html`<prism-tag trigger job="status">In progress</prism-tag>`,
+  render: () => html`<prism-tag trigger>In progress</prism-tag>`,
 };
 
 /** A long label truncates in the middle. The full text is still the accessible name. */

@@ -18,9 +18,7 @@ const sample = () => html`
     <prism-card-title slot="header" level="3" href="#lumen-board-01"
       >lumen-board-01</prism-card-title
     >
-    <prism-tag slot="header" job="health" tone="success" emphasis="ghost"
-      >Online</prism-tag
-    >
+    <prism-tag slot="header" tone="success" emphasis="ghost">Online</prism-tag>
     <prism-card-description slot="header"
       >Lumen Board 9, Aurora Bay</prism-card-description
     >
@@ -96,9 +94,7 @@ export const polishPage = () => html`
         <prism-card-title slot="header" level="3"
           >Lumen Bloom export</prism-card-title
         >
-        <prism-tag slot="header" job="status" tone="accent"
-          >In progress</prism-tag
-        >
+        <prism-tag slot="header" tone="accent">In progress</prism-tag>
         <prism-card-description slot="header"
           >Preview render for 12 panels</prism-card-description
         >

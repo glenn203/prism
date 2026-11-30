@@ -41,28 +41,18 @@ const kpi = (
   title: string,
   label: string,
   value: string,
-  extra: {
-    range?: string;
-    state?: string;
-    message?: string;
-    live?: boolean;
-  } = {},
+  extra: { live?: boolean; busy?: boolean; note?: string } = {},
 ) =>
-  html`<prism-card
-    type="widget"
-    range=${extra.range ?? ''}
-    state=${extra.state ?? ''}
-    state-message=${extra.message ?? ''}
-  >
+  html`<prism-card ?busy=${extra.busy ?? false}>
     <prism-card-title slot="header" level="3">${title}</prism-card-title>
     ${
       extra.live
-        ? html`<prism-badge
-            slot="header"
-            job="status"
-            status="live"
-          ></prism-badge>`
-        : ''
+        ? html`<prism-tag slot="header" tone="success" size="sm"
+            >Live</prism-tag
+          >`
+        : extra.note
+          ? html`<prism-tag slot="header" size="sm">${extra.note}</prism-tag>`
+          : ''
     }
     <prism-card-actions slot="header">
       <prism-icon-button label="Refresh ${title}"
@@ -73,10 +63,13 @@ const kpi = (
         <prism-menu-item>Export</prism-menu-item>
       </prism-menu>
     </prism-card-actions>
-    <prism-card-metric label=${label}>${value}</prism-card-metric>
+    <div class="recipe-metric">
+      <div class="recipe-metric-value">${value}</div>
+      <div class="recipe-metric-label">${label}</div>
+    </div>
     <prism-card-meta slot="footer">Updated 2 min ago</prism-card-meta>
     <prism-card-actions slot="footer">
-      <prism-button variant="ghost" size="sm">View all</prism-button>
+      <prism-button variant="ghost">View all</prism-button>
     </prism-card-actions>
   </prism-card>`;
 
@@ -94,7 +87,7 @@ export const resourceOverview = () =>
       <prism-card-title slot="header" level="3" href="#resource-lumen-board-01"
         >lumen-board-01</prism-card-title
       >
-      <prism-tag slot="header" job="health" tone="success" emphasis="ghost"
+      <prism-tag slot="header" tone="success" emphasis="ghost"
         >Online</prism-tag
       >
       <prism-card-description slot="header"
@@ -130,24 +123,11 @@ export const resourceOverview = () =>
   );
 
 export const kpiDashboard = () =>
-  html`<section
-    data-prism-time-range="Last 24 hours"
-    aria-labelledby="kpi-h"
-    class="recipe-grid"
-  >
+  html`<section aria-labelledby="kpi-h" class="recipe-grid">
     <h2 id="kpi-h" class="recipe-heading">Activity overview</h2>
     <label class="recipe-toolbar"
       >Time range
-      <select
-        data-prism-select
-        @change=${(e: Event) =>
-          (e.target as HTMLElement)
-            .closest('section')
-            ?.setAttribute(
-              'data-prism-time-range',
-              (e.target as HTMLSelectElement).value,
-            )}
-      >
+      <select data-prism-select>
         <option>Last 24 hours</option>
         <option>Last 7 days</option>
         <option>Last 30 days</option>
@@ -155,8 +135,8 @@ export const kpiDashboard = () =>
     </label>
     ${kpi('Items', 'Items', '1,284', { live: true })}
     ${kpi('Resources to review', 'Resources', '37')}
-    ${kpi('Feedback notes', 'Notes', '212', { range: 'Last 30 days' })}
-    ${kpi('Mean time to resolve', 'Minutes', '18', { state: 'loading' })}
+    ${kpi('Feedback notes', 'Notes', '212', { note: 'Last 30 days' })}
+    ${kpi('Mean time to resolve', 'Minutes', '18', { busy: true })}
   </section>`;
 
 const PLANS: [string, string, string, string[]][] = [
@@ -282,7 +262,7 @@ export const integrationCatalog = () =>
         ([name, cat, status, text, shape]) => `<prism-card type="clickable">
             ${shapeSvg(shape)}
             <prism-card-title slot="header" level="3" href="#${name.toLowerCase().replace(/ /g, '-')}">${name}</prism-card-title>
-            <prism-tag slot="header" job="${status === 'Beta' ? 'keyword' : 'presence'}" tone="${APP_TONE[status]}">${status}</prism-tag>
+            <prism-tag slot="header" tone="${APP_TONE[status]}">${status}</prism-tag>
             <p style="margin:0">${text}</p>
             <prism-card-meta slot="footer">${cat}</prism-card-meta>
           </prism-card>`,
@@ -301,7 +281,7 @@ export const userProfile = () =>
         decorative
       ></prism-avatar>
       <prism-card-title slot="header" level="3">Iris Vale</prism-card-title>
-      <prism-tag slot="header" job="keyword">Admin</prism-tag>
+      <prism-tag slot="header">Admin</prism-tag>
       <prism-card-description slot="header"
         >Product designer, Halo Harbor</prism-card-description
       >
@@ -409,7 +389,7 @@ export const kanbanBoard = () => {
             ([title, who, pri, due]) => `<prism-card value="${title}">
                 <prism-card-handle slot="header"></prism-card-handle>
                 <prism-card-title slot="header" level="3">${title}</prism-card-title>
-                <prism-tag slot="header" job="keyword" tone="${pri === 'High' ? 'danger' : 'neutral'}">${pri}</prism-tag>
+                <prism-tag slot="header" tone="${pri === 'High' ? 'danger' : 'neutral'}">${pri}</prism-tag>
                 <prism-card-description slot="header">${who}</prism-card-description>
                 <prism-card-meta slot="footer">${due}</prism-card-meta>
               </prism-card>`,

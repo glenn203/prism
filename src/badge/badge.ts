@@ -3,26 +3,14 @@ import { property } from 'lit/decorators.js';
 import { TONE_VALUES, toneStatePalette } from '../internal/tones.js';
 import { visuallyHidden } from '../internal/visually-hidden.js';
 import type { TagTone } from '../tag/tag.js';
-import { devError } from '../internal/dev.js';
 import { toggleState } from '../internal/states.js';
 
-export type BadgeStatus = 'live' | 'running' | 'stopped';
-
-const STATUS_TEXT: Record<BadgeStatus, string> = {
-  live: 'Live',
-  running: 'Running',
-  stopped: 'Stopped',
-};
-
 /**
- * A small label that sits on another control, for one of two jobs (the Badge
- * page): a **count** (how many) or a process **status** (Live, Running,
- * Stopped). For words on a row (priority, keywords, workflow) use Tag.
+ * A small count that sits on another control. The parent carries the name;
+ * the badge carries the number. For a short status word, use Tag.
  *
  * @tag prism-badge
- * @slot icon - Status only. Replaces the default dot. Decorative.
  * @csspart base - The badge box.
- * @csspart dot - The default status dot.
  * @cssstate empty - A zero count that is hidden.
  * @cssstate tone-accent - Effective tone (also tone-neutral, tone-info, tone-success, tone-warning, tone-danger).
  */
@@ -62,85 +50,34 @@ export class PrismBadge extends LitElement {
         font-variant-numeric: tabular-nums;
         white-space: nowrap;
       }
-      :host([job='status']) [part='base'] {
-        padding-inline: var(--prism-space-2, 0.5rem);
-      }
-      [part='dot'] {
-        flex: none;
-        inline-size: 0.5rem;
-        block-size: 0.5rem;
-        border-radius: 50%;
-        background: currentColor;
-      }
-      :host([status='live']) [part='dot'] {
-        animation: prism-badge-pulse 1600ms ease-in-out infinite;
-      }
-      @keyframes prism-badge-pulse {
-        50% {
-          opacity: 0.35;
-          transform: scale(0.8);
-        }
-      }
-      @media (prefers-reduced-motion: reduce) {
-        :host([status='live']) [part='dot'] {
-          animation: none;
-        }
-      }
-      ::slotted([slot='icon']) {
-        flex: none;
-        inline-size: 1rem;
-        block-size: 1rem;
-      }
     `,
   ];
 
-  @property({ reflect: true }) job: 'count' | 'status' = 'count';
-  /** Count: the number. */
+  /** The number. */
   @property({ type: Number }) count = 0;
-  /** Count: above this it reads "{max}+". Use one cap across the product. */
+  /** Above this it reads "{max}+". Use one cap across the product. */
   @property({ type: Number }) max = 99;
-  /** Count: show a zero. Off by default (a zero badge is hidden). */
+  /** Show a zero. Off by default (a zero badge is hidden). */
   @property({ type: Boolean, attribute: 'show-zero' }) showZero = false;
-  /** Status: live, running or stopped. */
-  @property({ reflect: true }) status?: BadgeStatus;
-  /** Colour family. Defaults follow the job (see the class doc). */
+  /** Colour family. Defaults to accent. */
   @property({ reflect: true }) tone?: TagTone;
 
   readonly #internals = this.attachInternals();
 
   /** The tone in effect. */
   get effectiveTone(): TagTone {
-    if (this.tone) return this.tone;
-    if (this.job === 'status')
-      return this.status === 'live'
-        ? 'success'
-        : this.status === 'running'
-          ? 'info'
-          : 'neutral';
-    return 'accent';
+    return this.tone ?? 'accent';
   }
 
   override willUpdate(): void {
-    const empty = this.job === 'count' && this.count <= 0 && !this.showZero;
+    const empty = this.count <= 0 && !this.showZero;
     toggleState(this.#internals, 'empty', empty);
     const tone = this.effectiveTone;
     for (const t of TONE_VALUES)
       toggleState(this.#internals, `tone-${t}`, t === tone);
-    if (this.job === 'status' && !this.status)
-      devError(
-        this,
-        '`status` is required when job="status": live, running or stopped.',
-      );
   }
 
   override render() {
-    if (this.job === 'status') {
-      const word = this.status ? STATUS_TEXT[this.status] : '';
-      return html`<span part="base"
-        ><slot name="icon"><span part="dot" aria-hidden="true"></span></slot
-        >${word}</span
-      >`;
-    }
     const over = this.count > this.max;
     return html`<span part="base"
       >${

@@ -7,7 +7,6 @@ import { PrismCardSelect } from './card-select.js';
 import { PrismCardGroup } from './card-group.js';
 import { PrismCardHandle } from './card-handle.js';
 import { PrismCardList } from './card-list.js';
-import { PrismCardMetric } from './card-metric.js';
 import { PrismCardSkeleton } from './card-skeleton.js';
 import '../button/define.js';
 import '../icon-button/define.js';
@@ -24,7 +23,6 @@ const defs: [string, CustomElementConstructor][] = [
   ['prism-card-group', PrismCardGroup],
   ['prism-card-handle', PrismCardHandle],
   ['prism-card-list', PrismCardList],
-  ['prism-card-metric', PrismCardMetric],
   ['prism-card-skeleton', PrismCardSkeleton],
 ];
 for (const [name, ctor] of defs)
@@ -41,7 +39,6 @@ declare global {
     'prism-card-group': PrismCardGroup;
     'prism-card-handle': PrismCardHandle;
     'prism-card-list': PrismCardList;
-    'prism-card-metric': PrismCardMetric;
     'prism-card-skeleton': PrismCardSkeleton;
   }
 }

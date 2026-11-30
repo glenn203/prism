@@ -1,7 +1,7 @@
 /** @internal */
 import { html, type TemplateResult } from 'lit';
 
-/** Page sizes the card spec names ("Common page sizes are 12, 24 and 48"). */
+/** Common page sizes are 12, 24 and 48. */
 export const CARD_LIST_PAGE_SIZES = [12, 24, 48] as const;
 export type CardListPageSize = (typeof CARD_LIST_PAGE_SIZES)[number];
 
@@ -38,7 +38,7 @@ export function skeletonTemplate(count: number): TemplateResult {
   const n = Math.max(1, Math.min(48, count));
   return html`${Array.from(
     { length: n },
-    () => html`<prism-card-skeleton variant="card"></prism-card-skeleton>`,
+    () => html`<prism-card-skeleton shape="card"></prism-card-skeleton>`,
   )}`;
 }
 

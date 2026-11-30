@@ -8,7 +8,7 @@
 /* Tag, Badge and Progress read --_tone-low-bg, --_tone-low-fg, --_tone-high-bg
  * and --_tone-high-fg from their host. src/internal/tones.ts sets them from the
  * tone colour roles in the tokens, so they follow the theme. */
-/* ---------- Tag (job, emphasis, tone) ---------- */
+/* ---------- Tag (emphasis, tone) ---------- */
 prism-tag::part(base) {
   --_bg: var(--_tone-low-bg);
   --_on: var(--_tone-low-fg);

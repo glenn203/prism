@@ -10,23 +10,12 @@ import { devError } from '../internal/dev.js';
 
 export type TagTone =
   'neutral' | 'info' | 'success' | 'warning' | 'danger' | 'accent';
-export type TagJob =
-  | 'spectrum'
-  | 'status'
-  | 'presence'
-  | 'clarity'
-  | 'illusionary'
-  | 'health'
-  | 'refractive-rules'
-  | 'diffusion'
-  | 'keyword';
 
 export type TagRemoveSource = 'pointer' | 'keyboard';
 
 /**
  * A short label on an item: a category, a keyword or a property, so people can
- * find and tell things apart. Names and values follow the Tag page: `job`,
- * `emphasis` and `tone`.
+ * find and tell things apart. Colour and weight are `tone` and `emphasis`.
  *
  * @tag prism-tag
  * @slot - The text. Required, short.
@@ -147,8 +136,6 @@ export class PrismTag extends LitElement {
     stateLayer("[part='remove']"),
   ];
 
-  /** The Tag's meaning. Only a label for scripts and analytics. */
-  @property({ reflect: true }) job?: TagJob;
   /** How loud the fill is. `low` (light tint) is the default. */
   @property({ reflect: true }) emphasis: 'high' | 'low' | 'ghost' = 'low';
   /** The colour family. The text carries the meaning, not the colour. */

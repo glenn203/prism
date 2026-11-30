@@ -180,35 +180,15 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "A small label that sits on another control, for one of two jobs (the Badge\npage): a **count** (how many) or a process **status** (Live, Running,\nStopped). For words on a row (priority, keywords, workflow) use Tag.",
+          "description": "A small count that sits on another control. The parent carries the name;\nthe badge carries the number. For a short status word, use Tag.",
           "name": "PrismBadge",
           "cssParts": [
             {
               "description": "The badge box.",
               "name": "base"
-            },
-            {
-              "description": "The default status dot.",
-              "name": "dot"
-            }
-          ],
-          "slots": [
-            {
-              "description": "Status only. Replaces the default dot. Decorative.",
-              "name": "icon"
             }
           ],
           "members": [
-            {
-              "kind": "field",
-              "name": "job",
-              "type": {
-                "text": "'count' | 'status'"
-              },
-              "default": "'count'",
-              "attribute": "job",
-              "reflects": true
-            },
             {
               "kind": "field",
               "name": "count",
@@ -216,7 +196,7 @@
                 "text": "number"
               },
               "default": "0",
-              "description": "Count: the number.",
+              "description": "The number.",
               "attribute": "count"
             },
             {
@@ -226,7 +206,7 @@
                 "text": "number"
               },
               "default": "99",
-              "description": "Count: above this it reads \"{max}+\". Use one cap across the product.",
+              "description": "Above this it reads \"{max}+\". Use one cap across the product.",
               "attribute": "max"
             },
             {
@@ -236,18 +216,8 @@
                 "text": "boolean"
               },
               "default": "false",
-              "description": "Count: show a zero. Off by default (a zero badge is hidden).",
+              "description": "Show a zero. Off by default (a zero badge is hidden).",
               "attribute": "show-zero"
-            },
-            {
-              "kind": "field",
-              "name": "status",
-              "type": {
-                "text": "BadgeStatus | undefined"
-              },
-              "description": "Status: live, running or stopped.",
-              "attribute": "status",
-              "reflects": true
             },
             {
               "kind": "field",
@@ -255,7 +225,7 @@
               "type": {
                 "text": "TagTone | undefined"
               },
-              "description": "Colour family. Defaults follow the job (see the class doc).",
+              "description": "Colour family. Defaults to accent.",
               "attribute": "tone",
               "reflects": true
             },
@@ -277,20 +247,12 @@
           ],
           "attributes": [
             {
-              "name": "job",
-              "type": {
-                "text": "'count' | 'status'"
-              },
-              "default": "'count'",
-              "fieldName": "job"
-            },
-            {
               "name": "count",
               "type": {
                 "text": "number"
               },
               "default": "0",
-              "description": "Count: the number.",
+              "description": "The number.",
               "fieldName": "count"
             },
             {
@@ -299,7 +261,7 @@
                 "text": "number"
               },
               "default": "99",
-              "description": "Count: above this it reads \"{max}+\". Use one cap across the product.",
+              "description": "Above this it reads \"{max}+\". Use one cap across the product.",
               "fieldName": "max"
             },
             {
@@ -308,23 +270,15 @@
                 "text": "boolean"
               },
               "default": "false",
-              "description": "Count: show a zero. Off by default (a zero badge is hidden).",
+              "description": "Show a zero. Off by default (a zero badge is hidden).",
               "fieldName": "showZero"
-            },
-            {
-              "name": "status",
-              "type": {
-                "text": "BadgeStatus | undefined"
-              },
-              "description": "Status: live, running or stopped.",
-              "fieldName": "status"
             },
             {
               "name": "tone",
               "type": {
                 "text": "TagTone | undefined"
               },
-              "description": "Colour family. Defaults follow the job (see the class doc).",
+              "description": "Colour family. Defaults to accent.",
               "fieldName": "tone"
             }
           ],
@@ -989,7 +943,7 @@
                   "text": "void"
                 }
               },
-              "description": "† Narrow header: icon buttons fold into one overflow menu."
+              "description": "Narrow header: icon buttons fold into one overflow menu."
             },
             {
               "kind": "method",
@@ -1032,7 +986,7 @@
             "text": "object"
           },
           "default": "{ pickedUp: (title: string, position: number, total: number): string => `Picked up ${title}, position ${String(position)} of ${String(total)}.`, moved: (title: string, from: number, to: number, total: number): string => `${title} moved from position ${String(from)} to position ${String(to)} of ${String(total)}.`, canceled: (title: string, position: number, total: number): string => `Move canceled. ${title} is at position ${String(position)} of ${String(total)}.`, betweenLists: ( title: string, fromList: string, toList: string, position: number, total: number, ): string => `${title} moved from ${fromList} to ${toList}, position ${String(position)} of ${String(total)}.`, saveFailed: (title: string, position: number, total: number): string => `Couldn't save the new order. ${title} is back at position ${String(position)} of ${String(total)}.`, }",
-          "description": "The reorder announcements, word for word from the card spec (\"Announcements\").\nOne visually hidden polite live region per list says each of these once.\nPositions are 1-based and come from the data (`total` when the list pages)."
+          "description": "The reorder announcements.\nOne visually hidden polite live region per list says each of these once.\nPositions are 1-based and come from the data (`total` when the list pages)."
         }
       ],
       "exports": [
@@ -1054,18 +1008,9 @@
           "kind": "variable",
           "name": "CARD_TYPES",
           "type": {
-            "text": "[\n  'default',\n  'borderless',\n  'clickable',\n  'selectable',\n  'widget',\n  'collapsible',\n]"
+            "text": "[\n  'default',\n  'borderless',\n  'clickable',\n  'selectable',\n  'collapsible',\n]"
           },
-          "default": "[ 'default', 'borderless', 'clickable', 'selectable', 'widget', 'collapsible', ]"
-        },
-        {
-          "kind": "variable",
-          "name": "TIME_RANGE_ATTR",
-          "type": {
-            "text": "string"
-          },
-          "default": "'data-prism-time-range'",
-          "description": "Page-level time range contract: set this on the Toolbar or the page."
+          "default": "[ 'default', 'borderless', 'clickable', 'selectable', 'collapsible', ]"
         },
         {
           "kind": "variable",
@@ -1074,7 +1019,7 @@
             "text": "number"
           },
           "default": "2",
-          "description": "Collapsible cards nest at most two levels deep (card spec)."
+          "description": "Collapsible cards nest at most two levels deep."
         }
       ],
       "exports": [
@@ -1083,14 +1028,6 @@
           "name": "CARD_TYPES",
           "declaration": {
             "name": "CARD_TYPES",
-            "module": "src/card/card-constants.ts"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "TIME_RANGE_ATTR",
-          "declaration": {
-            "name": "TIME_RANGE_ATTR",
             "module": "src/card/card-constants.ts"
           }
         },
@@ -1535,7 +1472,7 @@
             "text": "[12, 24, 48]"
           },
           "default": "[12, 24, 48]",
-          "description": "Page sizes the card spec names (\"Common page sizes are 12, 24 and 48\")."
+          "description": "Common page sizes are 12, 24 and 48."
         },
         {
           "kind": "variable",
@@ -1769,7 +1706,7 @@
               }
             }
           ],
-          "description": "The Move menu items. Wording from the card spec; a grid reads start/end."
+          "description": "The Move menu items. A grid reads start/end."
         },
         {
           "kind": "function",
@@ -2209,7 +2146,7 @@
                   "text": "void"
                 }
               },
-              "description": "Saving the new order failed: put the card back and say so. Show a Toast\nfrom `prism-card-reorder-failed`. Undoes the latest move of this list."
+              "description": "Saving the new order failed: put the card back and say so. The page\nfrom `prism-card-reorder-failed`. Undoes the latest move of this list."
             }
           ]
         }
@@ -2279,7 +2216,7 @@
         },
         {
           "kind": "class",
-          "description": "A grid or single-column list of cards, with paging, selection that is kept\nacross pages, and the loading, empty and error states. Section owns these\nstates on a real page; this element gives them a default look and fires\nevents so a Section can take over.",
+          "description": "A grid or single-column list of cards, with paging, selection that is kept\nacross pages, and the loading, empty and error states. This element gives\nthose states a default look and fires events so a page can take over.",
           "name": "PrismCardList",
           "cssParts": [
             {
@@ -2418,7 +2355,7 @@
                 "text": "boolean"
               },
               "default": "false",
-              "description": "Hides the built-in \"N selected\" bar (use your Toolbar instead).",
+              "description": "Hides the built-in \"N selected\" bar (use your own toolbar instead).",
               "attribute": "hide-selection-bar"
             },
             {
@@ -2993,7 +2930,7 @@
               "name": "prism-card-reorder"
             },
             {
-              "description": "`rollback()` put a card back; show a Toast.",
+              "description": "`rollback()` put a card back; the page can announce it.",
               "name": "prism-card-reorder-failed"
             },
             {
@@ -3083,7 +3020,7 @@
                 "text": "boolean"
               },
               "default": "false",
-              "description": "Hides the built-in \"N selected\" bar (use your Toolbar instead).",
+              "description": "Hides the built-in \"N selected\" bar (use your own toolbar instead).",
               "fieldName": "hideSelectionBar"
             },
             {
@@ -3212,72 +3149,6 @@
           "declaration": {
             "name": "PrismCardMeta",
             "module": "src/card/card-meta.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "src/card/card-metric.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "A big number for a widget, with an optional label.",
-          "name": "PrismCardMetric",
-          "cssParts": [
-            {
-              "description": "The number.",
-              "name": "value"
-            },
-            {
-              "description": "The label under the number.",
-              "name": "label"
-            }
-          ],
-          "slots": [
-            {
-              "description": "The number, already formatted for the reader's locale.",
-              "name": ""
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "label",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "description": "What the number counts, for example \"Items\".",
-              "attribute": "label"
-            }
-          ],
-          "attributes": [
-            {
-              "name": "label",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "description": "What the number counts, for example \"Items\".",
-              "fieldName": "label"
-            }
-          ],
-          "superclass": {
-            "name": "LitElement",
-            "package": "lit"
-          },
-          "tagName": "prism-card-metric",
-          "customElement": true
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "PrismCardMetric",
-          "declaration": {
-            "name": "PrismCardMetric",
-            "module": "src/card/card-metric.ts"
           }
         }
       ]
@@ -3546,12 +3417,12 @@
           "members": [
             {
               "kind": "field",
-              "name": "variant",
+              "name": "shape",
               "type": {
                 "text": "'text' | 'card'"
               },
               "default": "'text'",
-              "attribute": "variant",
+              "attribute": "shape",
               "reflects": true
             },
             {
@@ -3561,7 +3432,7 @@
                 "text": "number"
               },
               "default": "3",
-              "description": "Text variant only.",
+              "description": "Text shape only.",
               "attribute": "lines"
             },
             {
@@ -3573,12 +3444,12 @@
           ],
           "attributes": [
             {
-              "name": "variant",
+              "name": "shape",
               "type": {
                 "text": "'text' | 'card'"
               },
               "default": "'text'",
-              "fieldName": "variant"
+              "fieldName": "shape"
             },
             {
               "name": "lines",
@@ -3586,7 +3457,7 @@
                 "text": "number"
               },
               "default": "3",
-              "description": "Text variant only.",
+              "description": "Text shape only.",
               "fieldName": "lines"
             }
           ],
@@ -3939,101 +3810,6 @@
     },
     {
       "kind": "javascript-module",
-      "path": "src/card/card-state.ts",
-      "declarations": [
-        {
-          "kind": "function",
-          "name": "cardStateTemplate",
-          "return": {
-            "type": {
-              "text": "TemplateResult | null"
-            }
-          },
-          "parameters": [
-            {
-              "name": "state",
-              "type": {
-                "text": "CardContentState | undefined"
-              }
-            },
-            {
-              "name": "stateMessage",
-              "type": {
-                "text": "string"
-              }
-            },
-            {
-              "name": "widget",
-              "type": {
-                "text": "boolean"
-              }
-            },
-            {
-              "name": "onRetry",
-              "type": {
-                "text": "() => void"
-              }
-            },
-            {
-              "name": "onChangeRange",
-              "type": {
-                "text": "() => void"
-              }
-            }
-          ],
-          "description": "Default content that replaces the card body for a loading, error or empty state."
-        },
-        {
-          "kind": "function",
-          "name": "cardStatusText",
-          "return": {
-            "type": {
-              "text": "string"
-            }
-          },
-          "parameters": [
-            {
-              "name": "state",
-              "type": {
-                "text": "CardContentState | undefined"
-              }
-            },
-            {
-              "name": "stateMessage",
-              "type": {
-                "text": "string"
-              }
-            },
-            {
-              "name": "widget",
-              "type": {
-                "text": "boolean"
-              }
-            }
-          ]
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "cardStateTemplate",
-          "declaration": {
-            "name": "cardStateTemplate",
-            "module": "src/card/card-state.ts"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "cardStatusText",
-          "declaration": {
-            "name": "cardStatusText",
-            "module": "src/card/card-state.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
       "path": "src/card/card-styles.ts",
       "declarations": [
         {
@@ -4042,7 +3818,7 @@
           "type": {
             "text": "array"
           },
-          "default": "[ css` :host { /* Not in tokens/*.json: card padding is space-4 (16px) at default density, 12px compact, 20px comfortable. Built from the existing density pad units (compact 1, default 2, comfortable 3). */ --_pad: calc( var(--prism-unit, 0.25rem) * (var(--prism-density-pad-units, 2) + 2) ); /* Icon buttons and menus without a size follow this context (32px at default density, 24px compact, 40px comfortable; WCAG 2.5.8). */ --_prism-control-size: sm; --_prism-context-control-height: var(--prism-control-height-sm, 2rem); display: block; position: relative; box-sizing: border-box; min-inline-size: 0; } :host([hidden]) { display: none; } [part='base'] { box-sizing: border-box; display: flex; flex-direction: column; block-size: 100%; min-inline-size: 0; padding: var(--_pad); } [part='header'] { /* start items | title | tag | spacer | actions. The title column is max-content so a Tag sits right after the title text. */ display: grid; grid-template-columns: auto auto auto minmax(0, max-content) auto minmax(0, 1fr) auto; align-items: start; margin-block-end: var(--prism-space-3, 0.75rem); } [part='header'][hidden], [part='footer'][hidden] { display: none; } [part='header'] ::slotted(prism-card-handle) { grid-column: 1; grid-row: 1; margin-inline-end: var(--prism-space-2, 0.5rem); } /* Centre the 32px handle on the title's first line. */ [part='header'] ::slotted(prism-card-handle) { margin-block: calc( (var(--prism-font-line-height-20, 1.25rem) - 2rem) / 2 ); } [part='header'] ::slotted(prism-card-handle[menu]) { margin-block: calc( ( var(--prism-font-line-height-20, 1.25rem) - var( --prism-control-height-sm, 2rem ) ) / 2 ); } [part='header'] ::slotted(prism-card-select) { grid-column: 2; grid-row: 1; margin-inline-end: var(--prism-space-2, 0.5rem); } /* An avatar is taller than a line: it spans the title and description. */ [part='header'] ::slotted(prism-avatar) { grid-column: 3; grid-row: 1 / span 2; align-self: start; margin-inline-end: var(--prism-space-2, 0.5rem); } [part='header'] ::slotted(prism-icon), [part='header'] ::slotted([data-prism-card-icon]) { grid-column: 3; grid-row: 1; margin-inline-end: var(--prism-space-2, 0.5rem); /* Centre a 16px icon on the title's first line. */ margin-block-start: calc( (var(--prism-font-line-height-20, 1.25rem) - 1rem) / 2 ); } [part='header'] ::slotted(prism-card-title) { grid-column: 4; grid-row: 1; } [part='header'] ::slotted(prism-card-description) { grid-column: 4 / 7; grid-row: 2; } [part='header'] ::slotted(prism-tag), [part='header'] ::slotted(prism-badge) { grid-column: 5; grid-row: 1; margin-inline-start: var(--prism-space-2, 0.5rem); } [part='header'] ::slotted(prism-card-actions) { grid-column: 7; grid-row: 1 / span 2; margin-inline-start: var(--prism-space-2, 0.5rem); /* Centre a small icon button on the title's first line (20px). The button's hover fill may extend into the card padding, not over text. */ margin-block: calc( ( var(--prism-font-line-height-20, 1.25rem) - var( --prism-control-height-sm, 2rem ) ) / 2 ); } /* Widget range line, under the description (row 3, title column). */ [part='range'] { grid-column: 4 / 7; grid-row: 3; display: flex; flex-wrap: wrap; gap: var(--prism-space-2, 0.5rem); align-items: baseline; font-family: var(--prism-font-family-sans, system-ui, sans-serif); font-size: var(--prism-text-supporting-font-size, 0.75rem); line-height: var(--prism-font-line-height-20, 1.25rem); } [part='range'][hidden] { display: none; } [part='content'][hidden] { display: none; } :host(:state(collapsed)) [part='header'] { margin-block-end: 0; } [part='status'] { display: block; position: absolute; inline-size: 1px; block-size: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } /* States stay inside the card: only the content is replaced. */ [data-prism-card-state] { display: flex; flex-direction: column; align-items: flex-start; gap: var(--prism-space-2, 0.5rem); color: var(--prism-color-text, inherit); } [data-prism-card-state] p { margin: 0; } [part='content'] { flex: 1 1 auto; min-inline-size: 0; display: flex; flex-direction: column; } [part='footer'] { display: flex; flex-wrap: wrap; align-items: center; gap: var(--prism-space-2, 0.5rem); margin-block-start: var(--prism-space-3, 0.75rem); } [part='footer'] ::slotted(prism-card-meta) { flex: 1 1 0; min-inline-size: 0; } [part='footer'] ::slotted(prism-card-actions) { margin-inline-start: auto; } /* Narrow: everything stacks, actions stay at the end. */ :host(:state(narrow)) [part='footer'] { flex-direction: column; align-items: stretch; } :host(:state(narrow)) [part='footer'] ::slotted(prism-card-actions) { align-self: flex-end; } /* ---- Interactive cards (clickable, choice, collection) ---- */ /* Stretched link: the title's ::after covers the card (see card-title). Other controls sit above that layer and keep their own click areas. */ ::slotted( :is( a, button, input, select, textarea, prism-button, prism-icon-button, prism-menu, prism-card-actions, prism-card-select, prism-card-handle ) ) { position: relative; z-index: 1; } :host([type='clickable']) [part='base'], :host([type='selectable'][kind='choice']) [part='base'] { cursor: pointer; } :host(:state(disabled)) [part='base'] { cursor: default; } /* Only a clickable or choice card tints on hover or press. Every other card keeps the shared state layer for its selected look only (a selected card still goes 11% to 15% on hover, as the card spec says). */ :host(:not([type='clickable'], [type='selectable'][kind='choice'])) [part='base'] { --_prism-ov-hover: transparent; --_prism-ov-pressed: transparent; } `, css` /* Theme document selectors cannot reach a tag in this shadow. */ [part='range'] prism-tag::part(base) { --_bg: var(--_tone-low-bg); --_on: var(--_tone-low-fg); background-color: var(--_bg); color: var(--_on); outline: 2px solid transparent; outline-offset: var(--prism-focus-ring-offset, 2px); } `, stateLayer(\"[part='base']\"), css` /* After the state layer so these beat its hover/pressed rules without !important. No card tint while the pointer is over a nested control. */ :host(:not(:state(disabled))) [part='base'][data-prism-nested], :host(:not(:state(disabled))) [part='base'][data-prism-nested]:hover, :host(:not(:state(disabled))) [part='base'][data-prism-nested]:active { --_prism-state-overlay: transparent; } :host(:state(selected):not(:state(disabled))) [part='base'][data-prism-nested], :host(:state(selected):not(:state(disabled))) [part='base'][data-prism-nested]:hover, :host(:state(selected):not(:state(disabled))) [part='base'][data-prism-nested]:active { --_prism-state-overlay: var(--_prism-ov-selected); } `, ]"
+          "default": "[ css` :host { /* Not in tokens/*.json: card padding is space-4 (16px) at default density, 12px compact, 20px comfortable. Built from the existing density pad units (compact 1, default 2, comfortable 3). */ --_pad: calc( var(--prism-unit, 0.25rem) * (var(--prism-density-pad-units, 2) + 2) ); /* Icon buttons and menus without a size follow this context (32px at default density, 24px compact, 40px comfortable; WCAG 2.5.8). */ --_prism-control-size: sm; --_prism-context-control-height: var(--prism-control-height-sm, 2rem); display: block; position: relative; box-sizing: border-box; min-inline-size: 0; } :host([hidden]) { display: none; } [part='base'] { box-sizing: border-box; display: flex; flex-direction: column; block-size: 100%; min-inline-size: 0; padding: var(--_pad); } [part='header'] { /* start items | title | tag | spacer | actions. The title column is max-content so a Tag sits right after the title text. */ display: grid; grid-template-columns: auto auto auto minmax(0, max-content) auto minmax(0, 1fr) auto; align-items: start; margin-block-end: var(--prism-space-3, 0.75rem); } [part='header'][hidden], [part='footer'][hidden] { display: none; } [part='header'] ::slotted(prism-card-handle) { grid-column: 1; grid-row: 1; margin-inline-end: var(--prism-space-2, 0.5rem); } /* Centre the 32px handle on the title's first line. */ [part='header'] ::slotted(prism-card-handle) { margin-block: calc( (var(--prism-font-line-height-20, 1.25rem) - 2rem) / 2 ); } [part='header'] ::slotted(prism-card-handle[menu]) { margin-block: calc( ( var(--prism-font-line-height-20, 1.25rem) - var( --prism-control-height-sm, 2rem ) ) / 2 ); } [part='header'] ::slotted(prism-card-select) { grid-column: 2; grid-row: 1; margin-inline-end: var(--prism-space-2, 0.5rem); } /* An avatar is taller than a line: it spans the title and description. */ [part='header'] ::slotted(prism-avatar) { grid-column: 3; grid-row: 1 / span 2; align-self: start; margin-inline-end: var(--prism-space-2, 0.5rem); } [part='header'] ::slotted(prism-icon), [part='header'] ::slotted([data-prism-card-icon]) { grid-column: 3; grid-row: 1; margin-inline-end: var(--prism-space-2, 0.5rem); /* Centre a 16px icon on the title's first line. */ margin-block-start: calc( (var(--prism-font-line-height-20, 1.25rem) - 1rem) / 2 ); } [part='header'] ::slotted(prism-card-title) { grid-column: 4; grid-row: 1; } [part='header'] ::slotted(prism-card-description) { grid-column: 4 / 7; grid-row: 2; } [part='header'] ::slotted(prism-tag), [part='header'] ::slotted(prism-badge) { grid-column: 5; grid-row: 1; margin-inline-start: var(--prism-space-2, 0.5rem); } [part='header'] ::slotted(prism-card-actions) { grid-column: 7; grid-row: 1 / span 2; margin-inline-start: var(--prism-space-2, 0.5rem); /* Centre a small icon button on the title's first line (20px). The button's hover fill may extend into the card padding, not over text. */ margin-block: calc( ( var(--prism-font-line-height-20, 1.25rem) - var( --prism-control-height-sm, 2rem ) ) / 2 ); } [part='content'][hidden] { display: none; } [part='skeleton'][hidden], [part='content'] > [hidden] { display: none; } :host(:state(collapsed)) [part='header'] { margin-block-end: 0; } [part='content'] { flex: 1 1 auto; min-inline-size: 0; display: flex; flex-direction: column; } [part='footer'] { display: flex; flex-wrap: wrap; align-items: center; gap: var(--prism-space-2, 0.5rem); margin-block-start: var(--prism-space-3, 0.75rem); } [part='footer'] ::slotted(prism-card-meta) { flex: 1 1 0; min-inline-size: 0; } [part='footer'] ::slotted(prism-card-actions) { margin-inline-start: auto; } /* Narrow: everything stacks, actions stay at the end. */ :host(:state(narrow)) [part='footer'] { flex-direction: column; align-items: stretch; } :host(:state(narrow)) [part='footer'] ::slotted(prism-card-actions) { align-self: flex-end; } /* ---- Interactive cards (clickable, choice, collection) ---- */ /* Stretched link: the title's ::after covers the card (see card-title). Other controls sit above that layer and keep their own click areas. */ ::slotted( :is( a, button, input, select, textarea, prism-button, prism-icon-button, prism-menu, prism-card-actions, prism-card-select, prism-card-handle ) ) { position: relative; z-index: 1; } :host([type='clickable']) [part='base'], :host([type='selectable'][kind='choice']) [part='base'] { cursor: pointer; } :host(:state(disabled)) [part='base'] { cursor: default; } /* Only a clickable or choice card tints on hover or press. Every other card keeps the shared state layer for its selected look only. */ :host(:not([type='clickable'], [type='selectable'][kind='choice'])) [part='base'] { --_prism-ov-hover: transparent; --_prism-ov-pressed: transparent; } `, stateLayer(\"[part='base']\"), css` /* After the state layer so these beat its hover/pressed rules without !important. No card tint while the pointer is over a nested control. */ :host(:not(:state(disabled))) [part='base'][data-prism-nested], :host(:not(:state(disabled))) [part='base'][data-prism-nested]:hover, :host(:not(:state(disabled))) [part='base'][data-prism-nested]:active { --_prism-state-overlay: transparent; } :host(:state(selected):not(:state(disabled))) [part='base'][data-prism-nested], :host(:state(selected):not(:state(disabled))) [part='base'][data-prism-nested]:hover, :host(:state(selected):not(:state(disabled))) [part='base'][data-prism-nested]:active { --_prism-state-overlay: var(--_prism-ov-selected); } `, ]"
         }
       ],
       "exports": [
@@ -4246,6 +4022,10 @@
               "name": "content"
             },
             {
+              "description": "The loading placeholder shown when `busy`.",
+              "name": "skeleton"
+            },
+            {
               "description": "Footer row.",
               "name": "footer"
             }
@@ -4258,6 +4038,10 @@
             {
               "description": "Free content. Unslotted children land here too.",
               "name": "content"
+            },
+            {
+              "description": "Replaces the content when filled (error or empty UI the author owns).",
+              "name": "state"
             },
             {
               "description": "CardMeta at the start, CardActions at the end.",
@@ -4281,7 +4065,7 @@
                 "text": "CardType"
               },
               "default": "'default'",
-              "description": "Surface type. `default` is bordered. `borderless` is a flat fill with no\nborder or shadow (replaces Panel); it is never clickable or selectable.\n`clickable` makes the whole card one link or button through the stretched\ntitle. `selectable` needs `kind`. Widget and collapsible arrive later.\nInteractive types take the stronger edge so it meets 3:1.",
+              "description": "Surface type. `default` is bordered. `borderless` is a flat fill with no\nborder or shadow (replaces Panel); it is never clickable or selectable.\n`clickable` makes the whole card one link or button through the stretched\ntitle. `selectable` needs `kind`. Interactive types take the stronger\nedge so it meets 3:1.",
               "attribute": "type",
               "reflects": true
             },
@@ -4307,33 +4091,14 @@
             },
             {
               "kind": "field",
-              "name": "state",
+              "name": "busy",
               "type": {
-                "text": "'loading' | 'error' | 'empty' | undefined"
+                "text": "boolean"
               },
-              "description": "Widget (and any card in a list): `loading` shows a skeleton, `error` says\nwhat failed with a Retry, `empty` says \"No data for this range\" and offers\n\"Change range\" on a widget. Only the content is replaced.",
-              "attribute": "state",
+              "default": "false",
+              "description": "Shows a skeleton in place of the content and sets `aria-busy`. Header and\nfooter stay. For an error or empty message, fill `slot=\"state\"` instead.",
+              "attribute": "busy",
               "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "stateMessage",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "description": "The reason for `state=\"error\"` (what failed and why).",
-              "attribute": "state-message"
-            },
-            {
-              "kind": "field",
-              "name": "range",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "description": "Widget only: this widget's own time range. Overrides the page's.",
-              "attribute": "range"
             },
             {
               "kind": "field",
@@ -4441,13 +4206,6 @@
             },
             {
               "kind": "field",
-              "name": "#timeRange",
-              "privacy": "private",
-              "readonly": true,
-              "default": "new TimeRangeController(this)"
-            },
-            {
-              "kind": "field",
               "name": "#resize",
               "privacy": "private",
               "type": {
@@ -4500,24 +4258,6 @@
             },
             {
               "kind": "field",
-              "name": "effectiveRange",
-              "type": {
-                "text": "string"
-              },
-              "description": "The time range this widget shows: its own, else the page's.",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "rangeOverridden",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "True when the widget overrides the page range.",
-              "readonly": true
-            },
-            {
-              "kind": "field",
               "name": "#onPointerOver",
               "privacy": "private",
               "description": "Rule 3: the tint shows on the card surface, not over a nested control."
@@ -4549,34 +4289,12 @@
               "name": "#onToggle",
               "privacy": "private",
               "description": "The control changed. Standalone cards flip; a group takes over."
-            },
-            {
-              "kind": "field",
-              "name": "#emitRetry",
-              "privacy": "private"
-            },
-            {
-              "kind": "field",
-              "name": "#emitChangeRange",
-              "privacy": "private"
             }
           ],
           "events": [
             {
               "description": "A collapsible card opened or closed. `detail: { open }`.",
               "name": "prism-card-open-change"
-            },
-            {
-              "description": "A widget's effective time range changed. `detail: { range, overridden }`.",
-              "name": "prism-card-range"
-            },
-            {
-              "description": "Retry was pressed in the error state.",
-              "name": "prism-card-retry"
-            },
-            {
-              "description": "Change range was pressed in a widget's empty state.",
-              "name": "prism-card-change-range"
             }
           ],
           "attributes": [
@@ -4586,7 +4304,7 @@
                 "text": "CardType"
               },
               "default": "'default'",
-              "description": "Surface type. `default` is bordered. `borderless` is a flat fill with no\nborder or shadow (replaces Panel); it is never clickable or selectable.\n`clickable` makes the whole card one link or button through the stretched\ntitle. `selectable` needs `kind`. Widget and collapsible arrive later.\nInteractive types take the stronger edge so it meets 3:1.",
+              "description": "Surface type. `default` is bordered. `borderless` is a flat fill with no\nborder or shadow (replaces Panel); it is never clickable or selectable.\n`clickable` makes the whole card one link or button through the stretched\ntitle. `selectable` needs `kind`. Interactive types take the stronger\nedge so it meets 3:1.",
               "fieldName": "type"
             },
             {
@@ -4607,30 +4325,13 @@
               "fieldName": "storageKey"
             },
             {
-              "name": "state",
+              "name": "busy",
               "type": {
-                "text": "'loading' | 'error' | 'empty' | undefined"
+                "text": "boolean"
               },
-              "description": "Widget (and any card in a list): `loading` shows a skeleton, `error` says\nwhat failed with a Retry, `empty` says \"No data for this range\" and offers\n\"Change range\" on a widget. Only the content is replaced.",
-              "fieldName": "state"
-            },
-            {
-              "name": "state-message",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "description": "The reason for `state=\"error\"` (what failed and why).",
-              "fieldName": "stateMessage"
-            },
-            {
-              "name": "range",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "description": "Widget only: this widget's own time range. Overrides the page's.",
-              "fieldName": "range"
+              "default": "false",
+              "description": "Shows a skeleton in place of the content and sets `aria-busy`. Header and\nfooter stay. For an error or empty message, fill `slot=\"state\"` instead.",
+              "fieldName": "busy"
             },
             {
               "name": "kind",
@@ -4713,10 +4414,6 @@
               "name": "collapsed"
             },
             {
-              "description": "A widget with its own time range.",
-              "name": "range-overridden"
-            },
-            {
               "description": "The card body can start a reorder drag.",
               "name": "grabbable"
             },
@@ -4751,14 +4448,6 @@
           "name": "COLLAPSIBLE_MAX_DEPTH",
           "declaration": {
             "name": "COLLAPSIBLE_MAX_DEPTH",
-            "module": "src/card/card.ts"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "TIME_RANGE_ATTR",
-          "declaration": {
-            "name": "TIME_RANGE_ATTR",
             "module": "src/card/card.ts"
           }
         },
@@ -4859,31 +4548,6 @@
           "declaration": {
             "name": "CollapseController",
             "module": "src/card/collapse-controller.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "src/card/dashboard-rows.recipe.ts",
-      "declarations": [
-        {
-          "kind": "function",
-          "name": "createDashboardRows",
-          "return": {
-            "type": {
-              "text": "HTMLElement"
-            }
-          }
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "createDashboardRows",
-          "declaration": {
-            "name": "createDashboardRows",
-            "module": "src/card/dashboard-rows.recipe.ts"
           }
         }
       ]
@@ -5160,114 +4824,6 @@
           "declaration": {
             "name": "SelectionController",
             "module": "src/card/selection-controller.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "src/card/time-range-controller.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "Page time-range lookup and the widget's `prism-card-range` event.",
-          "name": "TimeRangeController",
-          "members": [
-            {
-              "kind": "field",
-              "name": "#host",
-              "privacy": "private",
-              "type": {
-                "text": "TimeRangeHost"
-              },
-              "readonly": true,
-              "default": "host"
-            },
-            {
-              "kind": "field",
-              "name": "#observer",
-              "privacy": "private",
-              "type": {
-                "text": "MutationObserver | undefined"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "#lastRange",
-              "privacy": "private",
-              "type": {
-                "text": "string | undefined"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "effectiveRange",
-              "type": {
-                "text": "string"
-              },
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "overridden",
-              "type": {
-                "text": "boolean"
-              },
-              "readonly": true
-            },
-            {
-              "kind": "method",
-              "name": "hostConnected",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "hostDisconnected",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "watch",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
-            },
-            {
-              "kind": "field",
-              "name": "#sync",
-              "privacy": "private"
-            },
-            {
-              "kind": "method",
-              "name": "#source",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "Element | null"
-                }
-              },
-              "description": "Nearest ancestor (also across shadow roots) with the page range."
-            }
-          ]
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "TimeRangeController",
-          "declaration": {
-            "name": "TimeRangeController",
-            "module": "src/card/time-range-controller.ts"
           }
         }
       ]
@@ -19125,7 +18681,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "A short label on an item: a category, a keyword or a property, so people can\nfind and tell things apart. Names and values follow the Tag page: `job`,\n`emphasis` and `tone`.",
+          "description": "A short label on an item: a category, a keyword or a property, so people can\nfind and tell things apart. Colour and weight are `tone` and `emphasis`.",
           "name": "PrismTag",
           "cssProperties": [
             {
@@ -19168,16 +18724,6 @@
             }
           ],
           "members": [
-            {
-              "kind": "field",
-              "name": "job",
-              "type": {
-                "text": "TagJob | undefined"
-              },
-              "description": "The Tag's meaning. Only a label for scripts and analytics.",
-              "attribute": "job",
-              "reflects": true
-            },
             {
               "kind": "field",
               "name": "emphasis",
@@ -19422,14 +18968,6 @@
             }
           ],
           "attributes": [
-            {
-              "name": "job",
-              "type": {
-                "text": "TagJob | undefined"
-              },
-              "description": "The Tag's meaning. Only a label for scripts and analytics.",
-              "fieldName": "job"
-            },
             {
               "name": "emphasis",
               "type": {

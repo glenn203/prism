@@ -6,8 +6,7 @@ import * as Stories from './tag.stories';
 # Tag
 
 A short label on an item: a category, a keyword or a property, so people can
-find and tell things apart. Names and values follow the Tag page: `job`,
-`emphasis` and `tone`.
+find and tell things apart. Colour and weight are `tone` and `emphasis`.
 
 Four behaviors, split by what a person can do (not by colour):
 
@@ -25,8 +24,8 @@ so the start and the last `--prism-tag-truncate-tail` characters stay
 visible. The full label is always the accessible name. Short labels are
 not cut.
 
-A Tag never navigates. For a link use a link. For a count or Live / Running
-/ Stopped use Badge.
+A Tag never navigates. For a link use a link. For a count use Badge. For a
+short status word (Live, Running, Stopped), use Tag with a `tone`.
 
 Accessibility: the text is the name and the meaning, so colour is never the
 only signal. An icon only helps reading. Interactive tags are at least 24px
