@@ -21,11 +21,11 @@ element it stands for. You bring the design.
 
 ## Install
 
-```bash
-pnpm add prism lit
-```
+The package is not on npm yet. Install it from git, and add the `lit` peer:
 
-`lit` is a peer dependency.
+```bash
+pnpm add lit @glenn203/prism@github:glenn203/prism
+```
 
 ## Usage
 
@@ -33,9 +33,9 @@ Register the components you use. Class files have no side effects; the
 `define` entry points register the tags.
 
 ```js
-import 'prism/button/define';
-import 'prism/text-input/define';
-// or everything at once: import 'prism/define';
+import '@glenn203/prism/button/define';
+import '@glenn203/prism/text-input/define';
+// or everything at once: import '@glenn203/prism/define';
 ```
 
 ```html
@@ -66,22 +66,44 @@ prism-text-input:state(invalid)::part(input) {
 To register under your own tag, import the class and define it yourself:
 
 ```js
-import { PrismButton } from 'prism/button';
+import { PrismButton } from '@glenn203/prism/button';
 customElements.define('lumen-button', class extends PrismButton {});
 ```
 
 ## Components
 
-| Tag                 | Parts                                          | States                                | Slots                       |
-| ------------------- | ---------------------------------------------- | ------------------------------------- | --------------------------- |
-| `prism-button`      | `base`, `label`                                | `disabled`, `pressed`                 | default, `start`, `end`     |
-| `prism-text-input`  | `label`, `input`, `description`, `message-box` | `invalid`, `disabled`                 | `description`, `error`      |
-| `prism-message-box` | host (no inner part)                           | `empty`                               | default                     |
-| `prism-tag`         | `base`, `label`, `remove`                      | `selected`, `interactive`, `disabled` | default, `icon`, `trailing` |
-| `prism-tag-group`   | `label`, `list`, `item`, `empty`, `status`     | `empty`                               | default, `empty`            |
+Register a tag with the matching `define` subpath (for example
+`@glenn203/prism/button/define`), or import `@glenn203/prism/define` for all of
+them. Class files have no side effects.
 
-The full API is in `custom-elements.json`. `prism-text-field` is a
-deprecated alias of `prism-text-input` and will be removed before 1.0.
+| Component         | Tag                       | Purpose                                                                 | Import                              |
+| ----------------- | ------------------------- | ----------------------------------------------------------------------- | ----------------------------------- |
+| Avatar            | `prism-avatar`            | A picture or initials for a person or thing.                            | `@glenn203/prism/avatar`            |
+| Badge             | `prism-badge`             | A small count or process-status marker on another control.              | `@glenn203/prism/badge`             |
+| Button            | `prism-button`            | A button on a native `<button>`, with form participation.               | `@glenn203/prism/button`            |
+| Card              | `prism-card`              | A self-contained item with its own surface, header, content and footer. | `@glenn203/prism/card`              |
+| Checkbox          | `prism-checkbox`          | A yes or no choice saved with a form, or a way to pick items in a list. | `@glenn203/prism/checkbox`          |
+| Description list  | `prism-description-list`  | A list of term and description pairs.                                   | `@glenn203/prism/description-list`  |
+| Icon button       | `prism-icon-button`       | A square, icon-only button with a required accessible name.             | `@glenn203/prism/icon-button`       |
+| Menu              | `prism-menu`              | A menu button with a popup of actions.                                  | `@glenn203/prism/menu`              |
+| Message box       | `prism-message-box`       | A short text box that tucks against a neighbor, or stands on its own.   | `@glenn203/prism/message-box`       |
+| OTP input         | `prism-otp-input`         | A one-time code field, drawn as boxes over one real input.              | `@glenn203/prism/otp-input`         |
+| Password input    | `prism-password-input`    | A password field with a show/hide toggle.                               | `@glenn203/prism/password-input`    |
+| Progress          | `prism-progress`          | A labelled bar that shows how far something has got.                    | `@glenn203/prism/progress`          |
+| Radio             | `prism-radio`             | One choice in a `prism-radio-group`.                                    | `@glenn203/prism/radio`             |
+| Running indicator | `prism-running-indicator` | A compact status that shows a job is running.                           | `@glenn203/prism/running-indicator` |
+| Search input      | `prism-search-input`      | A search field with a clear button.                                     | `@glenn203/prism/search-input`      |
+| Segmented control | `prism-segmented-control` | A row of mutually exclusive choices with a sliding indicator.           | `@glenn203/prism/segmented-control` |
+| Select            | `prism-select`            | A labelled single-value select with a popup list.                       | `@glenn203/prism/select`            |
+| Switch            | `prism-switch`            | An on/off switch that takes effect immediately.                         | `@glenn203/prism/switch`            |
+| Tag               | `prism-tag`               | A short label for a category, keyword or property.                      | `@glenn203/prism/tag`               |
+| Tag group         | `prism-tag-group`         | A labelled list of tags, with keyboard movement and removal messages.   | `@glenn203/prism/tag-group`         |
+| Text area         | `prism-text-area`         | A labelled multi-line text field.                                       | `@glenn203/prism/text-area`         |
+| Text input        | `prism-text-input`        | A labelled single-line text field (text, email, url or tel).            | `@glenn203/prism/text-input`        |
+
+The full API is in `custom-elements.json`. The deprecated `prism-text-field` is
+an alias of Text input (same behaviour, old tag) and will be removed before
+1.0; its import is `@glenn203/prism/text-field`.
 
 ## Contributing
 
