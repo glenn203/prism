@@ -332,6 +332,10 @@
             {
               "description": "A zero count that is hidden.",
               "name": "empty"
+            },
+            {
+              "description": "Effective tone (also tone-neutral, tone-info, tone-success, tone-warning, tone-danger).",
+              "name": "tone-accent"
             }
           ],
           "superclass": {
@@ -496,7 +500,6 @@
               "default": "''",
               "description": "Name used when the owning form is submitted.",
               "attribute": "name",
-              "reflects": true,
               "inheritedFrom": {
                 "name": "FormAssociated",
                 "module": "src/internal/form-associated.ts"
@@ -623,7 +626,6 @@
               "default": "'submit'",
               "description": "What the button does in a form.",
               "attribute": "type",
-              "reflects": true,
               "inheritedFrom": {
                 "name": "ButtonBase",
                 "module": "src/internal/button-base.ts"
@@ -854,6 +856,15 @@
             }
           ],
           "members": [
+            {
+              "kind": "field",
+              "name": "shadowRootOptions",
+              "type": {
+                "text": "ShadowRootInit"
+              },
+              "static": true,
+              "default": "{ ...LitElement.shadowRootOptions, slotAssignment: 'manual', }"
+            },
             {
               "kind": "field",
               "name": "narrow",
@@ -3663,6 +3674,15 @@
               }
             },
             {
+              "kind": "method",
+              "name": "hostUpdated",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
               "kind": "field",
               "name": "schedule"
             },
@@ -3725,6 +3745,30 @@
             },
             {
               "kind": "method",
+              "name": "#assignSlots",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "header",
+                  "type": {
+                    "text": "Element[]"
+                  }
+                },
+                {
+                  "name": "footer",
+                  "type": {
+                    "text": "Element[]"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
               "name": "#syncName",
               "privacy": "private",
               "return": {
@@ -3779,38 +3823,6 @@
       "kind": "javascript-module",
       "path": "src/card/card-slots.ts",
       "declarations": [
-        {
-          "kind": "variable",
-          "name": "INVALID_ATTR",
-          "type": {
-            "text": "string"
-          },
-          "default": "'data-prism-invalid'"
-        },
-        {
-          "kind": "function",
-          "name": "applyViolations",
-          "return": {
-            "type": {
-              "text": "void"
-            }
-          },
-          "parameters": [
-            {
-              "name": "candidates",
-              "type": {
-                "text": "Iterable<Element>"
-              }
-            },
-            {
-              "name": "violations",
-              "type": {
-                "text": "Violation[]"
-              }
-            }
-          ],
-          "description": "Marks violating elements, clears marks on the rest, logs once each."
-        },
         {
           "kind": "function",
           "name": "validateHeader",
@@ -3893,25 +3905,9 @@
       "exports": [
         {
           "kind": "js",
-          "name": "INVALID_ATTR",
-          "declaration": {
-            "name": "INVALID_ATTR",
-            "module": "src/card/card-slots.ts"
-          }
-        },
-        {
-          "kind": "js",
           "name": "devError",
           "declaration": {
             "name": "devError",
-            "module": "src/card/card-slots.ts"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "applyViolations",
-          "declaration": {
-            "name": "applyViolations",
             "module": "src/card/card-slots.ts"
           }
         },
@@ -4269,6 +4265,15 @@
             }
           ],
           "members": [
+            {
+              "kind": "field",
+              "name": "shadowRootOptions",
+              "type": {
+                "text": "ShadowRootInit"
+              },
+              "static": true,
+              "default": "{ ...LitElement.shadowRootOptions, slotAssignment: 'manual', }"
+            },
             {
               "kind": "field",
               "name": "type",
@@ -4710,6 +4715,18 @@
             {
               "description": "A widget with its own time range.",
               "name": "range-overridden"
+            },
+            {
+              "description": "The card body can start a reorder drag.",
+              "name": "grabbable"
+            },
+            {
+              "description": "The card is the current reorder drag source.",
+              "name": "dragging"
+            },
+            {
+              "description": "The card just landed after a move.",
+              "name": "flash"
             }
           ],
           "superclass": {
@@ -5879,7 +5896,6 @@
               "default": "''",
               "description": "Name used when the owning form is submitted.",
               "attribute": "name",
-              "reflects": true,
               "inheritedFrom": {
                 "name": "FormAssociated",
                 "module": "src/internal/form-associated.ts"
@@ -6308,7 +6324,6 @@
               "default": "'button'",
               "description": "What the button does in a form. Defaults to `button` so an icon button\ndoes not submit unless you ask.",
               "attribute": "type",
-              "reflects": true,
               "inheritedFrom": {
                 "name": "ButtonBase",
                 "module": "src/internal/button-base.ts"
@@ -6396,7 +6411,6 @@
               "default": "''",
               "description": "Name used when the owning form is submitted.",
               "attribute": "name",
-              "reflects": true,
               "inheritedFrom": {
                 "name": "FormAssociated",
                 "module": "src/internal/form-associated.ts"
@@ -7644,8 +7658,7 @@
               },
               "default": "''",
               "description": "Name used when the owning form is submitted.",
-              "attribute": "name",
-              "reflects": true
+              "attribute": "name"
             },
             {
               "kind": "field",
@@ -9744,6 +9757,24 @@
             }
           ],
           "description": "Tone palette for Tag, Badge and Progress. Component-private `--_tone-*`\nproperties that read the colour roles in tokens (neutral, accent, info,\nsuccess, warning, danger), so every tone follows the active theme, light or\ndark. The hex after each role is its light sRGB value, used when the token\nstylesheet is not loaded. test/tokens.test.mjs reads this file and checks\nthe fallbacks and every pair, in both themes, on sRGB and Display P3:\nlow text >= 4.5:1 on its tint and on the page, high text >= 4.5:1 on its\nfill, fills >= 3:1 on the page and on the progress track.\n\n  low  = tint fill with coloured text (the default emphasis)\n  high = solid fill with its on-colour text\n\n`attr` is the host attribute that carries the tone. The theme reads the four\nproperties (`--_tone-low-bg`, `--_tone-low-fg`, `--_tone-high-bg`,\n`--_tone-high-fg`) from the host."
+        },
+        {
+          "kind": "function",
+          "name": "toneStatePalette",
+          "return": {
+            "type": {
+              "text": "CSSResult"
+            }
+          },
+          "description": "Same palette, keyed by `:state(tone-*)` so a host need not write an attribute."
+        },
+        {
+          "kind": "variable",
+          "name": "TONE_VALUES",
+          "type": {
+            "text": "[\n  'neutral',\n  'accent',\n  'danger',\n  'info',\n  'success',\n  'warning',\n]"
+          },
+          "default": "[ 'neutral', 'accent', 'danger', 'info', 'success', 'warning', ]"
         }
       ],
       "exports": [
@@ -9752,6 +9783,22 @@
           "name": "tonePalette",
           "declaration": {
             "name": "tonePalette",
+            "module": "src/internal/tones.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "toneStatePalette",
+          "declaration": {
+            "name": "toneStatePalette",
+            "module": "src/internal/tones.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "TONE_VALUES",
+          "declaration": {
+            "name": "TONE_VALUES",
             "module": "src/internal/tones.ts"
           }
         }
@@ -11103,7 +11150,6 @@
               "default": "''",
               "description": "Name used when the owning form is submitted.",
               "attribute": "name",
-              "reflects": true,
               "inheritedFrom": {
                 "name": "TextControl",
                 "module": "src/internal/text-control.ts"
@@ -12307,7 +12353,6 @@
               "default": "''",
               "description": "Name used when the owning form is submitted.",
               "attribute": "name",
-              "reflects": true,
               "inheritedFrom": {
                 "name": "TextControl",
                 "module": "src/internal/text-control.ts"
@@ -14028,7 +14073,6 @@
               "default": "''",
               "description": "Name used when the owning form is submitted.",
               "attribute": "name",
-              "reflects": true,
               "inheritedFrom": {
                 "name": "FormAssociated",
                 "module": "src/internal/form-associated.ts"
@@ -15140,7 +15184,6 @@
               "default": "''",
               "description": "Name used when the owning form is submitted.",
               "attribute": "name",
-              "reflects": true,
               "inheritedFrom": {
                 "name": "TextControl",
                 "module": "src/internal/text-control.ts"
@@ -17043,7 +17086,6 @@
               "default": "''",
               "description": "Name used when the owning form is submitted.",
               "attribute": "name",
-              "reflects": true,
               "inheritedFrom": {
                 "name": "FormAssociated",
                 "module": "src/internal/form-associated.ts"
@@ -17845,7 +17887,6 @@
               "default": "''",
               "description": "Name used when the owning form is submitted.",
               "attribute": "name",
-              "reflects": true,
               "inheritedFrom": {
                 "name": "FormAssociated",
                 "module": "src/internal/form-associated.ts"
@@ -18575,7 +18616,6 @@
               "default": "''",
               "description": "Name used when the owning form is submitted.",
               "attribute": "name",
-              "reflects": true,
               "inheritedFrom": {
                 "name": "FormAssociated",
                 "module": "src/internal/form-associated.ts"
@@ -20000,7 +20040,6 @@
               "default": "''",
               "description": "Name used when the owning form is submitted.",
               "attribute": "name",
-              "reflects": true,
               "inheritedFrom": {
                 "name": "TextControl",
                 "module": "src/internal/text-control.ts"
@@ -21682,7 +21721,6 @@
               "default": "''",
               "description": "Name used when the owning form is submitted.",
               "attribute": "name",
-              "reflects": true,
               "inheritedFrom": {
                 "name": "TextControl",
                 "module": "src/internal/text-control.ts"
@@ -22890,7 +22928,6 @@
               "default": "''",
               "description": "Name used when the owning form is submitted.",
               "attribute": "name",
-              "reflects": true,
               "inheritedFrom": {
                 "name": "TextControl",
                 "module": "src/internal/text-control.ts"

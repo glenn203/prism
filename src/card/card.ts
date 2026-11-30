@@ -1,4 +1,5 @@
 import { LitElement, html } from 'lit';
+
 import { property, state } from 'lit/decorators.js';
 import { CARD_DEPTH, pressScale } from '../internal/press-scale.js';
 import { toggleState } from '../internal/states.js';
@@ -42,12 +43,20 @@ export {
  * @cssstate has-footer - The footer slot has content.
  * @cssstate collapsed - A collapsible card that is closed.
  * @cssstate range-overridden - A widget with its own time range.
+ * @cssstate grabbable - The card body can start a reorder drag.
+ * @cssstate dragging - The card is the current reorder drag source.
+ * @cssstate flash - The card just landed after a move.
  * @fires prism-card-open-change - A collapsible card opened or closed. `detail: { open }`.
  * @fires prism-card-range - A widget's effective time range changed. `detail: { range, overridden }`.
  * @fires prism-card-retry - Retry was pressed in the error state.
  * @fires prism-card-change-range - Change range was pressed in a widget's empty state.
  */
 export class PrismCard extends LitElement {
+  static override shadowRootOptions: ShadowRootInit = {
+    ...LitElement.shadowRootOptions,
+    slotAssignment: 'manual',
+  };
+
   static override styles = cardStyles;
 
   /**
@@ -139,6 +148,14 @@ export class PrismCard extends LitElement {
   readonly #collapse = new CollapseController(this);
   readonly #timeRange = new TimeRangeController(this);
   #resize?: ResizeObserver;
+
+  /**
+   * @internal Reorder visuals, driven by the parent list. Custom states, not
+   * host attributes.
+   */
+  setReorderState(name: 'grabbable' | 'dragging' | 'flash', on: boolean): void {
+    toggleState(this.#internals, name, on);
+  }
 
   get capabilities(): CardCapabilities {
     return {
@@ -389,7 +406,7 @@ export class PrismCard extends LitElement {
   override render() {
     return html`<div part="base" ?data-prism-nested=${this.nested}>
       <div part="header" ?hidden=${!this.hasHeader}>
-        <slot name="header" @slotchange=${this.#slots.schedule}></slot>
+        <slot name="header"></slot>
         <div part="range" ?hidden=${!this.rangeOverridden}>
           <span part="range-text">${this.range}</span>
           ${
@@ -397,7 +414,7 @@ export class PrismCard extends LitElement {
               ? html`<prism-tag size="sm" emphasis="low">Overridden</prism-tag>`
               : null
           }
-          <slot name="range-flag" @slotchange=${this.#slots.schedule}></slot>
+          <slot name="range-flag"></slot>
         </div>
       </div>
       <div part="content" ?hidden=${this.type === 'collapsible' && !this.open}>
@@ -412,15 +429,11 @@ export class PrismCard extends LitElement {
                   this.#emitChangeRange,
                 )}</slot
               >`
-            : html`<slot
-                  name="content"
-                  @slotchange=${this.#slots.schedule}
-                ></slot
-                ><slot @slotchange=${this.#slots.schedule}></slot>`
+            : html`<slot name="content"></slot><slot></slot>`
         }
       </div>
       <div part="footer" ?hidden=${!this.hasFooter}>
-        <slot name="footer" @slotchange=${this.#slots.schedule}></slot>
+        <slot name="footer"></slot>
       </div>
       ${
         this.type === 'widget' || this.state

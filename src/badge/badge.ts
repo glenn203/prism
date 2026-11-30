@@ -1,6 +1,6 @@
 import { LitElement, css, html } from 'lit';
 import { property } from 'lit/decorators.js';
-import { tonePalette } from '../internal/tones.js';
+import { TONE_VALUES, toneStatePalette } from '../internal/tones.js';
 import { visuallyHidden } from '../internal/visually-hidden.js';
 import type { TagTone } from '../tag/tag.js';
 import { devError } from '../internal/dev.js';
@@ -24,10 +24,11 @@ const STATUS_TEXT: Record<BadgeStatus, string> = {
  * @csspart base - The badge box.
  * @csspart dot - The default status dot.
  * @cssstate empty - A zero count that is hidden.
+ * @cssstate tone-accent - Effective tone (also tone-neutral, tone-info, tone-success, tone-warning, tone-danger).
  */
 export class PrismBadge extends LitElement {
   static override styles = [
-    tonePalette('data-prism-tone'),
+    toneStatePalette(),
     visuallyHidden,
     css`
       :host {
@@ -122,8 +123,9 @@ export class PrismBadge extends LitElement {
   override willUpdate(): void {
     const empty = this.job === 'count' && this.count <= 0 && !this.showZero;
     toggleState(this.#internals, 'empty', empty);
-    // The theme reads the tone from this attribute; never set by the author.
-    this.setAttribute('data-prism-tone', this.effectiveTone);
+    const tone = this.effectiveTone;
+    for (const t of TONE_VALUES)
+      toggleState(this.#internals, `tone-${t}`, t === tone);
     if (this.job === 'status' && !this.status)
       devError(
         this,

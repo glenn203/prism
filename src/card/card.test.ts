@@ -12,6 +12,16 @@ import {
   menuItem,
 } from '../../test/ax.js';
 
+const isHidden = (page: Page, sel: string) =>
+  page.locator(sel).evaluate((node) => {
+    const el = node as HTMLElement;
+    return (
+      el.hidden ||
+      getComputedStyle(el).display === 'none' ||
+      !el.checkVisibility()
+    );
+  });
+
 // --- card.test.ts ---
 {
   interface Win {
@@ -54,8 +64,6 @@ import {
         <prism-button variant="secondary">View all</prism-button>
       </prism-card-actions>
     </prism-card>`;
-  const hidden = (page: Page, sel: string) =>
-    page.locator(sel).evaluate((el) => getComputedStyle(el).display === 'none');
   const box = (page: Page, sel: string) =>
     page.locator(sel).evaluate((el) => {
       const r = el.getBoundingClientRect();
@@ -230,7 +238,7 @@ import {
         page,
         `<prism-card><prism-card-title slot="header" level="3">T</prism-card-title><div slot="header" id="stray">Stray</div></prism-card>`,
       );
-      expect(await hidden(page, '#stray')).toBe(true);
+      expect(await isHidden(page, '#stray')).toBe(true);
       expect(
         errors.some((e) => e.includes('not an approved header part')),
       ).toBe(true);
@@ -246,9 +254,9 @@ import {
           <prism-card-description slot="header" id="d1">x</prism-card-description><prism-card-description slot="header" id="d2">y</prism-card-description>
           <prism-tag slot="header" id="g1">One</prism-tag><prism-tag slot="header" id="g2">Two</prism-tag></prism-card>`,
       );
-      expect(await hidden(page, '#t1')).toBe(false);
+      expect(await isHidden(page, '#t1')).toBe(false);
       for (const id of ['#t2', '#d2', '#g2'])
-        expect(await hidden(page, id)).toBe(true);
+        expect(await isHidden(page, id)).toBe(true);
       expect(errors.length).toBeGreaterThanOrEqual(3);
     });
 
@@ -259,8 +267,8 @@ import {
         page,
         `<prism-card><prism-card-title slot="header" level="3">T</prism-card-title><prism-card-handle slot="header" id="h"></prism-card-handle><prism-card-select slot="header" id="s"></prism-card-select></prism-card>`,
       );
-      expect(await hidden(page, '#h')).toBe(true);
-      expect(await hidden(page, '#s')).toBe(true);
+      expect(await isHidden(page, '#h')).toBe(true);
+      expect(await isHidden(page, '#s')).toBe(true);
     });
 
     test('header actions: two ghost icon buttons are fine, a third and any text button are hidden', async ({
@@ -276,10 +284,10 @@ import {
             <prism-button id="txt" variant="ghost">Text</prism-button>
           </prism-card-actions></prism-card>`,
       );
-      expect(await hidden(page, '#i1')).toBe(false);
-      expect(await hidden(page, '#i2')).toBe(false);
-      expect(await hidden(page, '#i3')).toBe(true);
-      expect(await hidden(page, '#txt')).toBe(true);
+      expect(await isHidden(page, '#i1')).toBe(false);
+      expect(await isHidden(page, '#i2')).toBe(false);
+      expect(await isHidden(page, '#i3')).toBe(true);
+      expect(await isHidden(page, '#txt')).toBe(true);
       expect(
         errors.some((e) => e.includes('Text buttons are not allowed')),
       ).toBe(true);
@@ -310,10 +318,10 @@ import {
             <prism-button variant="ghost" id="g">Ghost</prism-button>
           </prism-card-actions></prism-card>`,
       );
-      expect(await hidden(page, '#junk')).toBe(true);
-      expect(await hidden(page, '#o')).toBe(true);
-      expect(await hidden(page, '#d')).toBe(true);
-      expect(await hidden(page, '#g')).toBe(false);
+      expect(await isHidden(page, '#junk')).toBe(true);
+      expect(await isHidden(page, '#o')).toBe(true);
+      expect(await isHidden(page, '#d')).toBe(true);
+      expect(await isHidden(page, '#g')).toBe(false);
       expect(errors.length).toBeGreaterThanOrEqual(3);
     });
 
@@ -327,15 +335,15 @@ import {
          <prism-card id="task" standalone><prism-card-title slot="header" level="3">B</prism-card-title>
           <prism-card-actions slot="footer"><prism-button id="p1">Go</prism-button><prism-button id="p2" variant="primary">Also</prism-button></prism-card-actions></prism-card>`,
       );
-      expect(await hidden(page, '#p0')).toBe(true);
-      expect(await hidden(page, '#p1')).toBe(false);
-      expect(await hidden(page, '#p2')).toBe(true);
+      expect(await isHidden(page, '#p0')).toBe(true);
+      expect(await isHidden(page, '#p1')).toBe(false);
+      expect(await isHidden(page, '#p2')).toBe(true);
       // Toggling `standalone` re-checks the footer.
       await page
         .locator('#plain')
         .evaluate((el) => el.setAttribute('standalone', ''));
       await settle(page);
-      expect(await hidden(page, '#p0')).toBe(false);
+      expect(await isHidden(page, '#p0')).toBe(false);
     });
 
     test('footer: at most two actions, a "View all" link counts as one', async ({
@@ -346,8 +354,8 @@ import {
         `<prism-card><prism-card-title slot="header" level="3">T</prism-card-title>
           <prism-card-actions slot="footer"><prism-button variant="ghost" id="a1">One</prism-button><a href="/all" id="a2">View all</a><prism-button variant="secondary" id="a3">Three</prism-button></prism-card-actions></prism-card>`,
       );
-      expect(await hidden(page, '#a2')).toBe(false);
-      expect(await hidden(page, '#a3')).toBe(true);
+      expect(await isHidden(page, '#a2')).toBe(false);
+      expect(await isHidden(page, '#a3')).toBe(true);
     });
 
     test('footer layout: meta at the start, actions at the end, medium buttons 8px apart', async ({
@@ -416,8 +424,8 @@ import {
           <prism-button variant="ghost" id="g">Ghost</prism-button></prism-card-actions></prism-card>`,
       );
       for (const id of ['#p', '#o', '#d'])
-        expect(await hidden(page, id)).toBe(true);
-      expect(await hidden(page, '#g')).toBe(false);
+        expect(await isHidden(page, id)).toBe(true);
+      expect(await isHidden(page, '#g')).toBe(false);
       expect(errors.length).toBeGreaterThanOrEqual(3);
     });
 
@@ -808,10 +816,10 @@ import {
         `<prism-card id="c"><p>x</p><prism-card-meta slot="footer">m</prism-card-meta>
           <prism-card-actions slot="footer"><prism-button variant="outline" id="o">Out</prism-button></prism-card-actions></prism-card>`,
       );
-      await expect(page.locator('#o')).toHaveAttribute(
-        'data-prism-invalid',
-        /outline button is not allowed/,
-      );
+      expect(await isHidden(page, '#o')).toBe(true);
+      expect(
+        await page.locator('#o').getAttribute('data-prism-invalid'),
+      ).toBeNull();
     });
   });
 
@@ -831,7 +839,8 @@ import {
       const v = page.locator('#v');
       await expect(v).toHaveAttribute('variant', 'ghost');
       expect(await v.getAttribute('size')).toBeNull();
-      await expect(v).not.toHaveAttribute('data-prism-invalid');
+      expect(await v.getAttribute('data-prism-invalid')).toBeNull();
+      expect(await isHidden(page, '#v')).toBe(false);
       const h = await v.evaluate((el) => el.getBoundingClientRect().height);
       expect(h).toBeGreaterThanOrEqual(24);
       expect(h).toBeLessThan(40);
@@ -851,10 +860,10 @@ import {
         page,
         FOOT('type="widget"').replace('variant="ghost"', 'variant="outline"'),
       );
-      await expect(page.locator('#v')).toHaveAttribute(
-        'data-prism-invalid',
-        /outline button is not allowed/,
-      );
+      expect(await isHidden(page, '#v')).toBe(true);
+      expect(
+        await page.locator('#v').getAttribute('data-prism-invalid'),
+      ).toBeNull();
     });
   });
 
@@ -1543,13 +1552,14 @@ import {
          <prism-card><prism-card-title slot="header" level="3">B</prism-card-title>
           <prism-card-actions slot="header"><prism-time-range-input id="no"></prism-time-range-input></prism-card-actions>x</prism-card>`,
       );
-      await expect(page.locator('#ok')).not.toHaveAttribute(
-        'data-prism-invalid',
-      );
-      await expect(page.locator('#no')).toHaveAttribute(
-        'data-prism-invalid',
-        /widget/,
-      );
+      expect(await isHidden(page, '#ok')).toBe(false);
+      expect(await isHidden(page, '#no')).toBe(true);
+      expect(
+        await page.locator('#ok').getAttribute('data-prism-invalid'),
+      ).toBeNull();
+      expect(
+        await page.locator('#no').getAttribute('data-prism-invalid'),
+      ).toBeNull();
       expect(errors.some((e) => e.includes('only for widget cards'))).toBe(
         true,
       );

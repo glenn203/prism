@@ -139,8 +139,8 @@ export class CardListReorderController implements ReactiveController {
     cards.forEach((card, i) => {
       if (card.reorderable !== this.#host.reorderable)
         card.reorderable = this.#host.reorderable;
-      card.toggleAttribute(
-        'data-prism-grabbable',
+      card.setReorderState(
+        'grabbable',
         this.#host.reorderable && !this.#hasOtherControls(card),
       );
       const handle = card.querySelector<PrismCardHandle>(
@@ -294,7 +294,7 @@ export class CardListReorderController implements ReactiveController {
   }
 
   #onDragStart(card: PrismCard): void {
-    card.setAttribute('data-prism-dragging', '');
+    card.setReorderState('dragging', true);
     // The dimmed original is a placeholder while its copy moves: inactive.
     card.inert = true;
     // Close any open menu or tooltip when the drag starts.
@@ -309,7 +309,7 @@ export class CardListReorderController implements ReactiveController {
   }
 
   #onDrop(card: PrismCard, to: DropPoint | null): void {
-    card.removeAttribute('data-prism-dragging');
+    card.setReorderState('dragging', false);
     card.inert = false;
     const target = to?.list as CardListReorderHost | undefined;
     if (!to || !target) {
@@ -415,10 +415,10 @@ export class CardListReorderController implements ReactiveController {
   /** Flash the moved card once, unless reduced motion is on. */
   flash(card: PrismCard): void {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    card.removeAttribute('data-prism-flash');
+    card.setReorderState('flash', false);
     void card.offsetWidth;
-    card.setAttribute('data-prism-flash', '');
-    const clear = (): void => card.removeAttribute('data-prism-flash');
+    card.setReorderState('flash', true);
+    const clear = (): void => card.setReorderState('flash', false);
     card.addEventListener('animationend', clear, { once: true });
     setTimeout(clear, 1200);
   }

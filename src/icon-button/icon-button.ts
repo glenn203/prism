@@ -61,8 +61,7 @@ export class PrismIconButton extends ButtonBase {
    * What the button does in a form. Defaults to `button` so an icon button
    * does not submit unless you ask.
    */
-  @property({ reflect: true }) override type: 'button' | 'submit' | 'reset' =
-    'button';
+  @property() override type: 'button' | 'submit' | 'reset' = 'button';
   /** Menu buttons: the kind of popup this opens (sets aria-haspopup). */
   @property() haspopup?: 'menu' | 'dialog' | 'listbox';
   /** Menu buttons: whether the popup is open (sets aria-expanded). */

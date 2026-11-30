@@ -1330,8 +1330,10 @@ import { axDisabled, axName, axRole } from '../../test/ax.js';
         `<prism-card><prism-card-title slot="header" level="3">T</prism-card-title><prism-card-select slot="header" id="s"></prism-card-select></prism-card>`,
       );
       expect(
-        await page.locator('#s').evaluate((el) => getComputedStyle(el).display),
-      ).toBe('none');
+        await page
+          .locator('#s')
+          .evaluate((el) => (el as HTMLElement).checkVisibility()),
+      ).toBe(false);
     });
 
     test('one selection control per card', async ({ page }) => {
@@ -1342,8 +1344,8 @@ import { axDisabled, axName, axRole } from '../../test/ax.js';
       expect(
         await page
           .locator('#s2')
-          .evaluate((el) => getComputedStyle(el).display),
-      ).toBe('none');
+          .evaluate((el) => (el as HTMLElement).checkVisibility()),
+      ).toBe(false);
     });
 
     test('a standalone selectable card (no group) toggles its own checkbox', async ({

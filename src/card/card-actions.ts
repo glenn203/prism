@@ -3,6 +3,8 @@ import { state } from 'lit/decorators.js';
 import '../menu/define.js';
 import {
   applyViolations,
+  assignSlot,
+  isViolationHidden,
   validateActions,
   type ActionsPlacement,
 } from './card-slots.js';
@@ -16,6 +18,11 @@ import { toggleState } from '../internal/states.js';
  * @slot - The buttons.
  */
 export class PrismCardActions extends LitElement {
+  static override shadowRootOptions: ShadowRootInit = {
+    ...LitElement.shadowRootOptions,
+    slotAssignment: 'manual',
+  };
+
   static override styles = css`
     :host {
       display: flex;
@@ -99,6 +106,10 @@ export class PrismCardActions extends LitElement {
     this.#resize?.disconnect();
   }
 
+  override firstUpdated(): void {
+    this.#validate();
+  }
+
   /** Re-checks the children (the card calls this when its flags change). */
   revalidate(): void {
     this.#schedule();
@@ -127,6 +138,11 @@ export class PrismCardActions extends LitElement {
       },
     );
     applyViolations(children, violations);
+    assignSlot(
+      this.shadowRoot,
+      '',
+      children.filter((c) => !isViolationHidden(c)),
+    );
     // Footer and content rows are medium, except a widget footer ("View all"),
     // which is small. Exposed as size context so we never write `size` on
     // the author's buttons.
@@ -152,8 +168,7 @@ export class PrismCardActions extends LitElement {
   #fold(): void {
     const buttons = [...this.children].filter(
       (c): c is HTMLElement =>
-        c.localName === 'prism-icon-button' &&
-        !c.hasAttribute('data-prism-invalid'),
+        c.localName === 'prism-icon-button' && !isViolationHidden(c),
     );
     const hasMenu = [...this.children].some(
       (c) => c.localName === 'prism-menu',
@@ -178,7 +193,7 @@ export class PrismCardActions extends LitElement {
 
   override render() {
     const title = this.#cardTitle();
-    return html`<slot @slotchange=${() => this.#schedule()}></slot> ${
+    return html`<slot></slot> ${
         this.folded.length
           ? html`<prism-menu
               part="overflow"

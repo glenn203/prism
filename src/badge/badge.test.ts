@@ -91,23 +91,25 @@ test.describe('prism-badge', () => {
           .shadowRoot!.querySelector('[part="base"]')!
           .textContent!.trim(),
         dot: !!el.shadowRoot!.querySelector('[part="dot"][aria-hidden="true"]'),
-        tone: el.getAttribute('data-prism-tone'),
       }));
       expect(r.text).toBe(word);
       expect(r.dot).toBe(true);
     }
-    await expect(page.locator('#live')).toHaveAttribute(
-      'data-prism-tone',
-      'success',
-    );
-    await expect(page.locator('#running')).toHaveAttribute(
-      'data-prism-tone',
-      'info',
-    );
-    await expect(page.locator('#stopped')).toHaveAttribute(
-      'data-prism-tone',
-      'neutral',
-    );
+    expect(
+      await page
+        .locator('#live')
+        .evaluate((el) => el.matches(':state(tone-success)')),
+    ).toBe(true);
+    expect(
+      await page
+        .locator('#running')
+        .evaluate((el) => el.matches(':state(tone-info)')),
+    ).toBe(true);
+    expect(
+      await page
+        .locator('#stopped')
+        .evaluate((el) => el.matches(':state(tone-neutral)')),
+    ).toBe(true);
     const [l, r, s] = [
       await box(page, '#live'),
       await box(page, '#running'),
@@ -155,9 +157,11 @@ test.describe('prism-badge', () => {
       page,
       '<prism-badge id="b" count="3" tone="danger"></prism-badge>',
     );
-    await expect(page.locator('#b')).toHaveAttribute(
-      'data-prism-tone',
-      'danger',
-    );
+    expect(
+      await page
+        .locator('#b')
+        .evaluate((el) => el.matches(':state(tone-danger)')),
+    ).toBe(true);
+    expect(await page.locator('#b').getAttribute('data-prism-tone')).toBeNull();
   });
 });

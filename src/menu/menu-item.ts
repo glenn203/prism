@@ -59,6 +59,9 @@ export class PrismMenuItem extends LitElement {
   override connectedCallback(): void {
     super.connectedCallback();
     this.#syncRole();
+    // A-5 exception: a menuitem host has to be programmatically
+    // focusable for roving focus. ElementInternals has no tabindex, and an
+    // inner control would take the role away from the host.
     this.tabIndex = -1;
     this.addEventListener('focus', this.#onFocus);
     this.addEventListener('blur', this.#onBlur);
