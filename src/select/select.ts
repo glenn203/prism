@@ -261,15 +261,14 @@ export class PrismSelect extends FormControl(LitElement) {
     );
   }
 
+  protected override validate(): [ValidityStateFlags, string] | null {
+    return this.required && !this.isDisabled && this.value === ''
+      ? [{ valueMissing: true }, 'Please select an item in the list.']
+      : null;
+  }
+
   override updated(): void {
-    const missing = this.required && !this.isDisabled && this.value === '';
-    if (missing)
-      this.internals.setValidity(
-        { valueMissing: true },
-        'Please select an item in the list.',
-        this.trigger ?? undefined,
-      );
-    else this.internals.setValidity({});
+    this.syncValidity(this.trigger ?? undefined);
     const invalid = this.#validity.sync();
     // Error replaces helper text: describe by the error only while invalid.
     if (this.trigger)

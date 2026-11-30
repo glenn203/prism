@@ -264,13 +264,14 @@ export class PrismSegmentedControl extends FormControl(LitElement) {
     if (this.track) this.#sizes.observe(this.track);
   }
 
+  protected override validate(): [ValidityStateFlags, string] | null {
+    return this.required && !this.isDisabled && !this.value
+      ? [{ valueMissing: true }, 'Pick one of these choices to continue.']
+      : null;
+  }
+
   override updated(changed: Map<PropertyKey, unknown>): void {
-    const anchor = this.#segments[0]?.input ?? this.group;
-    this.internals.setValidity(
-      this.required && !this.value ? { valueMissing: true } : {},
-      'Pick one of these choices to continue.',
-      anchor ?? undefined,
-    );
+    this.syncValidity(this.#segments[0]?.input ?? this.group ?? undefined);
     if (this.group)
       syncFieldA11y(
         this.renderRoot,

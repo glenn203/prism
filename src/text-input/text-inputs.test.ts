@@ -1,6 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { readdirSync } from 'node:fs';
 import { captureSubmit, mount, submitted } from '../../test/fixture.js';
+import { formContract } from '../../test/form.js';
 
 const withTheme = async (page: Page) => {
   await page.addStyleTag({ path: 'src/tokens/tokens.css' });
@@ -570,3 +571,12 @@ test('OtpInput description sits 4px below the boxes', async ({ page }) => {
   });
   expect(gap).toBe(4);
 });
+
+for (const tag of [
+  'prism-text-input',
+  'prism-password-input',
+  'prism-search-input',
+  'prism-text-area',
+] as const)
+  formContract({ tag, set: 'value', value: 'ok' });
+formContract({ tag: 'prism-otp-input', set: 'value', value: '123456' });

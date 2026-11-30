@@ -19,10 +19,14 @@ export interface FormControlElement extends FormAssociatedElement {
   checkValidity(): boolean;
   reportValidity(): boolean;
   setCustomValidity(message: string): void;
+  formResetCallback(): void;
+  formStateRestoreCallback(state: string | File | FormData | null): void;
 }
 
 /**
- * Instance shape of `FormControl`, including hooks subclasses override.
+ * Named instance type of `FormControl`. A declare class is required so
+ * protected hooks are visible to subclasses (TS4094 forbids them on an
+ * exported anonymous type).
  *
  * @internal
  */
@@ -47,7 +51,9 @@ export declare class FormControlHost implements FormControlElement {
   protected formValue(): string;
   protected get customValidityMessage(): string;
   protected resetFormValue(): void;
-  protected restoreFormValue(state: string | File | FormData | null): void;
+  protected restoreFormValue(_state: string | File | FormData | null): void;
+  protected validate(): [ValidityStateFlags, string] | null;
+  protected syncValidity(anchor?: HTMLElement): void;
 }
 
 /**
@@ -125,10 +131,36 @@ export const FormControl = <T extends Constructor<LitElement>>(Base: T) => {
     protected resetFormValue(): void {}
 
     /** Restore a previously saved form state. */
-    protected restoreFormValue(state: string | File | FormData | null): void {
-      void state;
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars -- hook signature
+    protected restoreFormValue(_state: string | File | FormData | null): void {}
+
+    /**
+     * Component-specific constraint, or `null` when this step has nothing to
+     * add. Applied after a custom error and before "valid".
+     */
+    protected validate(): [ValidityStateFlags, string] | null {
+      return null;
+    }
+
+    /**
+     * Apply, in order: the custom message, then `validate()`, then valid.
+     */
+    protected syncValidity(anchor?: HTMLElement): void {
+      const custom = this.customValidityMessage;
+      if (custom) {
+        this.internals.setValidity({ customError: true }, custom, anchor);
+        return;
+      }
+      const extra = this.validate();
+      if (extra) {
+        this.internals.setValidity(extra[0], extra[1], anchor);
+        return;
+      }
+      this.internals.setValidity({});
     }
   }
+  // The mixin class is anonymous; a named declare class is the only way
+  // to expose protected hooks on exported subclasses (TS4094).
   return FormControlClass as unknown as Constructor<FormControlHost> &
     T & { formAssociated: boolean };
 };

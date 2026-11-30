@@ -226,8 +226,15 @@ export abstract class TextControl extends FormControl(LitElement) {
   /** Message for an empty required field. */
   protected requiredMessage = 'Please fill out this field.';
 
-  /** Component-specific constraint beyond native validity. */
-  protected validate(): [ValidityStateFlags, string] | null {
+  /**
+   * Required-empty, then a subclass constraint, then the native control's
+   * validity. The mixin applies a custom error first, via `syncValidity()`.
+   */
+  protected override validate(): [ValidityStateFlags, string] | null {
+    if (this.required && !this.isDisabled && this.value === '')
+      return [{ valueMissing: true }, this.requiredMessage];
+    const el = this.control;
+    if (el && !el.validity.valid) return [el.validity, el.validationMessage];
     return null;
   }
 
@@ -291,26 +298,7 @@ export abstract class TextControl extends FormControl(LitElement) {
     super.updated(changed);
     const el = this.control;
     if (!el) return;
-    if (this.customValidityMessage) {
-      this.internals.setValidity(
-        { customError: true },
-        this.customValidityMessage,
-        el,
-      );
-    } else if (this.required && !this.isDisabled && this.value === '') {
-      this.internals.setValidity(
-        { valueMissing: true },
-        this.requiredMessage,
-        el,
-      );
-    } else if (this.validate()) {
-      const [flags, message] = this.validate()!;
-      this.internals.setValidity(flags, message, el);
-    } else if (!el.validity.valid) {
-      this.internals.setValidity(el.validity, el.validationMessage, el);
-    } else {
-      this.internals.setValidity({});
-    }
+    this.syncValidity(el);
     const invalid = this.validityCtl.sync();
     syncFieldA11y(this.renderRoot, el, this.fieldId, invalid, {
       hideDescriptionWhenInvalid: true,

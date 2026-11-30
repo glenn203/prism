@@ -41,7 +41,7 @@ export const cemPlugins = () => {
             (mod.declarations?.length ?? 0) + (mod.exports?.length ?? 0) > 0,
         );
         customElementsManifest.modules.sort((a, b) =>
-          a.path.localeCompare(b.path),
+          a.path < b.path ? -1 : a.path > b.path ? 1 : 0,
         );
       },
     },

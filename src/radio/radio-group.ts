@@ -210,15 +210,17 @@ export class PrismRadioGroup extends FormControl(LitElement) {
       devError(this, '`label` is required: a group needs an accessible name.');
   }
 
+  protected override validate(): [ValidityStateFlags, string] | null {
+    return this.required && !this.isDisabled && !this.value
+      ? [{ valueMissing: true }, 'Pick one of these choices to continue.']
+      : null;
+  }
+
   override updated(): void {
     const anchor = this.#radios.length
       ? (this.#radios[0]?.input ?? this.group)
       : this.group;
-    this.internals.setValidity(
-      this.required && !this.value ? { valueMissing: true } : {},
-      'Pick one of these choices to continue.',
-      anchor ?? undefined,
-    );
+    this.syncValidity(anchor ?? undefined);
     if (this.group)
       syncFieldA11y(
         this.renderRoot,

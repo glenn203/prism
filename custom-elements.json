@@ -3119,12 +3119,6 @@
           "default": "'data-prism-invalid'"
         },
         {
-          "kind": "variable",
-          "name": "cardDev",
-          "default": "prismDev",
-          "description": "Set to false to silence the dev errors (for example in production builds)."
-        },
-        {
           "kind": "function",
           "name": "applyViolations",
           "return": {
@@ -3233,14 +3227,6 @@
           "name": "INVALID_ATTR",
           "declaration": {
             "name": "INVALID_ATTR",
-            "module": "src/card/card-slots.ts"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "cardDev",
-          "declaration": {
-            "name": "cardDev",
             "module": "src/card/card-slots.ts"
           }
         },
@@ -4840,6 +4826,21 @@
             },
             {
               "kind": "method",
+              "name": "validate",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "[ValidityStateFlags, string] | null"
+                }
+              },
+              "description": "Component-specific constraint, or `null` when this step has nothing to\nadd. Applied after a custom error and before \"valid\".",
+              "inheritedFrom": {
+                "name": "FormControl",
+                "module": "src/internal/form-control.ts"
+              }
+            },
+            {
+              "kind": "method",
               "name": "#onInput",
               "privacy": "private",
               "return": {
@@ -5083,6 +5084,30 @@
               "privacy": "protected",
               "description": "The message passed to the last `setCustomValidity()` call.",
               "readonly": true,
+              "inheritedFrom": {
+                "name": "FormControl",
+                "module": "src/internal/form-control.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "syncValidity",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "anchor",
+                  "optional": true,
+                  "type": {
+                    "text": "HTMLElement"
+                  }
+                }
+              ],
+              "description": "Apply, in order: the custom message, then `validate()`, then valid.",
               "inheritedFrom": {
                 "name": "FormControl",
                 "module": "src/internal/form-control.ts"
@@ -6796,7 +6821,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "Private: tracks \"touched\" (blur, change, invalid event, reportValidity) and\nexposes whether the field should show as invalid. Sets :state(invalid).",
+          "description": "Private: tracks \"touched\" (blur, change, invalid event, reportValidity) and\nexposes whether the field should show as invalid. Sets :state(invalid).\nRegistered as a controller for its lifetime; it needs no lifecycle hooks.",
           "name": "FieldValidityController",
           "members": [
             {
@@ -6806,6 +6831,16 @@
                 "text": "boolean"
               },
               "default": "false"
+            },
+            {
+              "kind": "method",
+              "name": "hostConnected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "No work to do; Lit needs a hook so this is a valid controller."
             },
             {
               "kind": "method",
@@ -10067,7 +10102,7 @@
                   "text": "[ValidityStateFlags, string] | null"
                 }
               },
-              "description": "Component-specific constraint beyond native validity.",
+              "description": "Component-specific constraint, or `null` when this step has nothing to\nadd. Applied after a custom error and before \"valid\".",
               "inheritedFrom": {
                 "name": "TextControl",
                 "module": "src/internal/text-control.ts"
@@ -10270,13 +10305,37 @@
               },
               "parameters": [
                 {
-                  "name": "state",
+                  "name": "_state",
                   "type": {
                     "text": "string | File | FormData | null"
                   }
                 }
               ],
               "description": "Restore a previously saved form state.",
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "syncValidity",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "anchor",
+                  "optional": true,
+                  "type": {
+                    "text": "HTMLElement"
+                  }
+                }
+              ],
+              "description": "Apply, in order: the custom message, then `validate()`, then valid.",
               "inheritedFrom": {
                 "name": "TextControl",
                 "module": "src/internal/text-control.ts"
@@ -11435,13 +11494,52 @@
               },
               "parameters": [
                 {
-                  "name": "state",
+                  "name": "_state",
                   "type": {
                     "text": "string | File | FormData | null"
                   }
                 }
               ],
               "description": "Restore a previously saved form state.",
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "validate",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "[ValidityStateFlags, string] | null"
+                }
+              },
+              "description": "Component-specific constraint, or `null` when this step has nothing to\nadd. Applied after a custom error and before \"valid\".",
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "syncValidity",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "anchor",
+                  "optional": true,
+                  "type": {
+                    "text": "HTMLElement"
+                  }
+                }
+              ],
+              "description": "Apply, in order: the custom message, then `validate()`, then valid.",
               "inheritedFrom": {
                 "name": "TextControl",
                 "module": "src/internal/text-control.ts"
@@ -11905,21 +12003,6 @@
               "privacy": "protected",
               "default": "'Please fill out this field.'",
               "description": "Message for an empty required field.",
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "validate",
-              "privacy": "protected",
-              "return": {
-                "type": {
-                  "text": "[ValidityStateFlags, string] | null"
-                }
-              },
-              "description": "Component-specific constraint beyond native validity.",
               "inheritedFrom": {
                 "name": "TextControl",
                 "module": "src/internal/text-control.ts"
@@ -12794,6 +12877,21 @@
             },
             {
               "kind": "method",
+              "name": "validate",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "[ValidityStateFlags, string] | null"
+                }
+              },
+              "description": "Component-specific constraint, or `null` when this step has nothing to\nadd. Applied after a custom error and before \"valid\".",
+              "inheritedFrom": {
+                "name": "FormControl",
+                "module": "src/internal/form-control.ts"
+              }
+            },
+            {
+              "kind": "method",
               "name": "#readRadios",
               "privacy": "private",
               "return": {
@@ -13097,6 +13195,30 @@
               "privacy": "protected",
               "description": "The message passed to the last `setCustomValidity()` call.",
               "readonly": true,
+              "inheritedFrom": {
+                "name": "FormControl",
+                "module": "src/internal/form-control.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "syncValidity",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "anchor",
+                  "optional": true,
+                  "type": {
+                    "text": "HTMLElement"
+                  }
+                }
+              ],
+              "description": "Apply, in order: the custom message, then `validate()`, then valid.",
               "inheritedFrom": {
                 "name": "FormControl",
                 "module": "src/internal/form-control.ts"
@@ -14163,13 +14285,52 @@
               },
               "parameters": [
                 {
-                  "name": "state",
+                  "name": "_state",
                   "type": {
                     "text": "string | File | FormData | null"
                   }
                 }
               ],
               "description": "Restore a previously saved form state.",
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "validate",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "[ValidityStateFlags, string] | null"
+                }
+              },
+              "description": "Component-specific constraint, or `null` when this step has nothing to\nadd. Applied after a custom error and before \"valid\".",
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "syncValidity",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "anchor",
+                  "optional": true,
+                  "type": {
+                    "text": "HTMLElement"
+                  }
+                }
+              ],
+              "description": "Apply, in order: the custom message, then `validate()`, then valid.",
               "inheritedFrom": {
                 "name": "TextControl",
                 "module": "src/internal/text-control.ts"
@@ -14661,21 +14822,6 @@
               "privacy": "protected",
               "default": "'Please fill out this field.'",
               "description": "Message for an empty required field.",
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "validate",
-              "privacy": "protected",
-              "return": {
-                "type": {
-                  "text": "[ValidityStateFlags, string] | null"
-                }
-              },
-              "description": "Component-specific constraint beyond native validity.",
               "inheritedFrom": {
                 "name": "TextControl",
                 "module": "src/internal/text-control.ts"
@@ -15647,6 +15793,21 @@
             },
             {
               "kind": "method",
+              "name": "validate",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "[ValidityStateFlags, string] | null"
+                }
+              },
+              "description": "Component-specific constraint, or `null` when this step has nothing to\nadd. Applied after a custom error and before \"valid\".",
+              "inheritedFrom": {
+                "name": "FormControl",
+                "module": "src/internal/form-control.ts"
+              }
+            },
+            {
+              "kind": "method",
               "name": "#readSegments",
               "privacy": "private",
               "return": {
@@ -16049,6 +16210,30 @@
               "privacy": "protected",
               "description": "The message passed to the last `setCustomValidity()` call.",
               "readonly": true,
+              "inheritedFrom": {
+                "name": "FormControl",
+                "module": "src/internal/form-control.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "syncValidity",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "anchor",
+                  "optional": true,
+                  "type": {
+                    "text": "HTMLElement"
+                  }
+                }
+              ],
+              "description": "Apply, in order: the custom message, then `validate()`, then valid.",
               "inheritedFrom": {
                 "name": "FormControl",
                 "module": "src/internal/form-control.ts"
@@ -16605,6 +16790,21 @@
             },
             {
               "kind": "method",
+              "name": "validate",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "[ValidityStateFlags, string] | null"
+                }
+              },
+              "description": "Component-specific constraint, or `null` when this step has nothing to\nadd. Applied after a custom error and before \"valid\".",
+              "inheritedFrom": {
+                "name": "FormControl",
+                "module": "src/internal/form-control.ts"
+              }
+            },
+            {
+              "kind": "method",
               "name": "#canMove",
               "privacy": "private",
               "return": {
@@ -16812,6 +17012,30 @@
               "privacy": "protected",
               "description": "The message passed to the last `setCustomValidity()` call.",
               "readonly": true,
+              "inheritedFrom": {
+                "name": "FormControl",
+                "module": "src/internal/form-control.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "syncValidity",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "anchor",
+                  "optional": true,
+                  "type": {
+                    "text": "HTMLElement"
+                  }
+                }
+              ],
+              "description": "Apply, in order: the custom message, then `validate()`, then valid.",
               "inheritedFrom": {
                 "name": "FormControl",
                 "module": "src/internal/form-control.ts"
@@ -17317,6 +17541,21 @@
               }
             },
             {
+              "kind": "method",
+              "name": "validate",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "[ValidityStateFlags, string] | null"
+                }
+              },
+              "description": "Component-specific constraint, or `null` when this step has nothing to\nadd. Applied after a custom error and before \"valid\".",
+              "inheritedFrom": {
+                "name": "FormControl",
+                "module": "src/internal/form-control.ts"
+              }
+            },
+            {
               "kind": "field",
               "name": "#onInput",
               "privacy": "private"
@@ -17493,6 +17732,30 @@
               "privacy": "protected",
               "description": "The message passed to the last `setCustomValidity()` call.",
               "readonly": true,
+              "inheritedFrom": {
+                "name": "FormControl",
+                "module": "src/internal/form-control.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "syncValidity",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "anchor",
+                  "optional": true,
+                  "type": {
+                    "text": "HTMLElement"
+                  }
+                }
+              ],
+              "description": "Apply, in order: the custom message, then `validate()`, then valid.",
               "inheritedFrom": {
                 "name": "FormControl",
                 "module": "src/internal/form-control.ts"
@@ -18853,13 +19116,52 @@
               },
               "parameters": [
                 {
-                  "name": "state",
+                  "name": "_state",
                   "type": {
                     "text": "string | File | FormData | null"
                   }
                 }
               ],
               "description": "Restore a previously saved form state.",
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "validate",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "[ValidityStateFlags, string] | null"
+                }
+              },
+              "description": "Component-specific constraint, or `null` when this step has nothing to\nadd. Applied after a custom error and before \"valid\".",
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "syncValidity",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "anchor",
+                  "optional": true,
+                  "type": {
+                    "text": "HTMLElement"
+                  }
+                }
+              ],
+              "description": "Apply, in order: the custom message, then `validate()`, then valid.",
               "inheritedFrom": {
                 "name": "TextControl",
                 "module": "src/internal/text-control.ts"
@@ -19351,21 +19653,6 @@
               "privacy": "protected",
               "default": "'Please fill out this field.'",
               "description": "Message for an empty required field.",
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "validate",
-              "privacy": "protected",
-              "return": {
-                "type": {
-                  "text": "[ValidityStateFlags, string] | null"
-                }
-              },
-              "description": "Component-specific constraint beyond native validity.",
               "inheritedFrom": {
                 "name": "TextControl",
                 "module": "src/internal/text-control.ts"
@@ -20511,13 +20798,52 @@
               },
               "parameters": [
                 {
-                  "name": "state",
+                  "name": "_state",
                   "type": {
                     "text": "string | File | FormData | null"
                   }
                 }
               ],
               "description": "Restore a previously saved form state.",
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "validate",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "[ValidityStateFlags, string] | null"
+                }
+              },
+              "description": "Component-specific constraint, or `null` when this step has nothing to\nadd. Applied after a custom error and before \"valid\".",
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "syncValidity",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "anchor",
+                  "optional": true,
+                  "type": {
+                    "text": "HTMLElement"
+                  }
+                }
+              ],
+              "description": "Apply, in order: the custom message, then `validate()`, then valid.",
               "inheritedFrom": {
                 "name": "TextControl",
                 "module": "src/internal/text-control.ts"
@@ -20995,21 +21321,6 @@
               "privacy": "protected",
               "default": "'Please fill out this field.'",
               "description": "Message for an empty required field.",
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "validate",
-              "privacy": "protected",
-              "return": {
-                "type": {
-                  "text": "[ValidityStateFlags, string] | null"
-                }
-              },
-              "description": "Component-specific constraint beyond native validity.",
               "inheritedFrom": {
                 "name": "TextControl",
                 "module": "src/internal/text-control.ts"
@@ -21695,13 +22006,52 @@
               },
               "parameters": [
                 {
-                  "name": "state",
+                  "name": "_state",
                   "type": {
                     "text": "string | File | FormData | null"
                   }
                 }
               ],
               "description": "Restore a previously saved form state.",
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "validate",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "[ValidityStateFlags, string] | null"
+                }
+              },
+              "description": "Component-specific constraint, or `null` when this step has nothing to\nadd. Applied after a custom error and before \"valid\".",
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "syncValidity",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "anchor",
+                  "optional": true,
+                  "type": {
+                    "text": "HTMLElement"
+                  }
+                }
+              ],
+              "description": "Apply, in order: the custom message, then `validate()`, then valid.",
               "inheritedFrom": {
                 "name": "TextControl",
                 "module": "src/internal/text-control.ts"
@@ -22179,21 +22529,6 @@
               "privacy": "protected",
               "default": "'Please fill out this field.'",
               "description": "Message for an empty required field.",
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "validate",
-              "privacy": "protected",
-              "return": {
-                "type": {
-                  "text": "[ValidityStateFlags, string] | null"
-                }
-              },
-              "description": "Component-specific constraint beyond native validity.",
               "inheritedFrom": {
                 "name": "TextControl",
                 "module": "src/internal/text-control.ts"

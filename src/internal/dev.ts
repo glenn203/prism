@@ -1,24 +1,25 @@
 /**
  * Developer warnings: one console.error per element and message, prefixed
- * with the tag name. Silent when `globalThis.PRISM_DEV` is false.
+ * with the tag name. Off unless `globalThis.PRISM_DEV === true`, so
+ * production builds stay silent. Storybook, the test harness and the
+ * showcase dev server turn it on.
  *
  * @internal
  */
 
-/** Set `errors` to false to silence warnings (for example in production).
- * @internal
- */
-export const prismDev = { errors: true };
+declare global {
+  /** Set to `true` before Prism loads to log developer warnings. */
+  var PRISM_DEV: boolean | undefined;
+}
 
 const seen = new WeakMap<Element, Set<string>>();
 
-const isDev = (): boolean => {
-  const flag = (globalThis as { PRISM_DEV?: boolean }).PRISM_DEV;
-  if (typeof flag === 'boolean') return flag;
-  return prismDev.errors;
-};
+/** True when developer warnings are on.
+ * @internal
+ */
+export const isDev = (): boolean => globalThis.PRISM_DEV === true;
 
-/** One console.error per element and message.
+/** One console.error per element and message, only when `isDev()`.
  * @internal
  */
 export function devError(element: Element, message: string): void {

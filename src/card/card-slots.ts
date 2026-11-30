@@ -8,12 +8,10 @@
  * hides it) and one `console.error` explains why. The content slot is free.
  */
 
-import { devError, prismDev } from '../internal/dev.js';
+import { devError } from '../internal/dev.js';
 
 export const INVALID_ATTR = 'data-prism-invalid';
 
-/** Set to false to silence the dev errors (for example in production builds). */
-export const cardDev = prismDev;
 export { devError };
 
 /** What the card currently allows. Later milestones turn more of these on. */
