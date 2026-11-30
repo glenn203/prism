@@ -1325,7 +1325,7 @@
       "motion.segmented": {
         "cssVar": "--prism-motion-segmented",
         "type": "duration",
-        "value": "325ms"
+        "value": "525ms"
       },
       "ease.standard": {
         "cssVar": "--prism-ease-standard",
@@ -2816,7 +2816,7 @@
       "motion.segmented": {
         "cssVar": "--prism-motion-segmented",
         "type": "duration",
-        "value": "325ms"
+        "value": "525ms"
       },
       "ease.standard": {
         "cssVar": "--prism-ease-standard",
@@ -4307,7 +4307,7 @@
       "motion.segmented": {
         "cssVar": "--prism-motion-segmented",
         "type": "duration",
-        "value": "325ms"
+        "value": "525ms"
       },
       "ease.standard": {
         "cssVar": "--prism-ease-standard",

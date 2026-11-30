@@ -464,7 +464,7 @@ test.describe('prism-segmented-control: motion', () => {
     expect(await animsOn(s(page), 'indicator')).toEqual([]);
   });
 
-  test('it morphs: the width stretches between the two segment widths on the way, in about 325ms', async ({
+  test('it morphs: the width stretches between the two segment widths on the way, in about 525ms', async ({
     page,
   }) => {
     await setupMotion(page, SEVEN.replace('full-width', ''));
@@ -503,12 +503,12 @@ test.describe('prism-segmented-control: motion', () => {
     );
     const ms = (Math.max(...settleAt) - moveStart) * 16.7;
     // Until it is within half a pixel: the tail of the spring is less than 1px
-    // (the full 325ms is asserted from the animation, below).
+    // (the full 525ms is asserted from the animation, below).
     expect(ms).toBeGreaterThan(100);
-    expect(ms).toBeLessThan(325);
+    expect(ms).toBeLessThan(525);
   });
 
-  test('the slide takes the motion token, 325ms, and --prism-segmented-duration changes it', async ({
+  test('the slide takes the motion token, 525ms, and --prism-segmented-duration changes it', async ({
     page,
   }) => {
     await setupMotion(page, RANGE());
@@ -517,22 +517,22 @@ test.describe('prism-segmented-control: motion', () => {
         .getPropertyValue('--prism-motion-segmented')
         .trim(),
     );
-    expect(token).toBe('325ms');
+    expect(token).toBe('525ms');
     const slide = async (to: string) => {
       await radio(page, to).click();
       await wait(page, 30);
       const [anim] = await animsOn(s(page), 'indicator');
-      await wait(page, 1000);
+      await wait(page, 2000);
       return anim!.ms;
     };
     // The settle time of a springs move runs a frame or two over the token.
     const normal = await slide('Month');
-    expect(normal).toBeGreaterThan(300);
-    expect(normal).toBeLessThan(360);
+    expect(normal).toBeGreaterThan(500);
+    expect(normal).toBeLessThan(560);
     await s(page).evaluate((e) =>
       (e as HTMLElement).style.setProperty(
         '--prism-segmented-duration',
-        '650ms',
+        '1050ms',
       ),
     );
     const slow = await slide('Week');
