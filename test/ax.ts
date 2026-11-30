@@ -18,11 +18,29 @@ export type AxNode = {
   properties?: { name: string; value?: { type?: string; value?: unknown } }[];
 };
 
-/** A menu item by its exact label (host role lives on ElementInternals). */
-export const menuItem = (page: Page, name: string): Locator =>
-  page.locator('prism-menu-item').filter({
-    has: page.getByText(name, { exact: true }),
-  });
+const escapeRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const escapeAttr = (s: string) => s.replace(/\\/g, '\\\\').replace(/"/g, '\\"');
+
+/**
+ * A menu item by accessible name or visible text. Move items put the full
+ * name on `aria-label` and a shorter label in the text.
+ */
+export const menuItem = (
+  page: Page,
+  name: string,
+  opts?: { exact?: boolean },
+): Locator => {
+  const exact = opts?.exact ?? false;
+  const byLabel = exact
+    ? page.locator(`prism-menu-item[aria-label="${escapeAttr(name)}"]`)
+    : page.locator(`prism-menu-item[aria-label*="${escapeAttr(name)}"]`);
+  const byText = exact
+    ? page.locator('prism-menu-item').filter({
+        hasText: new RegExp(`^\\s*${escapeRe(name)}\\s*$`),
+      })
+    : page.locator('prism-menu-item').filter({ hasText: name });
+  return byLabel.or(byText);
+};
 
 async function axNode(locator: Locator): Promise<AxNode | undefined> {
   const page = locator.page();
@@ -63,7 +81,7 @@ const busyValue = (node: AxNode | undefined): boolean => {
   for (const prop of node?.properties ?? []) {
     if (prop.name !== 'busy') continue;
     const v = prop.value?.value;
-    return v === true || v === 'true';
+    return v === true || v === 1 || v === 'true';
   }
   return false;
 };

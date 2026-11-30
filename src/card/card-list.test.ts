@@ -869,9 +869,9 @@ import { axBusy, axRole, menuItem } from '../../test/ax.js';
       await page
         .getByRole('button', { name: 'More options for Delta' })
         .click();
-      await expect(menuItem(page, 'Move up, Delta')).toHaveAttribute(
-        'aria-disabled',
-        'true',
+      await expect(menuItem(page, 'Move up, Delta')).toHaveJSProperty(
+        'disabled',
+        true,
       );
       await page.keyboard.press('Escape');
       await page

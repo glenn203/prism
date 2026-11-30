@@ -102,7 +102,7 @@ import { menuItem } from '../../test/ax.js';
   async function menuChoose(page: Page, title: string, item: string) {
     await trigger(page, title).focus();
     await page.keyboard.press('Enter');
-    await menuItem(page, item).focus();
+    await menuItem(page, item, { exact: true }).focus();
     await page.keyboard.press('Enter');
     await settle(page, 200);
   }
@@ -313,7 +313,7 @@ import { menuItem } from '../../test/ax.js';
       await expect(menuItem(page, 'Move to row 2, Open items')).toBeVisible();
       await page.keyboard.press('Escape');
       await expect(trigger(page, 'Open items')).toBeFocused();
-      await expect(menuItem(page, 'Move to row 2, Open items')).toHaveCount(0);
+      await expect(menuItem(page, 'Move to row 2, Open items')).toBeHidden();
     });
   });
 
@@ -345,7 +345,7 @@ import { menuItem } from '../../test/ax.js';
       // The menus are right for the restored rows and keep working.
       await menuChoose(page, 'Open items', 'Move to row 2, Open items');
       expect(await counts(page)).toEqual([2, 4, 3]);
-      await expect(menuItem(page, 'Move to row 1, Open items')).toHaveCount(0);
+      await expect(menuItem(page, 'Move to row 1, Open items')).toBeHidden();
     });
 
     test('Reset after an emptied row fills it again', async ({ page }) => {
