@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/web-components';
-import { html, svg } from 'lit';
+import { html } from 'lit';
 import resolvedJson from '../../tokens/prism.tokens.resolved.json?raw';
 
 const meta: Meta = {
@@ -35,8 +35,8 @@ const ratio = (a: string, b: string) => {
   const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p) as [number, number];
   return (x + 0.05) / (y + 0.05);
 };
-const WHITE = LIGHT['color.slate.0']!.hex;
-const INK = LIGHT['color.slate.950']!.hex;
+const WHITE = LIGHT['neutral.0']!.hex;
+const INK = LIGHT['neutral.950']!.hex;
 
 const styles = html`<style>
   .c-page {
@@ -74,9 +74,9 @@ const styles = html`<style>
     margin-block-start: var(--prism-space-4);
   }
   .c-bars span {
-    font: var(--prism-text-caption-font-weight)
-      var(--prism-text-caption-font-size) /
-      var(--prism-text-caption-line-height) var(--prism-font-family-mono);
+    font: var(--prism-text-supporting-font-weight)
+      var(--prism-text-supporting-font-size) /
+      var(--prism-text-supporting-line-height) var(--prism-font-family-mono);
     color: var(--prism-color-text-muted);
   }
   .c-ramp {
@@ -102,9 +102,9 @@ const styles = html`<style>
   .c-meta {
     display: grid;
     padding: var(--prism-space-2);
-    font: var(--prism-text-caption-font-weight)
-      var(--prism-text-caption-font-size) /
-      var(--prism-text-caption-line-height) var(--prism-font-family-mono);
+    font: var(--prism-text-supporting-font-weight)
+      var(--prism-text-supporting-font-size) /
+      var(--prism-text-supporting-line-height) var(--prism-font-family-mono);
     color: var(--prism-color-text-muted);
     overflow-wrap: anywhere;
   }
@@ -141,9 +141,9 @@ const styles = html`<style>
     display: flex;
     align-items: center;
     gap: var(--prism-space-2);
-    font: var(--prism-text-caption-font-weight)
-      var(--prism-text-caption-font-size) /
-      var(--prism-text-caption-line-height) var(--prism-font-family-mono);
+    font: var(--prism-text-supporting-font-weight)
+      var(--prism-text-supporting-font-size) /
+      var(--prism-text-supporting-line-height) var(--prism-font-family-mono);
   }
   .c-dot {
     flex: none;
@@ -172,34 +172,6 @@ const styles = html`<style>
   .c-table td {
     font-variant-numeric: tabular-nums;
   }
-  .c-stage {
-    border-radius: var(--prism-radius-11);
-    overflow: hidden;
-    background: var(--prism-color-bg);
-  }
-  .c-stage svg {
-    display: block;
-    inline-size: 100%;
-    block-size: auto;
-  }
-  .c-airy {
-    display: grid;
-    gap: var(--prism-space-4);
-    padding: var(--prism-space-8);
-    border-radius: var(--prism-radius-11);
-    background: var(--prism-gradient-mist);
-    color: var(--prism-color-text);
-  }
-  .c-airy h2 {
-    margin: 0;
-    font-size: var(--prism-font-size-28);
-    line-height: var(--prism-font-line-height-36);
-  }
-  .c-ray {
-    block-size: 4px;
-    border-radius: var(--prism-radius-full);
-    background: var(--prism-gradient-spectrum);
-  }
 </style>`;
 
 const HUES = [
@@ -227,27 +199,33 @@ const SLATE = [
   '950',
 ];
 
-const swatch = (ramp: string, step: string) => {
-  const e = LIGHT[`color.${ramp}.${step}`];
+const chip = (cssVar: string, label: string, e: Entry | undefined) => {
   if (!e) return html``;
   // Label the chip with whichever of white or ink reads better on it.
   const [w, k] = [ratio(WHITE, e.hex), ratio(INK, e.hex)];
   const [fg, r] = w >= k ? [WHITE, w] : [INK, k];
   return html`<div class="c-sw">
-    <div
-      class="c-chip"
-      style="background: var(--prism-color-${ramp}-${step}); color: ${fg}"
-    >
+    <div class="c-chip" style="background: var(${cssVar}); color: ${fg}">
       <span>Aa</span><span>${r.toFixed(1)}:1</span>
     </div>
     <div class="c-meta">
-      <b>${ramp}-${step}</b>
+      <b>${label}</b>
       <span>${e.value}</span>
       <span>${e.hex}</span>
       ${e.gamut === 'p3' ? html`<span class="c-p3">Display P3</span>` : ''}
     </div>
   </div>`;
 };
+
+const swatch = (ramp: string, step: string) =>
+  chip(
+    `--prism-color-${ramp}-${step}`,
+    `${ramp}-${step}`,
+    LIGHT[`color.${ramp}.${step}`],
+  );
+
+const bandSwatch = (step: string) =>
+  chip(`--prism-neutral-${step}`, `neutral-${step}`, LIGHT[`neutral.${step}`]);
 
 /** Every ramp: the neutral and the refraction spectrum. */
 export const Palette: StoryObj = {
@@ -257,11 +235,13 @@ export const Palette: StoryObj = {
         <section>
           <h2>Prism color</h2>
           <p>
-            White light enters, the spectrum leaves. Prism is one cool, airy
-            neutral and seven spectral hues. Each hue has seven steps, and the
-            vivid ones are written for Display P3 in OKLCH. Screens that cannot
-            show P3 get the same color pulled back into sRGB at the same
-            lightness and hue, and engines without oklch() get the hex.
+            White light enters, the spectrum leaves. Prism is one hued neutral
+            band (near black and white, with a slight hint of blue) and seven
+            spectral hues. Defaults use the band; colour is for meaning (error
+            and focus). Each spectral hue has seven steps, and the vivid ones
+            are written for Display P3 in OKLCH. Screens that cannot show P3 get
+            the same color pulled back into sRGB at the same lightness and hue,
+            and engines without oklch() get the hex.
           </p>
           <div class="c-bars">
             <div
@@ -307,12 +287,13 @@ export const Palette: StoryObj = {
             </section>`,
         )}
         <section>
-          <h3>slate</h3>
+          <h3>neutral</h3>
           <p class="c-muted">
-            The neutral. A cool hue (260) with very low chroma, so surfaces feel
-            like clear glass rather than gray.
+            The default band. Hue 255, low chroma, near-white to near-black, so
+            surfaces read as almost black and white with a slight hint of blue.
+            <code>--prism-color-slate-*</code> is an alias of the same steps.
           </p>
-          <div class="c-ramp">${SLATE.map((s) => swatch('slate', s))}</div>
+          <div class="c-ramp">${SLATE.map((s) => bandSwatch(s))}</div>
         </section>
       </div>`,
 };
@@ -329,6 +310,7 @@ const ROLE_SAMPLES = [
   'accent-text',
   'accent-surface',
   'focus-ring',
+  'focus-border',
   'info',
   'success',
   'warning',
@@ -467,106 +449,4 @@ export const Contrast: StoryObj = {
           </tbody>
         </table>
       </div>`,
-};
-
-const BANDS = [
-  'red',
-  'amber',
-  'green',
-  'cyan',
-  'blue',
-  'violet',
-  'magenta',
-] as const;
-
-/** A beam of white light, a glass prism, and the spectrum it throws. */
-export const Refraction: StoryObj = {
-  render: () => {
-    const y0 = 172;
-    const step = 17;
-    const origin = [456, 146];
-    const bands = BANDS.map((h, i) => {
-      const [a, b] = [y0 + i * step, y0 + (i + 1) * step];
-      return svg`<polygon
-        points="${origin[0]},${origin[1]} 800,${a} 800,${b}"
-        style="fill: var(--prism-color-${h}-500)"
-      />`;
-    });
-    return html`${styles}
-      <div class="c-page">
-        <section>
-          <h2>Refraction</h2>
-          <p>
-            Light, split and mixed. The stage is a dark scope so the beam can
-            glow. The bands are the 500 step of each spectral hue, and on a
-            Display P3 screen they run at full chroma.
-          </p>
-        </section>
-        <div class="c-stage" data-prism-theme="dark">
-          <svg
-            viewBox="0 0 800 320"
-            role="img"
-            aria-label="A beam of white light enters a glass prism and fans out into the spectrum, red through magenta"
-          >
-            <defs>
-              <linearGradient id="beam" x1="0" x2="1" y1="0" y2="0">
-                <stop offset="0" stop-color="#fff" stop-opacity="0" />
-                <stop offset="1" stop-color="#fff" stop-opacity="1" />
-              </linearGradient>
-              <linearGradient id="glass" x1="0" x2="1" y1="0" y2="1">
-                <stop offset="0" stop-color="#fff" stop-opacity="0.22" />
-                <stop offset="1" stop-color="#fff" stop-opacity="0.04" />
-              </linearGradient>
-              <filter id="glow" x="-10%" y="-30%" width="120%" height="160%">
-                <feGaussianBlur stdDeviation="9" />
-              </filter>
-            </defs>
-            <g filter="url(#glow)" opacity="0.7" style="mix-blend-mode: screen">
-              ${bands}
-            </g>
-            <g opacity="0.92" style="mix-blend-mode: screen">${bands}</g>
-            <polygon points="400,50 310,205 490,205" fill="url(#glass)" />
-            <polygon
-              points="400,50 310,205 490,205"
-              fill="none"
-              stroke-width="1.5"
-              style="stroke: var(--prism-color-slate-300)"
-              stroke-linejoin="round"
-            />
-            <polygon
-              points="40,196 341,151 456,146 341,155"
-              fill="url(#beam)"
-            />
-            <line
-              x1="341"
-              y1="153"
-              x2="456"
-              y2="146"
-              stroke="#fff"
-              stroke-width="3"
-              stroke-linecap="round"
-            />
-          </svg>
-        </div>
-        <div class="c-airy">
-          <div class="c-ray" aria-hidden="true"></div>
-          <h2>Airy by default</h2>
-          <p>
-            Pale tints sit behind text with room to spare, and the color shows
-            up only where it means something: the action, the focus ring, the
-            status. Everything else stays clear glass.
-          </p>
-          <div class="c-row">
-            <prism-button type="button">Split the light</prism-button>
-            <prism-button type="button" variant="secondary"
-              >Mix it back</prism-button
-            >
-            <prism-tag tone="accent">Refracted</prism-tag>
-            <prism-tag tone="info">Cool</prism-tag>
-            <prism-tag tone="success">Clear</prism-tag>
-            <prism-tag tone="warning">Warm</prism-tag>
-          </div>
-        </div>
-      </div>`;
-  },
 };

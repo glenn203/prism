@@ -33,6 +33,7 @@
     "./dist/*/define.js",
     "./dist/tokens/tokens.css",
     "./dist/theme/theme.css",
+    "./dist/theme/theme-accent.css",
     "./dist/theme/polish.css",
     "./src/define.ts",
     "./src/*/define.ts",
@@ -121,11 +122,8 @@
     },
     "./tokens.css": "./dist/tokens/tokens.css",
     "./theme.css": "./dist/theme/theme.css",
+    "./accent.css": "./dist/theme/theme-accent.css",
     "./polish.css": "./dist/theme/polish.css",
-    "./polish": {
-      "types": "./dist/polish/polish.d.ts",
-      "import": "./dist/polish/polish.js"
-    },
     "./tokens.json": "./tokens/prism.tokens.resolved.json",
     "./custom-elements.json": "./custom-elements.json",
     "./package.json": "./package.json",
@@ -201,23 +199,91 @@
     "./segmented-control/define": {
       "types": "./dist/segmented-control/define.d.ts",
       "import": "./dist/segmented-control/define.js"
+    },
+    "./message-box": {
+      "types": "./dist/message-box/message-box.d.ts",
+      "import": "./dist/message-box/message-box.js"
+    },
+    "./message-box/define": {
+      "types": "./dist/message-box/define.d.ts",
+      "import": "./dist/message-box/define.js"
+    },
+    "./tag-group": {
+      "types": "./dist/tag-group/tag-group.d.ts",
+      "import": "./dist/tag-group/tag-group.js"
+    },
+    "./tag-group/define": {
+      "types": "./dist/tag-group/define.d.ts",
+      "import": "./dist/tag-group/define.js"
+    },
+    "./tag": {
+      "types": "./dist/tag/tag.d.ts",
+      "import": "./dist/tag/tag.js"
+    },
+    "./tag/define": {
+      "types": "./dist/tag/define.d.ts",
+      "import": "./dist/tag/define.js"
+    },
+    "./badge": {
+      "types": "./dist/badge/badge.d.ts",
+      "import": "./dist/badge/badge.js"
+    },
+    "./badge/define": {
+      "types": "./dist/badge/define.d.ts",
+      "import": "./dist/badge/define.js"
+    },
+    "./avatar": {
+      "types": "./dist/avatar/avatar.d.ts",
+      "import": "./dist/avatar/avatar.js"
+    },
+    "./avatar/define": {
+      "types": "./dist/avatar/define.d.ts",
+      "import": "./dist/avatar/define.js"
+    },
+    "./progress": {
+      "types": "./dist/progress/progress.d.ts",
+      "import": "./dist/progress/progress.js"
+    },
+    "./progress/define": {
+      "types": "./dist/progress/define.d.ts",
+      "import": "./dist/progress/define.js"
+    },
+    "./description-list": {
+      "types": "./dist/description-list/description-list.d.ts",
+      "import": "./dist/description-list/description-list.js"
+    },
+    "./description-list-item": {
+      "types": "./dist/description-list/description-list-item.d.ts",
+      "import": "./dist/description-list/description-list-item.js"
+    },
+    "./description-list/define": {
+      "types": "./dist/description-list/define.d.ts",
+      "import": "./dist/description-list/define.js"
+    },
+    "./menu-item": {
+      "types": "./dist/menu/menu-item.d.ts",
+      "import": "./dist/menu/menu-item.js"
     }
   },
   "customElements": "./custom-elements.json",
   "scripts": {
-    "build": "pnpm tokens && rimraf dist && tsc -p tsconfig.build.json && node -e \"require('fs').cpSync('src/tokens/tokens.css','dist/tokens/tokens.css');require('fs').cpSync('src/theme/theme.css','dist/theme/theme.css');require('fs').cpSync('src/theme/polish.css','dist/theme/polish.css')\"",
+    "build": "pnpm tokens && node scripts/build-theme.mjs && rimraf dist && tsc -p tsconfig.build.json && node -e \"require('fs').cpSync('src/tokens/tokens.css','dist/tokens/tokens.css');require('fs').cpSync('src/theme/theme.css','dist/theme/theme.css');require('fs').cpSync('src/theme/theme-accent.css','dist/theme/theme-accent.css');require('fs').cpSync('src/theme/polish.css','dist/theme/polish.css')\"",
     "analyze": "cem analyze --config custom-elements-manifest.config.mjs",
     "typecheck": "tsc --noEmit",
-    "lint": "eslint . && tsc --noEmit",
+    "lint": "eslint . && stylelint 'src/**/*.css' 'showcase/**/*.css' && node scripts/check-prefixes.mjs && node scripts/build-theme.mjs check && tsc --noEmit",
     "format": "prettier . --write",
     "format:check": "prettier . --check",
+    "check": "pnpm lint && pnpm format:check && node --test test/tokens.test.mjs",
     "test": "node --test test/tokens.test.mjs && playwright test --project=chromium",
     "test:browsers": "playwright test --project=firefox --project=webkit",
     "storybook": "storybook dev -p 6006 --no-open",
     "build-storybook": "storybook build --disable-telemetry -o storybook-static && node scripts/storybook-title.mjs",
     "changeset": "changeset",
     "release": "pnpm build && pnpm analyze && changeset publish",
-    "tokens": "node scripts/build-tokens.mjs"
+    "tokens": "node scripts/build-tokens.mjs",
+    "build-showcase": "vite build --config showcase/vite.config.ts",
+    "showcase": "vite dev --config showcase/vite.config.ts --port 4177",
+    "build-pages": "node scripts/build-pages.mjs"
   },
   "peerDependencies": {
     "lit": "^3.2.1"
@@ -243,6 +309,7 @@
     "prettier": "^3.6.2",
     "rimraf": "^6.0.1",
     "storybook": "^8.6.14",
+    "stylelint": "^18.1.0",
     "typescript": "~5.8.3",
     "typescript-eslint": "^8.46.0",
     "vite": "^6.4.1"

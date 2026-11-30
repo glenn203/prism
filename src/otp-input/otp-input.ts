@@ -15,25 +15,25 @@ import { TextControl } from '../internal/text-control.js';
  *
  * @tag prism-otp-input
  * @slot description - Helper text (e.g. "Sent to •••• 1234").
- * @slot error - Error text, shown in the attached status box when invalid.
+ * @slot error - Error text, shown in the MessageBox when invalid.
  * @csspart label - The label.
  * @csspart control - Wrapper around the boxes and the invisible input.
  * @csspart cells - Row of visual boxes.
  * @csspart cell - One visual box (also `cell-active`, `cell-filled`).
  * @csspart description - Wrapper around the description slot.
- * @csspart error - Attached error status box.
+ * @csspart message-box - MessageBox.
  * @cssstate invalid - Fails validation.
  * @cssstate disabled - Disabled.
  * @cssstate focused - The input has focus (drives the active box ring).
  * @fires input - Value changed.
  * @fires change - Committed value change.
- * @fires complete - All boxes are filled. `detail.value`.
+ * @fires prism-otp-complete - All boxes are filled. `detail.value`.
  */
 export class PrismOtpInput extends TextControl {
   static override styles: CSSResultGroup = [
     TextControl.styles,
     css`
-      /* Shrink-wrap so the attached error box matches the row of boxes. */
+      /* Shrink-wrap so the MessageBox matches the row of boxes. */
       :host {
         display: inline-block;
       }
@@ -121,7 +121,7 @@ export class PrismOtpInput extends TextControl {
     if (next !== was && next.length === this.length) {
       void this.updateComplete.then(() =>
         this.dispatchEvent(
-          new CustomEvent('complete', {
+          new CustomEvent('prism-otp-complete', {
             bubbles: true,
             composed: true,
             detail: { value: next },

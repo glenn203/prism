@@ -13,9 +13,17 @@ export { PrismIconButton } from './icon-button/icon-button.js';
 export { PrismMenu } from './menu/menu.js';
 export { PrismMenuItem } from './menu/menu-item.js';
 export { PrismTag } from './tag/tag.js';
-export type { TagTone, TagJob } from './tag/tag.js';
+export type { TagTone, TagJob, TagRemoveSource } from './tag/tag.js';
+export { PrismTagGroup } from './tag-group/tag-group.js';
+export { tagMessages } from './internal/tag-messages.js';
 export { PrismBadge } from './badge/badge.js';
 export type { BadgeStatus } from './badge/badge.js';
+export { PrismMessageBox } from './message-box/message-box.js';
+export type {
+  MessageBoxPlacement,
+  MessageBoxIntent,
+  MessageBoxAnnounce,
+} from './message-box/message-box.js';
 export { PrismAvatar, initialsOf } from './avatar/avatar.js';
 export type { AvatarSize } from './avatar/avatar.js';
 export { PrismProgress } from './progress/progress.js';
@@ -41,4 +49,3 @@ export { PrismCardList } from './card/card-list.js';
 export { PrismCardMetric } from './card/card-metric.js';
 export { PrismCardSkeleton } from './card/card-skeleton.js';
 export { SelectionController } from './card/selection-controller.js';
-export { enablePolish } from './polish/polish.js';

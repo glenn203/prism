@@ -221,7 +221,7 @@ export class PrismCard extends LitElement {
         gap: var(--prism-space-2, 0.5rem);
         align-items: baseline;
         font-family: var(--prism-font-family-sans, system-ui, sans-serif);
-        font-size: var(--prism-font-size-12, 0.75rem);
+        font-size: var(--prism-text-supporting-font-size, 0.75rem);
         line-height: var(--prism-font-line-height-20, 1.25rem);
       }
       [part='range'][hidden] {
@@ -317,10 +317,11 @@ export class PrismCard extends LitElement {
         --_prism-ov-pressed: transparent;
       }
       /* Rule 3: no tint while the pointer is over a nested control. */
-      [part='base'][data-nested] {
+      [part='base'][data-prism-nested] {
         --_prism-state-overlay: transparent !important;
       }
-      :host(:state(selected):not(:state(disabled))) [part='base'][data-nested] {
+      :host(:state(selected):not(:state(disabled)))
+        [part='base'][data-prism-nested] {
         --_prism-state-overlay: var(--_prism-ov-selected) !important;
       }
     `,
@@ -408,8 +409,8 @@ export class PrismCard extends LitElement {
 
   /**
    * A clickable or choice card presses by about 1% (it is a big target). It
-   * moves the `scale` property of the base, so the pointer tilt on the host
-   * (a `transform`) stacks with it. Controls inside the card keep their own.
+   * moves the `scale` property of the base, so it stacks with any `transform`
+   * on the host. Controls inside the card keep their own.
    */
   @state() private pageRange = '';
 
@@ -1014,7 +1015,7 @@ export class PrismCard extends LitElement {
   }
 
   override render() {
-    return html`<div part="base" ?data-nested=${this.nested}>
+    return html`<div part="base" ?data-prism-nested=${this.nested}>
       <div part="header" ?hidden=${!this.hasHeader}>
         <slot name="header"></slot>
         <div part="range" ?hidden=${!this.rangeOverridden}>
