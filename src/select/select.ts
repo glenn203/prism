@@ -180,7 +180,7 @@ export class PrismSelect extends FormControl(LitElement) {
 
   readonly #nudge: SpringMotion<'n', 'anchor'> = new SpringMotion(
     ['n'],
-    { anchor: { el: () => this.renderRoot.querySelector('[part="anchor"]') } },
+    { anchor: { el: () => this.shadowRoot?.querySelector('[part="anchor"]') } },
     (pose) => ({ anchor: { transform: nudgeLook(pose) } }),
   );
 
@@ -271,12 +271,13 @@ export class PrismSelect extends FormControl(LitElement) {
     this.syncValidity(this.trigger ?? undefined);
     const invalid = this.#validity.sync();
     // Error replaces helper text: describe by the error only while invalid.
-    if (this.trigger)
-      syncFieldA11y(this.renderRoot, this.trigger, this.#id, invalid, {
+    const root = this.shadowRoot;
+    if (this.trigger && root)
+      syncFieldA11y(root, this.trigger, this.#id, invalid, {
         hideDescriptionWhenInvalid: true,
       });
-    this.renderRoot
-      .querySelector('[part="description"]')
+    root
+      ?.querySelector('[part="description"]')
       ?.toggleAttribute('hidden', invalid);
     this.setState('placeholder', this.value === '');
     if (invalid && !this.#wasInvalid && this.#canMove())
@@ -287,7 +288,7 @@ export class PrismSelect extends FormControl(LitElement) {
   #canMove(): boolean {
     return canPolishAnimate(
       this,
-      this.renderRoot.querySelector('[part="anchor"]'),
+      this.shadowRoot?.querySelector('[part="anchor"]') ?? null,
     );
   }
 

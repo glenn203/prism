@@ -190,7 +190,7 @@ export abstract class TextControl extends FormControl(LitElement) {
   );
   readonly #nudge = new SpringMotion<'n', 'field'>(
     ['n'],
-    { field: { el: () => this.renderRoot.querySelector('[part="control"]') } },
+    { field: { el: () => this.shadowRoot?.querySelector('[part="control"]') } },
     (pose) => ({ field: { transform: nudgeLook(pose) } }),
   );
 
@@ -209,7 +209,7 @@ export abstract class TextControl extends FormControl(LitElement) {
   }
 
   get #labelEl(): HTMLElement | null {
-    return this.renderRoot.querySelector('[part="label"]');
+    return this.shadowRoot?.querySelector('[part="label"]') ?? null;
   }
   get #isFloating(): boolean {
     return this.floating && this.supportsFloating;
@@ -241,8 +241,9 @@ export abstract class TextControl extends FormControl(LitElement) {
   protected implicitSubmit = true;
 
   protected get control(): NativeControl | null {
-    return this.renderRoot.querySelector<NativeControl>(
-      `#${this.fieldId}-input`,
+    return (
+      this.shadowRoot?.querySelector<NativeControl>(`#${this.fieldId}-input`) ??
+      null
     );
   }
 
@@ -296,13 +297,14 @@ export abstract class TextControl extends FormControl(LitElement) {
   protected override updated(changed: Map<PropertyKey, unknown>): void {
     super.updated(changed);
     const el = this.control;
-    if (!el) return;
+    const root = this.shadowRoot;
+    if (!el || !root) return;
     this.syncValidity(el);
     const invalid = this.validityCtl.sync();
-    syncFieldA11y(this.renderRoot, el, this.fieldId, invalid, {
+    syncFieldA11y(root, el, this.fieldId, invalid, {
       hideDescriptionWhenInvalid: true,
     });
-    this.renderRoot
+    root
       .querySelector('[part="description"]')
       ?.toggleAttribute('hidden', invalid);
     this.#moveLabel();
