@@ -51,7 +51,9 @@ const kpi = (
             >Live</prism-tag
           >`
         : extra.note
-          ? html`<prism-tag slot="header" size="sm">${extra.note}</prism-tag>`
+          ? html`<prism-card-description slot="header" data-prism-recipe-range
+              >${extra.note}</prism-card-description
+            >`
           : ''
     }
     <prism-card-actions slot="header">
@@ -127,10 +129,18 @@ export const kpiDashboard = () =>
     <h2 id="kpi-h" class="recipe-heading">Activity overview</h2>
     <label class="recipe-toolbar"
       >Time range
-      <select data-prism-select>
+      <select
+        data-prism-select
+        @change=${(e: Event) => {
+          const value = (e.currentTarget as HTMLSelectElement).value;
+          document
+            .querySelectorAll('[data-prism-recipe-range]')
+            .forEach((el) => (el.textContent = value));
+        }}
+      >
         <option>Last 24 hours</option>
         <option>Last 7 days</option>
-        <option>Last 30 days</option>
+        <option selected>Last 30 days</option>
       </select>
     </label>
     ${kpi('Items', 'Items', '1,284', { live: true })}

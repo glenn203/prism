@@ -1333,7 +1333,7 @@ import { axDisabled, axName, axRole } from '../../test/ax.js';
         await page
           .locator('#s')
           .evaluate((el) => (el as HTMLElement).checkVisibility()),
-      ).toBe(true);
+      ).toBe(false);
     });
 
     test('one selection control per card', async ({ page }) => {
@@ -1345,7 +1345,7 @@ import { axDisabled, axName, axRole } from '../../test/ax.js';
         await page
           .locator('#s2')
           .evaluate((el) => (el as HTMLElement).checkVisibility()),
-      ).toBe(true);
+      ).toBe(false);
     });
 
     test('a standalone selectable card (no group) toggles its own checkbox', async ({

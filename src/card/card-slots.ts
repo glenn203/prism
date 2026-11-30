@@ -1,8 +1,8 @@
 /**
  * What a Card's restricted slots accept (header, footer, and actions).
  *
- * An unapproved element still renders; one `console.error` explains why.
- * The content slot is free.
+ * An unapproved element is not rendered (left unassigned from the slot)
+ * and one `console.error` explains why. The content slot is free.
  */
 
 import { devError } from '../internal/dev.js';
@@ -22,12 +22,32 @@ export interface CardCapabilities {
 export interface Violation {
   element: Element;
   message: string;
+  /** Hide the element (default). Order and missing-title problems only report. */
+  hide?: boolean;
+}
+
+/** Children left unassigned by the last `applyViolations` pass. */
+const hiddenViolations = new WeakSet<Element>();
+
+/** @internal True when the card or actions group should not render this child. */
+export function isViolationHidden(el: Element): boolean {
+  return hiddenViolations.has(el);
 }
 
 export type ActionsPlacement = 'header' | 'footer' | 'content';
 
-/** @internal Logs one developer warning per violation. Content is not hidden. */
-export function applyViolations(violations: Violation[]): void {
+/** @internal Records which candidates to leave unassigned, and logs once each. */
+export function applyViolations(
+  candidates: Iterable<Element>,
+  violations: Violation[],
+): void {
+  const bad = new Map<Element, Violation>();
+  for (const v of violations) if (!bad.has(v.element)) bad.set(v.element, v);
+  for (const el of candidates) {
+    const v = bad.get(el);
+    if (v && v.hide !== false) hiddenViolations.add(el);
+    else hiddenViolations.delete(el);
+  }
   for (const v of violations) devError(v.element, v.message);
 }
 
@@ -115,6 +135,7 @@ export function validateHeader(
     out.push({
       element: card,
       message: 'The header slot needs a CardTitle (the card name).',
+      hide: false,
     });
   return out;
 }
@@ -236,6 +257,7 @@ export function validateActions(
       out.push({
         element: children[0] as Element,
         message: 'A content-only card should have two buttons at most.',
+        hide: false,
       });
     const gi = variants.indexOf('ghost');
     const si = variants.indexOf('secondary');
@@ -244,6 +266,7 @@ export function validateActions(
         element: children[0] as Element,
         message:
           'Put the ghost button before the secondary one: soft goes on the right, ghost to its left.',
+        hide: false,
       });
   }
   return out;

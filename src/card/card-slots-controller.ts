@@ -8,6 +8,7 @@ import {
   assignSlot,
   defaultSlotNodes,
   devError,
+  isViolationHidden,
   validateFooter,
   validateHeader,
   type CardCapabilities,
@@ -134,8 +135,8 @@ export class CardSlotsController implements ReactiveController {
     const headerViolations = host.hasHeader
       ? validateHeader(header, host.capabilities, host)
       : [];
-    applyViolations(headerViolations);
-    applyViolations(validateFooter(footer));
+    applyViolations(header, headerViolations);
+    applyViolations(footer, validateFooter(footer));
     this.#assignSlots(header, footer);
     for (const el of [...header, ...footer])
       (el as Partial<{ revalidate(): void }>).revalidate?.();
@@ -146,8 +147,10 @@ export class CardSlotsController implements ReactiveController {
 
   #assignSlots(header: Element[], footer: Element[]): void {
     const root = this.#host.shadowRoot;
-    assignSlot(root, 'header', header);
-    assignSlot(root, 'footer', footer);
+    const visible = (els: Element[]) =>
+      els.filter((el) => !isViolationHidden(el));
+    assignSlot(root, 'header', visible(header));
+    assignSlot(root, 'footer', visible(footer));
     assignSlot(root, 'state', this.#slotted('state'));
     assignSlot(root, 'content', this.#slotted('content'));
     assignSlot(root, '', defaultSlotNodes(this.#host));

@@ -251,18 +251,18 @@ const isHidden = (page: Page, sel: string) =>
   });
 
   test.describe('header and footer accept only approved parts', () => {
-    test('an unapproved header element still renders, with a dev error', async ({
+    test('an unapproved header element is left unassigned, with a dev error', async ({
       page,
     }) => {
       const errors = await setup(
         page,
         `<prism-card><prism-card-title slot="header" level="3">T</prism-card-title><div slot="header" id="stray">Stray</div></prism-card>`,
       );
-      expect(await isHidden(page, '#stray')).toBe(false);
+      expect(await isHidden(page, '#stray')).toBe(true);
       expect(
         errors.some((e) => e.includes('not an approved header part')),
       ).toBe(true);
-      await expect(page.getByText('Stray')).toBeVisible();
+      await expect(page.getByText('Stray')).toBeHidden();
     });
 
     test('an author display rule does not show an unapproved child', async ({
@@ -292,22 +292,22 @@ const isHidden = (page: Page, sel: string) =>
       );
       expect(await isHidden(page, '#t1')).toBe(false);
       for (const id of ['#t2', '#d2', '#g2'])
-        expect(await isHidden(page, id)).toBe(false);
+        expect(await isHidden(page, id)).toBe(true);
       expect(errors.length).toBeGreaterThanOrEqual(3);
     });
 
-    test('drag handle and selection control warn until the card allows them', async ({
+    test('drag handle and selection control are refused until the card allows them', async ({
       page,
     }) => {
       await setup(
         page,
         `<prism-card><prism-card-title slot="header" level="3">T</prism-card-title><prism-card-handle slot="header" id="h"></prism-card-handle><prism-card-select slot="header" id="s"></prism-card-select></prism-card>`,
       );
-      expect(await isHidden(page, '#h')).toBe(false);
-      expect(await isHidden(page, '#s')).toBe(false);
+      expect(await isHidden(page, '#h')).toBe(true);
+      expect(await isHidden(page, '#s')).toBe(true);
     });
 
-    test('header actions: two ghost icon buttons are fine, a third and any text button are warned', async ({
+    test('header actions: two ghost icon buttons are fine, a third and any text button are hidden', async ({
       page,
     }) => {
       const errors = await setup(
@@ -322,8 +322,8 @@ const isHidden = (page: Page, sel: string) =>
       );
       expect(await isHidden(page, '#i1')).toBe(false);
       expect(await isHidden(page, '#i2')).toBe(false);
-      expect(await isHidden(page, '#i3')).toBe(false);
-      expect(await isHidden(page, '#txt')).toBe(false);
+      expect(await isHidden(page, '#i3')).toBe(true);
+      expect(await isHidden(page, '#txt')).toBe(true);
       expect(
         errors.some((e) => e.includes('Text buttons are not allowed')),
       ).toBe(true);
@@ -341,7 +341,7 @@ const isHidden = (page: Page, sel: string) =>
       ).toBeVisible();
     });
 
-    test('footer: only meta and actions; a second primary, outline and destructive are warned', async ({
+    test('footer: only meta and actions; a second primary, outline and destructive are hidden', async ({
       page,
     }) => {
       const errors = await setup(
@@ -354,9 +354,9 @@ const isHidden = (page: Page, sel: string) =>
             <prism-button variant="ghost" id="g">Ghost</prism-button>
           </prism-card-actions></prism-card>`,
       );
-      expect(await isHidden(page, '#junk')).toBe(false);
-      expect(await isHidden(page, '#o')).toBe(false);
-      expect(await isHidden(page, '#d')).toBe(false);
+      expect(await isHidden(page, '#junk')).toBe(true);
+      expect(await isHidden(page, '#o')).toBe(true);
+      expect(await isHidden(page, '#d')).toBe(true);
       expect(await isHidden(page, '#g')).toBe(false);
       expect(errors.length).toBeGreaterThanOrEqual(3);
     });
@@ -371,9 +371,9 @@ const isHidden = (page: Page, sel: string) =>
          <prism-card id="task" standalone><prism-card-title slot="header" level="3">B</prism-card-title>
           <prism-card-actions slot="footer"><prism-button id="p1">Go</prism-button><prism-button id="p2" variant="primary">Also</prism-button></prism-card-actions></prism-card>`,
       );
-      expect(await isHidden(page, '#p0')).toBe(false);
+      expect(await isHidden(page, '#p0')).toBe(true);
       expect(await isHidden(page, '#p1')).toBe(false);
-      expect(await isHidden(page, '#p2')).toBe(false);
+      expect(await isHidden(page, '#p2')).toBe(true);
       // Toggling `standalone` re-checks the footer.
       await page
         .locator('#plain')
@@ -391,7 +391,7 @@ const isHidden = (page: Page, sel: string) =>
           <prism-card-actions slot="footer"><prism-button variant="ghost" id="a1">One</prism-button><a href="/all" id="a2">View all</a><prism-button variant="secondary" id="a3">Three</prism-button></prism-card-actions></prism-card>`,
       );
       expect(await isHidden(page, '#a2')).toBe(false);
-      expect(await isHidden(page, '#a3')).toBe(false);
+      expect(await isHidden(page, '#a3')).toBe(true);
     });
 
     test('footer layout: meta at the start, actions at the end, medium buttons 8px apart', async ({
@@ -460,7 +460,7 @@ const isHidden = (page: Page, sel: string) =>
           <prism-button variant="ghost" id="g">Ghost</prism-button></prism-card-actions></prism-card>`,
       );
       for (const id of ['#p', '#o', '#d'])
-        expect(await isHidden(page, id)).toBe(false);
+        expect(await isHidden(page, id)).toBe(true);
       expect(await isHidden(page, '#g')).toBe(false);
       expect(errors.length).toBeGreaterThanOrEqual(3);
     });
@@ -863,13 +863,13 @@ const isHidden = (page: Page, sel: string) =>
       ).toBe(false);
     });
 
-    test('an outline footer button is warned, not hidden', async ({ page }) => {
+    test('outline is still refused in a footer', async ({ page }) => {
       await setup(
         page,
         `<prism-card id="c"><p>x</p><prism-card-meta slot="footer">m</prism-card-meta>
           <prism-card-actions slot="footer"><prism-button variant="outline" id="o">Out</prism-button></prism-card-actions></prism-card>`,
       );
-      expect(await isHidden(page, '#o')).toBe(false);
+      expect(await isHidden(page, '#o')).toBe(true);
       expect(
         await page.locator('#o').getAttribute('data-prism-invalid'),
       ).toBeNull();
@@ -908,12 +908,12 @@ const isHidden = (page: Page, sel: string) =>
       );
     });
 
-    test('an outline footer button is warned, not hidden', async ({ page }) => {
+    test('an outline footer button is refused', async ({ page }) => {
       await setup(
         page,
         FOOT('').replace('variant="ghost"', 'variant="outline"'),
       );
-      expect(await isHidden(page, '#v')).toBe(false);
+      expect(await isHidden(page, '#v')).toBe(true);
       expect(
         await page.locator('#v').getAttribute('data-prism-invalid'),
       ).toBeNull();

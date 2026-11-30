@@ -4,6 +4,7 @@ import '../menu/define.js';
 import {
   applyViolations,
   assignSlot,
+  isViolationHidden,
   validateActions,
   type ActionsPlacement,
 } from './card-slots.js';
@@ -131,8 +132,12 @@ export class PrismCardActions extends LitElement {
         draggable: false,
       },
     );
-    applyViolations(violations);
-    assignSlot(this.shadowRoot, '', children);
+    applyViolations(children, violations);
+    assignSlot(
+      this.shadowRoot,
+      '',
+      children.filter((c) => !isViolationHidden(c)),
+    );
     this.#applyOrder(children);
     this.#fold();
   }

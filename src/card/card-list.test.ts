@@ -815,7 +815,7 @@ import { axBusy, axRole, cardListPosition, menuItem } from '../../test/ax.js';
           const el = node as HTMLElement;
           return el.checkVisibility();
         }),
-      ).toBe(true);
+      ).toBe(false);
       expect(
         await page.locator('#h').getAttribute('data-prism-invalid'),
       ).toBeNull();
