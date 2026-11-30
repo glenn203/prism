@@ -45,6 +45,8 @@ export const isNonePath = (file) => {
 export const isSharedPath = (file) => {
   if (SHARED_FILES.has(file)) return true;
   if (/^playwright\.config\./.test(file)) return true;
+  // Per-component default look is assembled into the shared theme.css.
+  if (file.endsWith('.theme.css')) return true;
   return SHARED_DIRS.some(
     (dir) => file === dir.slice(0, -1) || file.startsWith(dir),
   );

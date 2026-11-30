@@ -1,0 +1,122 @@
+/*
+ * Default look for Message box. Maps token variables onto ::part() hooks.
+ * Assembled into src/theme/theme.css by scripts/build-theme.mjs;
+ * do not edit the assembled file by hand.
+ */
+
+/* prism-theme-section: default */
+/* ---------- Shared MessageBox ----------
+ * Standalone prism-message-box and the field message-box share this look.
+ * The box is flush with the neighbor and tucks under it by the field
+ * corner radius, so the box's square joining corners stay hidden. The
+ * overlap is added to the joining-edge padding so the text still has
+ * 12px (--prism-space-3) on every side. The neighbor keeps an opaque
+ * fill and stacks above the box; there is no mask and no fillet. No
+ * border on any intent. No shadow; --prism-elevation-urgent is reserved,
+ * unused. Replaces helper text. */
+:is(
+  prism-text-input,
+  prism-password-input,
+  prism-search-input,
+  prism-otp-input,
+  prism-text-area,
+  prism-text-field
+)::part(input),
+prism-select::part(trigger) {
+  position: relative;
+  z-index: 1;
+}
+/* Select trigger sits above the MessageBox. */
+prism-select::part(trigger) {
+  z-index: 2;
+}
+prism-message-box {
+  /* Tuck by the field radius. Cap at half the control height so a pill
+   * radius cannot pull the box through the field. */
+  --_prism-status-overlap: min(
+    var(--prism-radius-5),
+    calc(var(--prism-control-height-md) / 2)
+  );
+  box-sizing: border-box;
+  border: none;
+  background: var(--prism-color-error-surface);
+  color: var(--prism-color-on-error-surface);
+  box-shadow: none;
+  pointer-events: none;
+}
+prism-message-box[intent='info'] {
+  background: var(--prism-color-message-box-tint);
+  color: var(--prism-color-text-muted);
+}
+prism-message-box:not([placement]),
+prism-message-box[placement='bottom'] {
+  margin-block-start: calc(-1 * var(--_prism-status-overlap));
+  margin-inline: 0;
+  padding-block: calc(var(--_prism-status-overlap) + var(--prism-space-3))
+    var(--prism-space-3);
+  padding-inline: var(--prism-space-3);
+  border-start-start-radius: 0;
+  border-start-end-radius: 0;
+  border-end-start-radius: var(--prism-radius-5);
+  border-end-end-radius: var(--prism-radius-5);
+}
+prism-message-box[placement='top'] {
+  margin-block-end: calc(-1 * var(--_prism-status-overlap));
+  margin-inline: 0;
+  padding-block: var(--prism-space-3)
+    calc(var(--_prism-status-overlap) + var(--prism-space-3));
+  padding-inline: var(--prism-space-3);
+  border-start-start-radius: var(--prism-radius-5);
+  border-start-end-radius: var(--prism-radius-5);
+  border-end-start-radius: 0;
+  border-end-end-radius: 0;
+}
+/* Fields expose the box as ::part(message-box). Theme type selectors do
+ * not enter a field's shadow, so the attached look is painted here. */
+:is(
+  prism-text-input,
+  prism-password-input,
+  prism-search-input,
+  prism-text-area,
+  prism-text-field
+)::part(message-box),
+prism-select::part(message-box) {
+  --_prism-status-overlap: min(
+    var(--prism-radius-5),
+    calc(var(--prism-control-height-md) / 2)
+  );
+  margin-block-start: calc(-1 * var(--_prism-status-overlap));
+  margin-inline: 0;
+  padding-block: calc(var(--_prism-status-overlap) + var(--prism-space-3))
+    var(--prism-space-3);
+  padding-inline: var(--prism-space-3);
+  border: none;
+  border-radius: 0 0 var(--prism-radius-5) var(--prism-radius-5);
+  background: var(--prism-color-error-surface);
+  color: var(--prism-color-on-error-surface);
+  box-shadow: none;
+  pointer-events: none;
+}
+/* Error-only: runs when the box is un-hidden (invalid), never on focus. */
+:is(
+    prism-text-input,
+    prism-password-input,
+    prism-search-input,
+    prism-text-area,
+    prism-text-field
+  ):state(invalid)::part(message-box),
+prism-select:state(invalid)::part(message-box) {
+  /* Standard ease, never a spring (no bounce on the MessageBox). */
+  animation: prism-error-in var(--prism-duration-default)
+    var(--prism-ease-standard) backwards;
+}
+prism-select:state(disabled)::part(label),
+prism-select:state(disabled)::part(description) {
+  color: var(--prism-color-text-muted);
+}
+prism-select:state(disabled)::part(trigger) {
+  border-color: var(--prism-color-border);
+  background: var(--prism-color-surface);
+  color: var(--prism-color-text-muted);
+  cursor: not-allowed;
+}

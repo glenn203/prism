@@ -1,0 +1,109 @@
+/*
+ * Default look for Segmented control. Maps token variables onto ::part() hooks.
+ * Assembled into src/theme/theme.css by scripts/build-theme.mjs;
+ * do not edit the assembled file by hand.
+ */
+
+/* prism-theme-section: default */
+/* ---------- Segmented control ----------
+ * A surface track with a >= 3:1 edge; one accent indicator slides under the
+ * picked segment, whose label turns to the on-accent colour. The indicator's
+ * motion is the component's (two edge springs, with fade); this only
+ * names colours. Hover and press come from the shared state layer. */
+prism-segmented-control {
+  color: var(--prism-color-text);
+}
+prism-segmented-control::part(track) {
+  background: var(--prism-color-surface);
+  border-color: var(--prism-color-border-strong);
+}
+prism-segmented-control::part(indicator) {
+  background: var(--prism-color-accent);
+}
+prism-segmented-control:state(disabled)::part(indicator) {
+  background: var(--prism-color-text-muted);
+}
+prism-segmented-control:state(invalid)::part(track) {
+  border-color: var(--prism-color-error);
+}
+prism-segmented-control::part(description) {
+  margin-block-start: var(--prism-space-1);
+  color: var(--prism-color-text-muted);
+}
+prism-segmented-control::part(message-box) {
+  margin: 0;
+  margin-block-start: var(--prism-space-1);
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  color: var(--prism-color-error-text);
+  box-shadow: none;
+}
+prism-segmented-control::part(message-box)::before,
+prism-segmented-control::part(message-box)::after {
+  content: none;
+}
+prism-segmented-control::part(segment) {
+  --_bg: transparent;
+  --_on: var(--prism-color-text);
+  --_bg-hover: var(--prism-color-surface-hover);
+  --_bg-pressed: var(--prism-color-surface-pressed);
+  color: var(--_on);
+  /* Leaving: quick, so the old label is dark again as the indicator moves off. */
+  transition: color 80ms var(--prism-ease-standard);
+  /* The focus ring sits inside the segment, on the indicator when picked. */
+  --_ring: var(--prism-color-focus-ring);
+}
+prism-segmented-control::part(segment checked) {
+  /* Arriving: waits for the indicator's leading edge before turning light. */
+  transition-duration: var(--prism-duration-fast);
+  transition-delay: 60ms;
+  --_on: var(--prism-color-on-accent);
+  --_ring: var(--prism-color-on-accent);
+}
+prism-segmented-control::part(segment disabled) {
+  --_on: var(--prism-color-text-muted);
+}
+prism-segmented-control::part(segment checked disabled) {
+  --_on: var(--prism-color-bg);
+}
+prism-segmented-control::part(base):focus-visible {
+  outline-color: var(--_ring);
+}
+@media (prefers-reduced-motion: reduce) {
+  prism-segmented-control::part(segment),
+  prism-segmented-control::part(segment checked) {
+    transition: none;
+  }
+}
+@media (forced-colors: active) {
+  prism-segmented-control::part(track) {
+    border-color: ButtonText;
+  }
+  prism-segmented-control::part(indicator) {
+    background: Highlight;
+    forced-color-adjust: none;
+  }
+  prism-segmented-control::part(segment) {
+    color: ButtonText;
+    forced-color-adjust: none;
+  }
+  prism-segmented-control::part(segment checked) {
+    color: HighlightText;
+  }
+  prism-segmented-control::part(segment disabled) {
+    color: GrayText;
+  }
+  prism-segmented-control::part(segment checked disabled) {
+    color: Canvas;
+  }
+  prism-segmented-control:state(disabled)::part(indicator) {
+    background: GrayText;
+  }
+  prism-segmented-control:state(invalid)::part(track) {
+    border-color: ButtonText;
+    border-style: double;
+    border-width: 3px;
+  }
+}

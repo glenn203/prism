@@ -1,0 +1,49 @@
+/*
+ * Forced-colours rules for fields for the default theme. Assembled into src/theme/theme.css
+ * by scripts/build-theme.mjs; do not edit the assembled file by hand.
+ */
+
+/* prism-theme-section: default */
+/* ---------- Forced colours: field focus outline only while focused ----------
+ * Most controls rest with a transparent 2px outline so a focus ring can grow
+ * in. Forced colours paints a transparent outline in the text colour, so every
+ * control would wear a stray second border. Here the outline is off at rest and
+ * drawn in Highlight while focused (box shadows are dropped in this mode, so
+ * the outline is the focus indicator). The assembler keeps forced-colours
+ * blocks last in theme.css.
+ */
+@media (forced-colors: active) {
+  :is(
+    prism-text-input,
+    prism-password-input,
+    prism-search-input,
+    prism-text-area,
+    prism-text-field
+  )::part(input),
+  prism-select::part(trigger) {
+    outline-style: none;
+  }
+  :is(
+      prism-text-input,
+      prism-password-input,
+      prism-search-input,
+      prism-text-area,
+      prism-text-field
+    )::part(input):focus,
+  prism-select::part(trigger):focus {
+    outline: 2px solid Highlight;
+    outline-offset: var(--prism-focus-ring-offset);
+  }
+  prism-select:state(disabled)::part(trigger) {
+    border-color: GrayText;
+    color: GrayText;
+  }
+  /* Tints are dropped, so the active option is the system highlight. The
+   * browser would put a Canvas plate behind its text and check mark (white
+   * boxes on the highlight), so these colours are set by hand. */
+  prism-select::part(option):is(:hover, :focus-visible) {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+  }
+}

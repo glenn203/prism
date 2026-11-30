@@ -1,5 +1,6 @@
 /**
- * Assemble src/theme/theme.css from field chrome and per-component parts.
+ * Assemble src/theme/theme.css from per-component *.theme.css files
+ * and a few shared field/motion parts.
  *
  * Playwright inlines theme.css with addStyleTag({ path }), so @import in
  * that file would not load. The public export is also a single stylesheet.
@@ -15,12 +16,8 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const themeDir = join(
-  dirname(fileURLToPath(import.meta.url)),
-  '..',
-  'src',
-  'theme',
-);
+const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const outPath = join(root, 'src', 'theme', 'theme.css');
 
 const banner = `/*
  * Default look: maps token variables onto each element's ::part() hooks.
@@ -30,8 +27,8 @@ const banner = `/*
  * Complement with polish.css if you want the occasional flourish
  * (progress comet and the like).
  *
- * Assembled from theme-fields.css (field chrome) and theme-components.css
- * (per-component look). Run \`node scripts/build-theme.mjs\` after editing
+ * Assembled from src/<component>/<component>.theme.css and a few shared
+ * files in src/theme/. Run \`node scripts/build-theme.mjs\` after editing
  * a part; do not edit the assembled file by hand.
  */
 
@@ -46,60 +43,81 @@ const banner = `/*
 
 const SECTION_RE = /\/\* prism-theme-section: ([a-z0-9-]+) \*\//g;
 
-function sectionsFrom(fileName) {
-  const css = readFileSync(join(themeDir, fileName), 'utf8');
+function sectionsFrom(relPath) {
+  const css = readFileSync(join(root, relPath), 'utf8');
   const markers = [...css.matchAll(SECTION_RE)];
   if (markers.length === 0) {
-    throw new Error(`${fileName} has no prism-theme-section markers`);
+    throw new Error(`${relPath} has no prism-theme-section markers`);
   }
   const map = {};
   for (let i = 0; i < markers.length; i += 1) {
     const name = markers[i][1];
     const start = markers[i].index + markers[i][0].length;
     const end = i + 1 < markers.length ? markers[i + 1].index : css.length;
-    map[name] = css.slice(start, end).trim();
+    // Drop the newline that ends the marker line; keep the rest exact so
+    // adjacent parts of one historical block concatenate unchanged.
+    let body = css.slice(start, end);
+    if (body.startsWith('\n')) body = body.slice(1);
+    map[name] = body;
   }
   return map;
 }
 
-function requireSections(fileName, have, names) {
-  for (const name of names) {
-    if (!have[name])
-      throw new Error(`${fileName} is missing section "${name}"`);
+function section(relPath, name) {
+  const have = sectionsFrom(relPath);
+  if (have[name] === undefined) {
+    throw new Error(`${relPath} is missing section "${name}"`);
   }
+  return have[name];
+}
+
+/** Adjacent parts of a historical block; joined with no extra separators. */
+function block(entries) {
+  return entries.map(([file, name]) => section(file, name)).join('');
 }
 
 function assemble() {
-  const fields = sectionsFrom('theme-fields.css');
-  const components = sectionsFrom('theme-components.css');
-  requireSections('theme-fields.css', fields, [
-    'fields',
-    'fields-reduce',
-    'fields-forced',
+  const fields = block([
+    ['src/text-input/text-input.theme.css', 'default'],
+    ['src/select/select.theme.css', 'default'],
+    ['src/theme/field-focus.css', 'default'],
+    ['src/message-box/message-box.theme.css', 'default'],
+    ['src/text-input/text-input.theme.css', 'floating'],
+    ['src/password-input/password-input.theme.css', 'default'],
+    ['src/search-input/search-input.theme.css', 'default'],
+    ['src/text-area/text-area.theme.css', 'default'],
+    ['src/otp-input/otp-input.theme.css', 'default'],
   ]);
-  requireSections('theme-components.css', components, [
-    'button',
-    'button-reduce',
-    'components',
-    'components-forced',
+  const otherComponents = block([
+    ['src/icon-button/icon-button.theme.css', 'default'],
+    ['src/menu/menu.theme.css', 'default'],
+    ['src/card/card.theme.css', 'default'],
+    ['src/tag/tag.theme.css', 'default'],
+    ['src/tag-group/tag-group.theme.css', 'default'],
+    ['src/badge/badge.theme.css', 'default'],
+    ['src/avatar/avatar.theme.css', 'default'],
+    ['src/progress/progress.theme.css', 'default'],
+    ['src/description-list/description-list.theme.css', 'default'],
+    ['src/switch/switch.theme.css', 'default'],
+    ['src/checkbox/checkbox.theme.css', 'default'],
+    ['src/segmented-control/segmented-control.theme.css', 'default'],
   ]);
 
   // Historical order, so selector overlap does not change.
   const parts = [
     banner.trimEnd(),
-    components.button,
-    fields.fields,
-    fields['fields-reduce'],
-    components['button-reduce'],
-    components.components,
-    fields['fields-forced'],
-    components['components-forced'],
+    section('src/button/button.theme.css', 'default').trim(),
+    fields.trim(),
+    section('src/theme/motion-reduce.css', 'default').trim(),
+    section('src/button/button.theme.css', 'reduce').trim(),
+    otherComponents.trim(),
+    section('src/theme/fields-forced.css', 'default').trim(),
+    section('src/theme/components-forced.css', 'default').trim(),
   ];
   return `${parts.join('\n\n')}\n`;
 }
 
 const assembled = assemble();
-const outPath = join(themeDir, 'theme.css');
 const check = process.argv.includes('check');
 
 if (check) {

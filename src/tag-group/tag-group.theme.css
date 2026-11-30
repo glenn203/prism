@@ -1,0 +1,15 @@
+/*
+ * Default look for Tag group. Maps token variables onto ::part() hooks.
+ * Assembled into src/theme/theme.css by scripts/build-theme.mjs;
+ * do not edit the assembled file by hand.
+ */
+
+/* prism-theme-section: default */
+/* ---------- Tag Group ---------- */
+prism-tag-group::part(label) {
+  margin-block-end: calc(var(--prism-space-1) / 2);
+  color: var(--prism-color-text);
+}
+prism-tag-group::part(empty) {
+  color: var(--prism-color-text-muted);
+}

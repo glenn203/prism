@@ -1,0 +1,43 @@
+/*
+ * Default look for Menu. Maps token variables onto ::part() hooks.
+ * Assembled into src/theme/theme.css by scripts/build-theme.mjs;
+ * do not edit the assembled file by hand.
+ */
+
+/* prism-theme-section: default */
+/* ---------- Menu (NAME PROVISIONAL) ----------
+ * Popup uses the shared elevation level, like the select popup. */
+prism-menu::part(popup) {
+  background: var(--prism-color-bg);
+  color: var(--prism-color-text);
+  border: var(--prism-border-width) solid var(--prism-color-border-popup);
+  border-radius: var(--prism-radius-7);
+  box-shadow: var(--prism-elevation-default);
+}
+prism-menu-item::part(base) {
+  --_bg: transparent;
+  --_on: var(--prism-color-text);
+  --_bg-hover: var(--prism-color-surface-hover);
+  --_bg-pressed: var(--prism-color-surface-pressed);
+  --_bg-selected: var(--prism-color-surface-pressed);
+  border-radius: var(--prism-radius-5);
+  min-block-size: 24px;
+}
+/* In a menu with checkbox items every row lines up: plain items keep the
+   check's room, so labels share one edge. */
+prism-menu:has(> prism-menu-item[checkable])
+  > prism-menu-item:not([checkable])::part(base) {
+  padding-inline-start: calc(
+    var(--prism-space-3, 0.75rem) + 1em + var(--prism-space-2, 0.5rem)
+  );
+}
+prism-menu-item[checkable]::part(check) {
+  color: var(--prism-color-text);
+}
+prism-menu-item:state(disabled)::part(base) {
+  color: var(--prism-color-text-muted);
+}
+prism-menu-item:state(active)::part(base) {
+  outline: var(--prism-focus-ring-width) solid var(--prism-color-focus-ring);
+  outline-offset: -2px;
+}

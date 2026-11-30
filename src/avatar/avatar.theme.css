@@ -1,0 +1,13 @@
+/*
+ * Default look for Avatar. Maps token variables onto ::part() hooks.
+ * Assembled into src/theme/theme.css by scripts/build-theme.mjs;
+ * do not edit the assembled file by hand.
+ */
+
+/* prism-theme-section: default */
+/* ---------- Avatar ---------- */
+prism-avatar::part(base) {
+  background-color: var(--prism-color-surface-pressed);
+  color: var(--prism-color-text);
+  border: var(--prism-border-width) solid var(--prism-color-border);
+}

@@ -1,0 +1,124 @@
+/*
+ * Default look for Button. Maps token variables onto ::part() hooks.
+ * Assembled into src/theme/theme.css by scripts/build-theme.mjs;
+ * do not edit the assembled file by hand.
+ */
+
+/* prism-theme-section: default */
+/* ---------- Button ---------- */
+prism-button::part(base) {
+  --_bg: var(--prism-color-accent);
+  --_on: var(--prism-color-on-accent);
+  --_bg-hover: var(--prism-color-accent-hover);
+  --_bg-pressed: var(--prism-color-accent-active);
+  --_bg-selected: var(--prism-color-accent-active);
+  justify-content: center;
+  gap: var(--prism-space-2);
+  /* Solid: the border follows the fill. */
+  border-color: var(--_border, transparent); /* overlay paints beneath */
+  color: var(--_on);
+  white-space: nowrap;
+  user-select: none;
+  transition:
+    background-color var(--prism-duration-fast) var(--prism-ease-standard),
+    border-color var(--prism-duration-fast) var(--prism-ease-standard),
+    box-shadow var(--prism-duration-default) var(--prism-ease-spring);
+  /* Focus ring rests at zero spread so it can grow in. */
+  outline: 2px solid transparent; /* forced-colors fallback */
+  outline-offset: var(--prism-focus-ring-offset);
+  box-shadow:
+    0 0 0 0 var(--prism-color-bg),
+    0 0 0 0 var(--prism-color-focus-ring),
+    0 0 0 0 var(--prism-focus-halo);
+}
+/* A pressed toggle: the selected overlay is a light 11% tint, so it also gets
+ * a non-colour cue (WCAG 1.4.1): an underlined label. */
+prism-button:state(pressed)::part(base) {
+  text-decoration: underline 2px;
+  text-underline-offset: 3px;
+}
+/* Variants (NAMES PROVISIONAL). Each only names its
+ * colours; hover/pressed/selected/disabled come from the shared state layer. */
+/* Secondary: opaque 8% accent tint over the page bg, accent text (the
+ * accent-text role, which is AA on the tint in both themes). */
+prism-button[variant='secondary']::part(base) {
+  --_bg: color-mix(
+    in oklch,
+    var(--prism-color-bg),
+    var(--prism-color-accent) 8%
+  );
+  --_on: var(--prism-color-accent-text);
+  --_bg-hover: var(--prism-color-surface-hover);
+  --_bg-pressed: var(--prism-color-surface-pressed);
+  --_bg-selected: var(--prism-color-surface-pressed);
+}
+@supports not (color: color-mix(in oklch, red, blue)) {
+  prism-button[variant='secondary']::part(base) {
+    --_bg: var(--prism-color-surface-hover);
+  }
+  prism-button[variant='destructive']::part(base) {
+    --_bg: var(--prism-color-error-surface);
+  }
+}
+/* Ghost: transparent, no visible border, on-colour veil on hover. */
+prism-button[variant='ghost']::part(base) {
+  --_bg: transparent;
+  --_on: var(--prism-color-text);
+  --_bg-hover: var(--prism-color-surface-hover);
+  --_bg-pressed: var(--prism-color-surface-pressed);
+  --_bg-selected: var(--prism-color-surface-pressed);
+  --_border: transparent;
+}
+/* Destructive: the error box's soft tint, made opaque. An srgb mix of the
+ * error-surface base over color-bg is exactly what the 8% translucent
+ * error-surface composites to, so the button matches the error box. */
+prism-button[variant='destructive']::part(base) {
+  --_bg: color-mix(
+    in srgb,
+    var(--prism-color-bg),
+    var(--prism-color-error-surface-base) 8%
+  );
+  --_on: var(--prism-color-on-error-surface);
+  --_bg-hover: var(--prism-color-surface-hover);
+  --_bg-pressed: var(--prism-color-surface-pressed);
+  --_bg-selected: var(--prism-color-surface-pressed);
+}
+/* Outline: transparent fill, a >= 3:1 border that never changes with state,
+ * on-colour veil on hover. */
+prism-button[variant='outline']::part(base) {
+  --_bg: transparent;
+  --_on: var(--prism-color-text);
+  --_bg-hover: var(--prism-color-surface-hover);
+  --_bg-pressed: var(--prism-color-surface-pressed);
+  --_bg-selected: var(--prism-color-surface-pressed);
+  --_border: var(--prism-color-border-strong);
+}
+prism-button::part(base):focus-visible {
+  box-shadow:
+    0 0 0 var(--prism-focus-ring-offset) var(--prism-color-bg),
+    0 0 var(--prism-focus-ring-blur)
+      calc(var(--prism-focus-ring-offset) + var(--prism-focus-ring-width))
+      var(--prism-color-focus-ring),
+    0 0 0
+      calc(
+        var(--prism-focus-ring-offset) + var(--prism-focus-ring-width) +
+          var(--prism-focus-halo-width)
+      )
+      var(--prism-focus-halo);
+}
+/* Disabled: shared inert look, no state-layer change. Ghost stays
+ * transparent and borderless. */
+prism-button:state(disabled)::part(base) {
+  --_bg: var(--prism-color-surface);
+  --_on: var(--prism-color-text-muted);
+  --_border: var(--prism-color-border);
+}
+prism-button[variant='ghost']:state(disabled)::part(base) {
+  --_bg: transparent;
+  --_border: transparent;
+} /* prism-theme-section: reduce */
+@media (prefers-reduced-motion: reduce) {
+  prism-button::part(base) {
+    transition: none; /* ring appears instantly */
+  }
+}

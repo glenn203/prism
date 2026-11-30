@@ -182,10 +182,6 @@ export const cardStyles = [
     [part='footer'] ::slotted(prism-card-actions) {
       margin-inline-start: auto;
     }
-    /* A violation is never rendered (see card-slots.ts). */
-    ::slotted([data-prism-invalid]) {
-      display: none !important;
-    }
     /* Narrow: everything stacks, actions stay at the end. */
     :host(:state(narrow)) [part='footer'] {
       flex-direction: column;
@@ -231,14 +227,6 @@ export const cardStyles = [
       --_prism-ov-hover: transparent;
       --_prism-ov-pressed: transparent;
     }
-    /* Rule 3: no tint while the pointer is over a nested control. */
-    [part='base'][data-prism-nested] {
-      --_prism-state-overlay: transparent !important;
-    }
-    :host(:state(selected):not(:state(disabled)))
-      [part='base'][data-prism-nested] {
-      --_prism-state-overlay: var(--_prism-ov-selected) !important;
-    }
   `,
   css`
     /* Theme document selectors cannot reach a tag in this shadow. */
@@ -252,4 +240,21 @@ export const cardStyles = [
     }
   `,
   stateLayer("[part='base']"),
+  css`
+    /* After the state layer so these beat its hover/pressed rules without
+       !important. No card tint while the pointer is over a nested control. */
+    :host(:not(:state(disabled))) [part='base'][data-prism-nested],
+    :host(:not(:state(disabled))) [part='base'][data-prism-nested]:hover,
+    :host(:not(:state(disabled))) [part='base'][data-prism-nested]:active {
+      --_prism-state-overlay: transparent;
+    }
+    :host(:state(selected):not(:state(disabled)))
+      [part='base'][data-prism-nested],
+    :host(:state(selected):not(:state(disabled)))
+      [part='base'][data-prism-nested]:hover,
+    :host(:state(selected):not(:state(disabled)))
+      [part='base'][data-prism-nested]:active {
+      --_prism-state-overlay: var(--_prism-ov-selected);
+    }
+  `,
 ];

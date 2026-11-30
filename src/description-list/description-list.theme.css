@@ -1,0 +1,37 @@
+/*
+ * Default look for Description list. Maps token variables onto ::part() hooks.
+ * Assembled into src/theme/theme.css by scripts/build-theme.mjs;
+ * do not edit the assembled file by hand.
+ */
+
+/* prism-theme-section: default */
+/* ---------- Description list ---------- */
+prism-description-list-item::part(label) {
+  color: var(--prism-color-text-muted);
+}
+prism-description-list-item::part(value) {
+  color: var(--prism-color-text);
+}
+
+@media (forced-colors: active) {
+  prism-tag::part(base),
+  prism-badge::part(base),
+  prism-avatar::part(base) {
+    border-color: CanvasText;
+  }
+  prism-progress::part(track) {
+    border: var(--prism-border-width, 1px) solid CanvasText;
+  }
+  prism-progress::part(track)::after {
+    box-shadow: none;
+  }
+  prism-progress::part(fill) {
+    background-color: Highlight;
+    background-image: none;
+    box-shadow: none;
+  }
+  prism-tag::part(base):focus-visible,
+  prism-tag::part(remove):focus-visible {
+    outline-color: Highlight;
+  }
+}
