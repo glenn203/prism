@@ -51,6 +51,11 @@ export class PrismCardActions extends LitElement {
       margin-block-start: auto;
       padding-block-start: var(--prism-space-3, 0.75rem);
     }
+    ::slotted([data-prism-invalid]) {
+      /* stylelint-disable-next-line declaration-no-important --
+         the only rule that beats author display on a slotted node */
+      display: none !important;
+    }
     :host(:not([slot='header'])) {
       --_prism-button-size: md;
       --_prism-button-context-height: var(--prism-control-height-md, 2.25rem);
