@@ -1,0 +1,225 @@
+import { Canvas, Controls, Meta } from '@storybook/blocks';
+import * as Stories from './card.stories';
+
+<Meta of={Stories} />
+
+# Card
+
+One self-contained item with its own surface.
+
+Three slots: `header`, `content` and `footer`. Header and footer accept only
+the approved parts (see card-slots.ts); anything else is hidden with a dev
+error. Unslotted children go to `content`, which is free.
+
+```html
+<prism-card>
+  <prism-card-title slot="header" level="3">Onboarding guide</prism-card-title>
+  <prism-card-description slot="header"
+    >Owner: Iris Vale</prism-card-description
+  >
+  <p>Free content.</p>
+  <prism-card-meta slot="footer">Updated 2 min ago</prism-card-meta>
+  <prism-card-actions slot="footer">
+    <prism-button variant="ghost">View all</prism-button>
+  </prism-card-actions>
+</prism-card>
+```
+
+Accessibility: the card has no role of its own beyond `group` (standalone),
+`listitem` (inside `prism-card-list`) or none (inside an `li`). Its name is
+the CardTitle text, copied to `aria-label` because ID references cannot cross
+shadow roots. It is never a landmark. An author `role` or `aria-label` wins.
+
+Types: `default`, `borderless`, `clickable`, `selectable` (`kind`),
+`widget` and `collapsible`. Draggable cards come later.
+
+Widget (a Card in a Grid; there is no Widget component): the header holds
+the title, a scope description and up to two actions (plus a compact
+TimeRangeInput only when the widget overrides the page range). The time range
+is set at page level: put `data-prism-time-range="Last 24 hours"` on the
+Toolbar or page element; every widget below it follows it. A widget with its
+own `range` overrides it, shows that range in its header and is marked
+"Overridden" (text, not colour only). The card fires `prism-card-range` when
+its effective range changes. `state="loading|error|empty"` replaces the
+content only; header and footer stay. There is no resize here.
+
+Collapsible: the title row is the toggle button (`aria-expanded`, and
+`aria-controls` pointing at the content), `open` is the state, and
+`storage-key` remembers it for the session. Header actions sit beside the
+toggle. Nest at most two levels.
+
+## Card list
+
+A grid or single-column list of cards, with paging, selection that is kept
+across pages, and the loading, empty and error states. Section owns these states on a real page; this element
+gives them a default look and fires events so a Section can take over.
+
+```html
+<prism-card-list label="Resources" selection="multi" total="120" page="2">
+  <prism-card type="selectable" kind="collection" value="h-13">…</prism-card>
+</prism-card-list>
+```
+
+- **Layout.** Columns follow the list's own width (a container query), not
+  the screen: under 640px one column, 640 to 1023 two, 1024 to 1279 three,
+  1280 and up four. Cards stay at least 280px wide, the gap is space-4 (16px)
+  and cards in a row share a height. `columns="1"` pins one column (Aside,
+  Drawer, Modal). No masonry.
+- **Semantics.** An inner wrapper around the cards is the labelled `list` and
+  each card a `listitem` (the card sets its own role). The host has no role,
+  so the selected count, pager and status region sit outside the list. Titles stay real headings: give every card
+  the same `level`, one below the Section heading. With `total` set, each
+  card gets its position and set size from the data, not from what
+  is on the page, through ElementInternals.
+- **Paging.** Server-side: you swap the children when `prism-card-list-page`
+  fires. `page-size` is 12, 24 or 48 (default 24). The pager shows even when
+  there is one page. A `pagination` slot replaces it with a real Pagination
+  component; `load-more` shows a "Load more" button instead.
+- **Selection** uses the same cards, `value` ids and controller as
+  `prism-card-group`, multi only (use a group for a single choice). Ids not
+  on screen stay selected when the page changes; a visible "N selected" and
+  "Clear selection" sit above the cards unless `hide-selection-bar` is set
+  or you fill the `toolbar` slot.
+- **States** (`state`): `loading` (skeleton cards, list busy, polite
+  "Loading"), `refreshing` (cards stay, quiet busy line), `empty` (fill the
+  `empty` slot), `no-matches` ("No matches" and Clear filters), `error`
+  (what failed and Retry). A single failed card uses `state="error"` on the
+  card itself.
+
+## Card group
+
+Groups selectable cards and owns their selection.
+
+- `selection="single"`: a radio group. Tab enters on the selected card (or
+  the first), the arrow keys move **and** select, and wrap. Choosing one
+  clears the others.
+- `selection="multi"` (default): a set of checkboxes. Tab visits each one,
+  Space toggles. A polite message says how many are selected.
+
+Selection is by item id (`value` on each card), so it survives paging: ids
+of cards that are not on screen stay selected. Read and set it with
+`selected` (an array of ids), `clear()` and the `prism-selection-change`
+event. Initial `selected` attributes on the cards are read once.
+
+## Card actions
+
+A group of card actions.
+
+Where it sits decides its rules (from its `slot`):
+
+- `slot="header"`: up to two ghost `prism-icon-button`s, or one overflow
+  `prism-menu`. No text buttons. On a narrow card the icon buttons fold into
+  one overflow menu († narrow rule: page says "about 280px or less").
+- `slot="footer"`: up to two `prism-button`s, ghost or secondary (soft),
+  plus one primary only on a `standalone` card. A "View all" link counts as
+  one. Medium size (small in a widget footer), 8px apart, at the end (mirrors in right-to-left).
+- no slot (content-only card): the last row of the content, at the end,
+  medium size, 8px apart, ghost and secondary only. Soft goes on the right,
+  ghost to its left (put the ghost button first in the DOM). The row wraps
+  to the next line on the end side and sits at the bottom of the card.
+
+Invalid children are hidden with a dev error.
+
+## Card title
+
+The card's name, and always a real heading (h2 to h6), in a list too.
+
+`level` is required and has no default: pick it from the surrounding
+outline (one below the Section heading, never skipping a level). Without a
+valid level the text renders as plain text and a dev error is logged,
+because a wrong default heading would break the page outline.
+
+Look: the component title text style (14px / 20px / 600). It is not
+a heading style; the level only sets the semantics. Wraps to two lines, then
+clamps with an ellipsis.
+
+Interaction: give it `href` (the card goes somewhere) or `action` (the card
+does something) and the heading holds a real `<a>` or `<button>`. Its name is
+the title text only, never the whole card's text. On a `clickable` card its
+click area is stretched with a pseudo-element over the whole card; the card
+is the positioning context. Other controls in the card sit above that layer.
+On a collection card the link or button is just the title (not stretched).
+A borderless card is never clickable, so there the title stays plain text.
+On a collapsible card the title row is the toggle button (chevron first, then
+the text) with `aria-expanded`; header actions sit beside it, never inside.
+
+## Card description
+
+Supporting text under the title. Two lines, then clamps with an ellipsis. Secondary
+colour comes from the theme.
+
+## Card meta
+
+Footer meta: a timestamp, a count, an owner, or a Tag or Badge. One line,
+supporting style, ellipsis.
+
+## Card handle
+
+The drag handle of a reorderable card, first in the header.
+
+A real `<button>` at least 24 by 24px, named "Reorder {title}" (the card
+writes the label). It shows a grab cursor and a tint on hover. Dragging is
+done by the list's pointer controller; on touch it starts with a press and
+hold, so scrolling still works. A drag is never the only way to move a card:
+the list adds Move items to the card's overflow menu.
+
+If the card has no overflow menu and moving is its only action, the handle
+is the menu button itself (`menu`): the list puts a menu in it, named
+"Reorder {title}". A card never has both.
+
+## Card select
+
+The selection control of a selectable card: a real, always visible
+`<input type="checkbox">` or `<input type="radio">`.
+Prism has no Checkbox or Radio component yet, so this is card-private and swappable.
+
+It is labelled by the card's title and described by its description. ID
+references cannot cross shadow roots, so the text is copied into
+`aria-label` and `aria-description` and kept in sync by the card. The
+`control` comes from the group (`single` is radio, `multi` is checkbox); a
+card on its own is a checkbox.
+
+Radios in separate shadow roots do not form a native group, so
+`prism-card-group` moves focus and selection with the arrow keys and sets
+`aria-posinset` and `aria-setsize` itself.
+
+The target is at least 24 by 24px. The selected mark is a drawn check (checkbox)
+or the native dot, so selection never relies on colour alone.
+
+## Card metric
+
+A big number for a widget, with an optional label.
+
+The number uses the metric text style: 28px / 36px, weight 600,
+tabular figures, built from existing primitives. The spec leaves the
+real size, weight and line height to Typography, which has not been edited,
+so this is a stand-in set in component-private `--_metric-*` properties
+(never from outside). No Display style is used inside a card.
+
+Reading order is number first, then the label, so a screen reader says
+"1,284 items". Put a time range in the label only if the number is
+specific to it; the widget header already shows an overridden range.
+
+## Card skeleton
+
+A loading placeholder: grey lines where text will be. The Skeleton
+component is not built yet, so this is card-private and swappable.
+
+It is decorative: `aria-hidden`, never focusable. The loading state is
+announced as text by whatever owns it (a card or a card list), so the
+skeleton never carries information on its own.
+
+- `variant="text"` (default): `lines` lines of text.
+- `variant="card"`: a whole card the same size as a real one (title line,
+  description line, two content lines, a footer line).
+
+Colour and the shimmer live in the opt-in theme (reduced motion removes the
+shimmer there).
+
+Style the look with `::part()` and `:state()`. Global color, typography, space
+and motion tokens are documented under Foundations.
+
+## Examples
+
+<Canvas of={Stories.Playground} />
+<Controls of={Stories.Playground} />

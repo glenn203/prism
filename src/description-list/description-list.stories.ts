@@ -10,7 +10,7 @@ interface Args {
 const reference = { parameters: { controls: { disable: true } } };
 
 const meta: Meta<Args> = {
-  title: 'Components/Description list',
+  title: 'Data display/Description list',
   component: 'prism-description-list',
   args: { orientation: 'horizontal' },
   argTypes: {

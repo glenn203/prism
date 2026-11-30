@@ -26,29 +26,7 @@ export type TagRemoveSource = 'pointer' | 'keyboard';
 /**
  * A short label on an item: a category, a keyword or a property, so people can
  * find and tell things apart. Names and values follow the Tag page: `job`,
- * `emphasis` and `tone`. `size` is NAME PROVISIONAL.
- *
- * Four behaviors, split by what a person can do (not by colour):
- * - read-only (default): a label, no click.
- * - `dismissible`: a remove button ("Remove tag: {text}"); fires
- *   `prism-tag-remove` with `detail: { source }`. The tag does not remove
- *   itself: the app decides.
- * - `selectable`: a toggle button (`aria-pressed`); fires `prism-tag-select`.
- * - `trigger`: a button that opens something (a Select) and shows a caret in
- *   the trailing slot; fires `prism-tag-trigger`. It looks like any other Tag.
- *
- * A long label never wraps. It shrinks to fit, capped at
- * `min(var(--prism-tag-max-inline-size), 100%)`, and truncates in the middle
- * so the start and the last `--prism-tag-truncate-tail` characters stay
- * visible. The full label is always the accessible name. Short labels are
- * not cut.
- *
- * A Tag never navigates. For a link use a link. For a count or Live / Running
- * / Stopped use Badge.
- *
- * Accessibility: the text is the name and the meaning, so colour is never the
- * only signal. An icon only helps reading. Interactive tags are at least 24px
- * high even at `size="sm"` (WCAG 2.5.8).
+ * `emphasis` and `tone`.
  *
  * @tag prism-tag
  * @slot - The text. Required, short.
@@ -63,6 +41,8 @@ export type TagRemoveSource = 'pointer' | 'keyboard';
  * @cssstate selected - A selectable tag that is on.
  * @cssstate interactive - A selectable or trigger tag.
  * @cssstate disabled - A disabled interactive tag.
+ * @cssprop [--prism-tag-max-inline-size=16rem] - Max width before the label truncates in the middle.
+ * @cssprop [--prism-tag-truncate-tail=6] - Characters kept at the end when the label is truncated.
  */
 export class PrismTag extends LitElement {
   static override styles = [
@@ -70,7 +50,7 @@ export class PrismTag extends LitElement {
     visuallyHidden,
     css`
       :host {
-        /* PROPOSED tag text: 12/16, weight 500, built from existing primitives. */
+        /* Tag text: 12/16, weight 500, built from existing primitives. */
         --_tag-font-size: var(--prism-text-supporting-font-size, 0.75rem);
         --_tag-line-height: var(--prism-font-line-height-16, 1rem);
         --_tag-font-weight: var(--prism-font-weight-medium, 500);
@@ -173,7 +153,7 @@ export class PrismTag extends LitElement {
   @property({ reflect: true }) emphasis: 'high' | 'low' | 'ghost' = 'low';
   /** The colour family. The text carries the meaning, not the colour. */
   @property({ reflect: true }) tone: TagTone = 'neutral';
-  /** `sm` is 20px, `md` 24px. NAME PROVISIONAL. */
+  /** `sm` is 20px, `md` 24px. */
   @property({ reflect: true }) size: 'sm' | 'md' = 'md';
   /** Adds a remove button. */
   @property({ type: Boolean, reflect: true }) dismissible = false;

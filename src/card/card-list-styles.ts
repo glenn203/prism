@@ -62,7 +62,7 @@ export const cardListStyles = [
     :host {
       position: relative;
     }
-    /* PROPOSED (page: a 2px line with an 8px dot): private sizes. */
+    /* Private sizes: a 2px line with an 8px dot. */
     [part='drop-line'] {
       --_drop-line-width: 2px;
       --_drop-dot-size: 8px;

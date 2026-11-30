@@ -20,38 +20,8 @@ import { RadioOption } from './radio-option.js';
 import { devError } from '../internal/dev.js';
 
 /**
- * A group of radios where exactly one can be picked, and the value of the
- * pick is what the form submits.
- *
- * - A native `<fieldset>` with a `<legend>` carrying `label`. Put help text in
- *   the `description` slot and the message for a failed check in the `error`
- *   slot.
- * - Each child `prism-radio` is drawn as a native `<input type="radio">` with
- *   a real `<label>`, all in this one shadow root so they share a name. Tab
- *   stop, arrow keys and Space are the browser's, with no key handling here.
- *   Chrome and Firefox wrap round at the ends and flip Left and Right in
- *   right-to-left text; WebKit does neither, as for any native radios.
- *   A radio's `slot` attribute is used by the group while it is a child, and
- *   put back when it leaves.
- * - `value` is the picked radio's `value` (empty: none). It is what is
- *   submitted under `name`; the inputs are in shadow DOM, so the group mirrors
- *   the value and validity through ElementInternals. `required` fails
- *   validation while none is picked. A radio with `checked` in the markup sets
- *   the starting value. Resets to the starting value with the form.
- * - Fires `input` and `change` after each user pick.
- * - Disabling the group disables every radio in it.
- * - Motion: pressing squishes the dot's box; the dot springs in with a
- *   gentle overshoot as the ring turns to the accent, about 400ms. The radio
- *   that was selected shrinks its dot out at the same moment, and an arrow-key
- *   move animates the same way. A tap during a move turns it round from where
- *   it is, with its speed. Only transform and opacity move. Nothing animates
- *   on first paint; a change from code moves the same way as a click. Under
- *   `prefers-reduced-motion: reduce` the state changes at once and the colour
- *   fades over 120ms.
- * - State is never colour alone: the dot is drawn inside the ring.
- * - The hover, selected and pressed fills come from the shared state layer.
- * - Each radio's parts also carry `checked` and `disabled` while they apply,
- *   so a theme can target `::part(edge disabled)`.
+ * A group of radios where exactly one can be picked, and the value of the pick
+ * is what the form submits.
  *
  * @tag prism-radio-group
  * @slot - The `prism-radio` choices.

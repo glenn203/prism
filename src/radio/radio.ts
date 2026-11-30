@@ -9,16 +9,6 @@ import { devError } from '../internal/dev.js';
  * selected value, the form value and the arrow keys. A radio on its own
  * selects nothing.
  *
- * - It holds what the choice says: `label`, any default-slot content after it,
- *   and `description`. The group puts that text inside the `<label>` of a
- *   native `<input type="radio">`, so it names the input. The radio draws no
- *   control of its own.
- * - Radios must be direct children of the group.
- * - `checked` is set by the group from its `value`. Set the group's `value`,
- *   not this.
- * - Motion, forced colors and sizes belong to the group (see
- *   `prism-radio-group`).
- *
  * @tag prism-radio
  * @slot - Extra label content, shown after `label`.
  * @cssstate checked - This radio is selected.

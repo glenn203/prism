@@ -37,7 +37,7 @@ prism-button:state(pressed)::part(base) {
   text-decoration: underline 2px;
   text-underline-offset: 3px;
 }
-/* Variants (NAMES PROVISIONAL). Each only names its
+/* Variants. Each only names its
  * colours; hover/pressed/selected/disabled come from the shared state layer. */
 /* Secondary: opaque 8% accent tint over the page bg, accent text (the
  * accent-text role, which is AA on the tint in both themes). */

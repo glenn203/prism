@@ -16,12 +16,7 @@ const isFocusable = (tag: PrismTag): boolean =>
  * A labelled list of Tags. It adds list semantics, one tab stop with arrow-key
  * movement, focus that never gets lost after a removal, and a polite status
  * message when a tag is removed. Each Tag still owns its look, state and
- * events. The group does not own selection and does not remove tags itself:
- * the app removes; the group then moves focus and announces.
- *
- * The list wraps. There is no row cap in this version. A future `max-rows`
- * limit will show a "+N" button that fires `prism-tag-group-overflow` with
- * the hidden count; the app will choose what happens next.
+ * events.
  *
  * @tag prism-tag-group
  * @slot - The `prism-tag` children.
@@ -31,6 +26,7 @@ const isFocusable = (tag: PrismTag): boolean =>
  * @csspart item - One list item.
  * @csspart empty - Wrapper around the empty slot.
  * @csspart status - The live status region.
+ * @cssprop [--prism-tag-group-gap=0.5rem] - Gap between tags.
  * @cssstate empty - There are no tags.
  */
 export class PrismTagGroup extends LitElement {

@@ -20,10 +20,10 @@ const reference = { parameters: { controls: { disable: true } } };
 
 /**
  * Single-line input for text, email, url and tel. `<prism-text-field>` is a
- * deprecated alias. Tag names are pending.
+ * deprecated alias.
  */
 const meta: Meta<Args> = {
-  title: 'Components/Text input',
+  title: 'Forms/Text input',
   component: 'prism-text-input',
   argTypes: {
     type: { control: 'inline-radio', options: ['text', 'email', 'url', 'tel'] },

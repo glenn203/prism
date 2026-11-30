@@ -8,26 +8,6 @@ import { pressDepth, pressScale } from '../internal/press-scale.js';
 
 /**
  * The card's name, and always a real heading (h2 to h6), in a list too.
- * NAME SETTLED (CardTitle); `level` is provisional.
- *
- * `level` is required and has no default: pick it from the surrounding
- * outline (one below the Section heading, never skipping a level). Without a
- * valid level the text renders as plain text and a dev error is logged,
- * because a wrong default heading would break the page outline.
- *
- * Look: the PROPOSED component title text style (14px / 20px / 600). It is not
- * a heading style; the level only sets the semantics. Wraps to two lines, then
- * clamps with an ellipsis.
- *
- * Interaction: give it `href` (the card goes somewhere) or `action` (the card
- * does something) and the heading holds a real `<a>` or `<button>`. Its name is
- * the title text only, never the whole card's text. On a `clickable` card its
- * click area is stretched with a pseudo-element over the whole card; the card
- * is the positioning context. Other controls in the card sit above that layer.
- * On a collection card the link or button is just the title (not stretched).
- * A borderless card is never clickable, so there the title stays plain text.
- * On a collapsible card the title row is the toggle button (chevron first, then
- * the text) with `aria-expanded`; header actions sit beside it, never inside.
  *
  * @tag prism-card-title
  * @slot - The title text.
@@ -42,7 +22,7 @@ export class PrismCardTitle extends LitElement {
   static override styles = [
     css`
       :host {
-        /* PROPOSED text.component-title (14/20/600). Not in tokens/*.json yet;
+        /* Component title text: 14px / 20px, weight 600. Not in tokens/*.json yet;
          built from existing primitives. Do not set these from outside. */
         --_title-font-family: var(
           --prism-font-family-sans,

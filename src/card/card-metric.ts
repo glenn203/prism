@@ -2,17 +2,7 @@ import { LitElement, css, html } from 'lit';
 import { property } from 'lit/decorators.js';
 
 /**
- * A big number for a widget, with an optional label. NAME PROVISIONAL.
- *
- * The number uses the PROPOSED metric text style: 28px / 36px, weight 600,
- * tabular figures, built from existing primitives. The spec leaves the
- * real size, weight and line height to Typography, which has not been edited,
- * so this is a stand-in set in component-private `--_metric-*` properties
- * (never from outside). No Display style is used inside a card.
- *
- * Reading order is number first, then the label, so a screen reader says
- * "1,284 items". Put a time range in the label only if the number is
- * specific to it; the widget header already shows an overridden range.
+ * A big number for a widget, with an optional label.
  *
  * @tag prism-card-metric
  * @slot - The number, already formatted for the reader's locale.
@@ -22,7 +12,7 @@ import { property } from 'lit/decorators.js';
 export class PrismCardMetric extends LitElement {
   static override styles = css`
     :host {
-      /* PROPOSED text.metric (28/36/600, tabular). Not in tokens/*.json. */
+      /* Metric text: 28px / 36px, weight 600, tabular. Not in tokens/*.json. */
       --_metric-font-family: var(
         --prism-font-family-sans,
         Inter,

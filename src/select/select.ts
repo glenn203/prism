@@ -33,22 +33,6 @@ const CHEVRON = `url("data:image/svg+xml,${encodeURIComponent(
  * from the child `prism-option` elements), so the keyboard, type-ahead, form
  * reset and the mobile picker are the browser's own.
  *
- * - Where `appearance: base-select` is supported (Chrome and Edge 135 and
- *   later) the trigger, the popup and the options are drawn in the Prism look,
- *   and the popup grows out of the trigger. Elsewhere the browser's own select
- *   shows, with the same label, error and form behaviour.
- * - Named by a real `<label for>`. Help text is in the `description` slot and
- *   the message for a failed check in the `error` slot; the input is described
- *   by the error only while invalid.
- * - Joins the surrounding form: submits `value` under `name`, fails
- *   validation while `required` and empty, and resets with the form. The
- *   native select lives in shadow DOM, so the host mirrors its value and
- *   validity through ElementInternals.
- * - Single choice only. A multiple select is a listbox, not a dropdown, so it
- *   is not part of this component; it will be a separate component if needed.
- * - Fires `input` (the native event, composed) and `change` after the user
- *   picks a different option.
- *
  * @tag prism-select
  * @slot - `prism-option` elements.
  * @slot description - Helper text. Replaced by the error while invalid.

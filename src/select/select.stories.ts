@@ -22,7 +22,7 @@ const options = html`
 `;
 
 const meta: Meta<Args> = {
-  title: 'Components/Select',
+  title: 'Forms/Select',
   component: 'prism-select',
   args: {
     label: 'Focal length',

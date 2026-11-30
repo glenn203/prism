@@ -119,34 +119,6 @@ function draw(pose: Pose<Key>): Record<Layer, Keyframe> {
  * items from a list. Use a switch for a setting that applies at once, and
  * radios when exactly one of several choices must be picked.
  *
- * - A native `<input type="checkbox">` in shadow DOM, drawn over with a box
- *   and mark. Space, label clicks and the tab order are the browser's, and
- *   indeterminate shows as `mixed` with no script.
- * - Named by `label` (and any default-slot content) through a real `<label>`.
- *   The label is visible by default; `hide-label` hides it from sight only.
- *   Put help text in the `description` slot and the message for a failed check
- *   in the `error` slot.
- * - Joins the surrounding form: submits `value` (default "on") under `name`
- *   while checked, and nothing otherwise. `required` makes an unchecked box
- *   fail validation. Resets to its starting state with the form. The native
- *   input lives in shadow DOM, so the host mirrors its value and validity
- *   through ElementInternals.
- * - `indeterminate` is for a parent of a partly picked group. The next user
- *   click clears it and toggles the box, as a native checkbox does.
- * - Fires `input` and `change` after each user toggle.
- * - Motion: pressing squishes the box; letting go springs it back with a
- *   small pop. Checking grows the fill out of the centre, then draws the
- *   check in with a tiny overshoot, in about 450ms; unchecking runs it back.
- *   The indeterminate dash and the check turn into each other. A tap during a
- *   move turns it round from where it is, with its speed. A soft pass of
- *   light crosses the fill as it grows. Transform and opacity move, and the
- *   check's stroke offset draws it in (paint only, no layout). Nothing
- *   animates on first paint; a change from code moves the same way as a
- *   click. Under `prefers-reduced-motion: reduce` the state changes at once
- *   and the colour fades over 120ms.
- * - State is never colour alone: the check or dash is drawn on the fill.
- * - The hover, selected and pressed fills come from the shared state layer.
- *
  * @tag prism-checkbox
  * @slot - Extra label content, shown after `label`.
  * @slot description - Help text under the label.

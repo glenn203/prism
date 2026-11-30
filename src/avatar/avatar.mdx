@@ -1,0 +1,26 @@
+import { Canvas, Controls, Meta } from '@storybook/blocks';
+import * as Stories from './avatar.stories';
+
+<Meta of={Stories} />
+
+# Avatar
+
+A picture or initials that stands for a person or thing. Common props:
+`name`, `src`, `size`, `shape`.
+
+- With `src` it shows the image, and falls back to initials if the image
+  fails to load. With no `src` it shows the initials of `name`.
+- The accessible name is `name` (role `img`). When the name is already
+  written next to the avatar (a card title, a list row), set `decorative`
+  so it is hidden from assistive tech instead of read twice.
+- Sizes are 24 / 32 / 40 / 48 / 64px: `xs`, `sm`, `md` (default), `lg`, `xl`.
+- Initials sit on a neutral fill; the picture or letters carry the meaning,
+  never a colour per person.
+
+Style the look with `::part()` and `:state()`. Global color, typography, space
+and motion tokens are documented under Foundations.
+
+## Examples
+
+<Canvas of={Stories.Playground} />
+<Controls of={Stories.Playground} />

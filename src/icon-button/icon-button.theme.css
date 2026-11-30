@@ -5,7 +5,7 @@
  */
 
 /* prism-theme-section: default */
-/* ---------- Icon button (NAME PROVISIONAL) ----------
+/* ---------- Icon button ----------
  * Always ghost: transparent fill, on-colour overlay on hover and press. The
  * icon rests muted and takes the full text colour on hover. */
 prism-icon-button::part(base),

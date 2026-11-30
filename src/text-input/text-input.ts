@@ -15,12 +15,6 @@ const AFFIX_GAP = 8;
  * A single-line text input. Covers text, email, url and tel via `type`.
  * Passwords, search and one-time codes have their own components.
  *
- * With `floating`, the label rests inside the field and floats onto its top
- * edge on focus or once there is a value. `clearable` adds a clear button
- * while there is a value. `prefix` and `suffix` slots hold short decorative
- * text or an icon (a currency sign, a unit); put anything the user needs in
- * the label or description, since an affix is not part of the input's name.
- *
  * @tag prism-text-input
  * @slot prefix - Short text or an icon before the value.
  * @slot suffix - Short text or an icon after the value.

@@ -7,18 +7,7 @@ import type { PrismCardSelect } from './card-select.js';
 import { uniqueId } from '../internal/ids.js';
 
 /**
- * Groups selectable cards and owns their selection. NAME PROVISIONAL.
- *
- * - `selection="single"`: a radio group. Tab enters on the selected card (or
- *   the first), the arrow keys move **and** select, and wrap. Choosing one
- *   clears the others.
- * - `selection="multi"` (default): a set of checkboxes. Tab visits each one,
- *   Space toggles. A polite message says how many are selected.
- *
- * Selection is by item id (`value` on each card), so it survives paging: ids
- * of cards that are not on screen stay selected. Read and set it with
- * `selected` (an array of ids), `clear()` and the `prism-selection-change`
- * event. Initial `selected` attributes on the cards are read once.
+ * Groups selectable cards and owns their selection.
  *
  * @tag prism-card-group
  * @slot - The selectable cards (anywhere below, for example inside a list).

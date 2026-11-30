@@ -4,8 +4,8 @@ export type SelectionMode = 'single' | 'multi';
 
 /**
  * Selection by item id, not by what is on screen. A paged list keeps ids that
- * are not in the page, so "3 selected" stays true when you change page. NAME
- * PROVISIONAL.
+ * are not in the page, so "3 selected" stays true when you change page.
+
  *
  * Single mode holds at most one id and never clears itself (like radios).
  * Multi mode toggles. Works on its own or as a Lit ReactiveController.

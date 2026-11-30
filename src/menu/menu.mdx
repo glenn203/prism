@@ -1,0 +1,30 @@
+import { Canvas, Controls, Meta } from '@storybook/blocks';
+import * as Stories from './menu.stories';
+
+<Meta of={Stories} />
+
+# Menu
+
+A menu button with a popup of actions (WAI-ARIA APG "Menu Button").
+Used for a card's overflow menu and its Move menu.
+
+Keys on the button: Enter, Space and ArrowDown open on the first item;
+ArrowUp opens on the last. In the menu: ArrowDown/ArrowUp (wrap), Home, End,
+type-ahead, Enter/Space activate, Esc closes and returns focus to the
+button, Tab closes. The popup is a native `popover="auto"` in the top
+layer, so light dismiss is platform behaviour and no card or scroll
+container clips it. It sits under the trigger (CSS anchor, with a JS
+fallback) and flips above when there is no room below.
+
+## Menu item
+
+One action in a `prism-menu`.
+Light-DOM child of the menu so the menu can roving-focus it.
+
+Style the look with `::part()` and `:state()`. Global color, typography, space
+and motion tokens are documented under Foundations.
+
+## Examples
+
+<Canvas of={Stories.Playground} />
+<Controls of={Stories.Playground} />

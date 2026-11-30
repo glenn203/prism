@@ -8,25 +8,7 @@ import { devError } from '../internal/dev.js';
 
 /**
  * A bar that shows how far something has got. Common props: `value`, `max`,
- * `label`, `tone`. NAMES PROVISIONAL.
- *
- * - A native `<progress>` named by a real `<label for>`. Leave `value` off
- *   for an indeterminate bar (the native element is indeterminate and the
- *   stripe moves; it stops under reduced motion).
- * - The label is visible by default. `hide-label` hides it from sight only.
- *   `show-value` writes the number beside it ("60%", or `value-text` such as
- *   "3 of 5 steps", which is also the `aria-valuetext`). Colour is never the
- *   only signal: the fill length and the written value both say it.
- * - The track and fill are decorative: they keep the comet look; the native
- *   `<progress>` is the accessible bar.
- * - Look: no track border; a faint inset edge shadow on the track. The fill is
- *   a comet: a bright head and a fading tail at the leading edge over a base
- *   gradient that is lighter at the left, plus a soft glow ahead of it
- *   (`--prism-progress-*` tokens). The last 14px hold 3:1 on the track. A fill
- *   under 24px hides its tail (`:state(tiny)`), a full bar drops the glow
- *   (`:state(full)`).
- * - Use it for a task with a known end. For "loading, no idea how long" use
- *   a skeleton or an indeterminate bar.
+ * `label`, `tone`.
  *
  * @tag prism-progress
  * @csspart base - The row (label, value).
@@ -37,13 +19,21 @@ import { devError } from '../internal/dev.js';
  * @cssstate indeterminate - No value.
  * @cssstate tiny - The fill is too short for a tail.
  * @cssstate full - The value has reached max.
+ * @cssprop [--prism-progress-fill-lift=30%] - How much lift is mixed into the fill body.
+ * @cssprop [--prism-progress-head-mix=16%] - Lift mixed into the comet head.
+ * @cssprop [--prism-progress-head-alpha=12%] - Lift mixed into the comet shoulder.
+ * @cssprop [--prism-progress-head-size=14px] - Width of the comet head.
+ * @cssprop [--prism-progress-tail-alpha=70%] - How quickly the comet tail fades.
+ * @cssprop [--prism-progress-tail-max=280px] - Max length of the comet tail.
+ * @cssprop [--prism-progress-tail-min-fill=24px] - Below this fill width the tail is hidden.
+ * @cssprop [--prism-progress-glow-alpha=45%] - Glow ahead of the comet head.
  */
 export class PrismProgress extends LitElement {
   static override styles = [
     tonePalette('tone'),
     css`
       :host {
-        /* PROPOSED progress text: 12/20, weight 400 (the supporting style). */
+        /* Progress text: 12/20, weight 400 (the supporting style). */
         --_progress-font-size: var(--prism-text-supporting-font-size, 0.75rem);
         --_progress-line-height: var(--prism-font-line-height-20, 1.25rem);
         display: block;

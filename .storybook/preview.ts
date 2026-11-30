@@ -1,4 +1,6 @@
 import type { Preview } from '@storybook/web-components';
+import { setCustomElementsManifest } from '@storybook/web-components';
+import customElements from '../custom-elements.json' with { type: 'json' };
 import './dev-mode.js';
 import '../src/tokens/tokens.css';
 import '../src/theme/theme.css';
@@ -6,6 +8,9 @@ import '../src/theme/polish.css';
 import './preview.css';
 import '../src/define.js';
 import { DEFAULT_FONT, FONTS, applyFont } from './fonts.js';
+
+setCustomElementsManifest(customElements);
+
 const preview: Preview = {
   // Toolbar: preview-only font. Sets the font-family variable on the preview
   // root; tokens and text styles are unchanged. Inter is the default.
@@ -72,7 +77,14 @@ const preview: Preview = {
     layout: 'padded',
     options: {
       storySort: {
-        order: ['Introduction', 'Foundations', 'Components'],
+        order: [
+          'Introduction',
+          'Foundations',
+          'Actions',
+          'Forms',
+          'Feedback',
+          'Data display',
+        ],
       },
     },
   },

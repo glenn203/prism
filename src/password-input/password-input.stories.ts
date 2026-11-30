@@ -12,7 +12,7 @@ interface Args {
 const reference = { parameters: { controls: { disable: true } } };
 
 const meta: Meta<Args> = {
-  title: 'Components/Password input',
+  title: 'Forms/Password input',
   component: 'prism-password-input',
   args: {
     autocomplete: 'current-password',

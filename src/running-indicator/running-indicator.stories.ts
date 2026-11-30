@@ -12,7 +12,7 @@ interface Args {
 const TONES = ['accent', 'neutral', 'info', 'success', 'warning', 'danger'];
 
 const meta: Meta<Args> = {
-  title: 'Components/Running indicator',
+  title: 'Feedback/Running indicator',
   component: 'prism-running-indicator',
   args: { label: 'Running', size: 'md', tone: 'accent', showLabel: true },
   argTypes: {

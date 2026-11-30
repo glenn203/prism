@@ -2,19 +2,8 @@ import { LitElement, css, html } from 'lit';
 import { property } from 'lit/decorators.js';
 
 /**
- * A loading placeholder: grey lines where text will be. NAME PROVISIONAL (the Skeleton component is not
- * built yet, so this is card-private and swappable).
- *
- * It is decorative: `aria-hidden`, never focusable. The loading state is
- * announced as text by whatever owns it (a card or a card list), so the
- * skeleton never carries information on its own.
- *
- * - `variant="text"` (default): `lines` lines of text.
- * - `variant="card"`: a whole card the same size as a real one (title line,
- *   description line, two content lines, a footer line).
- *
- * Colour and the shimmer live in the opt-in theme (reduced motion removes the
- * shimmer there).
+ * A loading placeholder: grey lines where text will be. The Skeleton component
+ * is not built yet, so this is card-private and swappable.
  *
  * @tag prism-card-skeleton
  * @csspart base - The skeleton surface.

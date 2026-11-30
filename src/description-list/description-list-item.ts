@@ -4,10 +4,7 @@ import { devError } from '../internal/dev.js';
 
 /**
  * One term and definition of a `prism-description-list`. The default slot is
- * the value (text, a tag, a link). NAME PROVISIONAL.
- *
- * The host uses `display: contents` so the `<dt>` and `<dd>` participate in
- * the parent list's grid.
+ * the value (text, a tag, a link).
  *
  * @tag prism-description-list-item
  * @slot - The value.

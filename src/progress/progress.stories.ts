@@ -11,7 +11,7 @@ interface Args {
 }
 
 const meta: Meta<Args> = {
-  title: 'Components/Progress',
+  title: 'Feedback/Progress',
   component: 'prism-progress',
   args: {
     label: 'Storage used',

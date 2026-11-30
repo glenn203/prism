@@ -1,0 +1,19 @@
+import { Canvas, Controls, Meta } from '@storybook/blocks';
+import * as Stories from './message-box.stories';
+
+<Meta of={Stories} />
+
+# Message box
+
+A short text box that tucks against a neighbor on one side. The host is
+the painted box; there is no inner part. Error uses a fill and on-fill
+text. Info uses a neutral tint and muted text. Neither intent draws a
+border. The box tucks under the neighbor by the field corner radius.
+
+Style the look with `::part()` and `:state()`. Global color, typography, space
+and motion tokens are documented under Foundations.
+
+## Examples
+
+<Canvas of={Stories.Playground} />
+<Controls of={Stories.Playground} />

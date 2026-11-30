@@ -1,0 +1,41 @@
+import { Canvas, Controls, Meta } from '@storybook/blocks';
+import * as Stories from './tag.stories';
+
+<Meta of={Stories} />
+
+# Tag
+
+A short label on an item: a category, a keyword or a property, so people can
+find and tell things apart. Names and values follow the Tag page: `job`,
+`emphasis` and `tone`.
+
+Four behaviors, split by what a person can do (not by colour):
+
+- read-only (default): a label, no click.
+- `dismissible`: a remove button ("Remove tag: {text}"); fires
+  `prism-tag-remove` with `detail: { source }`. The tag does not remove
+  itself: the app decides.
+- `selectable`: a toggle button (`aria-pressed`); fires `prism-tag-select`.
+- `trigger`: a button that opens something (a Select) and shows a caret in
+  the trailing slot; fires `prism-tag-trigger`. It looks like any other Tag.
+
+A long label never wraps. It shrinks to fit, capped at
+`min(var(--prism-tag-max-inline-size), 100%)`, and truncates in the middle
+so the start and the last `--prism-tag-truncate-tail` characters stay
+visible. The full label is always the accessible name. Short labels are
+not cut.
+
+A Tag never navigates. For a link use a link. For a count or Live / Running
+/ Stopped use Badge.
+
+Accessibility: the text is the name and the meaning, so colour is never the
+only signal. An icon only helps reading. Interactive tags are at least 24px
+high even at `size="sm"` (WCAG 2.5.8).
+
+Style the look with `::part()` and `:state()`. Global color, typography, space
+and motion tokens are documented under Foundations.
+
+## Examples
+
+<Canvas of={Stories.Playground} />
+<Controls of={Stories.Playground} />

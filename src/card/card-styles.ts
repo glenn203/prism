@@ -5,7 +5,7 @@ import { stateLayer } from '../internal/state-layer.js';
 export const cardStyles = [
   css`
     :host {
-      /* PROPOSED (not in tokens/*.json): card padding is space-4 (16px) at
+      /* Not in tokens/*.json: card padding is space-4 (16px) at
          default density, 12px compact, 20px comfortable. Built from the
          existing density pad units (compact 1, default 2, comfortable 3). */
       --_pad: calc(

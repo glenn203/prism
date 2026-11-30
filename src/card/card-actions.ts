@@ -10,21 +10,7 @@ import { CARD_NARROW_PX, type PrismCard } from './card.js';
 import { toggleState } from '../internal/states.js';
 
 /**
- * A group of card actions. NAME PROVISIONAL.
- *
- * Where it sits decides its rules (from its `slot`):
- * - `slot="header"`: up to two ghost `prism-icon-button`s, or one overflow
- *   `prism-menu`. No text buttons. On a narrow card the icon buttons fold into
- *   one overflow menu († narrow rule: page says "about 280px or less").
- * - `slot="footer"`: up to two `prism-button`s, ghost or secondary (soft),
- *   plus one primary only on a `standalone` card. A "View all" link counts as
- *   one. Medium size (small in a widget footer), 8px apart, at the end (mirrors in right-to-left).
- * - no slot (content-only card): the last row of the content, at the end,
- *   medium size, 8px apart, ghost and secondary only. Soft goes on the right,
- *   ghost to its left (put the ghost button first in the DOM). The row wraps
- *   to the next line on the end side and sits at the bottom of the card.
- *
- * Invalid children are hidden with a dev error.
+ * A group of card actions.
  *
  * @tag prism-card-actions
  * @slot - The buttons.

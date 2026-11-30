@@ -122,6 +122,9 @@ an alias of Text input (same behaviour, old tag) and will be removed before
 
 ## Contributing
 
+Coding conventions are in [CONTRIBUTING.md](./CONTRIBUTING.md).
+Design rules are in [DESIGN.md](./DESIGN.md).
+
 Requires Node 20+ and pnpm.
 
 ```bash

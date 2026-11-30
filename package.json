@@ -270,7 +270,7 @@
     "build": "pnpm tokens && node scripts/build-theme.mjs && rimraf dist && tsc -p tsconfig.build.json && node -e \"require('fs').cpSync('src/tokens/tokens.css','dist/tokens/tokens.css');require('fs').cpSync('src/theme/theme.css','dist/theme/theme.css');require('fs').cpSync('src/theme/theme-accent.css','dist/theme/theme-accent.css');require('fs').cpSync('src/theme/polish.css','dist/theme/polish.css')\" && pnpm analyze",
     "analyze": "cem analyze --config custom-elements-manifest.config.mjs",
     "typecheck": "tsc --noEmit",
-    "lint": "eslint . && stylelint 'src/**/*.css' 'showcase/**/*.css' 'src/**/*.ts' && node scripts/check-prefixes.mjs && node scripts/build-theme.mjs check && tsc --noEmit && node scripts/check-manifest.mjs",
+    "lint": "eslint . && stylelint 'src/**/*.css' 'showcase/**/*.css' 'src/**/*.ts' && node scripts/check-prefixes.mjs && node scripts/build-theme.mjs check && tsc --noEmit && node scripts/check-cssprop.mjs && node scripts/check-manifest.mjs",
     "format": "prettier . --write",
     "format:check": "prettier . --check",
     "check": "pnpm lint && pnpm format:check && node --test test/tokens.test.mjs",

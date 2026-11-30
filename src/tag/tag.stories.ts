@@ -13,7 +13,7 @@ interface Args {
 const TONES = ['neutral', 'info', 'success', 'warning', 'danger', 'accent'];
 
 const meta: Meta<Args> = {
-  title: 'Components/Tag',
+  title: 'Data display/Tag',
   component: 'prism-tag',
   args: { text: 'Online', tone: 'neutral', emphasis: 'low', size: 'md' },
   argTypes: {

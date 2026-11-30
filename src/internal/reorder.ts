@@ -1,7 +1,7 @@
 /**
  * Pointer-event drag and drop for reordering items in one or more lists. No
  * dependency; it knows nothing about cards (the card list supplies the item,
- * the copy and the indicator). NAME PROVISIONAL, internal.
+ * the copy and the indicator)., internal.
  *
  * - Mouse and pen: a drag starts after a small move. Touch: a press and hold
  *   (so scrolling still works) starts it; moving first cancels the press.

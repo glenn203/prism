@@ -6,11 +6,11 @@ import { textRole } from '../internal/control-styles.js';
 import { visuallyHidden } from '../internal/visually-hidden.js';
 
 /**
- * A multi-line text input. `autosize` grows it with its content (from
- * `rows`). With `maxlength` and `counter`, shows "n / max"; the visible
- * counter is aria-hidden and a polite live region announces only when the
- * remaining count gets low (≤ 10% or ≤ 20) and at the limit, debounced, so
- * typing isn't drowned in announcements.
+ * A multi-line text input. `autosize` grows it with its content (from `rows`).
+ * With `maxlength` and `counter`, shows "n / max"; the visible counter is
+ * aria-hidden and a polite live region announces only when the remaining count
+ * gets low (≤ 10% or ≤ 20) and at the limit, debounced, so typing isn't
+ * drowned in announcements.
  *
  * @tag prism-text-area
  * @slot description - Helper text.

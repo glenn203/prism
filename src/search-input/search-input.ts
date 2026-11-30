@@ -6,9 +6,8 @@ import { iconSearch, iconX } from '../internal/icons.js';
 
 /**
  * A search input (`type=search`, so its role is searchbox) with a clear
- * button. The clear button appears when there is a value; Escape also
- * clears. Clearing returns focus to the input. Enter fires `search`
- * (cancelable) and then submits the owning form, if any.
+ * button. The clear button appears when there is a value; Escape also clears.
+ * Clearing returns focus to the input.
  *
  * @tag prism-search-input
  * @slot description - Helper text.

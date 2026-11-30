@@ -10,7 +10,7 @@ interface Args {
 const reference = { parameters: { controls: { disable: true } } };
 
 const meta: Meta<Args> = {
-  title: 'Components/Menu',
+  title: 'Actions/Menu',
   component: 'prism-menu',
   args: { label: 'More options for the field notes', disabled: false },
   render: ({ label, disabled }) =>

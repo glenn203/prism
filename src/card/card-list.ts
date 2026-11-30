@@ -24,40 +24,9 @@ export const CARD_LIST_MIN_PX = 280;
 
 /**
  * A grid or single-column list of cards, with paging, selection that is kept
- * across pages, and the loading, empty and error states. NAME PROVISIONAL. Section owns these states on a real page; this element
- * gives them a default look and fires events so a Section can take over.
- *
- * ```html
- * <prism-card-list label="Resources" selection="multi" total="120" page="2">
- *   <prism-card type="selectable" kind="collection" value="h-13">…</prism-card>
- * </prism-card-list>
- * ```
- *
- * - **Layout.** Columns follow the list's own width (a container query), not
- *   the screen: under 640px one column, 640 to 1023 two, 1024 to 1279 three,
- *   1280 and up four. Cards stay at least 280px wide, the gap is space-4 (16px)
- *   and cards in a row share a height. `columns="1"` pins one column (Aside,
- *   Drawer, Modal). No masonry.
- * - **Semantics.** An inner wrapper around the cards is the labelled `list` and
- *   each card a `listitem` (the card sets its own role). The host has no role,
- *   so the selected count, pager and status region sit outside the list. Titles stay real headings: give every card
- *   the same `level`, one below the Section heading. With `total` set, each
- *   card gets its position and set size from the data, not from what
- *   is on the page, through ElementInternals.
- * - **Paging.** Server-side: you swap the children when `prism-card-list-page`
- *   fires. `page-size` is 12, 24 or 48 (default 24). The pager shows even when
- *   there is one page. A `pagination` slot replaces it with a real Pagination
- *   component; `load-more` shows a "Load more" button instead.
- * - **Selection** uses the same cards, `value` ids and controller as
- *   `prism-card-group`, multi only (use a group for a single choice). Ids not
- *   on screen stay selected when the page changes; a visible "N selected" and
- *   "Clear selection" sit above the cards unless `hide-selection-bar` is set
- *   or you fill the `toolbar` slot.
- * - **States** (`state`): `loading` (skeleton cards, list busy, polite
- *   "Loading"), `refreshing` (cards stay, quiet busy line), `empty` (fill the
- *   `empty` slot), `no-matches` ("No matches" and Clear filters), `error`
- *   (what failed and Retry). A single failed card uses `state="error"` on the
- *   card itself.
+ * across pages, and the loading, empty and error states. Section owns these
+ * states on a real page; this element gives them a default look and fires
+ * events so a Section can take over.
  *
  * @tag prism-card-list
  * - **Reordering** (`reorderable`): cards get a drag handle first in the header
@@ -109,7 +78,7 @@ export class PrismCardList extends PrismCardGroup {
   @property({ type: Boolean, attribute: 'hide-selection-bar' })
   hideSelectionBar = false;
 
-  /** Cards can be reordered (handle, drag, Move menu). NAME PROVISIONAL. */
+  /** Cards can be reordered (handle, drag, Move menu). */
   @property({ type: Boolean, reflect: true }) reorderable = false;
   /** Lists with the same group let a card move between them. */
   @property({ attribute: 'reorder-group' }) reorderGroup = '';

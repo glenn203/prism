@@ -20,7 +20,7 @@ interface Args {
 const reference = { parameters: { controls: { disable: true } } };
 
 const meta: Meta<Args> = {
-  title: 'Components/Card',
+  title: 'Data display/Card',
   component: 'prism-card',
   args: { type: 'default', raised: false, standalone: false, disabled: false },
   argTypes: {

@@ -5,22 +5,9 @@ import { CheckMark, checkMarkStyles } from '../internal/check-mark.js';
 import type { PrismCard } from './card.js';
 
 /**
- * The selection control of a selectable card: a real, always visible
- * `<input type="checkbox">` or `<input type="radio">`. NAME PROVISIONAL.
- * Prism has no Checkbox or Radio component yet, so this is card-private and swappable.
- *
- * It is labelled by the card's title and described by its description. ID
- * references cannot cross shadow roots, so the text is copied into
- * `aria-label` and `aria-description` and kept in sync by the card. The
- * `control` comes from the group (`single` is radio, `multi` is checkbox); a
- * card on its own is a checkbox.
- *
- * Radios in separate shadow roots do not form a native group, so
- * `prism-card-group` moves focus and selection with the arrow keys and sets
- * `aria-posinset` and `aria-setsize` itself.
- *
- * The target is at least 24 by 24px. The selected mark is a drawn check (checkbox)
- * or the native dot, so selection never relies on colour alone.
+ * The selection control of a selectable card: a real, always visible `<input
+ * type="checkbox">` or `<input type="radio">`. Prism has no Checkbox or Radio
+ * component yet, so this is card-private and swappable.
  *
  * @tag prism-card-select
  * @csspart base - The 24px label that holds the input.

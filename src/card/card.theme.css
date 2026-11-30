@@ -18,7 +18,7 @@ prism-card::part(base) {
   --_bg-hover: var(--prism-color-surface-hover);
   --_bg-pressed: var(--prism-color-surface-pressed);
   --_bg-selected: var(--prism-color-surface-pressed);
-  /* PROPOSED (not a token): selection ring width, same 2px as the focus ring. */
+  /* Not a token: selection ring width, same 2px as the focus ring. */
   --_ring: var(--prism-focus-ring-width);
   /* Selected ring: drawn inside the edge, so nothing shifts. */
   --_sh-sel: inset 0 0 0 var(--_ring) var(--prism-color-accent);

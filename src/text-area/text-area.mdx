@@ -1,0 +1,20 @@
+import { Canvas, Controls, Meta } from '@storybook/blocks';
+import * as Stories from './text-area.stories';
+
+<Meta of={Stories} />
+
+# Text area
+
+A multi-line text input. `autosize` grows it with its content (from
+`rows`). With `maxlength` and `counter`, shows "n / max"; the visible
+counter is aria-hidden and a polite live region announces only when the
+remaining count gets low (≤ 10% or ≤ 20) and at the limit, debounced, so
+typing isn't drowned in announcements.
+
+Style the look with `::part()` and `:state()`. Global color, typography, space
+and motion tokens are documented under Foundations.
+
+## Examples
+
+<Canvas of={Stories.Playground} />
+<Controls of={Stories.Playground} />

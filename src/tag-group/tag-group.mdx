@@ -1,0 +1,24 @@
+import { Canvas, Controls, Meta } from '@storybook/blocks';
+import * as Stories from './tag-group.stories';
+
+<Meta of={Stories} />
+
+# Tag group
+
+A labelled list of Tags. It adds list semantics, one tab stop with arrow-key
+movement, focus that never gets lost after a removal, and a polite status
+message when a tag is removed. Each Tag still owns its look, state and
+events. The group does not own selection and does not remove tags itself:
+the app removes; the group then moves focus and announces.
+
+The list wraps. There is no row cap in this version. A future `max-rows`
+limit will show a "+N" button that fires `prism-tag-group-overflow` with
+the hidden count; the app will choose what happens next.
+
+Style the look with `::part()` and `:state()`. Global color, typography, space
+and motion tokens are documented under Foundations.
+
+## Examples
+
+<Canvas of={Stories.Default} />
+<Controls of={Stories.Default} />

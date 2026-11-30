@@ -13,7 +13,7 @@ interface Args {
 const reference = { parameters: { controls: { disable: true } } };
 
 const meta: Meta<Args> = {
-  title: 'Components/MessageBox',
+  title: 'Feedback/Message box',
   component: 'prism-message-box',
   args: {
     intent: 'error',
