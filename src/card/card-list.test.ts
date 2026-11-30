@@ -2,7 +2,7 @@
 
 import { expect, test, type Page } from '@playwright/test';
 import { mount } from '../../test/fixture.js';
-import { axBusy, axRole, menuItem } from '../../test/ax.js';
+import { axBusy, axRole, cardListPosition, menuItem } from '../../test/ax.js';
 
 // --- card-list.test.ts ---
 {
@@ -172,12 +172,11 @@ import { axBusy, axRole, menuItem } from '../../test/ax.js';
     }) => {
       await setup(page, LIST(ids(49, 24), 'total="120" page="3"'));
       const first = page.locator('#l prism-card').first();
-      await expect(first).toHaveAttribute('aria-posinset', '49');
-      await expect(first).toHaveAttribute('aria-setsize', '120');
-      await expect(page.locator('#l prism-card').last()).toHaveAttribute(
-        'aria-posinset',
-        '72',
-      );
+      const last = page.locator('#l prism-card').last();
+      expect(await cardListPosition(first)).toEqual({ pos: 49, size: 120 });
+      expect(await cardListPosition(last)).toEqual({ pos: 72, size: 120 });
+      await expect(first).not.toHaveAttribute('aria-posinset');
+      await expect(first).not.toHaveAttribute('aria-setsize');
     });
 
     test('a missing label is a dev error', async ({ page }) => {
@@ -735,14 +734,9 @@ import { axBusy, axRole, menuItem } from '../../test/ax.js';
       page,
     }) => {
       await setup(page, LIST(NAMES, 'total="120" page="3" page-size="24"'));
-      await expect(page.locator('#l prism-card').first()).toHaveAttribute(
-        'aria-posinset',
-        '49',
-      );
-      await expect(page.locator('#l prism-card').first()).toHaveAttribute(
-        'aria-setsize',
-        '120',
-      );
+      const first = page.locator('#l prism-card').first();
+      expect(await cardListPosition(first)).toEqual({ pos: 49, size: 120 });
+      await expect(first).not.toHaveAttribute('aria-posinset');
     });
   });
 

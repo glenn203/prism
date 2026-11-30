@@ -48,8 +48,8 @@ async function axNode(locator: Locator): Promise<AxNode | undefined> {
   await locator.evaluate((el, t) => {
     (window as unknown as Record<string, Element>)[t] = el;
   }, token);
+  const session = await page.context().newCDPSession(page);
   try {
-    const session = await page.context().newCDPSession(page);
     await session.send('Accessibility.enable');
     const { result } = await session.send('Runtime.evaluate', {
       expression: `window[${JSON.stringify(token)}]`,
@@ -65,6 +65,7 @@ async function axNode(locator: Locator): Promise<AxNode | undefined> {
     });
     return nodes[0];
   } finally {
+    await session.detach();
     await page.evaluate((t) => {
       delete (window as unknown as Record<string, unknown>)[t];
     }, token);
@@ -77,14 +78,39 @@ export const axRole = async (locator: Locator): Promise<string | undefined> =>
 export const axName = async (locator: Locator): Promise<string | undefined> =>
   (await axNode(locator))?.name?.value;
 
-const busyValue = (node: AxNode | undefined): boolean => {
+const axProp = (node: AxNode | undefined, name: string): unknown => {
   for (const prop of node?.properties ?? []) {
-    if (prop.name !== 'busy') continue;
-    const v = prop.value?.value;
-    return v === true || v === 1 || v === 'true';
+    if (prop.name === name) return prop.value?.value;
   }
-  return false;
+  return undefined;
 };
 
+const axFlag = (value: unknown): boolean =>
+  value === true || value === 1 || value === 'true';
+
 export const axBusy = async (locator: Locator): Promise<boolean> =>
-  busyValue(await axNode(locator));
+  axFlag(axProp(await axNode(locator), 'busy'));
+
+export const axChecked = async (locator: Locator): Promise<boolean> =>
+  axFlag(axProp(await axNode(locator), 'checked'));
+
+export const axDisabled = async (locator: Locator): Promise<boolean> =>
+  axFlag(axProp(await axNode(locator), 'disabled'));
+
+export const axIgnored = async (locator: Locator): Promise<boolean> => {
+  const node = await axNode(locator);
+  return !node || !!node.ignored;
+};
+
+/** Position stored on a card's ElementInternals. Chrome's CDP tree does not
+ *  yet expose posinset/setsize from internals, so tests read this instead. */
+export const cardListPosition = (
+  locator: Locator,
+): Promise<{ pos?: number; size?: number }> =>
+  locator.evaluate((el) =>
+    (
+      el as HTMLElement & {
+        listPosition(): { pos?: number; size?: number };
+      }
+    ).listPosition(),
+  );

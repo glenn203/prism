@@ -42,8 +42,8 @@ export const CARD_LIST_MIN_PX = 280;
  *   each card a `listitem` (the card sets its own role). The host has no role,
  *   so the selected count, pager and status region sit outside the list. Titles stay real headings: give every card
  *   the same `level`, one below the Section heading. With `total` set, each
- *   card gets `aria-posinset` and `aria-setsize` from the data, not from what
- *   is on the page.
+ *   card gets its position and set size from the data, not from what
+ *   is on the page, through ElementInternals.
  * - **Paging.** Server-side: you swap the children when `prism-card-list-page`
  *   fires. `page-size` is 12, 24 or 48 (default 24). The pager shows even when
  *   there is one page. A `pagination` slot replaces it with a real Pagination
@@ -150,14 +150,11 @@ export class PrismCardList extends PrismCardGroup {
       : (Math.max(1, this.page) - 1) * this.pageSize;
     cards.forEach((card, i) => {
       if (this.total === undefined && this.reorderable) {
-        card.setAttribute('aria-setsize', String(cards.length));
-        card.setAttribute('aria-posinset', String(i + 1));
+        card.setListPosition(i + 1, cards.length);
       } else if (this.total === undefined) {
-        card.removeAttribute('aria-setsize');
-        card.removeAttribute('aria-posinset');
+        card.setListPosition();
       } else {
-        card.setAttribute('aria-setsize', String(this.total));
-        card.setAttribute('aria-posinset', String(offset + i + 1));
+        card.setListPosition(offset + i + 1, this.total);
       }
     });
     const levels = new Set(

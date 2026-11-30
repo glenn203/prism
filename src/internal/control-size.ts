@@ -13,7 +13,10 @@ export type ControlSize = 'sm' | 'md' | 'lg';
 
 const SIZES = new Set<string>(['sm', 'md', 'lg']);
 
-/** The surrounding context from a custom property, if it is a known size. */
+/** The surrounding context from a custom property, if it is a known size.
+ *
+ * @internal
+ */
 export const inheritedSize = (
   el: Element,
   property = '--_prism-control-size',
@@ -22,6 +25,9 @@ export const inheritedSize = (
   return SIZES.has(v) ? (v as ControlSize) : undefined;
 };
 
-/** Author-set `size`, else the button-row context, else medium. */
+/** Author-set `size`, else the button-row context, else medium.
+ *
+ * @internal
+ */
 export const usedSize = (el: Element & { size?: ControlSize }): ControlSize =>
   el.size ?? inheritedSize(el, '--_prism-button-size') ?? 'md';

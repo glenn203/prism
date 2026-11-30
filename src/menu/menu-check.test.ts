@@ -3,7 +3,7 @@ import { axe } from '../../test/axe.js';
 import { mount } from '../../test/fixture.js';
 import { maxStep, recordFrames, wait } from '../../test/field.js';
 import { polishMotion } from '../../test/polish-motion.js';
-import { menuItem } from '../../test/ax.js';
+import { axChecked, axRole, menuItem } from '../../test/ax.js';
 
 const MENU = `
   <prism-menu id="m" label="View options">
@@ -53,11 +53,17 @@ test.describe('checkable menu items', () => {
     await open(page);
     const grid = menuItem(page, 'Show grid');
     const rulers = menuItem(page, 'Show rulers');
+    const reset = menuItem(page, 'Reset view');
     await expect(grid).toBeVisible();
     await expect(grid).toHaveJSProperty('checked', true);
+    expect(await axRole(grid)).toBe('menuitemcheckbox');
+    expect(await axChecked(grid)).toBe(true);
     await expect(rulers).toBeVisible();
     await expect(rulers).toHaveJSProperty('checked', false);
-    await expect(menuItem(page, 'Reset view')).toHaveCount(1);
+    expect(await axRole(rulers)).toBe('menuitemcheckbox');
+    expect(await axChecked(rulers)).toBe(false);
+    await expect(reset).toHaveCount(1);
+    expect(await axRole(reset)).toBe('menuitem');
   });
 
   test('activating flips it, reports `checked`, and keeps the menu open; a plain item still closes it', async ({

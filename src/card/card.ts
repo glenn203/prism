@@ -199,6 +199,26 @@ export class PrismCard extends LitElement {
   get titleText(): string {
     return this.#title?.textContent?.replace(/\s+/g, ' ').trim() ?? '';
   }
+
+  /**
+   * Position of this card in a list, from the data (not the page).
+   *
+   * @internal
+   */
+  setListPosition(pos?: number, size?: number): void {
+    this.#internals.ariaPosInSet = pos != null ? String(pos) : null;
+    this.#internals.ariaSetSize = size != null ? String(size) : null;
+  }
+
+  /** @internal */
+  listPosition(): { pos?: number; size?: number } {
+    const pos = this.#internals.ariaPosInSet;
+    const size = this.#internals.ariaSetSize;
+    return {
+      pos: pos != null && pos !== '' ? Number(pos) : undefined,
+      size: size != null && size !== '' ? Number(size) : undefined,
+    };
+  }
   /** The description text, if any. */
   get descriptionText(): string {
     return (
@@ -293,6 +313,7 @@ export class PrismCard extends LitElement {
     );
     toggleState(this.#internals, 'range-overridden', this.rangeOverridden);
     this.#internals.ariaBusy = this.state === 'loading' ? 'true' : null;
+    this.#internals.ariaDisabled = this.disabled ? 'true' : null;
   }
 
   override updated(changed: Map<PropertyKey, unknown>): void {

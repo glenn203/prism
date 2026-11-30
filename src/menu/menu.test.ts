@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { mount } from '../../test/fixture.js';
-import { menuItem } from '../../test/ax.js';
+import { axDisabled, axRole, menuItem } from '../../test/ax.js';
 
 interface Win {
   picked?: string;
@@ -61,6 +61,10 @@ test('menu button semantics: haspopup, expanded, named menu, items', async ({
   const up = menuItem(page, 'Move up');
   await expect(up).toBeVisible();
   await expect(up).toHaveJSProperty('disabled', true);
+  expect(await axRole(up)).toBe('menuitem');
+  expect(await axDisabled(up)).toBe(true);
+  for (const item of await page.locator('prism-menu-item').all())
+    expect(await axRole(item)).toBe('menuitem');
 });
 
 test('click opens on the first enabled item', async ({ page }) => {
