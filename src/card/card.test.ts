@@ -4,7 +4,13 @@ import { expect, test, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { mount } from '../../test/fixture.js';
 import { axeInThemes } from '../../test/axe.js';
-import { axBusy, axName, axRole, cardListPosition, menuItem } from '../../test/ax.js';
+import {
+  axBusy,
+  axName,
+  axRole,
+  cardListPosition,
+  menuItem,
+} from '../../test/ax.js';
 
 const isHidden = (page: Page, sel: string) =>
   page.locator(sel).evaluate((node) => {
