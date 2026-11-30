@@ -43,6 +43,8 @@ export type TagRemoveSource = 'pointer' | 'keyboard';
  * @cssstate disabled - A disabled interactive tag.
  * @cssprop [--prism-tag-max-inline-size=16rem] - Max width before the label truncates in the middle.
  * @cssprop [--prism-tag-truncate-tail=6] - Characters kept at the end when the label is truncated.
+ * @cssprop [--prism-button-cursor=pointer] - Cursor on an interactive tag.
+ * @cssprop [--prism-button-cursor-disabled=default] - Cursor when the tag is disabled.
  */
 export class PrismTag extends LitElement {
   static override styles = [

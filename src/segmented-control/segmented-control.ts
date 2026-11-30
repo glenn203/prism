@@ -41,6 +41,9 @@ import { devError } from '../internal/dev.js';
  * @slot description - Help text under the label.
  * @slot error - Message shown while the control is invalid.
  * @cssprop [--prism-segmented-duration=525ms] - Time the indicator takes to settle on a segment. Defaults to `--prism-motion-segmented`.
+ * @cssprop [--prism-segmented-padding=2px] - Padding inside the track around the segments.
+ * @cssprop [--prism-button-cursor=pointer] - Cursor on a segment.
+ * @cssprop [--prism-button-cursor-disabled=default] - Cursor when a segment is disabled.
  * @csspart group - The fieldset.
  * @csspart label - The control's legend.
  * @csspart description - The help text.

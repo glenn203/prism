@@ -5269,6 +5269,18 @@
           "kind": "class",
           "description": "A checkbox: a yes or no choice that is saved with a form, or a way to pick\nitems from a list. Use a switch for a setting that applies at once, and\nradios when exactly one of several choices must be picked.",
           "name": "PrismCheckbox",
+          "cssProperties": [
+            {
+              "description": "Cursor on the checkbox.",
+              "name": "--prism-choice-cursor",
+              "default": "pointer"
+            },
+            {
+              "description": "Cursor when the checkbox is disabled.",
+              "name": "--prism-choice-cursor-disabled",
+              "default": "default"
+            }
+          ],
           "cssParts": [
             {
               "description": "Wraps the control and its text.",
@@ -6282,6 +6294,18 @@
           "kind": "class",
           "description": "A square, icon-only button.",
           "name": "PrismIconButton",
+          "cssProperties": [
+            {
+              "description": "Cursor on the button.",
+              "name": "--prism-button-cursor",
+              "default": "pointer"
+            },
+            {
+              "description": "Cursor when the button is disabled.",
+              "name": "--prism-button-cursor-disabled",
+              "default": "default"
+            }
+          ],
           "cssParts": [
             {
               "description": "The native button.",
@@ -13389,6 +13413,18 @@
           "kind": "class",
           "description": "A group of radios where exactly one can be picked, and the value of the pick\nis what the form submits.",
           "name": "PrismRadioGroup",
+          "cssProperties": [
+            {
+              "description": "Cursor on a radio.",
+              "name": "--prism-choice-cursor",
+              "default": "pointer"
+            },
+            {
+              "description": "Cursor when a radio is disabled.",
+              "name": "--prism-choice-cursor-disabled",
+              "default": "default"
+            }
+          ],
           "cssParts": [
             {
               "description": "The fieldset.",
@@ -16280,6 +16316,21 @@
               "description": "Time the indicator takes to settle on a segment. Defaults to `--prism-motion-segmented`.",
               "name": "--prism-segmented-duration",
               "default": "525ms"
+            },
+            {
+              "description": "Padding inside the track around the segments.",
+              "name": "--prism-segmented-padding",
+              "default": "2px"
+            },
+            {
+              "description": "Cursor on a segment.",
+              "name": "--prism-button-cursor",
+              "default": "pointer"
+            },
+            {
+              "description": "Cursor when a segment is disabled.",
+              "name": "--prism-button-cursor-disabled",
+              "default": "default"
             }
           ],
           "cssParts": [
@@ -19103,6 +19154,16 @@
               "description": "Characters kept at the end when the label is truncated.",
               "name": "--prism-tag-truncate-tail",
               "default": "6"
+            },
+            {
+              "description": "Cursor on an interactive tag.",
+              "name": "--prism-button-cursor",
+              "default": "pointer"
+            },
+            {
+              "description": "Cursor when the tag is disabled.",
+              "name": "--prism-button-cursor-disabled",
+              "default": "default"
             }
           ],
           "cssParts": [

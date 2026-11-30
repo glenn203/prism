@@ -58,6 +58,11 @@ jobs:
       - name: Build Storybook
         if: ${{ github.event_name == 'pull_request' }}
         run: pnpm build-storybook
+      - name: Check Storybook docs pages
+        if: ${{ github.event_name == 'pull_request' }}
+        run: |
+          pnpm exec playwright install --with-deps chromium
+          pnpm test:docs
 
   test:
     needs: changes

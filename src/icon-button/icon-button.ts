@@ -13,6 +13,8 @@ import { stateLayer } from '../internal/state-layer.js';
  * @tag prism-icon-button
  * @slot - The icon (decorative; hidden from assistive tech by the component).
  * @csspart base - The native button.
+ * @cssprop [--prism-button-cursor=pointer] - Cursor on the button.
+ * @cssprop [--prism-button-cursor-disabled=default] - Cursor when the button is disabled.
  * @cssstate disabled - The button is disabled.
  * @cssstate pressed - A toggle button is pressed.
  * @fires click - Native click; suppressed while disabled.

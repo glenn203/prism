@@ -6,6 +6,9 @@ import { textRole } from './control-styles.js';
  * hit area around a drawn box, and the layers inside the box (edge, fill,
  * light pass, state overlay). Colour and shape come from the theme through
  * ::part().
+ *
+ * @cssprop [--prism-choice-cursor=pointer] - Cursor on the control.
+ * @cssprop [--prism-choice-cursor-disabled=default] - Cursor when the control is disabled.
  */
 export const choiceControlStyles = css`
   :host {
