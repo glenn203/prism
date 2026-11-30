@@ -1,5 +1,12 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 import { captureSubmit, mount, submitted } from '../../test/fixture.js';
+import { axeInThemes } from '../../test/axe.js';
+
+async function setup(page: Page, markup: string) {
+  await mount(page, markup);
+  await page.addStyleTag({ path: 'src/tokens/tokens.css' });
+  await page.addStyleTag({ path: 'src/theme/theme.css' });
+}
 
 test('label is wired to the native input', async ({ page }) => {
   await mount(
@@ -92,3 +99,8 @@ test('form reset restores the initial value', async ({ page }) => {
   await page.evaluate(() => document.querySelector('form')!.reset());
   await expect(page.getByLabel('Name')).toHaveValue('start');
 });
+
+axeInThemes(
+  `<prism-text-field label="Aperture name" name="name"></prism-text-field>`,
+  setup,
+);

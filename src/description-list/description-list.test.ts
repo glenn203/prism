@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { mount } from '../../test/fixture.js';
+import { axeInThemes } from '../../test/axe.js';
 
 async function setup(page: Page, markup: string) {
   const errors: string[] = [];
@@ -85,3 +86,14 @@ test.describe('prism-description-list', () => {
     expect(errors.some((e) => e.includes('`label` is required'))).toBe(true);
   });
 });
+
+// axe-core walks the DOM, so it misses <dt>/<dd> inside each item's shadow
+// (items use display:contents so the accessibility tree is a real list).
+axeInThemes(
+  `<prism-description-list label="Lens details">
+     <prism-description-list-item label="Aperture">f/1.8</prism-description-list-item>
+     <prism-description-list-item label="Focal length">85mm</prism-description-list-item>
+   </prism-description-list>`,
+  setup,
+  { 'definition-list': { enabled: false }, dlitem: { enabled: false } },
+);

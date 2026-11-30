@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { mount } from '../../test/fixture.js';
+import { axeInThemes } from '../../test/axe.js';
 import { axDisabled, axRole, menuItem } from '../../test/ax.js';
 
 interface Win {
@@ -216,3 +217,18 @@ test('a missing label is a dev error', async ({ page }) => {
   await page.waitForTimeout(50);
   expect(errors.some((e) => e.includes('`label` is required'))).toBe(true);
 });
+
+async function axeSetup(page: Page, markup: string) {
+  await mount(page, markup);
+  await page.addStyleTag({ path: 'src/tokens/tokens.css' });
+  await page.addStyleTag({ path: 'src/theme/theme.css' });
+}
+
+axeInThemes(
+  `<prism-menu label="Catalogue actions">
+    <prism-menu-item>Open</prism-menu-item>
+    <prism-menu-item>Export</prism-menu-item>
+    <prism-menu-item disabled>Archive</prism-menu-item>
+  </prism-menu>`,
+  axeSetup,
+);

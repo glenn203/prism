@@ -3,6 +3,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { mount } from '../../test/fixture.js';
+import { axeInThemes } from '../../test/axe.js';
 import {
   axBusy,
   axIgnored,
@@ -712,6 +713,18 @@ const isHidden = (page: Page, sel: string) =>
       );
       expect(overflow).toBe(false);
     });
+    axeInThemes(
+      `<prism-card>
+      <prism-card-title slot="header" level="3">Lumen Board</prism-card-title>
+      <prism-card-description slot="header">Owner: Iris Vale</prism-card-description>
+      <p>Aperture notes for the north gallery.</p>
+      <prism-card-meta slot="footer">Updated 2 min ago</prism-card-meta>
+      <prism-card-actions slot="footer">
+        <prism-button type="button" variant="ghost">View all</prism-button>
+      </prism-card-actions>
+    </prism-card>`,
+      setup,
+    );
   });
 }
 

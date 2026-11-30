@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { readdirSync } from 'node:fs';
+import { axe } from '../../test/axe.js';
 import { captureSubmit, mount, submitted } from '../../test/fixture.js';
 import { formContract } from '../../test/form.js';
 import { polishMotion } from '../../test/polish-motion.js';
@@ -1016,36 +1016,6 @@ test('focus ring shows on keyboard focus', async ({ page }) => {
     );
   expect(sh).not.toMatch(/^(0px 0px 0px 0px [^,]+(, )?)+$/);
 });
-
-// ---- axe ----
-
-const AXE = (() => {
-  const dir = readdirSync('node_modules/.pnpm').find((d) =>
-    d.startsWith('axe-core@'),
-  );
-  return `node_modules/.pnpm/${dir}/node_modules/axe-core/axe.min.js`;
-})();
-async function axe(page: Page) {
-  await page.addScriptTag({ path: AXE });
-  return page.evaluate(async () => {
-    const r = await (
-      window as unknown as {
-        axe: {
-          run(
-            c: Element,
-            o: object,
-          ): Promise<{ violations: { id: string; nodes: unknown[] }[] }>;
-        };
-      }
-    ).axe.run(document.querySelector('#root')!, {
-      runOnly: ['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'],
-    });
-    return r.violations.map(
-      (v) =>
-        `${v.id} (${v.nodes.length}) ${JSON.stringify(v.nodes).slice(0, 600)}`,
-    );
-  });
-}
 
 const ALL = `
   <prism-switch label="Off"></prism-switch>

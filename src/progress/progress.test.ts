@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { mount } from '../../test/fixture.js';
+import { axeInThemes } from '../../test/axe.js';
 
 async function setup(page: Page, markup: string) {
   const errors: string[] = [];
@@ -425,3 +426,9 @@ test.describe('prism-progress', () => {
     expect(r.img).toBe('none');
   });
 });
+
+axeInThemes(
+  `<prism-progress value="40" label="Export"></prism-progress>
+   <prism-progress label="Syncing"></prism-progress>`,
+  setup,
+);
