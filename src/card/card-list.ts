@@ -427,7 +427,7 @@ export class PrismCardList extends PrismCardGroup {
         <prism-button
           variant="secondary"
           type="button"
-          @click=${() => this.#fire('prism-card-list-clear-filters')}
+          @click=${this.#emitClearFilters}
           >Clear filters</prism-button
         >
       </div>`;
@@ -437,7 +437,7 @@ export class PrismCardList extends PrismCardGroup {
         <prism-button
           variant="secondary"
           type="button"
-          @click=${() => this.#fire('prism-card-list-retry')}
+          @click=${this.#emitRetry}
           >Retry</prism-button
         >
       </div>`;
@@ -455,7 +455,7 @@ export class PrismCardList extends PrismCardGroup {
           <prism-button
             variant="secondary"
             type="button"
-            @click=${() => this.#fire('prism-card-list-load-more')}
+            @click=${this.#emitLoadMore}
             >Load more</prism-button
           >
         </div>`;
@@ -497,24 +497,52 @@ export class PrismCardList extends PrismCardGroup {
     renderLight(this, 'pagination', pager);
   }
 
-  #fire(name: string, detail?: unknown): void {
+  #emitPage(): void {
     this.dispatchEvent(
-      new CustomEvent(name, { bubbles: true, composed: true, detail }),
+      new CustomEvent('prism-card-list-page', {
+        bubbles: true,
+        composed: true,
+        detail: { page: this.page, pageSize: this.pageSize },
+      }),
+    );
+  }
+
+  #emitClearFilters(): void {
+    this.dispatchEvent(
+      new CustomEvent('prism-card-list-clear-filters', {
+        bubbles: true,
+        composed: true,
+      }),
+    );
+  }
+
+  #emitRetry(): void {
+    this.dispatchEvent(
+      new CustomEvent('prism-card-list-retry', {
+        bubbles: true,
+        composed: true,
+      }),
+    );
+  }
+
+  #emitLoadMore(): void {
+    this.dispatchEvent(
+      new CustomEvent('prism-card-list-load-more', {
+        bubbles: true,
+        composed: true,
+      }),
     );
   }
 
   #go(page: number): void {
     this.page = page;
-    this.#fire('prism-card-list-page', { page, pageSize: this.pageSize });
+    this.#emitPage();
   }
 
   #onSize = (event: Event): void => {
     this.pageSize = Number((event.target as HTMLSelectElement).value);
     this.page = 1;
-    this.#fire('prism-card-list-page', {
-      page: 1,
-      pageSize: this.pageSize,
-    });
+    this.#emitPage();
   };
 
   /** Clear selection: the button disappears, so focus moves to the count. */

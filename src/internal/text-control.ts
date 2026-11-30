@@ -38,6 +38,8 @@ type NativeControl = HTMLInputElement | HTMLTextAreaElement;
  * restore, validity mirroring and the label, description and error parts. Each
  * public component only renders its own control via `renderControl()`; there
  * is no type switch here. Not exported from the package.
+ *
+ * @internal
  */
 export abstract class TextControl extends FormAssociated(LitElement) {
   static override shadowRootOptions: ShadowRootInit = {

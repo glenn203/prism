@@ -4,6 +4,357 @@
   "modules": [
     {
       "kind": "javascript-module",
+      "path": "src/avatar/avatar.ts",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "initialsOf",
+          "return": {
+            "type": {
+              "text": "string"
+            }
+          },
+          "parameters": [
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "description": "Up to two initials: first letter of the first and last word."
+        },
+        {
+          "kind": "class",
+          "description": "A picture or initials that stands for a person or thing. Common props:\n`name`, `src`, `size`, `shape`. NAMES PROVISIONAL.\n\n- With `src` it shows the image, and falls back to initials if the image\n  fails to load. With no `src` it shows the initials of `name`.\n- The accessible name is `name` (role `img`). When the name is already\n  written next to the avatar (a card title, a list row), set `decorative`\n  so it is hidden from assistive tech instead of read twice.\n- Sizes are 24 / 32 / 40 / 48 / 64px: `xs`, `sm`, `md` (default), `lg`, `xl`.\n- Initials sit on a neutral fill; the picture or letters carry the meaning,\n  never a colour per person.",
+          "name": "PrismAvatar",
+          "cssParts": [
+            {
+              "description": "The circle or square.",
+              "name": "base"
+            },
+            {
+              "description": "The picture.",
+              "name": "image"
+            },
+            {
+              "description": "The initials.",
+              "name": "initials"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Required. The person or thing: names the avatar and makes the initials.",
+              "attribute": "name"
+            },
+            {
+              "kind": "field",
+              "name": "src",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Picture URL.",
+              "attribute": "src"
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "type": {
+                "text": "AvatarSize"
+              },
+              "default": "'md'",
+              "attribute": "size",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "shape",
+              "type": {
+                "text": "'circle' | 'square'"
+              },
+              "default": "'circle'",
+              "attribute": "shape",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "decorative",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "The name is written beside it: hide the avatar from assistive tech.",
+              "attribute": "decorative",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "failed",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Required. The person or thing: names the avatar and makes the initials.",
+              "fieldName": "name"
+            },
+            {
+              "name": "src",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Picture URL.",
+              "fieldName": "src"
+            },
+            {
+              "name": "size",
+              "type": {
+                "text": "AvatarSize"
+              },
+              "default": "'md'",
+              "fieldName": "size"
+            },
+            {
+              "name": "shape",
+              "type": {
+                "text": "'circle' | 'square'"
+              },
+              "default": "'circle'",
+              "fieldName": "shape"
+            },
+            {
+              "name": "decorative",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "The name is written beside it: hide the avatar from assistive tech.",
+              "fieldName": "decorative"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "prism-avatar",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "initialsOf",
+          "declaration": {
+            "name": "initialsOf",
+            "module": "src/avatar/avatar.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "PrismAvatar",
+          "declaration": {
+            "name": "PrismAvatar",
+            "module": "src/avatar/avatar.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/badge/badge.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A small label that sits on another control, for one of two jobs (the Badge\npage): a **count** (how many) or a process **status** (Live, Running,\nStopped). For words on a row (priority, keywords, workflow) use Tag.\n\n- `job=\"count\"` (default): `count` is the number; above `max` (default 99)\n  it reads \"99+\". A zero count is hidden unless `show-zero`. The badge is\n  not a button: you click the parent. Put it inside the control it counts,\n  so the control reads \"Updates 48\".\n- `job=\"status\"`: `status` is `live`, `running` or `stopped` and the badge\n  says the word. A small prefix dot shows by default (a soft pulse for Live,\n  which stops under reduced motion); put your own icon in the `icon` slot.\n  The word is always there, so colour and pulse are never the only signal.\n\n`tone` is NAME PROVISIONAL for Badge (Design maps tone; Tag's enum is used).\nDefaults: count `accent`, live `success`, running `info`, stopped `neutral`.",
+          "name": "PrismBadge",
+          "cssParts": [
+            {
+              "description": "The badge box.",
+              "name": "base"
+            },
+            {
+              "description": "The default status dot.",
+              "name": "dot"
+            }
+          ],
+          "slots": [
+            {
+              "description": "Status only. Replaces the default dot. Decorative.",
+              "name": "icon"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "job",
+              "type": {
+                "text": "'count' | 'status'"
+              },
+              "default": "'count'",
+              "attribute": "job",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "count",
+              "type": {
+                "text": "number"
+              },
+              "default": "0",
+              "description": "Count: the number.",
+              "attribute": "count"
+            },
+            {
+              "kind": "field",
+              "name": "max",
+              "type": {
+                "text": "number"
+              },
+              "default": "99",
+              "description": "Count: above this it reads \"{max}+\". Use one cap across the product.",
+              "attribute": "max"
+            },
+            {
+              "kind": "field",
+              "name": "showZero",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Count: show a zero. Off by default (a zero badge is hidden).",
+              "attribute": "show-zero"
+            },
+            {
+              "kind": "field",
+              "name": "status",
+              "type": {
+                "text": "BadgeStatus | undefined"
+              },
+              "description": "Status: live, running or stopped.",
+              "attribute": "status",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "tone",
+              "type": {
+                "text": "TagTone | undefined"
+              },
+              "description": "Colour family. Defaults follow the job (see the class doc).",
+              "attribute": "tone",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "#internals",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "effectiveTone",
+              "type": {
+                "text": "TagTone"
+              },
+              "description": "The tone in effect.",
+              "readonly": true
+            }
+          ],
+          "attributes": [
+            {
+              "name": "job",
+              "type": {
+                "text": "'count' | 'status'"
+              },
+              "default": "'count'",
+              "fieldName": "job"
+            },
+            {
+              "name": "count",
+              "type": {
+                "text": "number"
+              },
+              "default": "0",
+              "description": "Count: the number.",
+              "fieldName": "count"
+            },
+            {
+              "name": "max",
+              "type": {
+                "text": "number"
+              },
+              "default": "99",
+              "description": "Count: above this it reads \"{max}+\". Use one cap across the product.",
+              "fieldName": "max"
+            },
+            {
+              "name": "show-zero",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Count: show a zero. Off by default (a zero badge is hidden).",
+              "fieldName": "showZero"
+            },
+            {
+              "name": "status",
+              "type": {
+                "text": "BadgeStatus | undefined"
+              },
+              "description": "Status: live, running or stopped.",
+              "fieldName": "status"
+            },
+            {
+              "name": "tone",
+              "type": {
+                "text": "TagTone | undefined"
+              },
+              "description": "Colour family. Defaults follow the job (see the class doc).",
+              "fieldName": "tone"
+            }
+          ],
+          "cssStates": [
+            {
+              "description": "A zero count that is hidden.",
+              "name": "empty"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "prism-badge",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "PrismBadge",
+          "declaration": {
+            "name": "PrismBadge",
+            "module": "src/badge/badge.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/button/button.ts",
       "declarations": [
         {
@@ -1346,28 +1697,43 @@
             },
             {
               "kind": "method",
-              "name": "#fire",
+              "name": "#emitPage",
               "privacy": "private",
               "return": {
                 "type": {
                   "text": "void"
                 }
-              },
-              "parameters": [
-                {
-                  "name": "name",
-                  "type": {
-                    "text": "string"
-                  }
-                },
-                {
-                  "name": "detail",
-                  "optional": true,
-                  "type": {
-                    "text": "unknown"
-                  }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#emitClearFilters",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
                 }
-              ]
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#emitRetry",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#emitLoadMore",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
             },
             {
               "kind": "method",
@@ -2053,26 +2419,32 @@
           ],
           "events": [
             {
-              "name": "name",
+              "name": "prism-card-list-page",
               "type": {
                 "text": "CustomEvent"
-              }
+              },
+              "description": "Pager used. `detail: { page, pageSize }`."
             },
             {
-              "description": "Pager used. `detail: { page, pageSize }`.",
-              "name": "prism-card-list-page"
+              "name": "prism-card-list-clear-filters",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "description": "Clear filters pressed in no-matches."
             },
             {
-              "description": "Load more pressed.",
-              "name": "prism-card-list-load-more"
+              "name": "prism-card-list-retry",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "description": "Retry pressed in the error state."
             },
             {
-              "description": "Retry pressed in the error state.",
-              "name": "prism-card-list-retry"
-            },
-            {
-              "description": "Clear filters pressed in no-matches.",
-              "name": "prism-card-list-clear-filters"
+              "name": "prism-card-list-load-more",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "description": "Load more pressed."
             },
             {
               "description": "A card moved. `detail: { value, card, from, to, fromList, toList }` (1-based positions).",
@@ -4181,185 +4553,6 @@
     },
     {
       "kind": "javascript-module",
-      "path": "src/badge/badge.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "A small label that sits on another control, for one of two jobs (the Badge\npage): a **count** (how many) or a process **status** (Live, Running,\nStopped). For words on a row (priority, keywords, workflow) use Tag.\n\n- `job=\"count\"` (default): `count` is the number; above `max` (default 99)\n  it reads \"99+\". A zero count is hidden unless `show-zero`. The badge is\n  not a button: you click the parent. Put it inside the control it counts,\n  so the control reads \"Updates 48\".\n- `job=\"status\"`: `status` is `live`, `running` or `stopped` and the badge\n  says the word. A small prefix dot shows by default (a soft pulse for Live,\n  which stops under reduced motion); put your own icon in the `icon` slot.\n  The word is always there, so colour and pulse are never the only signal.\n\n`tone` is NAME PROVISIONAL for Badge (Design maps tone; Tag's enum is used).\nDefaults: count `accent`, live `success`, running `info`, stopped `neutral`.",
-          "name": "PrismBadge",
-          "cssParts": [
-            {
-              "description": "The badge box.",
-              "name": "base"
-            },
-            {
-              "description": "The default status dot.",
-              "name": "dot"
-            }
-          ],
-          "slots": [
-            {
-              "description": "Status only. Replaces the default dot. Decorative.",
-              "name": "icon"
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "job",
-              "type": {
-                "text": "'count' | 'status'"
-              },
-              "default": "'count'",
-              "attribute": "job",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "count",
-              "type": {
-                "text": "number"
-              },
-              "default": "0",
-              "description": "Count: the number.",
-              "attribute": "count"
-            },
-            {
-              "kind": "field",
-              "name": "max",
-              "type": {
-                "text": "number"
-              },
-              "default": "99",
-              "description": "Count: above this it reads \"{max}+\". Use one cap across the product.",
-              "attribute": "max"
-            },
-            {
-              "kind": "field",
-              "name": "showZero",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Count: show a zero. Off by default (a zero badge is hidden).",
-              "attribute": "show-zero"
-            },
-            {
-              "kind": "field",
-              "name": "status",
-              "type": {
-                "text": "BadgeStatus | undefined"
-              },
-              "description": "Status: live, running or stopped.",
-              "attribute": "status",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "tone",
-              "type": {
-                "text": "TagTone | undefined"
-              },
-              "description": "Colour family. Defaults follow the job (see the class doc).",
-              "attribute": "tone",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "#internals",
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "effectiveTone",
-              "type": {
-                "text": "TagTone"
-              },
-              "description": "The tone in effect.",
-              "readonly": true
-            }
-          ],
-          "attributes": [
-            {
-              "name": "job",
-              "type": {
-                "text": "'count' | 'status'"
-              },
-              "default": "'count'",
-              "fieldName": "job"
-            },
-            {
-              "name": "count",
-              "type": {
-                "text": "number"
-              },
-              "default": "0",
-              "description": "Count: the number.",
-              "fieldName": "count"
-            },
-            {
-              "name": "max",
-              "type": {
-                "text": "number"
-              },
-              "default": "99",
-              "description": "Count: above this it reads \"{max}+\". Use one cap across the product.",
-              "fieldName": "max"
-            },
-            {
-              "name": "show-zero",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Count: show a zero. Off by default (a zero badge is hidden).",
-              "fieldName": "showZero"
-            },
-            {
-              "name": "status",
-              "type": {
-                "text": "BadgeStatus | undefined"
-              },
-              "description": "Status: live, running or stopped.",
-              "fieldName": "status"
-            },
-            {
-              "name": "tone",
-              "type": {
-                "text": "TagTone | undefined"
-              },
-              "description": "Colour family. Defaults follow the job (see the class doc).",
-              "fieldName": "tone"
-            }
-          ],
-          "cssStates": [
-            {
-              "description": "A zero count that is hidden.",
-              "name": "empty"
-            }
-          ],
-          "superclass": {
-            "name": "LitElement",
-            "package": "lit"
-          },
-          "tagName": "prism-badge",
-          "customElement": true
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "PrismBadge",
-          "declaration": {
-            "name": "PrismBadge",
-            "module": "src/badge/badge.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
       "path": "src/checkbox/checkbox.ts",
       "declarations": [
         {
@@ -5010,178 +5203,6 @@
           "declaration": {
             "name": "PrismCheckbox",
             "module": "src/checkbox/checkbox.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "src/avatar/avatar.ts",
-      "declarations": [
-        {
-          "kind": "function",
-          "name": "initialsOf",
-          "return": {
-            "type": {
-              "text": "string"
-            }
-          },
-          "parameters": [
-            {
-              "name": "name",
-              "type": {
-                "text": "string"
-              }
-            }
-          ],
-          "description": "Up to two initials: first letter of the first and last word."
-        },
-        {
-          "kind": "class",
-          "description": "A picture or initials that stands for a person or thing. Common props:\n`name`, `src`, `size`, `shape`. NAMES PROVISIONAL.\n\n- With `src` it shows the image, and falls back to initials if the image\n  fails to load. With no `src` it shows the initials of `name`.\n- The accessible name is `name` (role `img`). When the name is already\n  written next to the avatar (a card title, a list row), set `decorative`\n  so it is hidden from assistive tech instead of read twice.\n- Sizes are 24 / 32 / 40 / 48 / 64px: `xs`, `sm`, `md` (default), `lg`, `xl`.\n- Initials sit on a neutral fill; the picture or letters carry the meaning,\n  never a colour per person.",
-          "name": "PrismAvatar",
-          "cssParts": [
-            {
-              "description": "The circle or square.",
-              "name": "base"
-            },
-            {
-              "description": "The picture.",
-              "name": "image"
-            },
-            {
-              "description": "The initials.",
-              "name": "initials"
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "name",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "description": "Required. The person or thing: names the avatar and makes the initials.",
-              "attribute": "name"
-            },
-            {
-              "kind": "field",
-              "name": "src",
-              "type": {
-                "text": "string | undefined"
-              },
-              "description": "Picture URL.",
-              "attribute": "src"
-            },
-            {
-              "kind": "field",
-              "name": "size",
-              "type": {
-                "text": "AvatarSize"
-              },
-              "default": "'md'",
-              "attribute": "size",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "shape",
-              "type": {
-                "text": "'circle' | 'square'"
-              },
-              "default": "'circle'",
-              "attribute": "shape",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "decorative",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "The name is written beside it: hide the avatar from assistive tech.",
-              "attribute": "decorative",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "failed",
-              "type": {
-                "text": "boolean"
-              },
-              "privacy": "private",
-              "default": "false"
-            }
-          ],
-          "attributes": [
-            {
-              "name": "name",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "description": "Required. The person or thing: names the avatar and makes the initials.",
-              "fieldName": "name"
-            },
-            {
-              "name": "src",
-              "type": {
-                "text": "string | undefined"
-              },
-              "description": "Picture URL.",
-              "fieldName": "src"
-            },
-            {
-              "name": "size",
-              "type": {
-                "text": "AvatarSize"
-              },
-              "default": "'md'",
-              "fieldName": "size"
-            },
-            {
-              "name": "shape",
-              "type": {
-                "text": "'circle' | 'square'"
-              },
-              "default": "'circle'",
-              "fieldName": "shape"
-            },
-            {
-              "name": "decorative",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "The name is written beside it: hide the avatar from assistive tech.",
-              "fieldName": "decorative"
-            }
-          ],
-          "superclass": {
-            "name": "LitElement",
-            "package": "lit"
-          },
-          "tagName": "prism-avatar",
-          "customElement": true
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "initialsOf",
-          "declaration": {
-            "name": "initialsOf",
-            "module": "src/avatar/avatar.ts"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "PrismAvatar",
-          "declaration": {
-            "name": "PrismAvatar",
-            "module": "src/avatar/avatar.ts"
           }
         }
       ]
@@ -8568,760 +8589,6 @@
           "declaration": {
             "name": "tagMessages",
             "module": "src/internal/tag-messages.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "src/internal/text-control.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "Private base for the text input family (TextInput, PasswordInput,\nSearchInput, OtpInput, TextArea). Owns form association, value/reset/\nrestore, validity mirroring and the label, description and error parts. Each\npublic component only renders its own control via `renderControl()`; there\nis no type switch here. Not exported from the package.",
-          "name": "TextControl",
-          "members": [
-            {
-              "kind": "field",
-              "name": "shadowRootOptions",
-              "type": {
-                "text": "ShadowRootInit"
-              },
-              "static": true,
-              "default": "{ ...LitElement.shadowRootOptions, delegatesFocus: true, }"
-            },
-            {
-              "kind": "field",
-              "name": "size",
-              "type": {
-                "text": "'sm' | 'md' | 'lg'"
-              },
-              "default": "'md'",
-              "description": "Control height: sm, md or lg. Follows density.",
-              "attribute": "size",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "label",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "description": "Visible label text. Required for an accessible name.",
-              "attribute": "label"
-            },
-            {
-              "kind": "field",
-              "name": "value",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "description": "Current value. The `value` attribute sets the initial (and reset) value; it is never reflected back.",
-              "attribute": "value"
-            },
-            {
-              "kind": "field",
-              "name": "placeholder",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "attribute": "placeholder"
-            },
-            {
-              "kind": "field",
-              "name": "required",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "attribute": "required",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "readonly",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "attribute": "readonly",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "autocomplete",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "description": "Passed through to the native control (omitted when empty).",
-              "attribute": "autocomplete"
-            },
-            {
-              "kind": "field",
-              "name": "minlength",
-              "type": {
-                "text": "number | undefined"
-              },
-              "attribute": "minlength"
-            },
-            {
-              "kind": "field",
-              "name": "maxlength",
-              "type": {
-                "text": "number | undefined"
-              },
-              "attribute": "maxlength"
-            },
-            {
-              "kind": "field",
-              "name": "floating",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "The label rests inside the field and floats onto its top edge on focus or\nonce there is a value. Only the components that support it use it.",
-              "attribute": "floating",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "supportsFloating",
-              "type": {
-                "text": "boolean"
-              },
-              "privacy": "protected",
-              "default": "false",
-              "description": "Whether this component can float its label."
-            },
-            {
-              "kind": "field",
-              "name": "labelPinned",
-              "type": {
-                "text": "boolean"
-              },
-              "privacy": "protected",
-              "default": "false",
-              "description": "Keeps the label floated, e.g. when something sits where it would rest."
-            },
-            {
-              "kind": "field",
-              "name": "validityCtl",
-              "privacy": "protected",
-              "readonly": true,
-              "default": "new FieldValidityController(this)"
-            },
-            {
-              "kind": "field",
-              "name": "fieldId",
-              "privacy": "protected",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "#defaultValue",
-              "privacy": "private",
-              "type": {
-                "text": "string"
-              },
-              "default": "''"
-            },
-            {
-              "kind": "field",
-              "name": "#focused",
-              "privacy": "private",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false"
-            },
-            {
-              "kind": "field",
-              "name": "#wasInvalid",
-              "privacy": "private",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false"
-            },
-            {
-              "kind": "field",
-              "name": "#painted",
-              "privacy": "private",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Set a frame after the first render: until then, changes are not moves."
-            },
-            {
-              "kind": "field",
-              "name": "#label",
-              "privacy": "private",
-              "readonly": true,
-              "default": "new SpringMotion<'l', 'label' | 'patch'>( ['l'], { label: { el: () => this.#labelEl }, patch: { el: () => this.#labelEl, pseudo: '::before' }, }, (pose) => { const { transform, patch } = labelLook(pose); return { label: { transform }, patch: { opacity: String(patch) } }; }, )"
-            },
-            {
-              "kind": "field",
-              "name": "#nudge",
-              "privacy": "private",
-              "readonly": true,
-              "default": "new SpringMotion<'n', 'field'>( ['n'], { field: { el: () => this.renderRoot?.querySelector('[part=\"control\"]') } }, (pose) => ({ field: { transform: nudgeLook(pose) } }), )"
-            },
-            {
-              "kind": "method",
-              "name": "#trackFocus",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "focused",
-                  "type": {
-                    "text": "boolean"
-                  }
-                }
-              ],
-              "description": "Focus only changes what is drawn when the label floats."
-            },
-            {
-              "kind": "field",
-              "name": "#labelEl",
-              "privacy": "private",
-              "type": {
-                "text": "HTMLElement | null"
-              },
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "#isFloating",
-              "privacy": "private",
-              "type": {
-                "text": "boolean"
-              },
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "#lifted",
-              "privacy": "private",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Whether the floating label sits on the edge (focus, a value, or pinned).",
-              "readonly": true
-            },
-            {
-              "kind": "method",
-              "name": "renderControl",
-              "privacy": "protected",
-              "return": {
-                "type": {
-                  "text": "TemplateResult"
-                }
-              },
-              "description": "Render the native control. It must carry id `${fieldId}-input`."
-            },
-            {
-              "kind": "field",
-              "name": "requiredMessage",
-              "type": {
-                "text": "string"
-              },
-              "privacy": "protected",
-              "default": "'Please fill out this field.'",
-              "description": "Message for an empty required field."
-            },
-            {
-              "kind": "method",
-              "name": "validate",
-              "privacy": "protected",
-              "return": {
-                "type": {
-                  "text": "[ValidityStateFlags, string] | null"
-                }
-              },
-              "description": "Component-specific constraint beyond native validity."
-            },
-            {
-              "kind": "field",
-              "name": "implicitSubmit",
-              "type": {
-                "text": "boolean"
-              },
-              "privacy": "protected",
-              "default": "true",
-              "description": "Single-line controls submit their form on Enter."
-            },
-            {
-              "kind": "field",
-              "name": "control",
-              "type": {
-                "text": "NativeControl | null"
-              },
-              "privacy": "protected",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "validity",
-              "type": {
-                "text": "ValidityState"
-              },
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "validationMessage",
-              "type": {
-                "text": "string"
-              },
-              "readonly": true
-            },
-            {
-              "kind": "method",
-              "name": "checkValidity",
-              "return": {
-                "type": {
-                  "text": "boolean"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "reportValidity",
-              "return": {
-                "type": {
-                  "text": "boolean"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "setCustomValidity",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "message",
-                  "type": {
-                    "text": "string"
-                  }
-                }
-              ],
-              "description": "Custom error, like the native setCustomValidity()."
-            },
-            {
-              "kind": "field",
-              "name": "#custom",
-              "privacy": "private",
-              "type": {
-                "text": "string"
-              },
-              "default": "''"
-            },
-            {
-              "kind": "method",
-              "name": "focus",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "options",
-                  "optional": true,
-                  "type": {
-                    "text": "FocusOptions"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "select",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "formResetCallback",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "formStateRestoreCallback",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "state",
-                  "type": {
-                    "text": "string | File | FormData | null"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "formValue",
-              "privacy": "protected",
-              "return": {
-                "type": {
-                  "text": "string"
-                }
-              },
-              "description": "Value submitted with the form (subclasses may normalise)."
-            },
-            {
-              "kind": "method",
-              "name": "#moveLabel",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "description": "Floats or rests the label: on springs, from where it is, never on first paint."
-            },
-            {
-              "kind": "field",
-              "name": "onInput",
-              "privacy": "protected"
-            },
-            {
-              "kind": "field",
-              "name": "onChange",
-              "privacy": "protected"
-            },
-            {
-              "kind": "field",
-              "name": "onBlur",
-              "privacy": "protected"
-            },
-            {
-              "kind": "field",
-              "name": "onKeydown",
-              "privacy": "protected",
-              "description": "A shadow input can't reach the outer form: do implicit submission."
-            },
-            {
-              "kind": "field",
-              "name": "a11yAttrs",
-              "privacy": "protected",
-              "description": "Shared attributes for the native control.",
-              "readonly": true
-            },
-            {
-              "kind": "method",
-              "name": "renderAfter",
-              "privacy": "protected",
-              "return": {
-                "type": {
-                  "text": "TemplateResult | typeof nothing"
-                }
-              },
-              "description": "Extra content rendered after the error box (e.g. a counter)."
-            },
-            {
-              "kind": "method",
-              "name": "#labelRest",
-              "privacy": "private",
-              "description": "The label's inline rest style: the pose it is moving to."
-            },
-            {
-              "kind": "field",
-              "name": "formAssociated",
-              "type": {
-                "text": "boolean"
-              },
-              "static": true,
-              "default": "true",
-              "inheritedFrom": {
-                "name": "FormAssociated",
-                "module": "src/internal/form-associated.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "internals",
-              "type": {
-                "text": "ElementInternals"
-              },
-              "readonly": true,
-              "inheritedFrom": {
-                "name": "FormAssociated",
-                "module": "src/internal/form-associated.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "disabled",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Disables the control. Reflected.",
-              "attribute": "disabled",
-              "reflects": true,
-              "inheritedFrom": {
-                "name": "FormAssociated",
-                "module": "src/internal/form-associated.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "name",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "description": "Name used when the owning form is submitted.",
-              "attribute": "name",
-              "reflects": true,
-              "inheritedFrom": {
-                "name": "FormAssociated",
-                "module": "src/internal/form-associated.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "#fieldsetDisabled",
-              "privacy": "private",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "inheritedFrom": {
-                "name": "FormAssociated",
-                "module": "src/internal/form-associated.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "form",
-              "type": {
-                "text": "HTMLFormElement | null"
-              },
-              "readonly": true,
-              "inheritedFrom": {
-                "name": "FormAssociated",
-                "module": "src/internal/form-associated.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "isDisabled",
-              "type": {
-                "text": "boolean"
-              },
-              "readonly": true,
-              "inheritedFrom": {
-                "name": "FormAssociated",
-                "module": "src/internal/form-associated.ts"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "formDisabledCallback",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "disabled",
-                  "type": {
-                    "text": "boolean"
-                  }
-                }
-              ],
-              "inheritedFrom": {
-                "name": "FormAssociated",
-                "module": "src/internal/form-associated.ts"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "setState",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "state",
-                  "type": {
-                    "text": "string"
-                  }
-                },
-                {
-                  "name": "on",
-                  "type": {
-                    "text": "boolean"
-                  }
-                }
-              ],
-              "inheritedFrom": {
-                "name": "FormAssociated",
-                "module": "src/internal/form-associated.ts"
-              }
-            }
-          ],
-          "attributes": [
-            {
-              "name": "size",
-              "type": {
-                "text": "'sm' | 'md' | 'lg'"
-              },
-              "default": "'md'",
-              "description": "Control height: sm, md or lg. Follows density.",
-              "fieldName": "size"
-            },
-            {
-              "name": "label",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "description": "Visible label text. Required for an accessible name.",
-              "fieldName": "label"
-            },
-            {
-              "name": "value",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "description": "Current value. The `value` attribute sets the initial (and reset) value; it is never reflected back.",
-              "fieldName": "value"
-            },
-            {
-              "name": "placeholder",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "fieldName": "placeholder"
-            },
-            {
-              "name": "required",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "fieldName": "required"
-            },
-            {
-              "name": "readonly",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "fieldName": "readonly"
-            },
-            {
-              "name": "autocomplete",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "description": "Passed through to the native control (omitted when empty).",
-              "fieldName": "autocomplete"
-            },
-            {
-              "name": "minlength",
-              "type": {
-                "text": "number | undefined"
-              },
-              "fieldName": "minlength"
-            },
-            {
-              "name": "maxlength",
-              "type": {
-                "text": "number | undefined"
-              },
-              "fieldName": "maxlength"
-            },
-            {
-              "name": "floating",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "The label rests inside the field and floats onto its top edge on focus or\nonce there is a value. Only the components that support it use it.",
-              "fieldName": "floating"
-            },
-            {
-              "name": "disabled",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Disables the control. Reflected.",
-              "fieldName": "disabled",
-              "inheritedFrom": {
-                "name": "FormAssociated",
-                "module": "src/internal/form-associated.ts"
-              }
-            },
-            {
-              "name": "name",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "description": "Name used when the owning form is submitted.",
-              "fieldName": "name",
-              "inheritedFrom": {
-                "name": "FormAssociated",
-                "module": "src/internal/form-associated.ts"
-              }
-            }
-          ],
-          "mixins": [
-            {
-              "name": "FormAssociated",
-              "module": "/src/internal/form-associated.js"
-            }
-          ],
-          "superclass": {
-            "name": "LitElement",
-            "package": "lit"
-          },
-          "customElement": true
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "TextControl",
-          "declaration": {
-            "name": "TextControl",
-            "module": "src/internal/text-control.ts"
           }
         }
       ]
@@ -15315,13 +14582,13 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "A row of mutually exclusive choices that share one sliding indicator, like a\nset of radio buttons drawn as a switch between views: `<prism-segmented-control\nlabel=\"Range\"><prism-segment value=\"day\">Day</prism-segment>…`.\n\n- A native `<fieldset>` with a `<legend>` carrying `label` (`hide-label`\n  keeps it for screen readers only). Put help text in the `description` slot\n  and the message for a failed check in the `error` slot.\n- Each child `prism-segment` is drawn as a native `<input type=\"radio\">` inside\n  a real `<label>`, all in this one shadow root so they share a name. Tab\n  stop, arrow keys (all four, skipping disabled segments) and Space are the\n  browser's, with no key handling here. Chrome and Firefox also wrap round at\n  the ends and flip Left and Right in right-to-left text; WebKit does\n  neither, as for any native radios.\n- `value` is the picked segment's `value` (empty: none, and no indicator).\n  It is what is submitted under `name`. `required` fails validation while\n  none is picked. A segment with `checked` in the markup sets the starting\n  value. Resets to the starting value with the form.\n- Fires `input` and `change` after each user pick.\n- Disabling the control disables every segment in it.\n- With polish motion on, pressing scales the segment evenly (about 3%) and\n  it eases back. Otherwise, and under `prefers-reduced-motion: reduce`, only\n  the press colour shows.\n- Each segment's parts also carry `checked` and `disabled` while they apply,\n  so a theme can target `::part(segment checked)`.\n- Sizes `sm`, `md`, `lg` follow the control heights and density. `full-width`\n  shares the row equally.\n- With polish motion on, the indicator slides to the picked segment on two\n  springs (one per edge) so it stretches on the way, about 325ms\n  (`--prism-motion-segmented`), with a small overshoot that never leaves the\n  track. A new pick during the move turns it round from where it is.\n  Transform and opacity only. Nothing moves on first paint, on a resize, or\n  when the width of a segment changes: the indicator just follows. A change\n  from code moves the same way as a click. Without polish motion, and under\n  `prefers-reduced-motion: reduce`, the indicator jumps to a static selected\n  surface and the colours change at once.",
+          "description": "A row of mutually exclusive choices that share one sliding indicator, like a\nset of radio buttons drawn as a switch between views: `<prism-segmented-control\nlabel=\"Range\"><prism-segment value=\"day\">Day</prism-segment>…`.\n\n- A native `<fieldset>` with a `<legend>` carrying `label` (`hide-label`\n  keeps it for screen readers only). Put help text in the `description` slot\n  and the message for a failed check in the `error` slot.\n- Each child `prism-segment` is drawn as a native `<input type=\"radio\">` inside\n  a real `<label>`, all in this one shadow root so they share a name. Tab\n  stop, arrow keys (all four, skipping disabled segments) and Space are the\n  browser's, with no key handling here. Chrome and Firefox also wrap round at\n  the ends and flip Left and Right in right-to-left text; WebKit does\n  neither, as for any native radios.\n- `value` is the picked segment's `value` (empty: none, and no indicator).\n  It is what is submitted under `name`. `required` fails validation while\n  none is picked. A segment with `checked` in the markup sets the starting\n  value. Resets to the starting value with the form.\n- Fires `input` and `change` after each user pick.\n- Disabling the control disables every segment in it.\n- With polish motion on, pressing scales the segment evenly (about 3%) and\n  it eases back. Otherwise, and under `prefers-reduced-motion: reduce`, only\n  the press colour shows.\n- Each segment's parts also carry `checked` and `disabled` while they apply,\n  so a theme can target `::part(segment checked)`.\n- Sizes `sm`, `md`, `lg` follow the control heights and density. `full-width`\n  shares the row equally.\n- With polish motion on, the indicator slides to the picked segment on two\n  springs (one per edge) so it stretches on the way, about 525ms\n  (`--prism-motion-segmented`), with a small overshoot that never leaves the\n  track. A new pick during the move turns it round from where it is.\n  Transform and opacity only. Nothing moves on first paint, on a resize, or\n  when the width of a segment changes: the indicator just follows. A change\n  from code moves the same way as a click. Without polish motion, and under\n  `prefers-reduced-motion: reduce`, the indicator jumps to a static selected\n  surface and the colours change at once.",
           "name": "PrismSegmentedControl",
           "cssProperties": [
             {
               "description": "Time the indicator takes to settle on a segment. Defaults to `--prism-motion-segmented`.",
               "name": "--prism-segmented-duration",
-              "default": "325ms"
+              "default": "525ms"
             }
           ],
           "cssParts": [
@@ -15756,7 +15023,7 @@
                   "text": "number"
                 }
               },
-              "description": "Ms the slide takes: `--prism-segmented-duration`, or the token's 325."
+              "description": "Ms the slide takes: `--prism-segmented-duration`, or the token's 525."
             },
             {
               "kind": "method",
@@ -17155,487 +16422,6 @@
     },
     {
       "kind": "javascript-module",
-      "path": "src/tag/tag.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "A short label on an item: a category, a keyword or a property, so people can\nfind and tell things apart. Names and values follow the Tag page: `job`,\n`emphasis` and `tone`. `size` is NAME PROVISIONAL.\n\nFour behaviors, split by what a person can do (not by colour):\n- read-only (default): a label, no click.\n- `dismissible`: a remove button (\"Remove tag: {text}\"); fires\n  `prism-tag-remove` with `detail: { source }`. The tag does not remove\n  itself: the app decides.\n- `selectable`: a toggle button (`aria-pressed`); fires `prism-tag-select`.\n- `trigger`: a button that opens something (a Select) and shows a caret in\n  the trailing slot; fires `prism-tag-trigger`. It looks like any other Tag.\n\nA long label never wraps. It shrinks to fit, capped at\n`min(var(--prism-tag-max-inline-size), 100%)`, and truncates in the middle\nso the start and the last `--prism-tag-truncate-tail` characters stay\nvisible. The full label is always the accessible name. Short labels are\nnot cut.\n\nA Tag never navigates. For a link use a link. For a count or Live / Running\n/ Stopped use Badge.\n\nAccessibility: the text is the name and the meaning, so colour is never the\nonly signal. An icon only helps reading. Interactive tags are at least 24px\nhigh even at `size=\"sm\"` (WCAG 2.5.8).",
-          "name": "PrismTag",
-          "cssParts": [
-            {
-              "description": "The tag box (a span, or a button when interactive).",
-              "name": "base"
-            },
-            {
-              "description": "The text.",
-              "name": "label"
-            },
-            {
-              "description": "The remove button of a dismissible tag.",
-              "name": "remove"
-            }
-          ],
-          "slots": [
-            {
-              "description": "The text. Required, short.",
-              "name": ""
-            },
-            {
-              "description": "Optional icon in front. Decorative.",
-              "name": "icon"
-            },
-            {
-              "description": "Optional, after the text. A caret by default on a `trigger`.",
-              "name": "trailing"
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "job",
-              "type": {
-                "text": "TagJob | undefined"
-              },
-              "description": "The Tag's meaning. Only a label for scripts and analytics.",
-              "attribute": "job",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "emphasis",
-              "type": {
-                "text": "'high' | 'low' | 'ghost'"
-              },
-              "default": "'low'",
-              "description": "How loud the fill is. `low` (light tint) is the default.",
-              "attribute": "emphasis",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "tone",
-              "type": {
-                "text": "TagTone"
-              },
-              "default": "'neutral'",
-              "description": "The colour family. The text carries the meaning, not the colour.",
-              "attribute": "tone",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "size",
-              "type": {
-                "text": "'sm' | 'md'"
-              },
-              "default": "'md'",
-              "description": "`sm` is 20px, `md` 24px. NAME PROVISIONAL.",
-              "attribute": "size",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "dismissible",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Adds a remove button.",
-              "attribute": "dismissible",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "selectable",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Makes the tag an on/off toggle.",
-              "attribute": "selectable",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "selected",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Whether a selectable tag is on.",
-              "attribute": "selected",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "trigger",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Makes the tag a button that opens a Select (or similar).",
-              "attribute": "trigger",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "expanded",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Trigger: whether what it opens is open.",
-              "attribute": "expanded"
-            },
-            {
-              "kind": "field",
-              "name": "disabled",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "attribute": "disabled",
-              "reflects": true
-            },
-            {
-              "kind": "field",
-              "name": "removeLabel",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "description": "Label for the remove button's name, after \"Remove tag:\". Defaults to the text.",
-              "attribute": "remove-label"
-            },
-            {
-              "kind": "field",
-              "name": "tabbable",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "true",
-              "description": "Whether this tag's button is in the tab order. Tag Group sets exactly one\nfocusable tag to true so the group is a single tab stop.",
-              "attribute": "tabbable"
-            },
-            {
-              "kind": "field",
-              "name": "text",
-              "type": {
-                "text": "string"
-              },
-              "privacy": "private",
-              "default": "''"
-            },
-            {
-              "kind": "field",
-              "name": "tail",
-              "type": {
-                "text": "number"
-              },
-              "privacy": "private",
-              "default": "6"
-            },
-            {
-              "kind": "field",
-              "name": "#internals",
-              "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "method",
-              "name": "#state",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "name",
-                  "type": {
-                    "text": "string"
-                  }
-                },
-                {
-                  "name": "on",
-                  "type": {
-                    "text": "boolean"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "#syncTail",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "description": "Reads the themable tail length; no layout measurement."
-            },
-            {
-              "kind": "method",
-              "name": "#split",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "{ start: string; end: string } | null"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "#readText",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "slot",
-                  "type": {
-                    "text": "HTMLSlotElement"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "field",
-              "name": "#onSlot",
-              "privacy": "private"
-            },
-            {
-              "kind": "method",
-              "name": "#fire",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "name",
-                  "type": {
-                    "text": "string"
-                  }
-                },
-                {
-                  "name": "detail",
-                  "optional": true,
-                  "type": {
-                    "text": "unknown"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "field",
-              "name": "#onSelect",
-              "privacy": "private"
-            },
-            {
-              "kind": "field",
-              "name": "#onRemove",
-              "privacy": "private"
-            },
-            {
-              "kind": "field",
-              "name": "#onRemoveKey",
-              "privacy": "private"
-            },
-            {
-              "kind": "method",
-              "name": "focus",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "options",
-                  "optional": true,
-                  "type": {
-                    "text": "FocusOptions"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "#label",
-              "privacy": "private"
-            }
-          ],
-          "events": [
-            {
-              "name": "name",
-              "type": {
-                "text": "CustomEvent"
-              }
-            },
-            {
-              "description": "The remove button was pressed. `detail: { source }`.",
-              "name": "prism-tag-remove"
-            },
-            {
-              "description": "A selectable tag toggled. `detail: { selected }`.",
-              "name": "prism-tag-select"
-            },
-            {
-              "description": "A trigger tag was pressed.",
-              "name": "prism-tag-trigger"
-            }
-          ],
-          "attributes": [
-            {
-              "name": "job",
-              "type": {
-                "text": "TagJob | undefined"
-              },
-              "description": "The Tag's meaning. Only a label for scripts and analytics.",
-              "fieldName": "job"
-            },
-            {
-              "name": "emphasis",
-              "type": {
-                "text": "'high' | 'low' | 'ghost'"
-              },
-              "default": "'low'",
-              "description": "How loud the fill is. `low` (light tint) is the default.",
-              "fieldName": "emphasis"
-            },
-            {
-              "name": "tone",
-              "type": {
-                "text": "TagTone"
-              },
-              "default": "'neutral'",
-              "description": "The colour family. The text carries the meaning, not the colour.",
-              "fieldName": "tone"
-            },
-            {
-              "name": "size",
-              "type": {
-                "text": "'sm' | 'md'"
-              },
-              "default": "'md'",
-              "description": "`sm` is 20px, `md` 24px. NAME PROVISIONAL.",
-              "fieldName": "size"
-            },
-            {
-              "name": "dismissible",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Adds a remove button.",
-              "fieldName": "dismissible"
-            },
-            {
-              "name": "selectable",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Makes the tag an on/off toggle.",
-              "fieldName": "selectable"
-            },
-            {
-              "name": "selected",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Whether a selectable tag is on.",
-              "fieldName": "selected"
-            },
-            {
-              "name": "trigger",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Makes the tag a button that opens a Select (or similar).",
-              "fieldName": "trigger"
-            },
-            {
-              "name": "expanded",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Trigger: whether what it opens is open.",
-              "fieldName": "expanded"
-            },
-            {
-              "name": "disabled",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "fieldName": "disabled"
-            },
-            {
-              "name": "remove-label",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "description": "Label for the remove button's name, after \"Remove tag:\". Defaults to the text.",
-              "fieldName": "removeLabel"
-            },
-            {
-              "name": "tabbable",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "true",
-              "description": "Whether this tag's button is in the tab order. Tag Group sets exactly one\nfocusable tag to true so the group is a single tab stop.",
-              "fieldName": "tabbable"
-            }
-          ],
-          "cssStates": [
-            {
-              "description": "A selectable tag that is on.",
-              "name": "selected"
-            },
-            {
-              "description": "A selectable or trigger tag.",
-              "name": "interactive"
-            },
-            {
-              "description": "A disabled interactive tag.",
-              "name": "disabled"
-            }
-          ],
-          "superclass": {
-            "name": "LitElement",
-            "package": "lit"
-          },
-          "tagName": "prism-tag",
-          "customElement": true
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "PrismTag",
-          "declaration": {
-            "name": "PrismTag",
-            "module": "src/tag/tag.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
       "path": "src/tag-group/tag-group.ts",
       "declarations": [
         {
@@ -17919,6 +16705,461 @@
           "declaration": {
             "name": "PrismTagGroup",
             "module": "src/tag-group/tag-group.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/tag/tag.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A short label on an item: a category, a keyword or a property, so people can\nfind and tell things apart. Names and values follow the Tag page: `job`,\n`emphasis` and `tone`. `size` is NAME PROVISIONAL.\n\nFour behaviors, split by what a person can do (not by colour):\n- read-only (default): a label, no click.\n- `dismissible`: a remove button (\"Remove tag: {text}\"); fires\n  `prism-tag-remove` with `detail: { source }`. The tag does not remove\n  itself: the app decides.\n- `selectable`: a toggle button (`aria-pressed`); fires `prism-tag-select`.\n- `trigger`: a button that opens something (a Select) and shows a caret in\n  the trailing slot; fires `prism-tag-trigger`. It looks like any other Tag.\n\nA long label never wraps. It shrinks to fit, capped at\n`min(var(--prism-tag-max-inline-size), 100%)`, and truncates in the middle\nso the start and the last `--prism-tag-truncate-tail` characters stay\nvisible. The full label is always the accessible name. Short labels are\nnot cut.\n\nA Tag never navigates. For a link use a link. For a count or Live / Running\n/ Stopped use Badge.\n\nAccessibility: the text is the name and the meaning, so colour is never the\nonly signal. An icon only helps reading. Interactive tags are at least 24px\nhigh even at `size=\"sm\"` (WCAG 2.5.8).",
+          "name": "PrismTag",
+          "cssParts": [
+            {
+              "description": "The tag box (a span, or a button when interactive).",
+              "name": "base"
+            },
+            {
+              "description": "The text.",
+              "name": "label"
+            },
+            {
+              "description": "The remove button of a dismissible tag.",
+              "name": "remove"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The text. Required, short.",
+              "name": ""
+            },
+            {
+              "description": "Optional icon in front. Decorative.",
+              "name": "icon"
+            },
+            {
+              "description": "Optional, after the text. A caret by default on a `trigger`.",
+              "name": "trailing"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "job",
+              "type": {
+                "text": "TagJob | undefined"
+              },
+              "description": "The Tag's meaning. Only a label for scripts and analytics.",
+              "attribute": "job",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "emphasis",
+              "type": {
+                "text": "'high' | 'low' | 'ghost'"
+              },
+              "default": "'low'",
+              "description": "How loud the fill is. `low` (light tint) is the default.",
+              "attribute": "emphasis",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "tone",
+              "type": {
+                "text": "TagTone"
+              },
+              "default": "'neutral'",
+              "description": "The colour family. The text carries the meaning, not the colour.",
+              "attribute": "tone",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "type": {
+                "text": "'sm' | 'md'"
+              },
+              "default": "'md'",
+              "description": "`sm` is 20px, `md` 24px. NAME PROVISIONAL.",
+              "attribute": "size",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "dismissible",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Adds a remove button.",
+              "attribute": "dismissible",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "selectable",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Makes the tag an on/off toggle.",
+              "attribute": "selectable",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "selected",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Whether a selectable tag is on.",
+              "attribute": "selected",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "trigger",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Makes the tag a button that opens a Select (or similar).",
+              "attribute": "trigger",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "expanded",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Trigger: whether what it opens is open.",
+              "attribute": "expanded"
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "disabled",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "removeLabel",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Label for the remove button's name, after \"Remove tag:\". Defaults to the text.",
+              "attribute": "remove-label"
+            },
+            {
+              "kind": "field",
+              "name": "tabbable",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "true",
+              "description": "Whether this tag's button is in the tab order. Tag Group sets exactly one\nfocusable tag to true so the group is a single tab stop.",
+              "attribute": "tabbable"
+            },
+            {
+              "kind": "field",
+              "name": "text",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "private",
+              "default": "''"
+            },
+            {
+              "kind": "field",
+              "name": "tail",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "private",
+              "default": "6"
+            },
+            {
+              "kind": "field",
+              "name": "#internals",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "#state",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "name",
+                  "type": {
+                    "text": "string"
+                  }
+                },
+                {
+                  "name": "on",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#syncTail",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Reads the themable tail length; no layout measurement."
+            },
+            {
+              "kind": "method",
+              "name": "#split",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "{ start: string; end: string } | null"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#readText",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "slot",
+                  "type": {
+                    "text": "HTMLSlotElement"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "#onSlot",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onSelect",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onRemove",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onTrigger",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onRemoveKey",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "focus",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "options",
+                  "optional": true,
+                  "type": {
+                    "text": "FocusOptions"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#label",
+              "privacy": "private"
+            }
+          ],
+          "events": [
+            {
+              "description": "The remove button was pressed. `detail: { source }`.",
+              "name": "prism-tag-remove"
+            },
+            {
+              "description": "A selectable tag toggled. `detail: { selected }`.",
+              "name": "prism-tag-select"
+            },
+            {
+              "description": "A trigger tag was pressed.",
+              "name": "prism-tag-trigger"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "job",
+              "type": {
+                "text": "TagJob | undefined"
+              },
+              "description": "The Tag's meaning. Only a label for scripts and analytics.",
+              "fieldName": "job"
+            },
+            {
+              "name": "emphasis",
+              "type": {
+                "text": "'high' | 'low' | 'ghost'"
+              },
+              "default": "'low'",
+              "description": "How loud the fill is. `low` (light tint) is the default.",
+              "fieldName": "emphasis"
+            },
+            {
+              "name": "tone",
+              "type": {
+                "text": "TagTone"
+              },
+              "default": "'neutral'",
+              "description": "The colour family. The text carries the meaning, not the colour.",
+              "fieldName": "tone"
+            },
+            {
+              "name": "size",
+              "type": {
+                "text": "'sm' | 'md'"
+              },
+              "default": "'md'",
+              "description": "`sm` is 20px, `md` 24px. NAME PROVISIONAL.",
+              "fieldName": "size"
+            },
+            {
+              "name": "dismissible",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Adds a remove button.",
+              "fieldName": "dismissible"
+            },
+            {
+              "name": "selectable",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Makes the tag an on/off toggle.",
+              "fieldName": "selectable"
+            },
+            {
+              "name": "selected",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Whether a selectable tag is on.",
+              "fieldName": "selected"
+            },
+            {
+              "name": "trigger",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Makes the tag a button that opens a Select (or similar).",
+              "fieldName": "trigger"
+            },
+            {
+              "name": "expanded",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Trigger: whether what it opens is open.",
+              "fieldName": "expanded"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "disabled"
+            },
+            {
+              "name": "remove-label",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Label for the remove button's name, after \"Remove tag:\". Defaults to the text.",
+              "fieldName": "removeLabel"
+            },
+            {
+              "name": "tabbable",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "true",
+              "description": "Whether this tag's button is in the tab order. Tag Group sets exactly one\nfocusable tag to true so the group is a single tab stop.",
+              "fieldName": "tabbable"
+            }
+          ],
+          "cssStates": [
+            {
+              "description": "A selectable tag that is on.",
+              "name": "selected"
+            },
+            {
+              "description": "A selectable or trigger tag.",
+              "name": "interactive"
+            },
+            {
+              "description": "A disabled interactive tag.",
+              "name": "disabled"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "prism-tag",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "PrismTag",
+          "declaration": {
+            "name": "PrismTag",
+            "module": "src/tag/tag.ts"
           }
         }
       ]

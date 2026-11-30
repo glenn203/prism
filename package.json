@@ -267,10 +267,10 @@
   },
   "customElements": "./custom-elements.json",
   "scripts": {
-    "build": "pnpm tokens && node scripts/build-theme.mjs && rimraf dist && tsc -p tsconfig.build.json && node -e \"require('fs').cpSync('src/tokens/tokens.css','dist/tokens/tokens.css');require('fs').cpSync('src/theme/theme.css','dist/theme/theme.css');require('fs').cpSync('src/theme/theme-accent.css','dist/theme/theme-accent.css');require('fs').cpSync('src/theme/polish.css','dist/theme/polish.css')\"",
+    "build": "pnpm tokens && node scripts/build-theme.mjs && rimraf dist && tsc -p tsconfig.build.json && node -e \"require('fs').cpSync('src/tokens/tokens.css','dist/tokens/tokens.css');require('fs').cpSync('src/theme/theme.css','dist/theme/theme.css');require('fs').cpSync('src/theme/theme-accent.css','dist/theme/theme-accent.css');require('fs').cpSync('src/theme/polish.css','dist/theme/polish.css')\" && pnpm analyze",
     "analyze": "cem analyze --config custom-elements-manifest.config.mjs",
     "typecheck": "tsc --noEmit",
-    "lint": "eslint . && stylelint 'src/**/*.css' 'showcase/**/*.css' && node scripts/check-prefixes.mjs && node scripts/build-theme.mjs check && tsc --noEmit",
+    "lint": "eslint . && stylelint 'src/**/*.css' 'showcase/**/*.css' && node scripts/check-prefixes.mjs && node scripts/build-theme.mjs check && tsc --noEmit && node scripts/check-manifest.mjs",
     "format": "prettier . --write",
     "format:check": "prettier . --check",
     "check": "pnpm lint && pnpm format:check && node --test test/tokens.test.mjs",
@@ -279,11 +279,12 @@
     "storybook": "storybook dev -p 6006 --no-open",
     "build-storybook": "storybook build --disable-telemetry -o storybook-static && node scripts/storybook-title.mjs",
     "changeset": "changeset",
-    "release": "pnpm build && pnpm analyze && changeset publish",
+    "release": "pnpm build && changeset publish",
     "tokens": "node scripts/build-tokens.mjs",
     "build-showcase": "vite build --config showcase/vite.config.ts",
     "showcase": "vite dev --config showcase/vite.config.ts --port 4177",
-    "build-pages": "node scripts/build-pages.mjs"
+    "build-pages": "node scripts/build-pages.mjs",
+    "analyze:check": "node scripts/check-manifest.mjs"
   },
   "peerDependencies": {
     "lit": "^3.2.1"

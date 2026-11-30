@@ -281,20 +281,36 @@ export class PrismTag extends LitElement {
     this.#readText(event.target as HTMLSlotElement);
   };
 
-  #fire(name: string, detail?: unknown): void {
-    this.dispatchEvent(
-      new CustomEvent(name, { bubbles: true, composed: true, detail }),
-    );
-  }
-
   #onSelect = (): void => {
     if (this.disabled) return;
     this.selected = !this.selected;
-    this.#fire('prism-tag-select', { selected: this.selected });
+    this.dispatchEvent(
+      new CustomEvent('prism-tag-select', {
+        bubbles: true,
+        composed: true,
+        detail: { selected: this.selected },
+      }),
+    );
   };
 
   #onRemove = (source: TagRemoveSource): void => {
-    this.#fire('prism-tag-remove', { source });
+    this.dispatchEvent(
+      new CustomEvent('prism-tag-remove', {
+        bubbles: true,
+        composed: true,
+        detail: { source },
+      }),
+    );
+  };
+
+  #onTrigger = (): void => {
+    if (this.disabled) return;
+    this.dispatchEvent(
+      new CustomEvent('prism-tag-trigger', {
+        bubbles: true,
+        composed: true,
+      }),
+    );
   };
 
   #onRemoveKey = (event: KeyboardEvent): void => {
@@ -343,7 +359,7 @@ export class PrismTag extends LitElement {
         aria-haspopup="listbox"
         aria-expanded=${this.expanded ? 'true' : 'false'}
         ?disabled=${this.disabled}
-        @click=${() => !this.disabled && this.#fire('prism-tag-trigger')}
+        @click=${this.#onTrigger}
       >
         ${content}<slot name="trailing">${iconChevronDown()}</slot>
       </button>`;
