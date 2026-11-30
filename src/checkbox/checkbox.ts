@@ -257,7 +257,7 @@ export class PrismCheckbox extends FormControl(LitElement) {
   /** Size: sm, md or lg. */
   @property({ reflect: true }) size: 'sm' | 'md' | 'lg' = 'md';
 
-  @query('[part="base"]') private readonly base: HTMLInputElement | null = null;
+  @query('[part="base"]') private readonly base!: HTMLInputElement | null;
 
   readonly #id = uniqueId('prism-checkbox');
   readonly #validity = new FieldValidityController(this);

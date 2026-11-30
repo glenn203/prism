@@ -176,7 +176,7 @@ export class PrismSelect extends FormControl(LitElement) {
   @property({ type: Boolean, reflect: true }) required = false;
 
   @query('[part="trigger"]')
-  private readonly trigger: HTMLSelectElement | null = null;
+  private readonly trigger!: HTMLSelectElement | null;
 
   readonly #nudge: SpringMotion<'n', 'anchor'> = new SpringMotion(
     ['n'],

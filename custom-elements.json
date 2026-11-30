@@ -651,7 +651,6 @@
               },
               "privacy": "private",
               "readonly": true,
-              "default": "null",
               "inheritedFrom": {
                 "name": "ButtonBase",
                 "module": "src/internal/button-base.ts"
@@ -2893,8 +2892,7 @@
                 "text": "HTMLInputElement | null"
               },
               "privacy": "private",
-              "readonly": true,
-              "default": "null"
+              "readonly": true
             },
             {
               "kind": "field",
@@ -4713,8 +4711,7 @@
                 "text": "HTMLInputElement | null"
               },
               "privacy": "private",
-              "readonly": true,
-              "default": "null"
+              "readonly": true
             },
             {
               "kind": "field",
@@ -5812,7 +5809,6 @@
               },
               "privacy": "private",
               "readonly": true,
-              "default": "null",
               "inheritedFrom": {
                 "name": "ButtonBase",
                 "module": "src/internal/button-base.ts"
@@ -9302,8 +9298,7 @@
                 "text": "HTMLElement | null"
               },
               "privacy": "private",
-              "readonly": true,
-              "default": "null"
+              "readonly": true
             },
             {
               "kind": "field",
@@ -9312,8 +9307,7 @@
                 "text": "HTMLElement | null"
               },
               "privacy": "private",
-              "readonly": true,
-              "default": "null"
+              "readonly": true
             },
             {
               "kind": "field",
@@ -12689,8 +12683,7 @@
                 "text": "HTMLFieldSetElement | null"
               },
               "privacy": "private",
-              "readonly": true,
-              "default": "null"
+              "readonly": true
             },
             {
               "kind": "field",
@@ -15502,8 +15495,7 @@
                 "text": "HTMLFieldSetElement | null"
               },
               "privacy": "private",
-              "readonly": true,
-              "default": "null"
+              "readonly": true
             },
             {
               "kind": "field",
@@ -15512,8 +15504,7 @@
                 "text": "HTMLElement | null"
               },
               "privacy": "private",
-              "readonly": true,
-              "default": "null"
+              "readonly": true
             },
             {
               "kind": "field",
@@ -15522,8 +15513,7 @@
                 "text": "HTMLElement | null"
               },
               "privacy": "private",
-              "readonly": true,
-              "default": "null"
+              "readonly": true
             },
             {
               "kind": "field",
@@ -16451,8 +16441,7 @@
                 "text": "HTMLSelectElement | null"
               },
               "privacy": "private",
-              "readonly": true,
-              "default": "null"
+              "readonly": true
             },
             {
               "kind": "field",
@@ -17223,8 +17212,7 @@
                 "text": "HTMLInputElement | null"
               },
               "privacy": "private",
-              "readonly": true,
-              "default": "null"
+              "readonly": true
             },
             {
               "kind": "field",

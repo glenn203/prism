@@ -164,8 +164,7 @@ export class PrismRadioGroup extends FormControl(LitElement) {
   /** Size of every radio: sm, md or lg. */
   @property({ reflect: true }) size: 'sm' | 'md' | 'lg' = 'md';
 
-  @query('[part~="group"]') private readonly group: HTMLFieldSetElement | null =
-    null;
+  @query('[part~="group"]') private readonly group!: HTMLFieldSetElement | null;
 
   readonly #id = uniqueId('prism-radio-group');
   readonly #validity = new FieldValidityController(this);

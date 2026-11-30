@@ -27,7 +27,7 @@ export abstract class ButtonBase extends FormAssociated(LitElement) {
   /** Makes this a toggle button when set. `undefined` means not a toggle. */
   @property({ type: Boolean, reflect: true }) pressed?: boolean;
 
-  @query('button') private readonly button: HTMLButtonElement | null = null;
+  @query('button') private readonly button!: HTMLButtonElement | null;
 
   /** Toggle, then submit or reset the owning form when `type` asks for it. */
   #onClick = (): void => {

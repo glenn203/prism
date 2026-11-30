@@ -264,7 +264,7 @@ export class PrismSwitch extends FormControl(LitElement) {
   @property({ reflect: true }) size: 'sm' | 'md' | 'lg' = 'md';
 
   @query('[part="base"] > input')
-  private readonly input: HTMLInputElement | null = null;
+  private readonly input!: HTMLInputElement | null;
 
   #defaultChecked?: boolean;
   readonly #validity = new FieldValidityController(this);

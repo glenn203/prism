@@ -135,7 +135,7 @@ export class PrismCardSelect extends LitElement {
   @property({ type: Number }) posinset?: number;
   @property({ type: Number }) setsize?: number;
 
-  @query('input') private readonly input: HTMLInputElement | null = null;
+  @query('input') private readonly input!: HTMLInputElement | null;
   readonly #check = new CheckMark(this);
 
   override focus(options?: FocusOptions): void {

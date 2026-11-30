@@ -205,11 +205,9 @@ export class PrismSegmentedControl extends FormControl(LitElement) {
   @property({ type: Boolean, reflect: true, attribute: 'full-width' })
   fullWidth = false;
 
-  @query('[part="group"]') private readonly group: HTMLFieldSetElement | null =
-    null;
-  @query('[part="track"]') private readonly track: HTMLElement | null = null;
-  @query('[part="indicator"]') private readonly indicator: HTMLElement | null =
-    null;
+  @query('[part="group"]') private readonly group!: HTMLFieldSetElement | null;
+  @query('[part="track"]') private readonly track!: HTMLElement | null;
+  @query('[part="indicator"]') private readonly indicator!: HTMLElement | null;
 
   readonly #id = uniqueId('prism-segmented-control');
   readonly #validity = new FieldValidityController(this);

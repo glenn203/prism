@@ -83,9 +83,8 @@ export class PrismMenu extends LitElement {
   /** Which edge of the button the popup aligns to. Follows direction. */
   @property({ reflect: true }) align: 'end' | 'start' = 'end';
 
-  @query('[part="trigger"]') private readonly trigger: HTMLElement | null =
-    null;
-  @query('[part="popup"]') private readonly popup: HTMLElement | null = null;
+  @query('[part="trigger"]') private readonly trigger!: HTMLElement | null;
+  @query('[part="popup"]') private readonly popup!: HTMLElement | null;
 
   readonly #internals = this.attachInternals();
   readonly #id = uniqueId('prism-menu');
