@@ -59,12 +59,24 @@ export function applyViolations(
 export function assignSlot(
   root: ShadowRoot | null | undefined,
   name: string,
-  nodes: Element[],
+  nodes: Array<Element | Text>,
 ): void {
   const slot = root?.querySelector(
     name ? `slot[name="${name}"]` : 'slot:not([name])',
   );
   if (slot instanceof HTMLSlotElement) slot.assign(...nodes);
+}
+
+/** @internal Default-slot nodes: elements with no `slot`, plus non-whitespace text. */
+export function defaultSlotNodes(host: Element): Array<Element | Text> {
+  return [...host.childNodes].filter((node): node is Element | Text => {
+    if (node.nodeType === Node.TEXT_NODE)
+      return (node.textContent ?? '').trim() !== '';
+    return (
+      node.nodeType === Node.ELEMENT_NODE &&
+      !(node as Element).hasAttribute('slot')
+    );
+  });
 }
 
 const tag = (el: Element): string => el.localName;

@@ -184,12 +184,6 @@ export const cardStyles = [
     [part='footer'] ::slotted(prism-card-actions) {
       margin-inline-start: auto;
     }
-    /* A violation is never rendered (see card-slots.ts). */
-    ::slotted([data-prism-invalid]) {
-      /* stylelint-disable-next-line declaration-no-important --
-         the only rule that beats author display on a slotted node */
-      display: none !important;
-    }
     /* Narrow: everything stacks, actions stay at the end. */
     :host(:state(narrow)) [part='footer'] {
       flex-direction: column;

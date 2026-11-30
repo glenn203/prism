@@ -111,6 +111,26 @@ const isHidden = (page: Page, sel: string) =>
       expect(inContent.sort()).toEqual(['a', 'b']);
     });
 
+    test('bare text in the default slot still renders', async ({ page }) => {
+      await setup(
+        page,
+        `<prism-card><prism-card-title slot="header" level="2">T</prism-card-title>Visible copy</prism-card>`,
+      );
+      const assigned = await page.locator('prism-card').evaluate((el) => {
+        const content = el.shadowRoot!.querySelector('[part="content"]')!;
+        return [...content.querySelectorAll('slot')].flatMap((s) =>
+          s
+            .assignedNodes()
+            .map((n) =>
+              n.nodeType === Node.TEXT_NODE ? (n.textContent ?? '').trim() : '',
+            )
+            .filter(Boolean),
+        );
+      });
+      expect(assigned).toContain('Visible copy');
+      await expect(page.getByText('Visible copy')).toBeVisible();
+    });
+
     test('role: group standalone, none inside an li, listitem inside prism-card-list', async ({
       page,
     }) => {
@@ -254,7 +274,7 @@ const isHidden = (page: Page, sel: string) =>
          <prism-card><prism-card-title slot="header" level="3">T</prism-card-title>
          <div slot="header" id="stray" class="flexy">Stray</div></prism-card>`,
       );
-      expect(await hidden(page, '#stray')).toBe(true);
+      expect(await isHidden(page, '#stray')).toBe(true);
       expect(await page.locator('#stray').getAttribute('hidden')).toBeNull();
       expect(
         errors.some((e) => e.includes('not an approved header part')),

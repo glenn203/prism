@@ -1064,13 +1064,13 @@ test('resting focus ring has no blur (no sub-pixel fringe)', () => {
     refs[tone] = { ...refs.neutral };
     fallbacks[tone] = { ...fallbacks.neutral };
     for (const m of chunk.matchAll(
-      /--_tone-([a-z-]+): var\(--prism-color-([a-z-]+), (#[0-9a-f]{6})\);/g,
+      /'([a-z-]+)':\s*\['([a-z-]+)',\s*'(#[0-9a-f]{6})'\]/g,
     )) {
       refs[tone][m[1]] = m[2];
       fallbacks[tone][m[1]] = m[3];
     }
   };
-  const idx = (t) => block.indexOf(`:host([\${a}='${t}'])`);
+  const idx = (t) => block.indexOf(`  ${t}: {`);
   refs.neutral = {};
   fallbacks.neutral = {};
   read('neutral', block.slice(0, idx('accent')));
