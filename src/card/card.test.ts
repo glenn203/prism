@@ -3,7 +3,14 @@
 import { expect, test, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { mount } from '../../test/fixture.js';
-import { axBusy, axName, axRole, menuItem } from '../../test/ax.js';
+import {
+  axBusy,
+  axIgnored,
+  axName,
+  axRole,
+  cardListPosition,
+  menuItem,
+} from '../../test/ax.js';
 
 // --- card.test.ts ---
 {
@@ -1084,17 +1091,21 @@ import { axBusy, axName, axRole, menuItem } from '../../test/ax.js';
       page,
     }) => {
       await setup(page, LIST('total="30" page-size="12" page="2"'));
-      const pos = await page.evaluate(() =>
-        [...document.querySelectorAll('#l prism-card')].map((c) => [
-          c.getAttribute('aria-posinset'),
-          c.getAttribute('aria-setsize'),
-        ]),
-      );
-      expect(pos).toEqual([
-        ['13', '30'],
-        ['14', '30'],
-        ['15', '30'],
-      ]);
+      const cards = page.locator('#l prism-card');
+      expect(await cardListPosition(cards.nth(0))).toEqual({
+        pos: 13,
+        size: 30,
+      });
+      expect(await cardListPosition(cards.nth(1))).toEqual({
+        pos: 14,
+        size: 30,
+      });
+      expect(await cardListPosition(cards.nth(2))).toEqual({
+        pos: 15,
+        size: 30,
+      });
+      await expect(cards.nth(0)).not.toHaveAttribute('aria-posinset');
+      await expect(cards.nth(0)).not.toHaveAttribute('aria-setsize');
       for (const card of await page.locator('#l prism-card').all())
         expect(await axRole(card)).toBe('listitem');
     });
@@ -1570,11 +1581,11 @@ import { axBusy, axName, axRole, menuItem } from '../../test/ax.js';
       await expect(page.locator('#w').locator('[part="status"]')).toHaveText(
         'Loading',
       );
-      // Decorative: hidden from assistive technology.
-      await expect(page.locator('prism-card-skeleton')).toHaveAttribute(
+      // Decorative: hidden from assistive technology, not via a host attribute.
+      await expect(page.locator('prism-card-skeleton')).not.toHaveAttribute(
         'aria-hidden',
-        'true',
       );
+      expect(await axIgnored(page.locator('prism-card-skeleton'))).toBe(true);
     });
 
     test('error: says what failed, one Retry, only this widget; Retry fires and the content returns', async ({

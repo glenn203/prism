@@ -66,9 +66,11 @@ export class PrismCardSkeleton extends LitElement {
   /** Text variant only. */
   @property({ type: Number }) lines = 3;
 
+  readonly #internals = this.attachInternals();
+
   override connectedCallback(): void {
     super.connectedCallback();
-    this.setAttribute('aria-hidden', 'true');
+    this.#internals.ariaHidden = 'true';
   }
 
   override render() {

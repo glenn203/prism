@@ -85,7 +85,7 @@ export class PrismMenuItem extends LitElement {
 
   #syncRole(): void {
     this.#internals.role = this.checkable ? 'menuitemcheckbox' : 'menuitem';
-    this.#internals.ariaDisabled = String(this.disabled);
+    this.#internals.ariaDisabled = this.disabled ? 'true' : null;
     this.#internals.ariaChecked = this.checkable ? String(this.checked) : null;
   }
 

@@ -12,7 +12,7 @@ import {
 } from '../../test/press.js';
 import { polishMotion } from '../../test/polish-motion.js';
 import { axe } from '../../test/axe.js';
-import { axName, axRole } from '../../test/ax.js';
+import { axDisabled, axName, axRole } from '../../test/ax.js';
 
 // --- card-clickable.test.ts ---
 {
@@ -351,9 +351,11 @@ import { axName, axRole } from '../../test/ax.js';
         `<prism-card id="c" type="clickable" disabled style="width:320px"><prism-card-title slot="header" level="3" href="#x">Locked</prism-card-title></prism-card>`,
       );
       expect(errors.some((e) => e.includes('says why'))).toBe(true);
-      const a = page.getByRole('link', { name: 'Locked' });
-      await expect(a).toHaveAttribute('aria-disabled', 'true');
-      await expect(a).not.toHaveAttribute('href', /.+/);
+      await expect(page.getByRole('link', { name: 'Locked' })).toHaveCount(0);
+      await expect(page.getByRole('heading', { name: 'Locked' })).toBeVisible();
+      expect(await axRole(page.locator('#c'))).toBe('group');
+      expect(await axDisabled(page.locator('#c'))).toBe(true);
+      expect(await page.locator('#c').getAttribute('aria-disabled')).toBeNull();
       const c = await box(page, '#c');
       await page.mouse.move(c.x + 20, c.y + c.h / 2);
       await page.mouse.click(c.x + 20, c.y + c.h / 2);
