@@ -557,6 +557,82 @@ import { axBusy, axRole, cardListPosition, menuItem } from '../../test/ax.js';
         '1 selected',
       );
     });
+
+    const partStyle = (
+      page: Page,
+      selector: string,
+      part: string,
+      prop: 'backgroundColor' | 'color' | 'borderTopWidth',
+    ) =>
+      page.locator(selector).evaluate(
+        (el, args) => {
+          const node = el.shadowRoot!.querySelector(`[part="${args.part}"]`);
+          if (!node) throw new Error(`no part ${args.part}`);
+          return getComputedStyle(node)[args.prop];
+        },
+        { part, prop },
+      );
+
+    test('shadow defaults keep the theme fill of the same light-DOM controls', async ({
+      page,
+    }) => {
+      await setup(
+        page,
+        `<prism-button variant="secondary" id="ref-retry">Retry</prism-button>
+         <prism-button variant="ghost" disabled id="ref-prev">Previous</prism-button>
+         <prism-card-skeleton variant="card" shape="card" id="ref-sk"></prism-card-skeleton>
+         <prism-card-list id="l" label="Resources" state="error" state-message="The resources service is down."></prism-card-list>
+         <prism-card-list id="m" label="Loading resources" state="loading" skeleton-count="2"></prism-card-list>
+         <prism-card-list id="p" label="Paged" total="40" page-size="12">${card('a')}</prism-card-list>`,
+      );
+      expect(
+        await partStyle(page, '#l prism-button', 'base', 'backgroundColor'),
+      ).toBe(await partStyle(page, '#ref-retry', 'base', 'backgroundColor'));
+      expect(await partStyle(page, '#l prism-button', 'base', 'color')).toBe(
+        await partStyle(page, '#ref-retry', 'base', 'color'),
+      );
+      const sk = page.locator('#m prism-card-skeleton').first();
+      expect(
+        await sk.evaluate((el) => {
+          const line = el.shadowRoot!.querySelector('[part="line"]')!;
+          return getComputedStyle(line).backgroundColor;
+        }),
+      ).toBe(await partStyle(page, '#ref-sk', 'line', 'backgroundColor'));
+      const skBg = await sk.evaluate((el) => {
+        const line = el.shadowRoot!.querySelector('[part="line"]')!;
+        return getComputedStyle(line).backgroundColor;
+      });
+      expect(skBg).not.toMatch(/rgba?\(0,\s*0,\s*0,\s*0\)|transparent/);
+      expect(
+        await partStyle(page, '#p prism-button[disabled]', 'base', 'color'),
+      ).toBe(await partStyle(page, '#ref-prev', 'base', 'color'));
+    });
+
+    test('skeleton lines have a fill from their own styles', async ({
+      page,
+    }) => {
+      await setup(
+        page,
+        `<prism-card-skeleton id="sk" variant="card" shape="card"></prism-card-skeleton>
+         <prism-card-list id="m" label="Loading resources" state="loading" skeleton-count="1"></prism-card-list>`,
+      );
+      const lineFill = (sel: string) =>
+        page.locator(sel).evaluate((el) => {
+          const line = el.shadowRoot!.querySelector('[part="line"]')!;
+          return getComputedStyle(line).backgroundColor;
+        });
+      const own = await lineFill('#sk');
+      const listed = await lineFill('#m prism-card-skeleton');
+      expect(own).not.toMatch(/rgba?\(0,\s*0,\s*0,\s*0\)|transparent/);
+      expect(listed).toBe(own);
+      await page.locator('#sk').evaluate((el) => {
+        (el as HTMLElement).style.setProperty(
+          '--prism-card-skeleton-fill',
+          'rgb(255, 0, 0)',
+        );
+      });
+      expect(await lineFill('#sk')).toBe('rgb(255, 0, 0)');
+    });
   });
   // axe-core computes roles from content attributes, so it misses
   // ElementInternals listitem on the cards (Chrome's accessibility tree does not).

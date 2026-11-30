@@ -123,6 +123,8 @@ function draw(pose: Pose<Key>): Record<Layer, Keyframe> {
  * @slot - Extra label content, shown after `label`.
  * @slot description - Help text under the label.
  * @slot error - Message shown while the checkbox is invalid.
+ * @cssprop [--prism-choice-cursor=pointer] - Cursor on the checkbox.
+ * @cssprop [--prism-choice-cursor-disabled=default] - Cursor when the checkbox is disabled.
  * @csspart container - Wraps the control and its text.
  * @csspart control - Wraps the input and the drawn box; the 24px minimum hit area.
  * @csspart base - The native checkbox input, laid over the whole control; it carries the focus ring.
