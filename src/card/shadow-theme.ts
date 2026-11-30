@@ -41,7 +41,10 @@ export const shadowControlTheme = css`
     --_border: transparent;
   }
   prism-card-skeleton::part(line) {
-    background: var(--prism-color-surface-pressed);
+    background: var(
+      --prism-card-skeleton-fill,
+      var(--prism-color-surface-pressed)
+    );
     border-radius: var(--prism-radius-3);
     animation: prism-card-pulse 1.6s var(--prism-ease-standard) infinite;
   }

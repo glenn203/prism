@@ -606,6 +606,32 @@ import { axBusy, axRole, cardListPosition, menuItem } from '../../test/ax.js';
         await partStyle(page, '#p prism-button[disabled]', 'base', 'color'),
       ).toBe(await partStyle(page, '#ref-prev', 'base', 'color'));
     });
+
+    test('skeleton lines have a fill from their own styles', async ({
+      page,
+    }) => {
+      await setup(
+        page,
+        `<prism-card-skeleton id="sk" variant="card" shape="card"></prism-card-skeleton>
+         <prism-card-list id="m" label="Loading resources" state="loading" skeleton-count="1"></prism-card-list>`,
+      );
+      const lineFill = (sel: string) =>
+        page.locator(sel).evaluate((el) => {
+          const line = el.shadowRoot!.querySelector('[part="line"]')!;
+          return getComputedStyle(line).backgroundColor;
+        });
+      const own = await lineFill('#sk');
+      const listed = await lineFill('#m prism-card-skeleton');
+      expect(own).not.toMatch(/rgba?\(0,\s*0,\s*0,\s*0\)|transparent/);
+      expect(listed).toBe(own);
+      await page.locator('#sk').evaluate((el) => {
+        (el as HTMLElement).style.setProperty(
+          '--prism-card-skeleton-fill',
+          'rgb(255, 0, 0)',
+        );
+      });
+      expect(await lineFill('#sk')).toBe('rgb(255, 0, 0)');
+    });
   });
 }
 
