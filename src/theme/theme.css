@@ -836,10 +836,10 @@ prism-menu-item:state(active)::part(base) {
   outline: var(--prism-focus-ring-width) solid var(--prism-color-focus-ring);
   outline-offset: -2px;
 }
-/* ---------- Card (names provisional except Card, CardTitle, CardDescription) ----------
+/* ---------- Card ----------
  * Colours, border, radius and elevation only; padding and layout live in the
  * component. Elevation uses the predefined levels (hover = raised at rest,
- * default = the dragged copy in a later milestone, urgent is never used).
+ * default = the dragged copy, urgent is never used).
  * A card is either bordered or raised, never both; borderless has neither. */
 prism-card::part(base) {
   /* Fill and text come through the shared state layer: a clickable or choice
@@ -970,7 +970,10 @@ prism-card-title::part(toggle):focus-visible {
 }
 /* Skeleton */
 prism-card-skeleton::part(line) {
-  background: var(--prism-color-surface-pressed);
+  background: var(
+    --prism-card-skeleton-fill,
+    var(--prism-color-surface-pressed)
+  );
   border-radius: var(--prism-radius-3);
   animation: prism-card-pulse 1.6s var(--prism-ease-standard) infinite;
 }

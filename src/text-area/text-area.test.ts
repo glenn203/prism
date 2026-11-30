@@ -46,6 +46,7 @@ test('TextArea: rows, autosize grows, no Enter submit, polite counter', async ({
 });
 
 axeInThemes(
+  'text area',
   `<prism-text-area label="Lens notes" name="notes" rows="3"></prism-text-area>`,
   setup,
 );

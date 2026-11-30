@@ -455,7 +455,7 @@ test('focus ring total reach (offset + ring + halo) is at most 4px', () => {
   assert.ok(reach <= 4, `reach ${reach}px`);
 });
 
-// ---------- Motion (token names provisional) ----------
+// ---------- Motion ----------
 const parseLinear = (css) => {
   const m = /^linear\(([^()]*)\)$/.exec(css);
   assert.ok(m, `not a linear(): ${css.slice(0, 40)}`);
@@ -882,7 +882,7 @@ const MATRIX = [
       ['color.text', 'icon'], // hover icon colour
     ],
   ],
-  // Card family (Milestone 1). Cards are not interactive yet, so these rows also stand
+  // Card family. Cards are not interactive yet, so these rows also stand
   // in for the controls placed on them: the surface is the base the overlay of
   // a ghost button or icon button composites over.
   [
@@ -905,7 +905,7 @@ const MATRIX = [
       ['color.text-muted', 'icon'],
     ],
   ],
-  // Milestone 2: clickable, choice and collection cards. The edge (strong border) and
+  // Clickable, choice and collection cards. The edge (strong border) and
   // the selected ring (accent) are non-text and must hold 3:1 against the card
   // fill in every state, and the text on the overlay 4.5:1.
   [
@@ -920,7 +920,7 @@ const MATRIX = [
       ['color.text', 'icon'], // check mark / radio dot
     ],
   ],
-  // Milestone 3: widget (metric number, label, range line and its "Overridden" flag),
+  // Widget (metric number, label, range line and its "Overridden" flag),
   // the collapsible toggle (title text, chevron over the hover and press tint),
   // and the card list (selected count, pager text, page-size select edge).
   // Skeleton lines are decorative (aria-hidden) and carry no information.
@@ -953,7 +953,7 @@ const MATRIX = [
       ['color.border-strong', 'border'], // page-size select edge
     ],
   ],
-  // Milestone 4: the drag handle (grip icon, tinted on hover and press), the drop line
+  // The drag handle (grip icon, tinted on hover and press), the drop line
   // and its dot (accent), and the drag copy (text, strong edge). The original
   // dims to 40% while it is dragged; that transient state is not measured.
   [
@@ -1064,13 +1064,13 @@ test('resting focus ring has no blur (no sub-pixel fringe)', () => {
     refs[tone] = { ...refs.neutral };
     fallbacks[tone] = { ...fallbacks.neutral };
     for (const m of chunk.matchAll(
-      /--_tone-([a-z-]+): var\(--prism-color-([a-z-]+), (#[0-9a-f]{6})\);/g,
+      /'([a-z-]+)':\s*\['([a-z-]+)',\s*'(#[0-9a-f]{6})'\]/g,
     )) {
       refs[tone][m[1]] = m[2];
       fallbacks[tone][m[1]] = m[3];
     }
   };
-  const idx = (t) => block.indexOf(`:host([\${a}='${t}'])`);
+  const idx = (t) => block.indexOf(`  ${t}: {`);
   refs.neutral = {};
   fallbacks.neutral = {};
   read('neutral', block.slice(0, idx('accent')));

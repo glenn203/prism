@@ -400,6 +400,7 @@ import { polishMotion } from '../../test/polish-motion.js';
     });
   });
   axeInThemes(
+    'tag',
     `<prism-tag>Aperture</prism-tag>
      <prism-tag tone="success">Live</prism-tag>
      <prism-tag dismissible>Prism</prism-tag>`,

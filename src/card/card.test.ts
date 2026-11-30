@@ -111,6 +111,26 @@ const isHidden = (page: Page, sel: string) =>
       expect(inContent.sort()).toEqual(['a', 'b']);
     });
 
+    test('bare text in the default slot still renders', async ({ page }) => {
+      await setup(
+        page,
+        `<prism-card><prism-card-title slot="header" level="2">T</prism-card-title>Visible copy</prism-card>`,
+      );
+      const assigned = await page.locator('prism-card').evaluate((el) => {
+        const content = el.shadowRoot!.querySelector('[part="content"]')!;
+        return [...content.querySelectorAll('slot')].flatMap((s) =>
+          s
+            .assignedNodes()
+            .map((n) =>
+              n.nodeType === Node.TEXT_NODE ? (n.textContent ?? '').trim() : '',
+            )
+            .filter(Boolean),
+        );
+      });
+      expect(assigned).toContain('Visible copy');
+      await expect(page.getByText('Visible copy')).toBeVisible();
+    });
+
     test('role: group standalone, none inside an li, listitem inside prism-card-list', async ({
       page,
     }) => {
@@ -243,6 +263,22 @@ const isHidden = (page: Page, sel: string) =>
         errors.some((e) => e.includes('not an approved header part')),
       ).toBe(true);
       await expect(page.getByText('Stray')).toBeVisible();
+    });
+
+    test('an author display rule does not show an unapproved child', async ({
+      page,
+    }) => {
+      const errors = await setup(
+        page,
+        `<style>.flexy{display:flex}</style>
+         <prism-card><prism-card-title slot="header" level="3">T</prism-card-title>
+         <div slot="header" id="stray" class="flexy">Stray</div></prism-card>`,
+      );
+      expect(await isHidden(page, '#stray')).toBe(true);
+      expect(await page.locator('#stray').getAttribute('hidden')).toBeNull();
+      expect(
+        errors.some((e) => e.includes('not an approved header part')),
+      ).toBe(true);
     });
 
     test('one title, one description, one tag, one icon at most', async ({
@@ -713,6 +749,7 @@ const isHidden = (page: Page, sel: string) =>
       expect(overflow).toBe(false);
     });
     axeInThemes(
+      'card',
       `<prism-card>
       <prism-card-title slot="header" level="3">Lumen Board</prism-card-title>
       <prism-card-description slot="header">Owner: Iris Vale</prism-card-description>

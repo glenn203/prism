@@ -170,6 +170,7 @@ test('OtpInput description sits 4px below the boxes', async ({ page }) => {
 });
 
 axeInThemes(
+  'otp input',
   `<prism-otp-input label="Access code" name="otp" required>
     <span slot="error">Enter the 6-digit code.</span>
   </prism-otp-input>`,

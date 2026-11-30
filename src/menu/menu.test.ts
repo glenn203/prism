@@ -222,13 +222,19 @@ async function axeSetup(page: Page, markup: string) {
   await mount(page, markup);
   await page.addStyleTag({ path: 'src/tokens/tokens.css' });
   await page.addStyleTag({ path: 'src/theme/theme.css' });
+  await page.getByRole('button', { name: 'Catalogue actions' }).click();
+  await expect(page.getByRole('menu')).toBeVisible();
 }
 
+// axe-core computes roles from content attributes, so it misses
+// ElementInternals on the items (Chrome's accessibility tree does not).
 axeInThemes(
+  'menu',
   `<prism-menu label="Catalogue actions">
     <prism-menu-item>Open</prism-menu-item>
     <prism-menu-item>Export</prism-menu-item>
     <prism-menu-item disabled>Archive</prism-menu-item>
   </prism-menu>`,
   axeSetup,
+  { 'aria-required-children': { enabled: false } },
 );

@@ -140,6 +140,7 @@ test.describe('prism-avatar', () => {
 });
 
 axeInThemes(
+  'avatar',
   `<prism-avatar name="Iris Vale"></prism-avatar>
    <prism-avatar name="Rowan Thorne" size="sm"></prism-avatar>`,
   setup,

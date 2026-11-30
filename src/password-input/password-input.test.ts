@@ -54,6 +54,7 @@ test('PasswordInput: toggle a11y, keeps caret + selection, autocomplete, no leak
 });
 
 axeInThemes(
+  'password input',
   `<prism-password-input label="Vault password" name="pw"></prism-password-input>`,
   setup,
 );

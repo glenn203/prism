@@ -90,6 +90,7 @@ test.describe('prism-description-list', () => {
 // axe-core walks the DOM, so it misses <dt>/<dd> inside each item's shadow
 // (items use display:contents so the accessibility tree is a real list).
 axeInThemes(
+  'description list',
   `<prism-description-list label="Lens details">
      <prism-description-list-item label="Aperture">f/1.8</prism-description-list-item>
      <prism-description-list-item label="Focal length">85mm</prism-description-list-item>

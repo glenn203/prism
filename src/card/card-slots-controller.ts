@@ -6,6 +6,7 @@ import type { PrismCardHandle } from './card-handle.js';
 import {
   applyViolations,
   assignSlot,
+  defaultSlotNodes,
   devError,
   validateFooter,
   validateHeader,
@@ -149,11 +150,7 @@ export class CardSlotsController implements ReactiveController {
     assignSlot(root, 'footer', footer);
     assignSlot(root, 'state', this.#slotted('state'));
     assignSlot(root, 'content', this.#slotted('content'));
-    assignSlot(
-      root,
-      '',
-      [...this.#host.children].filter((c) => !c.hasAttribute('slot')),
-    );
+    assignSlot(root, '', defaultSlotNodes(this.#host));
   }
 
   #syncName(header: Element[]): void {

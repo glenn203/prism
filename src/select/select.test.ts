@@ -887,6 +887,7 @@ for (const tag of ['prism-text-field', 'prism-select']) {
 }
 
 axeInThemes(
+  'select',
   `<prism-select label="Focal length">
     <prism-option value="50">50mm</prism-option>
     <prism-option value="85">85mm</prism-option>

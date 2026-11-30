@@ -87,6 +87,7 @@ test.describe('prism-badge', () => {
 });
 
 axeInThemes(
+  'badge',
   `<prism-button variant="ghost">Updates <prism-badge count="12"></prism-badge></prism-button>
    <prism-badge count="3" tone="danger"></prism-badge>`,
   setup,

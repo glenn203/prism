@@ -155,6 +155,7 @@ test('type="submit" joins the form with name and value', async ({ page }) => {
 });
 
 axeInThemes(
+  'icon button',
   `<prism-icon-button label="Refresh the Lumen Board">r</prism-icon-button>
    <prism-icon-button label="Export" disabled>x</prism-icon-button>`,
   setup,
