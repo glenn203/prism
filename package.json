@@ -215,6 +215,54 @@
     "./tag-group/define": {
       "types": "./dist/tag-group/define.d.ts",
       "import": "./dist/tag-group/define.js"
+    },
+    "./tag": {
+      "types": "./dist/tag/tag.d.ts",
+      "import": "./dist/tag/tag.js"
+    },
+    "./tag/define": {
+      "types": "./dist/tag/define.d.ts",
+      "import": "./dist/tag/define.js"
+    },
+    "./badge": {
+      "types": "./dist/badge/badge.d.ts",
+      "import": "./dist/badge/badge.js"
+    },
+    "./badge/define": {
+      "types": "./dist/badge/define.d.ts",
+      "import": "./dist/badge/define.js"
+    },
+    "./avatar": {
+      "types": "./dist/avatar/avatar.d.ts",
+      "import": "./dist/avatar/avatar.js"
+    },
+    "./avatar/define": {
+      "types": "./dist/avatar/define.d.ts",
+      "import": "./dist/avatar/define.js"
+    },
+    "./progress": {
+      "types": "./dist/progress/progress.d.ts",
+      "import": "./dist/progress/progress.js"
+    },
+    "./progress/define": {
+      "types": "./dist/progress/define.d.ts",
+      "import": "./dist/progress/define.js"
+    },
+    "./description-list": {
+      "types": "./dist/description-list/description-list.d.ts",
+      "import": "./dist/description-list/description-list.js"
+    },
+    "./description-list-item": {
+      "types": "./dist/description-list/description-list-item.d.ts",
+      "import": "./dist/description-list/description-list-item.js"
+    },
+    "./description-list/define": {
+      "types": "./dist/description-list/define.d.ts",
+      "import": "./dist/description-list/define.js"
+    },
+    "./menu-item": {
+      "types": "./dist/menu/menu-item.d.ts",
+      "import": "./dist/menu/menu-item.js"
     }
   },
   "customElements": "./custom-elements.json",
