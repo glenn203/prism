@@ -8,7 +8,7 @@ import {
 } from 'lit';
 import { property } from 'lit/decorators.js';
 import { styleMap } from 'lit/directives/style-map.js';
-import { FormAssociated } from './form-associated.js';
+import { FormControl } from './form-control.js';
 import { stateLayer } from './state-layer.js';
 import { uniqueId } from './ids.js';
 import { controlBox, controlSize, textRole } from './control-styles.js';
@@ -41,7 +41,7 @@ type NativeControl = HTMLInputElement | HTMLTextAreaElement;
  *
  * @internal
  */
-export abstract class TextControl extends FormAssociated(LitElement) {
+export abstract class TextControl extends FormControl(LitElement) {
   static override shadowRootOptions: ShadowRootInit = {
     ...LitElement.shadowRootOptions,
     delegatesFocus: true,
@@ -245,26 +245,6 @@ export abstract class TextControl extends FormAssociated(LitElement) {
     this.#defaultValue = this.getAttribute('value') ?? '';
   }
 
-  get validity(): ValidityState {
-    return this.internals.validity;
-  }
-  get validationMessage(): string {
-    return this.internals.validationMessage;
-  }
-  checkValidity(): boolean {
-    return this.internals.checkValidity();
-  }
-  reportValidity(): boolean {
-    this.validityCtl.touch();
-    return this.internals.reportValidity();
-  }
-  /** Custom error, like the native setCustomValidity(). */
-  setCustomValidity(message: string): void {
-    this.#custom = message;
-    this.requestUpdate();
-  }
-  #custom = '';
-
   override focus(options?: FocusOptions): void {
     this.control?.focus(options);
   }
@@ -272,16 +252,22 @@ export abstract class TextControl extends FormAssociated(LitElement) {
     this.control?.select();
   }
 
-  formResetCallback(): void {
-    this.value = this.#defaultValue;
-    this.validityCtl.reset();
+  protected override get validityController() {
+    return this.validityCtl;
   }
-  formStateRestoreCallback(state: string | File | FormData | null): void {
+
+  protected override resetFormValue(): void {
+    this.value = this.#defaultValue;
+  }
+
+  protected override restoreFormValue(
+    state: string | File | FormData | null,
+  ): void {
     if (typeof state === 'string') this.value = state;
   }
 
   /** Value submitted with the form (subclasses may normalise). */
-  protected formValue(): string {
+  protected override formValue(): string {
     return this.value;
   }
 
@@ -305,8 +291,12 @@ export abstract class TextControl extends FormAssociated(LitElement) {
     super.updated(changed);
     const el = this.control;
     if (!el) return;
-    if (this.#custom) {
-      this.internals.setValidity({ customError: true }, this.#custom, el);
+    if (this.customValidityMessage) {
+      this.internals.setValidity(
+        { customError: true },
+        this.customValidityMessage,
+        el,
+      );
     } else if (this.required && !this.isDisabled && this.value === '') {
       this.internals.setValidity(
         { valueMissing: true },

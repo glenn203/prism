@@ -220,6 +220,31 @@ test.describe('prism-switch: forms', () => {
     await expect(sw(page, 'A')).toBeChecked();
     await expect(sw(page, 'B')).not.toBeChecked();
   });
+
+  test('required: invalid until on', async ({ page }) => {
+    await setup(
+      page,
+      '<form><prism-switch id="s" name="sync" label="Sync" required></prism-switch></form>',
+    );
+    const host = page.locator('#s');
+    expect(
+      await host.evaluate(
+        (el) => (el as never as HTMLInputElement).validity.valueMissing,
+      ),
+    ).toBe(true);
+    expect(
+      await host.evaluate((el) =>
+        (el as never as HTMLInputElement).checkValidity(),
+      ),
+    ).toBe(false);
+    await expect(sw(page, 'Sync')).toHaveJSProperty('required', true);
+    await sw(page, 'Sync').click();
+    expect(
+      await host.evaluate((el) =>
+        (el as never as HTMLInputElement).checkValidity(),
+      ),
+    ).toBe(true);
+  });
 });
 
 // ---- look and motion ----

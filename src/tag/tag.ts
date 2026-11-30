@@ -5,6 +5,8 @@ import { tonePalette } from '../internal/tones.js';
 import { pressDepth, pressScale } from '../internal/press-scale.js';
 import { stateLayer } from '../internal/state-layer.js';
 import { visuallyHidden } from '../internal/visually-hidden.js';
+import { toggleState } from '../internal/states.js';
+import { devError } from '../internal/dev.js';
 
 export type TagTone =
   'neutral' | 'info' | 'success' | 'warning' | 'danger' | 'accent';
@@ -215,9 +217,14 @@ export class PrismTag extends LitElement {
 
   override willUpdate(): void {
     const interactive = this.selectable || this.trigger;
-    this.#state('interactive', interactive);
-    this.#state('selected', this.selectable && this.selected);
-    this.#state('disabled', interactive && this.disabled);
+    toggleState(this.#internals, 'interactive', interactive);
+    toggleState(this.#internals, 'selected', this.selectable && this.selected);
+    toggleState(this.#internals, 'disabled', interactive && this.disabled);
+    if (this.selectable && this.trigger)
+      devError(
+        this,
+        '`selectable` and `trigger` are different behaviors; use one.',
+      );
   }
 
   override firstUpdated(): void {
@@ -229,20 +236,6 @@ export class PrismTag extends LitElement {
 
   override updated(): void {
     this.#syncTail();
-    if (this.selectable && this.trigger)
-      console.error(
-        '[prism-tag] `selectable` and `trigger` are different behaviors; use one.',
-        this,
-      );
-  }
-
-  #state(name: string, on: boolean): void {
-    try {
-      if (on) this.#internals.states.add(name);
-      else this.#internals.states.delete(name);
-    } catch {
-      /* :state() unsupported */
-    }
   }
 
   /** Reads the themable tail length; no layout measurement. */
@@ -271,10 +264,7 @@ export class PrismTag extends LitElement {
       .replace(/\s+/g, ' ')
       .trim();
     if (!this.text)
-      console.error(
-        '[prism-tag] A tag needs text: colour and icons are never enough.',
-        this,
-      );
+      devError(this, 'A tag needs text: colour and icons are never enough.');
   }
 
   #onSlot = (event: Event): void => {

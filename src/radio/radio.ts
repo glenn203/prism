@@ -1,5 +1,7 @@
 import { LitElement, css, html } from 'lit';
 import { property } from 'lit/decorators.js';
+import { toggleState } from '../internal/states.js';
+import { devError } from '../internal/dev.js';
 
 /**
  * One choice in a radio group: `<prism-radio value="weekly" label="Weekly">`
@@ -59,21 +61,13 @@ export class PrismRadio extends LitElement {
   }
 
   override willUpdate(): void {
-    const states = this.#internals.states;
-    for (const [name, on] of [
-      ['checked', this.checked],
-      ['disabled', this.disabled],
-    ] as const)
-      if (on) states.add(name);
-      else states.delete(name);
+    toggleState(this.#internals, 'checked', this.checked);
+    toggleState(this.#internals, 'disabled', this.disabled);
+    if (!this.label && !this.textContent?.trim())
+      devError(this, '`label` is required: a radio needs an accessible name.');
   }
 
   override updated(changed: Map<PropertyKey, unknown>): void {
-    if (!this.label && !this.textContent?.trim())
-      console.error(
-        '[prism-radio] `label` is required: a radio needs an accessible name.',
-        this,
-      );
     // The group draws this radio, so tell it when the content or state moved.
     if (
       ['value', 'label', 'description', 'disabled'].some((k) => changed.has(k))

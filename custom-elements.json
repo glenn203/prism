@@ -3063,41 +3063,13 @@
           "type": {
             "text": "string"
           },
-          "default": "'data-prism-invalid'",
-          "description": "What a Card's restricted slots accept. The card spec (\"Header slot:\napproved parts\", \"Footer slot: approved parts\", \"Content-only cards\") is the\nsource; this file only encodes it. Part names beyond the spec are\nprovisional.\n\nAn unapproved element is NOT rendered (`data-prism-invalid` + the card CSS\nhides it) and one `console.error` explains why. The content slot is free."
+          "default": "'data-prism-invalid'"
         },
         {
           "kind": "variable",
           "name": "cardDev",
-          "type": {
-            "text": "object"
-          },
-          "default": "{ errors: true }",
+          "default": "prismDev",
           "description": "Set to false to silence the dev errors (for example in production builds)."
-        },
-        {
-          "kind": "function",
-          "name": "devError",
-          "return": {
-            "type": {
-              "text": "void"
-            }
-          },
-          "parameters": [
-            {
-              "name": "element",
-              "type": {
-                "text": "Element"
-              }
-            },
-            {
-              "name": "message",
-              "type": {
-                "text": "string"
-              }
-            }
-          ],
-          "description": "One console.error per element and message."
         },
         {
           "kind": "function",
@@ -3859,30 +3831,6 @@
                 "text": "string"
               },
               "readonly": true
-            },
-            {
-              "kind": "method",
-              "name": "#setState",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "name",
-                  "type": {
-                    "text": "string"
-                  }
-                },
-                {
-                  "name": "on",
-                  "type": {
-                    "text": "boolean"
-                  }
-                }
-              ]
             },
             {
               "kind": "method",
@@ -4787,42 +4735,37 @@
             },
             {
               "kind": "field",
-              "name": "validity",
+              "name": "validityController",
               "type": {
-                "text": "ValidityState"
+                "text": "FieldValidityController | undefined"
               },
-              "readonly": true
-            },
-            {
-              "kind": "method",
-              "name": "checkValidity",
-              "return": {
-                "type": {
-                  "text": "boolean"
-                }
+              "privacy": "protected",
+              "description": "Subclasses that show `:state(invalid)` after interaction return their\ncontroller here so reportValidity and form reset stay in sync.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "FormControl",
+                "module": "src/internal/form-control.ts"
               }
             },
             {
               "kind": "method",
-              "name": "reportValidity",
-              "return": {
-                "type": {
-                  "text": "boolean"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "formResetCallback",
+              "name": "resetFormValue",
+              "privacy": "protected",
               "return": {
                 "type": {
                   "text": "void"
                 }
+              },
+              "description": "Restore the default after a form reset.",
+              "inheritedFrom": {
+                "name": "FormControl",
+                "module": "src/internal/form-control.ts"
               }
             },
             {
               "kind": "method",
-              "name": "formStateRestoreCallback",
+              "name": "restoreFormValue",
+              "privacy": "protected",
               "return": {
                 "type": {
                   "text": "void"
@@ -4835,7 +4778,12 @@
                     "text": "string | File | FormData | null"
                   }
                 }
-              ]
+              ],
+              "description": "Restore a previously saved form state.",
+              "inheritedFrom": {
+                "name": "FormControl",
+                "module": "src/internal/form-control.ts"
+              }
             },
             {
               "kind": "method",
@@ -4914,6 +4862,178 @@
                 }
               ],
               "description": "Moves to the current pose; `pop` is the extra push when the state flips."
+            },
+            {
+              "kind": "field",
+              "name": "#custom",
+              "privacy": "private",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "inheritedFrom": {
+                "name": "FormControl",
+                "module": "src/internal/form-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "validity",
+              "type": {
+                "text": "ValidityState"
+              },
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "FormControl",
+                "module": "src/internal/form-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "validationMessage",
+              "type": {
+                "text": "string"
+              },
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "FormControl",
+                "module": "src/internal/form-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "willValidate",
+              "type": {
+                "text": "boolean"
+              },
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "FormControl",
+                "module": "src/internal/form-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "labels",
+              "type": {
+                "text": "NodeList"
+              },
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "FormControl",
+                "module": "src/internal/form-control.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "checkValidity",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "inheritedFrom": {
+                "name": "FormControl",
+                "module": "src/internal/form-control.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "reportValidity",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "inheritedFrom": {
+                "name": "FormControl",
+                "module": "src/internal/form-control.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "setCustomValidity",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "message",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "Custom error, like the native setCustomValidity().",
+              "inheritedFrom": {
+                "name": "FormControl",
+                "module": "src/internal/form-control.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "formResetCallback",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "inheritedFrom": {
+                "name": "FormControl",
+                "module": "src/internal/form-control.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "formStateRestoreCallback",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "state",
+                  "type": {
+                    "text": "string | File | FormData | null"
+                  }
+                }
+              ],
+              "inheritedFrom": {
+                "name": "FormControl",
+                "module": "src/internal/form-control.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "formValue",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              },
+              "description": "Value submitted with the form (subclasses may normalise).",
+              "inheritedFrom": {
+                "name": "FormControl",
+                "module": "src/internal/form-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "customValidityMessage",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "protected",
+              "description": "The message passed to the last `setCustomValidity()` call.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "FormControl",
+                "module": "src/internal/form-control.ts"
+              }
             },
             {
               "kind": "field",
@@ -5184,8 +5304,8 @@
           ],
           "mixins": [
             {
-              "name": "FormAssociated",
-              "module": "/src/internal/form-associated.js"
+              "name": "FormControl",
+              "module": "/src/internal/form-control.js"
             }
           ],
           "superclass": {
@@ -5471,30 +5591,6 @@
                   "optional": true,
                   "type": {
                     "text": "FocusOptions"
-                  }
-                }
-              ]
-            },
-            {
-              "kind": "method",
-              "name": "#toggleState",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "name",
-                  "type": {
-                    "text": "string"
-                  }
-                },
-                {
-                  "name": "on",
-                  "type": {
-                    "text": "boolean"
                   }
                 }
               ]
@@ -6445,15 +6541,6 @@
                 }
               },
               "description": "Call after setValidity; returns and applies the visible invalid state."
-            },
-            {
-              "kind": "method",
-              "name": "hostConnected",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
             }
           ]
         }
@@ -8748,30 +8835,6 @@
               }
             },
             {
-              "kind": "method",
-              "name": "#state",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "name",
-                  "type": {
-                    "text": "string"
-                  }
-                },
-                {
-                  "name": "on",
-                  "type": {
-                    "text": "boolean"
-                  }
-                }
-              ]
-            },
-            {
               "kind": "field",
               "name": "#onFocus",
               "privacy": "private",
@@ -9709,6 +9772,215 @@
             },
             {
               "kind": "field",
+              "name": "#custom",
+              "privacy": "private",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "validity",
+              "type": {
+                "text": "ValidityState"
+              },
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "validationMessage",
+              "type": {
+                "text": "string"
+              },
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "willValidate",
+              "type": {
+                "text": "boolean"
+              },
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "labels",
+              "type": {
+                "text": "NodeList"
+              },
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "checkValidity",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "reportValidity",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "setCustomValidity",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "message",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "Custom error, like the native setCustomValidity().",
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "formResetCallback",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "formStateRestoreCallback",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "state",
+                  "type": {
+                    "text": "string | File | FormData | null"
+                  }
+                }
+              ],
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "validityController",
+              "type": {
+                "text": "FieldValidityController | undefined"
+              },
+              "privacy": "protected",
+              "description": "Subclasses that show `:state(invalid)` after interaction return their\ncontroller here so reportValidity and form reset stay in sync.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "customValidityMessage",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "protected",
+              "description": "The message passed to the last `setCustomValidity()` call.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "resetFormValue",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Restore the default after a form reset.",
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "restoreFormValue",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "state",
+                  "type": {
+                    "text": "string | File | FormData | null"
+                  }
+                }
+              ],
+              "description": "Restore a previously saved form state.",
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "field",
               "name": "formAssociated",
               "type": {
                 "text": "boolean"
@@ -10198,91 +10470,6 @@
               }
             },
             {
-              "kind": "field",
-              "name": "validity",
-              "type": {
-                "text": "ValidityState"
-              },
-              "readonly": true,
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "validationMessage",
-              "type": {
-                "text": "string"
-              },
-              "readonly": true,
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "checkValidity",
-              "return": {
-                "type": {
-                  "text": "boolean"
-                }
-              },
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "reportValidity",
-              "return": {
-                "type": {
-                  "text": "boolean"
-                }
-              },
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "setCustomValidity",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "message",
-                  "type": {
-                    "text": "string"
-                  }
-                }
-              ],
-              "description": "Custom error, like the native setCustomValidity().",
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "#custom",
-              "privacy": "private",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
               "kind": "method",
               "name": "focus",
               "return": {
@@ -10312,40 +10499,6 @@
                   "text": "void"
                 }
               },
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "formResetCallback",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "formStateRestoreCallback",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "state",
-                  "type": {
-                    "text": "string | File | FormData | null"
-                  }
-                }
-              ],
               "inheritedFrom": {
                 "name": "TextControl",
                 "module": "src/internal/text-control.ts"
@@ -10775,6 +10928,217 @@
                 }
               },
               "description": "Render the native control. It must carry id `${fieldId}-input`.",
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#custom",
+              "privacy": "private",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "validity",
+              "type": {
+                "text": "ValidityState"
+              },
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "validationMessage",
+              "type": {
+                "text": "string"
+              },
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "willValidate",
+              "type": {
+                "text": "boolean"
+              },
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "labels",
+              "type": {
+                "text": "NodeList"
+              },
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "checkValidity",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "reportValidity",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "setCustomValidity",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "message",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "Custom error, like the native setCustomValidity().",
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "formStateRestoreCallback",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "state",
+                  "type": {
+                    "text": "string | File | FormData | null"
+                  }
+                }
+              ],
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "validityController",
+              "type": {
+                "text": "FieldValidityController | undefined"
+              },
+              "privacy": "protected",
+              "description": "Subclasses that show `:state(invalid)` after interaction return their\ncontroller here so reportValidity and form reset stay in sync.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "formValue",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              },
+              "description": "Value submitted with the form (subclasses may normalise).",
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "customValidityMessage",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "protected",
+              "description": "The message passed to the last `setCustomValidity()` call.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "resetFormValue",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Restore the default after a form reset.",
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "restoreFormValue",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "state",
+                  "type": {
+                    "text": "string | File | FormData | null"
+                  }
+                }
+              ],
+              "description": "Restore a previously saved form state.",
               "inheritedFrom": {
                 "name": "TextControl",
                 "module": "src/internal/text-control.ts"
@@ -11286,91 +11650,6 @@
               }
             },
             {
-              "kind": "field",
-              "name": "validity",
-              "type": {
-                "text": "ValidityState"
-              },
-              "readonly": true,
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "validationMessage",
-              "type": {
-                "text": "string"
-              },
-              "readonly": true,
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "checkValidity",
-              "return": {
-                "type": {
-                  "text": "boolean"
-                }
-              },
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "reportValidity",
-              "return": {
-                "type": {
-                  "text": "boolean"
-                }
-              },
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "setCustomValidity",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "message",
-                  "type": {
-                    "text": "string"
-                  }
-                }
-              ],
-              "description": "Custom error, like the native setCustomValidity().",
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "#custom",
-              "privacy": "private",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
               "kind": "method",
               "name": "focus",
               "return": {
@@ -11400,42 +11679,6 @@
                   "text": "void"
                 }
               },
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "formStateRestoreCallback",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "state",
-                  "type": {
-                    "text": "string | File | FormData | null"
-                  }
-                }
-              ],
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "formValue",
-              "privacy": "protected",
-              "return": {
-                "type": {
-                  "text": "string"
-                }
-              },
-              "description": "Value submitted with the form (subclasses may normalise).",
               "inheritedFrom": {
                 "name": "TextControl",
                 "module": "src/internal/text-control.ts"
@@ -11880,30 +12123,6 @@
               "readonly": true
             },
             {
-              "kind": "method",
-              "name": "#setState",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "name",
-                  "type": {
-                    "text": "string"
-                  }
-                },
-                {
-                  "name": "on",
-                  "type": {
-                    "text": "boolean"
-                  }
-                }
-              ]
-            },
-            {
               "kind": "field",
               "name": "#measure",
               "privacy": "private",
@@ -12220,42 +12439,37 @@
             },
             {
               "kind": "field",
-              "name": "validity",
+              "name": "validityController",
               "type": {
-                "text": "ValidityState"
+                "text": "FieldValidityController | undefined"
               },
-              "readonly": true
-            },
-            {
-              "kind": "method",
-              "name": "checkValidity",
-              "return": {
-                "type": {
-                  "text": "boolean"
-                }
+              "privacy": "protected",
+              "description": "Subclasses that show `:state(invalid)` after interaction return their\ncontroller here so reportValidity and form reset stay in sync.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "FormControl",
+                "module": "src/internal/form-control.ts"
               }
             },
             {
               "kind": "method",
-              "name": "reportValidity",
-              "return": {
-                "type": {
-                  "text": "boolean"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "formResetCallback",
+              "name": "resetFormValue",
+              "privacy": "protected",
               "return": {
                 "type": {
                   "text": "void"
                 }
+              },
+              "description": "Restore the default after a form reset.",
+              "inheritedFrom": {
+                "name": "FormControl",
+                "module": "src/internal/form-control.ts"
               }
             },
             {
               "kind": "method",
-              "name": "formStateRestoreCallback",
+              "name": "restoreFormValue",
+              "privacy": "protected",
               "return": {
                 "type": {
                   "text": "void"
@@ -12268,7 +12482,12 @@
                     "text": "string | File | FormData | null"
                   }
                 }
-              ]
+              ],
+              "description": "Restore a previously saved form state.",
+              "inheritedFrom": {
+                "name": "FormControl",
+                "module": "src/internal/form-control.ts"
+              }
             },
             {
               "kind": "method",
@@ -12407,6 +12626,178 @@
                   }
                 }
               ]
+            },
+            {
+              "kind": "field",
+              "name": "#custom",
+              "privacy": "private",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "inheritedFrom": {
+                "name": "FormControl",
+                "module": "src/internal/form-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "validity",
+              "type": {
+                "text": "ValidityState"
+              },
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "FormControl",
+                "module": "src/internal/form-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "validationMessage",
+              "type": {
+                "text": "string"
+              },
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "FormControl",
+                "module": "src/internal/form-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "willValidate",
+              "type": {
+                "text": "boolean"
+              },
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "FormControl",
+                "module": "src/internal/form-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "labels",
+              "type": {
+                "text": "NodeList"
+              },
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "FormControl",
+                "module": "src/internal/form-control.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "checkValidity",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "inheritedFrom": {
+                "name": "FormControl",
+                "module": "src/internal/form-control.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "reportValidity",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "inheritedFrom": {
+                "name": "FormControl",
+                "module": "src/internal/form-control.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "setCustomValidity",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "message",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "Custom error, like the native setCustomValidity().",
+              "inheritedFrom": {
+                "name": "FormControl",
+                "module": "src/internal/form-control.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "formResetCallback",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "inheritedFrom": {
+                "name": "FormControl",
+                "module": "src/internal/form-control.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "formStateRestoreCallback",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "state",
+                  "type": {
+                    "text": "string | File | FormData | null"
+                  }
+                }
+              ],
+              "inheritedFrom": {
+                "name": "FormControl",
+                "module": "src/internal/form-control.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "formValue",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              },
+              "description": "Value submitted with the form (subclasses may normalise).",
+              "inheritedFrom": {
+                "name": "FormControl",
+                "module": "src/internal/form-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "customValidityMessage",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "protected",
+              "description": "The message passed to the last `setCustomValidity()` call.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "FormControl",
+                "module": "src/internal/form-control.ts"
+              }
             },
             {
               "kind": "field",
@@ -12647,8 +13038,8 @@
           ],
           "mixins": [
             {
-              "name": "FormAssociated",
-              "module": "/src/internal/form-associated.js"
+              "name": "FormControl",
+              "module": "/src/internal/form-control.js"
             }
           ],
           "superclass": {
@@ -13259,6 +13650,230 @@
             },
             {
               "kind": "field",
+              "name": "#custom",
+              "privacy": "private",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "validity",
+              "type": {
+                "text": "ValidityState"
+              },
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "validationMessage",
+              "type": {
+                "text": "string"
+              },
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "willValidate",
+              "type": {
+                "text": "boolean"
+              },
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "labels",
+              "type": {
+                "text": "NodeList"
+              },
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "checkValidity",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "reportValidity",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "setCustomValidity",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "message",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "Custom error, like the native setCustomValidity().",
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "formResetCallback",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "formStateRestoreCallback",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "state",
+                  "type": {
+                    "text": "string | File | FormData | null"
+                  }
+                }
+              ],
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "validityController",
+              "type": {
+                "text": "FieldValidityController | undefined"
+              },
+              "privacy": "protected",
+              "description": "Subclasses that show `:state(invalid)` after interaction return their\ncontroller here so reportValidity and form reset stay in sync.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "formValue",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              },
+              "description": "Value submitted with the form (subclasses may normalise).",
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "customValidityMessage",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "protected",
+              "description": "The message passed to the last `setCustomValidity()` call.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "resetFormValue",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Restore the default after a form reset.",
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "restoreFormValue",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "state",
+                  "type": {
+                    "text": "string | File | FormData | null"
+                  }
+                }
+              ],
+              "description": "Restore a previously saved form state.",
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "field",
               "name": "formAssociated",
               "type": {
                 "text": "boolean"
@@ -13791,91 +14406,6 @@
               }
             },
             {
-              "kind": "field",
-              "name": "validity",
-              "type": {
-                "text": "ValidityState"
-              },
-              "readonly": true,
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "validationMessage",
-              "type": {
-                "text": "string"
-              },
-              "readonly": true,
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "checkValidity",
-              "return": {
-                "type": {
-                  "text": "boolean"
-                }
-              },
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "reportValidity",
-              "return": {
-                "type": {
-                  "text": "boolean"
-                }
-              },
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "setCustomValidity",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "message",
-                  "type": {
-                    "text": "string"
-                  }
-                }
-              ],
-              "description": "Custom error, like the native setCustomValidity().",
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "#custom",
-              "privacy": "private",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
               "kind": "method",
               "name": "focus",
               "return": {
@@ -13905,55 +14435,6 @@
                   "text": "void"
                 }
               },
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "formResetCallback",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "formStateRestoreCallback",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "state",
-                  "type": {
-                    "text": "string | File | FormData | null"
-                  }
-                }
-              ],
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "formValue",
-              "privacy": "protected",
-              "return": {
-                "type": {
-                  "text": "string"
-                }
-              },
-              "description": "Value submitted with the form (subclasses may normalise).",
               "inheritedFrom": {
                 "name": "TextControl",
                 "module": "src/internal/text-control.ts"
@@ -14811,42 +15292,37 @@
             },
             {
               "kind": "field",
-              "name": "validity",
+              "name": "validityController",
               "type": {
-                "text": "ValidityState"
+                "text": "FieldValidityController | undefined"
               },
-              "readonly": true
-            },
-            {
-              "kind": "method",
-              "name": "checkValidity",
-              "return": {
-                "type": {
-                  "text": "boolean"
-                }
+              "privacy": "protected",
+              "description": "Subclasses that show `:state(invalid)` after interaction return their\ncontroller here so reportValidity and form reset stay in sync.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "FormControl",
+                "module": "src/internal/form-control.ts"
               }
             },
             {
               "kind": "method",
-              "name": "reportValidity",
-              "return": {
-                "type": {
-                  "text": "boolean"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "formResetCallback",
+              "name": "resetFormValue",
+              "privacy": "protected",
               "return": {
                 "type": {
                   "text": "void"
                 }
+              },
+              "description": "Restore the default after a form reset.",
+              "inheritedFrom": {
+                "name": "FormControl",
+                "module": "src/internal/form-control.ts"
               }
             },
             {
               "kind": "method",
-              "name": "formStateRestoreCallback",
+              "name": "restoreFormValue",
+              "privacy": "protected",
               "return": {
                 "type": {
                   "text": "void"
@@ -14859,7 +15335,12 @@
                     "text": "string | File | FormData | null"
                   }
                 }
-              ]
+              ],
+              "description": "Restore a previously saved form state.",
+              "inheritedFrom": {
+                "name": "FormControl",
+                "module": "src/internal/form-control.ts"
+              }
             },
             {
               "kind": "method",
@@ -15097,6 +15578,178 @@
                   }
                 }
               ]
+            },
+            {
+              "kind": "field",
+              "name": "#custom",
+              "privacy": "private",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "inheritedFrom": {
+                "name": "FormControl",
+                "module": "src/internal/form-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "validity",
+              "type": {
+                "text": "ValidityState"
+              },
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "FormControl",
+                "module": "src/internal/form-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "validationMessage",
+              "type": {
+                "text": "string"
+              },
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "FormControl",
+                "module": "src/internal/form-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "willValidate",
+              "type": {
+                "text": "boolean"
+              },
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "FormControl",
+                "module": "src/internal/form-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "labels",
+              "type": {
+                "text": "NodeList"
+              },
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "FormControl",
+                "module": "src/internal/form-control.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "checkValidity",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "inheritedFrom": {
+                "name": "FormControl",
+                "module": "src/internal/form-control.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "reportValidity",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "inheritedFrom": {
+                "name": "FormControl",
+                "module": "src/internal/form-control.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "setCustomValidity",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "message",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "Custom error, like the native setCustomValidity().",
+              "inheritedFrom": {
+                "name": "FormControl",
+                "module": "src/internal/form-control.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "formResetCallback",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "inheritedFrom": {
+                "name": "FormControl",
+                "module": "src/internal/form-control.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "formStateRestoreCallback",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "state",
+                  "type": {
+                    "text": "string | File | FormData | null"
+                  }
+                }
+              ],
+              "inheritedFrom": {
+                "name": "FormControl",
+                "module": "src/internal/form-control.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "formValue",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              },
+              "description": "Value submitted with the form (subclasses may normalise).",
+              "inheritedFrom": {
+                "name": "FormControl",
+                "module": "src/internal/form-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "customValidityMessage",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "protected",
+              "description": "The message passed to the last `setCustomValidity()` call.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "FormControl",
+                "module": "src/internal/form-control.ts"
+              }
             },
             {
               "kind": "field",
@@ -15346,8 +15999,8 @@
           ],
           "mixins": [
             {
-              "name": "FormAssociated",
-              "module": "/src/internal/form-associated.js"
+              "name": "FormControl",
+              "module": "/src/internal/form-control.js"
             }
           ],
           "superclass": {
@@ -15558,40 +16211,6 @@
               "readonly": true
             },
             {
-              "kind": "field",
-              "name": "validity",
-              "type": {
-                "text": "ValidityState"
-              },
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "validationMessage",
-              "type": {
-                "text": "string"
-              },
-              "readonly": true
-            },
-            {
-              "kind": "method",
-              "name": "checkValidity",
-              "return": {
-                "type": {
-                  "text": "boolean"
-                }
-              }
-            },
-            {
-              "kind": "method",
-              "name": "reportValidity",
-              "return": {
-                "type": {
-                  "text": "boolean"
-                }
-              }
-            },
-            {
               "kind": "method",
               "name": "focus",
               "return": {
@@ -15630,17 +16249,38 @@
               }
             },
             {
-              "kind": "method",
-              "name": "formResetCallback",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
+              "kind": "field",
+              "name": "validityController",
+              "type": {
+                "text": "FieldValidityController | undefined"
+              },
+              "privacy": "protected",
+              "description": "Subclasses that show `:state(invalid)` after interaction return their\ncontroller here so reportValidity and form reset stay in sync.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "FormControl",
+                "module": "src/internal/form-control.ts"
               }
             },
             {
               "kind": "method",
-              "name": "formStateRestoreCallback",
+              "name": "resetFormValue",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Restore the default after a form reset.",
+              "inheritedFrom": {
+                "name": "FormControl",
+                "module": "src/internal/form-control.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "restoreFormValue",
+              "privacy": "protected",
               "return": {
                 "type": {
                   "text": "void"
@@ -15653,7 +16293,12 @@
                     "text": "string | File | FormData | null"
                   }
                 }
-              ]
+              ],
+              "description": "Restore a previously saved form state.",
+              "inheritedFrom": {
+                "name": "FormControl",
+                "module": "src/internal/form-control.ts"
+              }
             },
             {
               "kind": "method",
@@ -15686,6 +16331,178 @@
                 }
               },
               "description": "A native `change` stays inside the shadow root, so say it again on the host."
+            },
+            {
+              "kind": "field",
+              "name": "#custom",
+              "privacy": "private",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "inheritedFrom": {
+                "name": "FormControl",
+                "module": "src/internal/form-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "validity",
+              "type": {
+                "text": "ValidityState"
+              },
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "FormControl",
+                "module": "src/internal/form-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "validationMessage",
+              "type": {
+                "text": "string"
+              },
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "FormControl",
+                "module": "src/internal/form-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "willValidate",
+              "type": {
+                "text": "boolean"
+              },
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "FormControl",
+                "module": "src/internal/form-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "labels",
+              "type": {
+                "text": "NodeList"
+              },
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "FormControl",
+                "module": "src/internal/form-control.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "checkValidity",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "inheritedFrom": {
+                "name": "FormControl",
+                "module": "src/internal/form-control.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "reportValidity",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "inheritedFrom": {
+                "name": "FormControl",
+                "module": "src/internal/form-control.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "setCustomValidity",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "message",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "Custom error, like the native setCustomValidity().",
+              "inheritedFrom": {
+                "name": "FormControl",
+                "module": "src/internal/form-control.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "formResetCallback",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "inheritedFrom": {
+                "name": "FormControl",
+                "module": "src/internal/form-control.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "formStateRestoreCallback",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "state",
+                  "type": {
+                    "text": "string | File | FormData | null"
+                  }
+                }
+              ],
+              "inheritedFrom": {
+                "name": "FormControl",
+                "module": "src/internal/form-control.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "formValue",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              },
+              "description": "Value submitted with the form (subclasses may normalise).",
+              "inheritedFrom": {
+                "name": "FormControl",
+                "module": "src/internal/form-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "customValidityMessage",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "protected",
+              "description": "The message passed to the last `setCustomValidity()` call.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "FormControl",
+                "module": "src/internal/form-control.ts"
+              }
             },
             {
               "kind": "field",
@@ -15925,8 +16742,8 @@
           ],
           "mixins": [
             {
-              "name": "FormAssociated",
-              "module": "/src/internal/form-associated.js"
+              "name": "FormControl",
+              "module": "/src/internal/form-control.js"
             }
           ],
           "superclass": {
@@ -15954,7 +16771,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "A switch: an on/off control that takes effect right away, like a light\nswitch. Use it for a setting (\"Auto-refresh\"), not for a choice that is only\nsaved when a form is submitted (use a checkbox there).\n\n- A native `<input type=\"checkbox\" switch>` in shadow DOM, labelled only by\n  a `<label for>`. Where the `switch` attribute is not supported, it stays\n  a labelled checkbox (the accessible fallback). Space toggles it; it takes\n  part in the tab order. The track keeps a 24px minimum target.\n- Named by `label` (and any default-slot content). The label is visible by\n  default; `hide-label` hides it from sight only.\n- Joins the surrounding form: submits `value` (default \"on\") under `name`\n  while on, and nothing while off. Resets to its starting state with the form.\n- Fires `input` and `change` after each user toggle.\n- Default look is still and readable: a flat track and pill thumb, the\n  thumb at the start when off and at the end when on, the accent fill\n  on or off at once. Stretch, glint, press-grow, springs and drag live in\n  the polish layer and play only inside a polish motion scope\n  (`data-prism-polish` with `motion`, `all`, or an empty attribute). Under\n  `prefers-reduced-motion: reduce` the thumb jumps and the colour changes\n  over 120ms.\n- State is never colour alone: the thumb sits at the start when off and at\n  the end when on.\n- The hover, selected and pressed fills come from the shared state layer.",
+          "description": "A switch: an on/off control that takes effect right away, like a light\nswitch. Use it for a setting (\"Auto-refresh\"), not for a choice that is only\nsaved when a form is submitted (use a checkbox there).\n\n- A native `<input type=\"checkbox\" switch>` in shadow DOM, labelled only by\n  a `<label for>`. Where the `switch` attribute is not supported, it stays\n  a labelled checkbox (the accessible fallback). Space toggles it; it takes\n  part in the tab order. The track keeps a 24px minimum target.\n- Named by `label` (and any default-slot content). The label is visible by\n  default; `hide-label` hides it from sight only.\n- Joins the surrounding form: submits `value` (default \"on\") under `name`\n  while on, and nothing while off. `required` makes an off switch fail\n  validation. Resets to its starting state with the form.\n- Fires `input` and `change` after each user toggle.\n- Default look is still and readable: a flat track and pill thumb, the\n  thumb at the start when off and at the end when on, the accent fill\n  on or off at once. Stretch, glint, press-grow, springs and drag live in\n  the polish layer and play only inside a polish motion scope\n  (`data-prism-polish` with `motion`, `all`, or an empty attribute). Under\n  `prefers-reduced-motion: reduce` the thumb jumps and the colour changes\n  over 120ms.\n- State is never colour alone: the thumb sits at the start when off and at\n  the end when on.\n- The hover, selected and pressed fills come from the shared state layer.",
           "name": "PrismSwitch",
           "cssProperties": [
             {
@@ -16055,6 +16872,17 @@
             },
             {
               "kind": "field",
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "The switch must be on for the form to submit.",
+              "attribute": "required",
+              "reflects": true
+            },
+            {
+              "kind": "field",
               "name": "size",
               "type": {
                 "text": "'sm' | 'md' | 'lg'"
@@ -16080,6 +16908,13 @@
               "type": {
                 "text": "boolean | undefined"
               }
+            },
+            {
+              "kind": "field",
+              "name": "#validity",
+              "privacy": "private",
+              "readonly": true,
+              "default": "new FieldValidityController(this)"
             },
             {
               "kind": "field",
@@ -16117,12 +16952,187 @@
               "description": "Toggles the switch as if the user had pressed it."
             },
             {
+              "kind": "field",
+              "name": "validityController",
+              "type": {
+                "text": "FieldValidityController | undefined"
+              },
+              "privacy": "protected",
+              "description": "Subclasses that show `:state(invalid)` after interaction return their\ncontroller here so reportValidity and form reset stay in sync.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "FormControl",
+                "module": "src/internal/form-control.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "resetFormValue",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Restore the default after a form reset.",
+              "inheritedFrom": {
+                "name": "FormControl",
+                "module": "src/internal/form-control.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "restoreFormValue",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "state",
+                  "type": {
+                    "text": "string | File | FormData | null"
+                  }
+                }
+              ],
+              "description": "Restore a previously saved form state.",
+              "inheritedFrom": {
+                "name": "FormControl",
+                "module": "src/internal/form-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#onInput",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onChange",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#custom",
+              "privacy": "private",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "inheritedFrom": {
+                "name": "FormControl",
+                "module": "src/internal/form-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "validity",
+              "type": {
+                "text": "ValidityState"
+              },
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "FormControl",
+                "module": "src/internal/form-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "validationMessage",
+              "type": {
+                "text": "string"
+              },
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "FormControl",
+                "module": "src/internal/form-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "willValidate",
+              "type": {
+                "text": "boolean"
+              },
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "FormControl",
+                "module": "src/internal/form-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "labels",
+              "type": {
+                "text": "NodeList"
+              },
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "FormControl",
+                "module": "src/internal/form-control.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "checkValidity",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "inheritedFrom": {
+                "name": "FormControl",
+                "module": "src/internal/form-control.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "reportValidity",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "inheritedFrom": {
+                "name": "FormControl",
+                "module": "src/internal/form-control.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "setCustomValidity",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "message",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "Custom error, like the native setCustomValidity().",
+              "inheritedFrom": {
+                "name": "FormControl",
+                "module": "src/internal/form-control.ts"
+              }
+            },
+            {
               "kind": "method",
               "name": "formResetCallback",
               "return": {
                 "type": {
                   "text": "void"
                 }
+              },
+              "inheritedFrom": {
+                "name": "FormControl",
+                "module": "src/internal/form-control.ts"
               }
             },
             {
@@ -16140,17 +17150,40 @@
                     "text": "string | File | FormData | null"
                   }
                 }
-              ]
+              ],
+              "inheritedFrom": {
+                "name": "FormControl",
+                "module": "src/internal/form-control.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "formValue",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              },
+              "description": "Value submitted with the form (subclasses may normalise).",
+              "inheritedFrom": {
+                "name": "FormControl",
+                "module": "src/internal/form-control.ts"
+              }
             },
             {
               "kind": "field",
-              "name": "#onInput",
-              "privacy": "private"
-            },
-            {
-              "kind": "field",
-              "name": "#onChange",
-              "privacy": "private"
+              "name": "customValidityMessage",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "protected",
+              "description": "The message passed to the last `setCustomValidity()` call.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "FormControl",
+                "module": "src/internal/form-control.ts"
+              }
             },
             {
               "kind": "field",
@@ -16350,6 +17383,15 @@
               "fieldName": "labelPosition"
             },
             {
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "The switch must be on for the form to submit.",
+              "fieldName": "required"
+            },
+            {
               "name": "size",
               "type": {
                 "text": "'sm' | 'md' | 'lg'"
@@ -16393,12 +17435,16 @@
             {
               "description": "The switch is disabled.",
               "name": "disabled"
+            },
+            {
+              "description": "Fails validation (after interaction or submit).",
+              "name": "invalid"
             }
           ],
           "mixins": [
             {
-              "name": "FormAssociated",
-              "module": "/src/internal/form-associated.js"
+              "name": "FormControl",
+              "module": "/src/internal/form-control.js"
             }
           ],
           "superclass": {
@@ -16535,30 +17581,6 @@
               "kind": "field",
               "name": "#internals",
               "privacy": "private"
-            },
-            {
-              "kind": "method",
-              "name": "#state",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "name",
-                  "type": {
-                    "text": "string"
-                  }
-                },
-                {
-                  "name": "on",
-                  "type": {
-                    "text": "boolean"
-                  }
-                }
-              ]
             },
             {
               "kind": "method",
@@ -16896,30 +17918,6 @@
               "name": "#internals",
               "privacy": "private",
               "readonly": true
-            },
-            {
-              "kind": "method",
-              "name": "#state",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "name",
-                  "type": {
-                    "text": "string"
-                  }
-                },
-                {
-                  "name": "on",
-                  "type": {
-                    "text": "boolean"
-                  }
-                }
-              ]
             },
             {
               "kind": "method",
@@ -17325,6 +18323,230 @@
                 }
               },
               "description": "Extra content rendered after the error box (e.g. a counter).",
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#custom",
+              "privacy": "private",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "validity",
+              "type": {
+                "text": "ValidityState"
+              },
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "validationMessage",
+              "type": {
+                "text": "string"
+              },
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "willValidate",
+              "type": {
+                "text": "boolean"
+              },
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "labels",
+              "type": {
+                "text": "NodeList"
+              },
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "checkValidity",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "reportValidity",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "setCustomValidity",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "message",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "Custom error, like the native setCustomValidity().",
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "formResetCallback",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "formStateRestoreCallback",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "state",
+                  "type": {
+                    "text": "string | File | FormData | null"
+                  }
+                }
+              ],
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "validityController",
+              "type": {
+                "text": "FieldValidityController | undefined"
+              },
+              "privacy": "protected",
+              "description": "Subclasses that show `:state(invalid)` after interaction return their\ncontroller here so reportValidity and form reset stay in sync.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "formValue",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              },
+              "description": "Value submitted with the form (subclasses may normalise).",
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "customValidityMessage",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "protected",
+              "description": "The message passed to the last `setCustomValidity()` call.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "resetFormValue",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Restore the default after a form reset.",
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "restoreFormValue",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "state",
+                  "type": {
+                    "text": "string | File | FormData | null"
+                  }
+                }
+              ],
+              "description": "Restore a previously saved form state.",
               "inheritedFrom": {
                 "name": "TextControl",
                 "module": "src/internal/text-control.ts"
@@ -17850,91 +19072,6 @@
               }
             },
             {
-              "kind": "field",
-              "name": "validity",
-              "type": {
-                "text": "ValidityState"
-              },
-              "readonly": true,
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "validationMessage",
-              "type": {
-                "text": "string"
-              },
-              "readonly": true,
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "checkValidity",
-              "return": {
-                "type": {
-                  "text": "boolean"
-                }
-              },
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "reportValidity",
-              "return": {
-                "type": {
-                  "text": "boolean"
-                }
-              },
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "setCustomValidity",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "message",
-                  "type": {
-                    "text": "string"
-                  }
-                }
-              ],
-              "description": "Custom error, like the native setCustomValidity().",
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "#custom",
-              "privacy": "private",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
               "kind": "method",
               "name": "focus",
               "return": {
@@ -17964,55 +19101,6 @@
                   "text": "void"
                 }
               },
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "formResetCallback",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "formStateRestoreCallback",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "state",
-                  "type": {
-                    "text": "string | File | FormData | null"
-                  }
-                }
-              ],
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "formValue",
-              "privacy": "protected",
-              "return": {
-                "type": {
-                  "text": "string"
-                }
-              },
-              "description": "Value submitted with the form (subclasses may normalise).",
               "inheritedFrom": {
                 "name": "TextControl",
                 "module": "src/internal/text-control.ts"
@@ -18900,6 +19988,230 @@
             },
             {
               "kind": "field",
+              "name": "#custom",
+              "privacy": "private",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "validity",
+              "type": {
+                "text": "ValidityState"
+              },
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "validationMessage",
+              "type": {
+                "text": "string"
+              },
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "willValidate",
+              "type": {
+                "text": "boolean"
+              },
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "labels",
+              "type": {
+                "text": "NodeList"
+              },
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "checkValidity",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "reportValidity",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "setCustomValidity",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "message",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "Custom error, like the native setCustomValidity().",
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "formResetCallback",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "formStateRestoreCallback",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "state",
+                  "type": {
+                    "text": "string | File | FormData | null"
+                  }
+                }
+              ],
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "validityController",
+              "type": {
+                "text": "FieldValidityController | undefined"
+              },
+              "privacy": "protected",
+              "description": "Subclasses that show `:state(invalid)` after interaction return their\ncontroller here so reportValidity and form reset stay in sync.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "formValue",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              },
+              "description": "Value submitted with the form (subclasses may normalise).",
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "customValidityMessage",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "protected",
+              "description": "The message passed to the last `setCustomValidity()` call.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "resetFormValue",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Restore the default after a form reset.",
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "restoreFormValue",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "state",
+                  "type": {
+                    "text": "string | File | FormData | null"
+                  }
+                }
+              ],
+              "description": "Restore a previously saved form state.",
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "field",
               "name": "formAssociated",
               "type": {
                 "text": "boolean"
@@ -19418,91 +20730,6 @@
               }
             },
             {
-              "kind": "field",
-              "name": "validity",
-              "type": {
-                "text": "ValidityState"
-              },
-              "readonly": true,
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "validationMessage",
-              "type": {
-                "text": "string"
-              },
-              "readonly": true,
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "checkValidity",
-              "return": {
-                "type": {
-                  "text": "boolean"
-                }
-              },
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "reportValidity",
-              "return": {
-                "type": {
-                  "text": "boolean"
-                }
-              },
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "setCustomValidity",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "message",
-                  "type": {
-                    "text": "string"
-                  }
-                }
-              ],
-              "description": "Custom error, like the native setCustomValidity().",
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "#custom",
-              "privacy": "private",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
               "kind": "method",
               "name": "focus",
               "return": {
@@ -19532,55 +20759,6 @@
                   "text": "void"
                 }
               },
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "formResetCallback",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "formStateRestoreCallback",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "state",
-                  "type": {
-                    "text": "string | File | FormData | null"
-                  }
-                }
-              ],
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "formValue",
-              "privacy": "protected",
-              "return": {
-                "type": {
-                  "text": "string"
-                }
-              },
-              "description": "Value submitted with the form (subclasses may normalise).",
               "inheritedFrom": {
                 "name": "TextControl",
                 "module": "src/internal/text-control.ts"
@@ -19994,6 +21172,230 @@
             },
             {
               "kind": "field",
+              "name": "#custom",
+              "privacy": "private",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "validity",
+              "type": {
+                "text": "ValidityState"
+              },
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "validationMessage",
+              "type": {
+                "text": "string"
+              },
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "willValidate",
+              "type": {
+                "text": "boolean"
+              },
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "labels",
+              "type": {
+                "text": "NodeList"
+              },
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "checkValidity",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "reportValidity",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "setCustomValidity",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "message",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "description": "Custom error, like the native setCustomValidity().",
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "formResetCallback",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "formStateRestoreCallback",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "state",
+                  "type": {
+                    "text": "string | File | FormData | null"
+                  }
+                }
+              ],
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "validityController",
+              "type": {
+                "text": "FieldValidityController | undefined"
+              },
+              "privacy": "protected",
+              "description": "Subclasses that show `:state(invalid)` after interaction return their\ncontroller here so reportValidity and form reset stay in sync.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "formValue",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              },
+              "description": "Value submitted with the form (subclasses may normalise).",
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "customValidityMessage",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "protected",
+              "description": "The message passed to the last `setCustomValidity()` call.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "resetFormValue",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Restore the default after a form reset.",
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "restoreFormValue",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "state",
+                  "type": {
+                    "text": "string | File | FormData | null"
+                  }
+                }
+              ],
+              "description": "Restore a previously saved form state.",
+              "inheritedFrom": {
+                "name": "TextControl",
+                "module": "src/internal/text-control.ts"
+              }
+            },
+            {
+              "kind": "field",
               "name": "formAssociated",
               "type": {
                 "text": "boolean"
@@ -20512,91 +21914,6 @@
               }
             },
             {
-              "kind": "field",
-              "name": "validity",
-              "type": {
-                "text": "ValidityState"
-              },
-              "readonly": true,
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "validationMessage",
-              "type": {
-                "text": "string"
-              },
-              "readonly": true,
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "checkValidity",
-              "return": {
-                "type": {
-                  "text": "boolean"
-                }
-              },
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "reportValidity",
-              "return": {
-                "type": {
-                  "text": "boolean"
-                }
-              },
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "setCustomValidity",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "message",
-                  "type": {
-                    "text": "string"
-                  }
-                }
-              ],
-              "description": "Custom error, like the native setCustomValidity().",
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "#custom",
-              "privacy": "private",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
               "kind": "method",
               "name": "focus",
               "return": {
@@ -20626,55 +21943,6 @@
                   "text": "void"
                 }
               },
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "formResetCallback",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "formStateRestoreCallback",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "state",
-                  "type": {
-                    "text": "string | File | FormData | null"
-                  }
-                }
-              ],
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "formValue",
-              "privacy": "protected",
-              "return": {
-                "type": {
-                  "text": "string"
-                }
-              },
-              "description": "Value submitted with the form (subclasses may normalise).",
               "inheritedFrom": {
                 "name": "TextControl",
                 "module": "src/internal/text-control.ts"

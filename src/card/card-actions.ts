@@ -7,6 +7,7 @@ import {
   type ActionsPlacement,
 } from './card-slots.js';
 import { CARD_NARROW_PX, type PrismCard } from './card.js';
+import { toggleState } from '../internal/states.js';
 
 /**
  * A group of card actions. NAME PROVISIONAL.
@@ -172,12 +173,7 @@ export class PrismCardActions extends LitElement {
           button: b,
         }))
       : [];
-    try {
-      if (fold) this.#internals.states.add('folded');
-      else this.#internals.states.delete('folded');
-    } catch {
-      /* :state() unsupported */
-    }
+    toggleState(this.#internals, 'folded', fold);
   }
 
   #cardTitle(): string {

@@ -4,6 +4,8 @@ import { ifDefined } from 'lit/directives/if-defined.js';
 import { controlSize } from '../internal/control-styles.js';
 import { pressDepth, pressScale } from '../internal/press-scale.js';
 import { stateLayer } from '../internal/state-layer.js';
+import { toggleState } from '../internal/states.js';
+import { devError } from '../internal/dev.js';
 
 /**
  * A square, icon-only button. NAME PROVISIONAL.
@@ -104,25 +106,13 @@ export class PrismIconButton extends LitElement {
   }
 
   override willUpdate(): void {
-    this.#toggleState('disabled', this.disabled);
-    this.#toggleState('pressed', this.pressed === true);
-  }
-
-  override updated(): void {
+    toggleState(this.#internals, 'disabled', this.disabled);
+    toggleState(this.#internals, 'pressed', this.pressed === true);
     if (!this.label && !this.hasAttribute('aria-label'))
-      console.error(
-        '[prism-icon-button] `label` is required: an icon-only button needs an accessible name.',
+      devError(
         this,
+        '`label` is required: an icon-only button needs an accessible name.',
       );
-  }
-
-  #toggleState(name: string, on: boolean): void {
-    try {
-      if (on) this.#internals.states.add(name);
-      else this.#internals.states.delete(name);
-    } catch {
-      /* :state() unsupported */
-    }
   }
 
   #onClick(): void {

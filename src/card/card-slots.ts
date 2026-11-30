@@ -8,10 +8,13 @@
  * hides it) and one `console.error` explains why. The content slot is free.
  */
 
+import { devError, prismDev } from '../internal/dev.js';
+
 export const INVALID_ATTR = 'data-prism-invalid';
 
 /** Set to false to silence the dev errors (for example in production builds). */
-export const cardDev = { errors: true };
+export const cardDev = prismDev;
+export { devError };
 
 /** What the card currently allows. Later milestones turn more of these on. */
 export interface CardCapabilities {
@@ -33,17 +36,6 @@ export interface Violation {
 }
 
 export type ActionsPlacement = 'header' | 'footer' | 'content';
-
-const seen = new WeakMap<Element, Set<string>>();
-/** One console.error per element and message. */
-export function devError(element: Element, message: string): void {
-  if (!cardDev.errors) return;
-  let set = seen.get(element);
-  if (!set) seen.set(element, (set = new Set()));
-  if (set.has(message)) return;
-  set.add(message);
-  console.error(`[prism-card] ${message}`, element);
-}
 
 /** Marks violating elements, clears marks on the rest, logs once each. */
 export function applyViolations(

@@ -9,6 +9,8 @@ import {
 } from '../internal/popup-position.js';
 import '../icon-button/define.js';
 import { PrismMenuItem } from './menu-item.js';
+import { toggleState } from '../internal/states.js';
+import { devError } from '../internal/dev.js';
 
 const isItem = (el: Element): el is PrismMenuItem =>
   el instanceof PrismMenuItem;
@@ -103,21 +105,13 @@ export class PrismMenu extends LitElement {
 
   override willUpdate(changed: Map<PropertyKey, unknown>): void {
     if (changed.has('open')) {
-      try {
-        if (this.open) this.#internals.states.add('open');
-        else this.#internals.states.delete('open');
-      } catch {
-        /* :state() unsupported */
-      }
+      toggleState(this.#internals, 'open', this.open);
     }
+    if (!this.label && !this.hasAttribute('aria-label'))
+      devError(this, '`label` is required: it names the menu button.');
   }
 
   override updated(changed: Map<PropertyKey, unknown>): void {
-    if (!this.label && !this.hasAttribute('aria-label'))
-      console.error(
-        '[prism-menu] `label` is required: it names the menu button.',
-        this,
-      );
     if (!changed.has('open')) return;
     const shown = this.popup.matches(':popover-open');
     if (this.open && !shown) {

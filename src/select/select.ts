@@ -1,7 +1,7 @@
 import { LitElement, css, html, nothing, unsafeCSS } from 'lit';
 import { property, query } from 'lit/decorators.js';
 import { canPolishAnimate } from '../internal/choice-motion.js';
-import { FormAssociated } from '../internal/form-associated.js';
+import { FormControl } from '../internal/form-control.js';
 import { uniqueId } from '../internal/ids.js';
 import {
   controlBox,
@@ -66,7 +66,7 @@ const CHEVRON = `url("data:image/svg+xml,${encodeURIComponent(
  * @fires input - User picked a different option.
  * @fires change - User picked a different option.
  */
-export class PrismSelect extends FormAssociated(LitElement) {
+export class PrismSelect extends FormControl(LitElement) {
   static override shadowRootOptions: ShadowRootInit = {
     ...LitElement.shadowRootOptions,
     delegatesFocus: true,
@@ -196,19 +196,6 @@ export class PrismSelect extends FormAssociated(LitElement) {
   get selectedOption(): PrismOption | null {
     return this.options.find((o) => o.resolvedValue === this.value) ?? null;
   }
-  get validity(): ValidityState {
-    return this.internals.validity;
-  }
-  get validationMessage(): string {
-    return this.internals.validationMessage;
-  }
-  checkValidity(): boolean {
-    return this.internals.checkValidity();
-  }
-  reportValidity(): boolean {
-    this.#validity.touch();
-    return this.internals.reportValidity();
-  }
   override focus(options?: FocusOptions): void {
     this.trigger?.focus(options);
   }
@@ -248,11 +235,17 @@ export class PrismSelect extends FormAssociated(LitElement) {
     this.#nudge.snap({ n: 0 });
   }
 
-  formResetCallback(): void {
-    this.value = this.#initialValue();
-    this.#validity.reset();
+  protected override get validityController() {
+    return this.#validity;
   }
-  formStateRestoreCallback(s: string | File | FormData | null): void {
+
+  protected override resetFormValue(): void {
+    this.value = this.#initialValue();
+  }
+
+  protected override restoreFormValue(
+    s: string | File | FormData | null,
+  ): void {
     if (
       typeof s === 'string' &&
       this.options.some((o) => o.resolvedValue === s)
