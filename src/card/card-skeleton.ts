@@ -9,8 +9,8 @@ import { property } from 'lit/decorators.js';
  * announced as text by whatever owns it (a card or a card list), so the
  * skeleton never carries information on its own.
  *
- * - `variant="text"` (default): `lines` lines of text.
- * - `variant="card"`: a whole card the same size as a real one (title line,
+ * - `shape="text"` (default): `lines` lines of text.
+ * - `shape="card"`: a whole card the same size as a real one (title line,
  *   description line, two content lines, a footer line).
  *
  * Line fill comes from `--prism-card-skeleton-fill`, falling back to the

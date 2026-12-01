@@ -1413,7 +1413,19 @@ const isHidden = (page: Page, sel: string) =>
       expect(errors).toEqual([]);
       expect(await axBusy(page.locator('#w'))).toBe(true);
       expect(await page.locator('#w').getAttribute('aria-busy')).toBeNull();
-      await expect(page.locator('#w prism-card-skeleton')).toBeVisible();
+      const skeleton = page.locator('#w prism-card-skeleton');
+      await expect(skeleton).toBeVisible();
+      const { fill, pressed } = await skeleton.evaluate((el) => {
+        const line = el.shadowRoot!.querySelector('[part="line"]')!;
+        const probe = document.createElement('div');
+        probe.style.backgroundColor = 'var(--prism-color-surface-pressed)';
+        document.body.append(probe);
+        const pressed = getComputedStyle(probe).backgroundColor;
+        probe.remove();
+        return { fill: getComputedStyle(line).backgroundColor, pressed };
+      });
+      expect(fill).toBe(pressed);
+      expect(fill).not.toMatch(/rgba?\(0,\s*0,\s*0,\s*0\)|transparent/);
       await expect(page.locator('#body')).toBeHidden();
       await expect(
         page.getByRole('heading', { name: 'Items over time' }),

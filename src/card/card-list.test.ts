@@ -580,7 +580,7 @@ import { axBusy, axRole, cardListPosition, menuItem } from '../../test/ax.js';
         page,
         `<prism-button variant="secondary" id="ref-retry">Retry</prism-button>
          <prism-button variant="ghost" disabled id="ref-prev">Previous</prism-button>
-         <prism-card-skeleton variant="card" shape="card" id="ref-sk"></prism-card-skeleton>
+         <prism-card-skeleton shape="card" id="ref-sk"></prism-card-skeleton>
          <prism-card-list id="l" label="Resources" state="error" state-message="The resources service is down."></prism-card-list>
          <prism-card-list id="m" label="Loading resources" state="loading" skeleton-count="2"></prism-card-list>
          <prism-card-list id="p" label="Paged" total="40" page-size="12">${card('a')}</prism-card-list>`,
@@ -613,7 +613,7 @@ import { axBusy, axRole, cardListPosition, menuItem } from '../../test/ax.js';
     }) => {
       await setup(
         page,
-        `<prism-card-skeleton id="sk" variant="card" shape="card"></prism-card-skeleton>
+        `<prism-card-skeleton id="sk" shape="card"></prism-card-skeleton>
          <prism-card-list id="m" label="Loading resources" state="loading" skeleton-count="1"></prism-card-list>`,
       );
       const lineFill = (sel: string) =>
