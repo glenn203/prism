@@ -1,4 +1,4 @@
-// Shared card: slots, layout, chrome tweaks, targets, and widget cards.
+// Shared card: slots, layout, chrome tweaks, targets, and chrome tweaks.
 
 import { expect, test, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
@@ -6,7 +6,6 @@ import { mount } from '../../test/fixture.js';
 import { axeInThemes } from '../../test/axe.js';
 import {
   axBusy,
-  axIgnored,
   axName,
   axRole,
   cardListPosition,
@@ -252,7 +251,7 @@ const isHidden = (page: Page, sel: string) =>
   });
 
   test.describe('header and footer accept only approved parts', () => {
-    test('an unapproved header element is hidden with a dev error', async ({
+    test('an unapproved header element is left unassigned, with a dev error', async ({
       page,
     }) => {
       const errors = await setup(
@@ -679,7 +678,7 @@ const isHidden = (page: Page, sel: string) =>
     });
   });
 
-  test.describe('narrow card (†)', () => {
+  test.describe('narrow card', () => {
     const NARROW = (w: number) => `
       <prism-card id="c" style="width:${w}px">
         <prism-card-title slot="header" level="3">Guide</prism-card-title>
@@ -821,13 +820,17 @@ const isHidden = (page: Page, sel: string) =>
       <p>Body</p>
     </prism-card>`;
 
-  test.describe('widget error Retry', () => {
+  test.describe('error Retry in the state slot', () => {
     test('is a soft (secondary) button, small', async ({ page }) => {
       await setup(
         page,
-        `<prism-card id="w" type="widget" state="error" state-message="Timed out." style="width:360px">
+        `<prism-card id="w" style="width:360px">
           <prism-card-title slot="header" level="3">Items</prism-card-title>
-          <prism-card-metric label="Items">1</prism-card-metric>
+          <p>1 item</p>
+          <div slot="state">
+            <p>Timed out.</p>
+            <prism-button variant="secondary" size="sm" type="button">Retry</prism-button>
+          </div>
         </prism-card>`,
       );
       const retry = page.getByRole('button', { name: 'Retry' });
@@ -873,7 +876,7 @@ const isHidden = (page: Page, sel: string) =>
     });
   });
 
-  test.describe('widget footer View all', () => {
+  test.describe('footer View all', () => {
     const FOOT = (type: string) => `
       <prism-card id="c" ${type} style="width:360px">
         <prism-card-title slot="header" level="3">Items</prism-card-title>
@@ -882,10 +885,10 @@ const isHidden = (page: Page, sel: string) =>
         <prism-card-actions slot="footer"><prism-button id="v" variant="ghost">View all</prism-button></prism-card-actions>
       </prism-card>`;
 
-    test('is ghost and small in a widget footer, and the guard allows it', async ({
+    test('is ghost in the footer, and the guard allows it', async ({
       page,
     }) => {
-      await setup(page, FOOT('type="widget"'));
+      await setup(page, FOOT(''));
       const v = page.locator('#v');
       await expect(v).toHaveAttribute('variant', 'ghost');
       expect(await v.getAttribute('size')).toBeNull();
@@ -905,10 +908,10 @@ const isHidden = (page: Page, sel: string) =>
       );
     });
 
-    test('a widget footer still refuses outline', async ({ page }) => {
+    test('an outline footer button is refused', async ({ page }) => {
       await setup(
         page,
-        FOOT('type="widget"').replace('variant="ghost"', 'variant="outline"'),
+        FOOT('').replace('variant="ghost"', 'variant="outline"'),
       );
       expect(await isHidden(page, '#v')).toBe(true);
       expect(
@@ -939,13 +942,13 @@ const isHidden = (page: Page, sel: string) =>
     }) => {
       await setup(
         page,
-        `<prism-card id="c" type="widget" style="width:420px">
+        `<prism-card id="c" style="width:420px">
           <prism-card-title slot="header" level="3">Items</prism-card-title>
           <prism-card-actions slot="header">
             <prism-icon-button label="Refresh Items">R</prism-icon-button>
             <prism-menu label="More options for Items"><prism-menu-item>Configure</prism-menu-item></prism-menu>
           </prism-card-actions>
-          <prism-card-metric label="Items">1</prism-card-metric>
+          <p>1 item</p>
         </prism-card>`,
       );
       const gap = await page.evaluate(() => {
@@ -1333,7 +1336,7 @@ const isHidden = (page: Page, sel: string) =>
   });
 }
 
-// --- card-widget.test.ts ---
+// --- card-busy.test.ts ---
 {
   const settle = (page: Page) =>
     page.evaluate(
@@ -1354,56 +1357,30 @@ const isHidden = (page: Page, sel: string) =>
     await settle(page);
     return errors;
   }
-  const WIDGET = (attrs = '', body = '') => `
-    <section id="page" data-prism-time-range="Last 24 hours">
-      <prism-card id="w" type="widget" ${attrs} style="width:360px">
-        <prism-card-title slot="header" level="3">Items over time</prism-card-title>
-        <prism-card-description slot="header">Aperture Labs</prism-card-description>
-        <prism-card-actions slot="header">
-          <prism-icon-button label="Refresh Items over time">R</prism-icon-button>
-          <prism-menu label="More options for Items over time">
-            <prism-menu-item>Configure</prism-menu-item>
-            <prism-menu-item>Export</prism-menu-item>
-            <prism-menu-item>Remove</prism-menu-item>
-          </prism-menu>
-        </prism-card-actions>
-        ${body || '<prism-card-metric label="Items">1,284</prism-card-metric>'}
-        <prism-card-meta slot="footer">Updated 2 min ago</prism-card-meta>
-        <prism-card-actions slot="footer">
-          <prism-button variant="ghost" size="sm">View all</prism-button>
-        </prism-card-actions>
-      </prism-card>
-    </section>`;
-  const range = (page: Page) =>
-    page.locator('#w').evaluate((el) => {
-      const c = el as HTMLElement & {
-        effectiveRange: string;
-        rangeOverridden: boolean;
-      };
-      const part = c.shadowRoot!.querySelector<HTMLElement>('[part="range"]')!;
-      return {
-        effective: c.effectiveRange,
-        overridden: c.rangeOverridden,
-        shown: !part.hidden,
-        text: part.hidden
-          ? ''
-          : [
-              part.textContent,
-              ...[...part.querySelectorAll('slot')].flatMap((sl) =>
-                sl.assignedNodes({ flatten: true }).map((n) => n.textContent),
-              ),
-            ]
-              .join(' ')
-              .replace(/\s+/g, ' ')
-              .trim(),
-      };
-    });
+  const CARD = (attrs = '', extra = '') => `
+    <prism-card id="w" ${attrs} style="width:360px">
+      <prism-card-title slot="header" level="3">Items over time</prism-card-title>
+      <prism-card-description slot="header">Aperture Labs</prism-card-description>
+      <prism-card-actions slot="header">
+        <prism-icon-button label="Refresh Items over time">R</prism-icon-button>
+        <prism-menu label="More options for Items over time">
+          <prism-menu-item>Configure</prism-menu-item>
+          <prism-menu-item>Export</prism-menu-item>
+        </prism-menu>
+      </prism-card-actions>
+      <p id="body">1,284 items</p>
+      ${extra}
+      <prism-card-meta slot="footer">Updated 2 min ago</prism-card-meta>
+      <prism-card-actions slot="footer">
+        <prism-button variant="ghost">View all</prism-button>
+      </prism-card-actions>
+    </prism-card>`;
 
-  test.describe('widget card', () => {
+  test.describe('a lean card', () => {
     test('is a labelled group with a real heading, not a landmark', async ({
       page,
     }) => {
-      const errors = await setup(page, WIDGET());
+      const errors = await setup(page, CARD());
       expect(errors).toEqual([]);
       expect(await axRole(page.locator('#w'))).toBe('group');
       expect(await axName(page.locator('#w'))).toBe('Items over time');
@@ -1413,301 +1390,86 @@ const isHidden = (page: Page, sel: string) =>
       await expect(page.getByRole('region')).toHaveCount(0);
     });
 
-    test('header: scope description, refresh and overflow; footer: Updated and View all', async ({
-      page,
-    }) => {
-      const errors = await setup(page, WIDGET());
+    test('header and footer stay around the body', async ({ page }) => {
+      const errors = await setup(page, CARD());
       expect(errors).toEqual([]);
       await expect(
         page.getByRole('button', { name: 'Refresh Items over time' }),
       ).toBeVisible();
-      await expect(
-        page.getByRole('button', {
-          name: 'More options for Items over time',
-        }),
-      ).toBeVisible();
       await expect(page.getByText('Aperture Labs')).toBeVisible();
+      await expect(page.getByText('1,284 items')).toBeVisible();
       await expect(page.getByText('Updated 2 min ago')).toBeVisible();
       await expect(
         page.getByRole('button', { name: 'View all' }),
       ).toBeVisible();
     });
-
-    test('metric: 28/36/600 with tabular figures; label under it', async ({
-      page,
-    }) => {
-      await setup(page, WIDGET());
-      const m = await page.locator('prism-card-metric').evaluate((el) => {
-        const v = el.shadowRoot!.querySelector('[part="value"]')!;
-        const l = el.shadowRoot!.querySelector<HTMLElement>('[part="label"]')!;
-        const cs = getComputedStyle(v);
-        const vb = v.getBoundingClientRect();
-        const lb = l.getBoundingClientRect();
-        return {
-          size: cs.fontSize,
-          line: cs.lineHeight,
-          weight: cs.fontWeight,
-          tabular: cs.fontVariantNumeric,
-          labelBelow: lb.top >= vb.bottom - 0.5,
-          label: l.textContent,
-        };
-      });
-      expect(m).toMatchObject({
-        size: '28px',
-        line: '36px',
-        weight: '600',
-        tabular: expect.stringContaining('tabular-nums'),
-        labelBelow: true,
-        label: 'Items',
-      });
-    });
-
-    test('the metric style is private: no Display style, no token edit', async ({
-      page,
-    }) => {
-      await setup(page, WIDGET());
-      const family = await page
-        .locator('prism-card-metric')
-        .evaluate((el) =>
-          getComputedStyle(
-            el.shadowRoot!.querySelector('[part="value"]')!,
-          ).getPropertyValue('--_metric-font-size'),
-        );
-      expect(family).not.toBe('');
-    });
   });
 
-  test.describe('widget time range: page level with a per-widget override', () => {
-    test('follows the page attribute; nothing is marked overridden', async ({
+  test.describe('busy and the state slot', () => {
+    test('busy sets aria-busy and shows a skeleton; header and footer stay', async ({
       page,
     }) => {
-      await setup(page, WIDGET());
-      expect(await range(page)).toEqual({
-        effective: 'Last 24 hours',
-        overridden: false,
-        shown: false,
-        text: '',
-      });
-    });
-
-    test('a page change reaches the widget and fires prism-card-range', async ({
-      page,
-    }) => {
-      await setup(page, WIDGET());
-      await page.evaluate(() => {
-        const w = window as unknown as { seen: unknown[] };
-        w.seen = [];
-        document.addEventListener('prism-card-range', (e) =>
-          w.seen.push((e as CustomEvent).detail),
-        );
-        document
-          .querySelector('#page')!
-          .setAttribute('data-prism-time-range', 'Last 7 days');
-      });
-      await settle(page);
-      expect((await range(page)).effective).toBe('Last 7 days');
-      expect(
-        await page.evaluate(
-          () => (window as unknown as { seen: unknown[] }).seen,
-        ),
-      ).toEqual([{ range: 'Last 7 days', overridden: false }]);
-    });
-
-    test('its own range wins, is shown in the header and says "Overridden" in text', async ({
-      page,
-    }) => {
-      await setup(page, WIDGET('range="Last 30 days"'));
-      const r = await range(page);
-      expect(r).toEqual({
-        effective: 'Last 30 days',
-        overridden: true,
-        shown: true,
-        text: 'Last 30 days Overridden',
-      });
-      // A page change does not move an overridden widget.
-      await page.evaluate(() =>
-        document
-          .querySelector('#page')!
-          .setAttribute('data-prism-time-range', 'Last 7 days'),
-      );
-      await settle(page);
-      expect((await range(page)).effective).toBe('Last 30 days');
-    });
-
-    test('the override cue is not colour alone: the flag is a Tag with a fill and the word', async ({
-      page,
-    }) => {
-      await setup(page, WIDGET('range="Last 30 days"'));
-      const flag = await page.locator('#w').evaluate((el) => {
-        const f = el.shadowRoot!.querySelector('prism-tag')!;
-        const cs = getComputedStyle(
-          f.shadowRoot!.querySelector('[part="base"]')!,
-        );
-        return {
-          text: f.textContent,
-          tag: f.localName,
-          border: cs.borderTopWidth,
-          fill: cs.backgroundColor,
-        };
-      });
-      // A Tag: the word plus a filled box, so the override is never colour alone.
-      expect(flag.text).toBe('Overridden');
-      expect(flag.tag).toBe('prism-tag');
-      expect(flag.border).toBe('1px');
-      expect(flag.fill).not.toBe('rgba(0, 0, 0, 0)');
-    });
-
-    test('removing the override returns to the page range and fires the event', async ({
-      page,
-    }) => {
-      await setup(page, WIDGET('range="Last 30 days"'));
-      await page.evaluate(() => {
-        const w = window as unknown as { seen: unknown[] };
-        w.seen = [];
-        document.addEventListener('prism-card-range', (e) =>
-          w.seen.push((e as CustomEvent).detail),
-        );
-        document.querySelector('#w')!.removeAttribute('range');
-      });
-      await settle(page);
-      expect((await range(page)).overridden).toBe(false);
-      expect(
-        await page.evaluate(
-          () => (window as unknown as { seen: unknown[] }).seen,
-        ),
-      ).toEqual([{ range: 'Last 24 hours', overridden: false }]);
-    });
-
-    test('a TimeRangeInput in the header without an override is a dev error; a third action is rejected', async ({
-      page,
-    }) => {
-      const errors = await setup(
-        page,
-        `<prism-card type="widget"><prism-card-title slot="header" level="3">X</prism-card-title>
-          <prism-card-actions slot="header"><prism-time-range-input></prism-time-range-input></prism-card-actions>
-          body</prism-card>`,
-      );
-      expect(errors.some((e) => e.includes('only when it overrides'))).toBe(
-        true,
-      );
-    });
-
-    test('a TimeRangeInput is accepted on a widget and refused on other cards', async ({
-      page,
-    }) => {
-      const errors = await setup(
-        page,
-        `<prism-card type="widget" range="Last 7 days"><prism-card-title slot="header" level="3">A</prism-card-title>
-          <prism-card-actions slot="header"><prism-time-range-input id="ok"></prism-time-range-input></prism-card-actions>x</prism-card>
-         <prism-card><prism-card-title slot="header" level="3">B</prism-card-title>
-          <prism-card-actions slot="header"><prism-time-range-input id="no"></prism-time-range-input></prism-card-actions>x</prism-card>`,
-      );
-      expect(await isHidden(page, '#ok')).toBe(false);
-      expect(await isHidden(page, '#no')).toBe(true);
-      expect(
-        await page.locator('#ok').getAttribute('data-prism-invalid'),
-      ).toBeNull();
-      expect(
-        await page.locator('#no').getAttribute('data-prism-invalid'),
-      ).toBeNull();
-      expect(errors.some((e) => e.includes('only for widget cards'))).toBe(
-        true,
-      );
-    });
-
-    test('no resize: a widget has no resize handle or Resize hook', async ({
-      page,
-    }) => {
-      await setup(page, WIDGET());
-      await expect(page.locator('#w')).not.toHaveAttribute('resizable');
-      await expect(page.getByText('Resize', { exact: false })).toHaveCount(0);
-    });
-  });
-
-  test.describe('widget states stay inside the widget', () => {
-    test('loading: a skeleton replaces the content, header and footer stay, busy and "Loading"', async ({
-      page,
-    }) => {
-      const errors = await setup(page, WIDGET('state="loading"'));
+      const errors = await setup(page, CARD('busy'));
       expect(errors).toEqual([]);
       expect(await axBusy(page.locator('#w'))).toBe(true);
       expect(await page.locator('#w').getAttribute('aria-busy')).toBeNull();
-      await expect(page.locator('prism-card-metric')).toBeHidden();
-      await expect(page.locator('prism-card-skeleton')).toBeVisible();
+      const skeleton = page.locator('#w prism-card-skeleton');
+      await expect(skeleton).toBeVisible();
+      const { fill, pressed } = await skeleton.evaluate((el) => {
+        const line = el.shadowRoot!.querySelector('[part="line"]')!;
+        const probe = document.createElement('div');
+        probe.style.backgroundColor = 'var(--prism-color-surface-pressed)';
+        document.body.append(probe);
+        const pressed = getComputedStyle(probe).backgroundColor;
+        probe.remove();
+        return { fill: getComputedStyle(line).backgroundColor, pressed };
+      });
+      expect(fill).toBe(pressed);
+      expect(fill).not.toMatch(/rgba?\(0,\s*0,\s*0,\s*0\)|transparent/);
+      await expect(page.locator('#body')).toBeHidden();
       await expect(
         page.getByRole('heading', { name: 'Items over time' }),
       ).toBeVisible();
-      await expect(page.getByText('Updated 2 min ago')).toBeVisible();
-      await expect(page.locator('#w').locator('[part="status"]')).toHaveText(
-        'Loading',
-      );
-      // Decorative: hidden from assistive technology, not via a host attribute.
-      await expect(page.locator('prism-card-skeleton')).not.toHaveAttribute(
-        'aria-hidden',
-      );
-      expect(await axIgnored(page.locator('prism-card-skeleton'))).toBe(true);
+      await expect(
+        page.getByRole('button', { name: 'View all' }),
+      ).toBeVisible();
     });
 
-    test('error: says what failed, one Retry, only this widget; Retry fires and the content returns', async ({
+    test('a filled state slot replaces the content; the author owns the message and actions', async ({
       page,
     }) => {
       await setup(
         page,
-        WIDGET('state="error" state-message="Items service timed out."') +
-          '<prism-card id="other" type="widget"><prism-card-title slot="header" level="3">Other</prism-card-title><prism-card-metric>7</prism-card-metric></prism-card>',
-      );
-      await expect(page.locator('#w [data-prism-card-state] p')).toHaveText(
-        'Items service timed out.',
-      );
-      await expect(page.locator('#w').locator('[part="status"]')).toHaveText(
-        'Items service timed out.',
-      );
-      await expect(page.getByRole('button', { name: 'Retry' })).toHaveCount(1);
-      await expect(page.locator('#other prism-card-metric')).toBeVisible();
-      await page.evaluate(() => {
-        const w = window as unknown as { retried: number };
-        w.retried = 0;
-        document.addEventListener('prism-card-retry', () => w.retried++);
-      });
-      await page.getByRole('button', { name: 'Retry' }).click();
-      expect(
-        await page.evaluate(
-          () => (window as unknown as { retried: number }).retried,
+        CARD(
+          '',
+          `<div slot="state"><p>Items service timed out.</p><prism-button id="retry" variant="secondary" type="button">Retry</prism-button></div>`,
         ),
-      ).toBe(1);
-      await page.locator('#w').evaluate((el) => el.removeAttribute('state'));
-      await settle(page);
-      await expect(page.locator('#w prism-card-metric')).toBeVisible();
-      await expect(page.getByRole('button', { name: 'Retry' })).toHaveCount(0);
-    });
-
-    test('empty: "No data for this range" and a Change range button', async ({
-      page,
-    }) => {
-      await setup(page, WIDGET('state="empty"'));
-      await expect(page.locator('#w [data-prism-card-state] p')).toHaveText(
-        'No data for this range',
       );
-      await page.evaluate(() => {
-        const w = window as unknown as { hits: number };
-        w.hits = 0;
-        document.addEventListener('prism-card-change-range', () => w.hits++);
+      await page.locator('#retry').evaluate((el) => {
+        el.addEventListener(
+          'click',
+          () => ((window as unknown as { r?: number }).r = 1),
+        );
       });
-      await page.getByRole('button', { name: 'Change range' }).click();
+      await expect(page.getByText('Items service timed out.')).toBeVisible();
+      await expect(page.locator('#body')).toBeHidden();
+      await expect(
+        page.getByRole('heading', { name: 'Items over time' }),
+      ).toBeVisible();
+      await page.locator('#retry').click();
       expect(
-        await page.evaluate(() => (window as unknown as { hits: number }).hits),
+        await page.evaluate(() => (window as unknown as { r?: number }).r),
       ).toBe(1);
     });
 
-    test('narrow: header actions still fold into the overflow menu', async ({
-      page,
-    }) => {
-      await setup(page, WIDGET().replace('width:360px', 'width:260px'));
-      expect(await axRole(page.locator('#w'))).toBe('group');
-      const narrow = await page
-        .locator('#w')
-        .evaluate((el) => el.matches(':state(narrow)'));
-      expect(narrow).toBe(true);
+    test('busy wins over a filled state slot', async ({ page }) => {
+      await setup(
+        page,
+        CARD('busy', `<div slot="state"><p>Nothing to show</p></div>`),
+      );
+      await expect(page.locator('#w prism-card-skeleton')).toBeVisible();
+      await expect(page.getByText('Nothing to show')).toBeHidden();
+      await expect(page.locator('#body')).toBeHidden();
     });
   });
 }

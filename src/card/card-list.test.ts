@@ -541,12 +541,12 @@ import { axBusy, axRole, cardListPosition, menuItem } from '../../test/ax.js';
       ).toBe(1);
     });
 
-    test('error, one card: only that card shows an error and a Retry; the rest keep working', async ({
+    test('error, one card: only that card shows a state slot; the rest keep working', async ({
       page,
     }) => {
       await setup(
         page,
-        `<prism-card-list id="l" label="Resources">${card('a')}${card('b', 'state="error" state-message="This resource failed to load."')}${card('c')}</prism-card-list>`,
+        `<prism-card-list id="l" label="Resources">${card('a')}${card('b').replace('<p>Updated 4 min ago</p>', '<div slot="state"><p>This resource failed to load.</p><prism-button type="button" variant="secondary">Retry</prism-button></div>')}${card('c')}</prism-card-list>`,
       );
       await expect(page.getByRole('button', { name: 'Retry' })).toHaveCount(1);
       await expect(
@@ -580,7 +580,7 @@ import { axBusy, axRole, cardListPosition, menuItem } from '../../test/ax.js';
         page,
         `<prism-button variant="secondary" id="ref-retry">Retry</prism-button>
          <prism-button variant="ghost" disabled id="ref-prev">Previous</prism-button>
-         <prism-card-skeleton variant="card" shape="card" id="ref-sk"></prism-card-skeleton>
+         <prism-card-skeleton shape="card" id="ref-sk"></prism-card-skeleton>
          <prism-card-list id="l" label="Resources" state="error" state-message="The resources service is down."></prism-card-list>
          <prism-card-list id="m" label="Loading resources" state="loading" skeleton-count="2"></prism-card-list>
          <prism-card-list id="p" label="Paged" total="40" page-size="12">${card('a')}</prism-card-list>`,
@@ -613,7 +613,7 @@ import { axBusy, axRole, cardListPosition, menuItem } from '../../test/ax.js';
     }) => {
       await setup(
         page,
-        `<prism-card-skeleton id="sk" variant="card" shape="card"></prism-card-skeleton>
+        `<prism-card-skeleton id="sk" shape="card"></prism-card-skeleton>
          <prism-card-list id="m" label="Loading resources" state="loading" skeleton-count="1"></prism-card-list>`,
       );
       const lineFill = (sel: string) =>
@@ -813,13 +813,9 @@ import { axBusy, axRole, cardListPosition, menuItem } from '../../test/ax.js';
       expect(
         await page.locator('#h').evaluate((node) => {
           const el = node as HTMLElement;
-          return (
-            el.hidden ||
-            getComputedStyle(el).display === 'none' ||
-            !el.checkVisibility()
-          );
+          return el.checkVisibility();
         }),
-      ).toBe(true);
+      ).toBe(false);
       expect(
         await page.locator('#h').getAttribute('data-prism-invalid'),
       ).toBeNull();
@@ -1438,7 +1434,7 @@ import { axBusy, axRole, cardListPosition, menuItem } from '../../test/ax.js';
       expect(await order(page, '#draft')).toEqual(['Alpha', 'Bravo']);
     });
 
-    test('a failed save: rollback puts the card back and says so; the event is for a Toast', async ({
+    test('a failed save: rollback puts the card back and says so; the event is for the page to announce', async ({
       page,
     }) => {
       await setup(page, LIST());

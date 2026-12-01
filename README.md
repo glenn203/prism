@@ -94,7 +94,7 @@ them. Class files have no side effects.
 | Component         | Tag                       | Purpose                                                                 | Import                              |
 | ----------------- | ------------------------- | ----------------------------------------------------------------------- | ----------------------------------- |
 | Avatar            | `prism-avatar`            | A picture or initials for a person or thing.                            | `@glenn203/prism/avatar`            |
-| Badge             | `prism-badge`             | A small count or process-status marker on another control.              | `@glenn203/prism/badge`             |
+| Badge             | `prism-badge`             | A small count on another control.                                       | `@glenn203/prism/badge`             |
 | Button            | `prism-button`            | A button on a native `<button>`, with form participation.               | `@glenn203/prism/button`            |
 | Card              | `prism-card`              | A self-contained item with its own surface, header, content and footer. | `@glenn203/prism/card`              |
 | Checkbox          | `prism-checkbox`          | A yes or no choice saved with a form, or a way to pick items in a list. | `@glenn203/prism/checkbox`          |

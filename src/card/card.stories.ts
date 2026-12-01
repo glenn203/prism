@@ -5,13 +5,7 @@ import '../tag/define.js';
 import { iconRefresh } from '../internal/icons.js';
 
 interface Args {
-  type:
-    | 'default'
-    | 'borderless'
-    | 'clickable'
-    | 'selectable'
-    | 'widget'
-    | 'collapsible';
+  type: 'default' | 'borderless' | 'clickable' | 'selectable' | 'collapsible';
   raised: boolean;
   standalone: boolean;
   disabled: boolean;
@@ -31,7 +25,6 @@ const meta: Meta<Args> = {
         'borderless',
         'clickable',
         'selectable',
-        'widget',
         'collapsible',
       ],
     },
@@ -121,7 +114,7 @@ export const HeaderParts: Story = {
         <prism-card-title slot="header" level="3"
           >resource-eu-0042</prism-card-title
         >
-        <prism-tag slot="header" job="spectrum" tone="danger" emphasis="high"
+        <prism-tag slot="header" tone="danger" emphasis="high"
           >Urgent</prism-tag
         >
         <prism-card-description slot="header"
@@ -245,53 +238,34 @@ export const CollectionCards: Story = {
     </prism-card-group>`,
 };
 
-const widget = (
-  title: string,
-  value: string,
-  extra: { range?: string; state?: string; message?: string } = {},
-) =>
-  html`<prism-card
-    type="widget"
-    range=${extra.range ?? ''}
-    state=${extra.state ?? ''}
-    state-message=${extra.message ?? ''}
-  >
-    <prism-card-title slot="header" level="3">${title}</prism-card-title>
-    <prism-card-description slot="header">Aperture Labs</prism-card-description>
-    <prism-card-actions slot="header">
-      <prism-icon-button label="Refresh ${title}"
-        >${iconRefresh()}</prism-icon-button
-      >
-      <prism-menu label="More options for ${title}">
-        <prism-menu-item>Configure</prism-menu-item>
-        <prism-menu-item>Export</prism-menu-item>
-        <prism-menu-item>Remove</prism-menu-item>
-      </prism-menu>
-    </prism-card-actions>
-    <prism-card-metric label="Items">${value}</prism-card-metric>
-    <prism-card-meta slot="footer">Updated 2 min ago</prism-card-meta>
-    <prism-card-actions slot="footer">
-      <prism-button variant="ghost" size="sm">View all</prism-button>
-    </prism-card-actions>
-  </prism-card>`;
-
-/** Widget states stay inside the widget; the header and footer stay put. */
-export const WidgetStates: Story = {
+/** `busy` shows a skeleton. Fill `slot="state"` for an error or empty message. */
+export const BusyAndState: Story = {
   ...reference,
   render: () =>
-    html`<div
-      style="display:grid;gap:16px;grid-template-columns:repeat(3,minmax(0,300px))"
-    >
-      ${widget('Loading', '0', { state: 'loading' })}
-      ${widget('Error', '0', {
-        state: 'error',
-        message: 'The items service timed out.',
-      })}
-      ${widget('Empty', '0', { state: 'empty' })}
+    html`<div style="display:flex;gap:16px;flex-wrap:wrap">
+      <prism-card busy style="width:280px">
+        <prism-card-title slot="header" level="3">Loading</prism-card-title>
+        <p>1,284 items</p>
+        <prism-card-meta slot="footer">Updated 2 min ago</prism-card-meta>
+      </prism-card>
+      <prism-card style="width:280px">
+        <prism-card-title slot="header" level="3">Error</prism-card-title>
+        <p>1,284 items</p>
+        <div slot="state">
+          <p>The catalogue could not be loaded.</p>
+          <prism-button variant="secondary" type="button">Retry</prism-button>
+        </div>
+        <prism-card-meta slot="footer">Updated 2 min ago</prism-card-meta>
+      </prism-card>
+      <prism-card style="width:280px">
+        <prism-card-title slot="header" level="3">Empty</prism-card-title>
+        <p>1,284 items</p>
+        <div slot="state"><p>Nothing to show.</p></div>
+        <prism-card-meta slot="footer">Updated 2 min ago</prism-card-meta>
+      </prism-card>
     </div>`,
 };
 
-/** The title row is the toggle. Closed by default; actions sit beside it. */
 export const Collapsible: Story = {
   ...reference,
   render: () =>

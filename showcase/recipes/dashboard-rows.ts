@@ -2,7 +2,7 @@
  * The "Dashboard rows" recipe, as plain DOM so the Storybook story and the
  * tests build the same thing. It is not a component and is not shipped.
  *
- * Three rows of three widget cards. Each row is a reorderable
+ * Three rows of three cards. Each row is a reorderable
  * `prism-card-list` in one `reorder-group`, so a card can be dragged to any
  * row. A row lays its cards out as equal columns sized to its item count
  * (`grid-auto-flow: column` with `1fr` columns), so one card fills the row, and
@@ -12,7 +12,7 @@
  * and list names, and the grid shows only the cards.
  */
 
-interface Widget {
+interface DashCard {
   id: string;
   title: string;
   label: string;
@@ -21,7 +21,7 @@ interface Widget {
   header?: string;
 }
 
-const ROWS: Widget[][] = [
+const ROWS: DashCard[][] = [
   [
     {
       id: 'items',
@@ -29,15 +29,14 @@ const ROWS: Widget[][] = [
       label: 'Items',
       value: '1,284',
       header:
-        '<prism-badge slot="header" job="status" status="live"></prism-badge>',
+        '<prism-tag slot="header" tone="success" size="sm">Live</prism-tag>',
     },
     {
       id: 'resources',
       title: 'Active resources',
       label: 'Resources',
       value: '4,092',
-      extra:
-        '<prism-tag job="health" tone="success" size="sm">Healthy</prism-tag>',
+      extra: '<prism-tag tone="success" size="sm">Healthy</prism-tag>',
     },
     {
       id: 'coverage',
@@ -55,7 +54,7 @@ const ROWS: Widget[][] = [
       label: 'Urgent',
       value: '23',
       extra:
-        '<prism-tag job="spectrum" tone="danger" emphasis="high" size="sm">Urgent</prism-tag>',
+        '<prism-tag tone="danger" emphasis="high" size="sm">Urgent</prism-tag>',
     },
     {
       id: 'resolve',
@@ -84,8 +83,7 @@ const ROWS: Widget[][] = [
       title: 'Settings changes',
       label: 'This week',
       value: '7',
-      extra:
-        '<prism-tag job="status" tone="info" size="sm">Reviewed</prism-tag>',
+      extra: '<prism-tag tone="info" size="sm">Reviewed</prism-tag>',
     },
     {
       id: 'reports',
@@ -98,6 +96,18 @@ const ROWS: Widget[][] = [
 ];
 
 const STYLE = `
+
+.recipe-metric { display: block; min-inline-size: 0; }
+.recipe-metric-value {
+  font: 600 1.75rem/2.25rem var(--prism-font-family-sans, Inter, sans-serif);
+  font-variant-numeric: tabular-nums;
+  color: var(--prism-color-text);
+  overflow-wrap: anywhere;
+}
+.recipe-metric-label {
+  font: 400 0.75rem/1.25rem var(--prism-font-family-sans, Inter, sans-serif);
+  color: var(--prism-color-text-muted);
+}
 .dash { display: grid; gap: 24px; }
 .dash-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .dash h2 { margin: 0 0 12px; font: 600 16px/24px var(--prism-font-family-sans); color: var(--prism-color-text); }
@@ -132,8 +142,8 @@ prism-card-list.dash-list::part(grid) {
 }
 `;
 
-const widgetHtml = (w: Widget): string => `
-  <prism-card type="widget" value="${w.id}">
+const cardHtml = (w: DashCard): string => `
+  <prism-card value="${w.id}">
     <prism-card-handle slot="header"></prism-card-handle>
     <prism-card-title slot="header" level="3">${w.title}</prism-card-title>
     ${w.header ?? ''}
@@ -143,7 +153,7 @@ const widgetHtml = (w: Widget): string => `
         <prism-menu-item>Export</prism-menu-item>
       </prism-menu>
     </prism-card-actions>
-    <prism-card-metric label="${w.label}">${w.value}</prism-card-metric>
+    <div class="recipe-metric"><div class="recipe-metric-value">${w.value}</div><div class="recipe-metric-label">${w.label}</div></div>
     ${w.extra ?? ''}
     <prism-card-meta slot="footer">Updated 2 min ago</prism-card-meta>
   </prism-card>`;
@@ -170,7 +180,7 @@ export function createDashboardRows(): HTMLElement {
         <h2 id="dash-row-${String(i + 1)}" class="dash-sr">Row ${String(i + 1)}</h2>
         <div class="dash-zone">
           <prism-card-list class="dash-list" label="Row ${String(i + 1)}" reorderable reorder-group="dashboard" data-prism-dash-row="${String(i + 1)}">
-            ${cards.map(widgetHtml).join('')}
+            ${cards.map(cardHtml).join('')}
           </prism-card-list>
           <p class="dash-empty">Nothing here yet. Drag a card here, or use a card's menu to move one in.</p>
         </div>

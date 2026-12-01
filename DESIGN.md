@@ -131,7 +131,7 @@ inert disabled look.
 
 | Element                  | Job                                                                             |
 | ------------------------ | ------------------------------------------------------------------------------- |
-| `prism-card`             | Surface with three slots: `header`, `content` (default) and `footer`.           |
+| `prism-card`             | Surface with slots: `header`, `content` (default), `state` and `footer`.        |
 | `prism-card-title`       | The card's name, always a real h2 to h6. `level` is **required**.               |
 | `prism-card-description` | Supporting text, two lines then ellipsis.                                       |
 | `prism-card-meta`        | Footer meta, one line.                                                          |
@@ -139,7 +139,6 @@ inert disabled look.
 | `prism-card-select`      | Visible native checkbox or radio of a selectable card.                          |
 | `prism-card-group`       | Selection group: single (radio) or multi (checkbox), by item id.                |
 | `prism-card-list`        | Grid or list of cards: columns 1/2/3/4, paging, selection across pages.         |
-| `prism-card-metric`      | A big number for a widget, with a label (28px / 36px, weight 600).              |
 | `prism-card-skeleton`    | Decorative loading placeholder (`text` lines or a whole `card`).                |
 | `prism-card-handle`      | Drag handle of a reorderable card (grip). `menu` makes it the Move menu button. |
 | `prism-icon-button`      | Square ghost icon button. `label` is required (the accessible name).            |
@@ -148,8 +147,8 @@ inert disabled look.
 ### Restricted slots
 
 `header` and `footer` accept only approved parts (`card-slots.ts` is the one
-place that lists them). An unapproved element is **not rendered**
-(it is left unassigned from the slot) and one `console.error` says why.
+place that lists them). An unapproved element still renders, and one
+`console.error` says why.
 `content` is free. Header: one CardTitle (required), one CardDescription, one
 icon or avatar, one Tag or Badge, a drag handle and a selection control when those are in use, and one CardActions with at most two ghost icon buttons or an
 overflow menu. **No text buttons in the header.** Footer: one CardMeta and one
@@ -219,34 +218,14 @@ the bottom of cards in the same row. Never position it with absolute placement.
   reason must be in its description (dev error otherwise). A nested control's
   label must include the card title (dev error otherwise).
 
-### Widget, collapsible and card list
+### Busy, collapsible and card list
 
-- **Widget** (`type="widget"`, a Card in a Grid; there is no Widget component).
-  Header: title, a scope description, up to two actions (refresh icon button,
-  overflow menu); a compact TimeRangeInput is accepted by tag name only when the
-  widget overrides the range (TimeRangeInput is not built here). Footer:
-  `prism-card-meta` "Updated 2 min ago" and a ghost "View all". The card is a
-  labelled `group`, never a landmark. **No resize** (needs Grid edit mode).
-  No header or footer dividers (dagger in the spec).
-- **Time range contract.** The page Toolbar sets
-  `data-prism-time-range="Last 24 hours"` on any ancestor; every widget below it
-  follows it, including later changes. A widget with its own `range` overrides
-  it, shows that range in its header with the word "Overridden" (text, a border,
-  not colour alone) and ignores page changes. `card.effectiveRange` and
-  `card.rangeOverridden` are readable; `prism-card-range` fires when the
-  effective range changes so the widget can refetch.
-- **Card states** (`state="loading|error|empty"`, any card): only the content is
-  replaced; header and footer stay. Loading is a skeleton and a polite "Loading"
-  (`aria-busy`). Error says what failed (`state-message`) with one Retry
-  (`prism-card-retry`), a soft (secondary) small button (a generated
-  control, so the footer rule above does not apply to it). A widget footer's
-  "View all" is a ghost small button; other footers stay medium. Empty on a widget says "No data for this range" with
-  "Change range" (`prism-card-change-range`). Controls the card generates for
-  these are light-DOM children (`data-prism-generated`, `display: contents`),
-  because the theme cannot style a `prism-button` inside a shadow root.
-- **Metric.** `prism-card-metric` shows the number in the metric text style (28px / 36px, weight 600)
-  (28/36, 600, tabular figures; `--_metric-*`, private) with a 12/20 label under
-  it. No Display style inside a card.
+- **Busy and the state slot.** `busy` shows a skeleton in place of the
+  content and sets `aria-busy`. Header and footer stay. For an error or empty
+  message, fill `slot="state"` with your own copy and actions; the library
+  does not inject Retry, "Nothing to show", or a time-range contract.
+  Dashboard widgets, metrics and app-owned time ranges live in showcase
+  recipes built on this card.
 - **Collapsible** (`type="collapsible"`). The title row is a real `<button>` in
   the heading: chevron first, `aria-expanded`, and `aria-controls` through
   element reflection (`ariaControlsElements`, pointing at the light-DOM content,
@@ -272,13 +251,13 @@ the bottom of cards in the same row. Never position it with absolute placement.
 - **Selection across pages.** The list extends `prism-card-group`, multi only,
   by `value` id. Ids that are not on screen stay selected. "N selected" and a
   "Clear selection" button show above the cards (`hide-selection-bar`, or fill
-  the `toolbar` slot, to use the page Toolbar instead). Clear moves focus to the
+  the `toolbar` slot, to use your own toolbar instead). Clear moves focus to the
   count, so it is not lost. Read `list.selected`; listen for
   `prism-selection-change`.
 - **List states** (`state`): `loading` (skeleton cards, about eight, list busy),
   `refreshing` (cards stay, quiet busy line), `empty` (your `empty` slot),
   `no-matches` ("No matches", Clear filters), `error` (what failed, Retry). One
-  failed card uses `state="error"` on that card.
+  failed card fills `slot="state"` on that card.
 
 ### Reorder
 
@@ -324,22 +303,20 @@ fromList, toList }`, positions are 1-based) and `prism-card-reorder-failed`
 
 ### Primitives (card-primitives)
 
-Extracted from the card stories and recipes. Names follow the existing
-spec where it exists: **Tag** (`job`, `emphasis`, `tone`), **Badge** (`job`
-count or status), **Description list** (label/value pairs).
+Extracted from the card stories and recipes. **Tag** (`emphasis`, `tone`), **Badge** (count), **Description list**
+(label/value pairs).
 
 | Element                  | Role and props                                                                                                                                                                     |
 | ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `prism-tag`              | Short word with meaning. `job`, `emphasis` (high, low, ghost), `tone`, `size` (sm 20px, md 24px). Behaviors: read-only, `dismissible`, `selectable`, `trigger`.                    |
-| `prism-badge`            | `job="count"` (`count`, `max` 99, `show-zero`) or `job="status"` (`status` live, running, stopped). Not clickable. The parent carries the name, the badge the number.              |
+| `prism-tag`              | Short word with meaning. `emphasis` (high, low, ghost), `tone`, `size` (sm 20px, md 24px). Behaviors: read-only, `dismissible`, `selectable`, `trigger`.                           |
+| `prism-badge`            | A count on another control (`count`, `max` 99, `show-zero`, optional `tone`). Not clickable. The parent carries the name, the badge the number. For a status word, use Tag.        |
 | `prism-avatar`           | Person or entity. `name` (initials fallback, accessible name), `src`, `size` xs to xl (24, 32, 40, 48, 64px), `shape`, `decorative` when the name is written beside it.            |
 | `prism-progress`         | Native `<progress>` named by `<label for>`. `label` (required), `value`, `max`, `value-text` (also `aria-valuetext`), `show-value`, `hide-label`, `tone`. No value: indeterminate. |
 | `prism-description-list` | Native `<dl>` of `<dt>`/`<dd>` pairs. `label`, `orientation` (horizontal, vertical). Children `prism-description-list-item` with `label`.                                          |
 
-Rules: the word carries the meaning, never colour alone (Tag text, Badge status
-word, Progress value text, Description list labels). Tag selected shows a solid border;
-a Live badge pulses its dot, and reduced motion stops it. Interactive Tags keep
-a 24px minimum target. The card's "Overridden" flag is a real `prism-tag`.
+Rules: the word carries the meaning, never colour alone (Tag text, Progress
+value text, Description list labels). Tag selected shows a solid border.
+Interactive Tags keep a 24px minimum target.
 
 Progress look: the track has no border. A faint inset edge (`--prism-elevation-track`,
 `inset 0 0 2px 0` in `--prism-color-track-shadow`: the shadow neutral at 6% in light,
@@ -362,8 +339,8 @@ travels the track in 1.6s on `--prism-ease-settle`. Reduced motion: no travel, a
 change is instant, and the unknown bar pulses its opacity 0.6 to 1 over 2s. Forced
 colours get a real 1px border and a flat Highlight fill, no shadow.
 
-Not built: a **status dot** (it would duplicate Tag `health` and `presence`,
-and Badge `status`; status stays as words) and **prism-icon**
+Not built: a **status indicator** (use Tag for a short status word, or the
+Running indicator for an in-progress job) and **prism-icon**
 (the icon system is undecided; stories keep a placeholder svg).
 
 ### Switch and Running indicator
@@ -451,8 +428,8 @@ a second spec says ghost was dropped and outline is deferred. All
 three are built. (2) Tag `size` and Badge `tone` are not in the specs.
 (3) Whether Avatar gets a presence `status`.
 
-- **Dashboard rows** (recipe, `src/card/dashboard-rows.recipe.ts`): three
-  `reorder-group` lists of widget cards. A row lays out its cards as equal
+- **Dashboard rows** (recipe, `showcase/recipes/dashboard-rows.ts`): three
+  `reorder-group` lists of cards. A row lays out its cards as equal
   columns by item count (`grid-auto-flow: column`, `1fr`), so one card fills the
   row and an empty row stays a dashed drop zone with a note (an empty reorderable
   list has no `list` role). Keyboard: the card's menu adds "Move to row N" for
@@ -703,14 +680,13 @@ These values live as component-private `--_*` custom properties built from
 existing primitives. They are **not** in `tokens/*.json` and Typography is
 untouched.
 
-| Private property   | Value                                   | Where                                                                     |
-| ------------------ | --------------------------------------- | ------------------------------------------------------------------------- |
-| `--_title-*`       | 14px / 20px / 600 sans                  | `prism-card-title` (component title style)                                |
-| `--_supporting-*`  | 12px / 20px / 400 sans                  | description and meta (spec says 12/20; token `supporting` is 12/16)       |
-| `--_pad`           | density pad units + 2 (12 / 16 / 20px)  | `prism-card`                                                              |
-| `--_metric-*`      | 28px / 36px / 600 sans, tabular figures | `prism-card-metric` (metric text style; the spec leaves it to Typography) |
-| `CARD_LIST_MIN_PX` | 280                                     | card list minimum card width (spec: "at least 280px")                     |
-| `CARD_NARROW_PX`   | 280                                     | narrow rule (spec marks it with a dagger)                                 |
+| Private property   | Value                                  | Where                                                               |
+| ------------------ | -------------------------------------- | ------------------------------------------------------------------- |
+| `--_title-*`       | 14px / 20px / 600 sans                 | `prism-card-title` (component title style)                          |
+| `--_supporting-*`  | 12px / 20px / 400 sans                 | description and meta (spec says 12/20; token `supporting` is 12/16) |
+| `--_pad`           | density pad units + 2 (12 / 16 / 20px) | `prism-card`                                                        |
+| `CARD_LIST_MIN_PX` | 280                                    | card list minimum card width (spec: "at least 280px")               |
+| `CARD_NARROW_PX`   | 280                                    | narrow rule (spec marks it with a dagger)                           |
 
 ### Behavior notes
 

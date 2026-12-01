@@ -26,7 +26,7 @@ interface MoveSpec {
 const OTHER_CONTROLS =
   'a[href], button, input, select, textarea, prism-button, prism-icon-button, prism-menu, prism-card-select, prism-card-title[href], prism-card-title[action]';
 
-/** The Move menu items. Wording from the card spec; a grid reads start/end. */
+/** The Move menu items. A grid reads start/end. */
 export function moveSpecs(
   grid: boolean,
   title: string,
@@ -460,7 +460,7 @@ export class CardListReorderController implements ReactiveController {
   };
 
   /**
-   * Saving the new order failed: put the card back and say so. Show a Toast
+   * Saving the new order failed: put the card back and say so. The page
    * from `prism-card-reorder-failed`. Undoes the latest move of this list.
    */
   rollback(): void {

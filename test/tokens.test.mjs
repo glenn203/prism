@@ -920,20 +920,9 @@ const MATRIX = [
       ['color.text', 'icon'], // check mark / radio dot
     ],
   ],
-  // Widget (metric number, label, range line and its "Overridden" flag),
-  // the collapsible toggle (title text, chevron over the hover and press tint),
+  // The collapsible toggle (title text, chevron over the hover and press tint)
   // and the card list (selected count, pager text, page-size select edge).
   // Skeleton lines are decorative (aria-hidden) and carry no information.
-  [
-    'widget (metric, range)',
-    'color.bg',
-    'color.text',
-    [
-      ['color.text', 'text'], // metric number, "Overridden" flag
-      ['color.text-muted', 'text'], // metric label, range line, "Updated"
-      ['color.border-strong', 'border'], // the flag's edge
-    ],
-  ],
   [
     'collapsible toggle',
     'color.bg',

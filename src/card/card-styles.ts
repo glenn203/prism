@@ -121,48 +121,15 @@ export const cardStyles = [
           2
       );
     }
-    /* Widget range line, under the description (row 3, title column). */
-    [part='range'] {
-      grid-column: 4 / 7;
-      grid-row: 3;
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--prism-space-2, 0.5rem);
-      align-items: baseline;
-      font-family: var(--prism-font-family-sans, system-ui, sans-serif);
-      font-size: var(--prism-text-supporting-font-size, 0.75rem);
-      line-height: var(--prism-font-line-height-20, 1.25rem);
-    }
-    [part='range'][hidden] {
+    [part='content'][hidden] {
       display: none;
     }
-    [part='content'][hidden] {
+    [part='skeleton'][hidden],
+    [part='content'] > [hidden] {
       display: none;
     }
     :host(:state(collapsed)) [part='header'] {
       margin-block-end: 0;
-    }
-    [part='status'] {
-      display: block;
-      position: absolute;
-      inline-size: 1px;
-      block-size: 1px;
-      margin: -1px;
-      padding: 0;
-      overflow: hidden;
-      clip-path: inset(50%);
-      white-space: nowrap;
-    }
-    /* States stay inside the card: only the content is replaced. */
-    [data-prism-card-state] {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: var(--prism-space-2, 0.5rem);
-      color: var(--prism-color-text, inherit);
-    }
-    [data-prism-card-state] p {
-      margin: 0;
     }
     [part='content'] {
       flex: 1 1 auto;
@@ -222,23 +189,11 @@ export const cardStyles = [
       cursor: default;
     }
     /* Only a clickable or choice card tints on hover or press. Every other
-       card keeps the shared state layer for its selected look only (a selected
-       card still goes 11% to 15% on hover, as the card spec says). */
+       card keeps the shared state layer for its selected look only. */
     :host(:not([type='clickable'], [type='selectable'][kind='choice']))
       [part='base'] {
       --_prism-ov-hover: transparent;
       --_prism-ov-pressed: transparent;
-    }
-  `,
-  css`
-    /* Theme document selectors cannot reach a tag in this shadow. */
-    [part='range'] prism-tag::part(base) {
-      --_bg: var(--_tone-low-bg);
-      --_on: var(--_tone-low-fg);
-      background-color: var(--_bg);
-      color: var(--_on);
-      outline: 2px solid transparent;
-      outline-offset: var(--prism-focus-ring-offset, 2px);
     }
   `,
   stateLayer("[part='base']"),

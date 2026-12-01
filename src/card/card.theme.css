@@ -90,22 +90,10 @@ prism-card-meta {
   }
 }
 
-/* ---------- Widget, collapsible, metric, skeleton, card list ----------
- * Colours, borders and radii only; layout is in the
- * components. Skeleton lines are decorative (aria-hidden, the state is text). */
-/* Widget: the range line under the description. "Overridden" is text, so the
-   override never relies on colour alone. */
-prism-card::part(range) {
-  color: var(--prism-color-text-muted);
-}
-prism-card-metric::part(value) {
-  color: var(--prism-color-text);
-}
-prism-card-metric::part(label) {
-  color: var(--prism-color-text-muted);
-}
-/* In-card states (loading, error, empty) and list states. */
-[data-prism-card-state],
+/* ---------- Collapsible, skeleton, card list ----------
+ * Colours, borders and radii only; layout is in the components. Skeleton
+ * lines are decorative (aria-hidden). */
+/* List states (empty, error, no-matches). */
 [data-prism-list-state] {
   display: flex;
   flex-direction: column;
@@ -113,7 +101,6 @@ prism-card-metric::part(label) {
   gap: var(--prism-space-2);
   color: var(--prism-color-text);
 }
-[data-prism-card-state] p,
 [data-prism-list-state] p {
   margin: 0;
 }
@@ -159,7 +146,6 @@ prism-card-skeleton::part(line) {
   border-radius: var(--prism-radius-3);
   animation: prism-card-pulse 1.6s var(--prism-ease-standard) infinite;
 }
-prism-card-skeleton[variant='card']::part(base),
 prism-card-skeleton[shape='card']::part(base) {
   border: var(--prism-border-width) solid var(--prism-color-border);
   border-radius: var(--prism-radius-7);
@@ -233,7 +219,6 @@ prism-card-list::part(busy) {
   prism-card-skeleton::part(line) {
     background: GrayText;
   }
-  prism-card-skeleton[variant='card']::part(base),
   prism-card-skeleton[shape='card']::part(base) {
     border-color: CanvasText;
   }

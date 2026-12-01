@@ -24,10 +24,11 @@ export interface CardSlotsHost extends ReactiveControllerHost, HTMLElement {
   disabled: boolean;
   selected: boolean;
   open: boolean;
-  range: string;
   reorderable: boolean;
+  busy: boolean;
   hasHeader: boolean;
   hasFooter: boolean;
+  hasState: boolean;
   titleText: string;
   descriptionText: string;
   capabilities: CardCapabilities;
@@ -68,7 +69,8 @@ export class CardSlotsController implements ReactiveController {
       changed.has('disabled') ||
       changed.has('selected') ||
       changed.has('open') ||
-      changed.has('reorderable')
+      changed.has('reorderable') ||
+      changed.has('busy')
     )
       this.schedule();
   }
@@ -127,6 +129,7 @@ export class CardSlotsController implements ReactiveController {
     const footer = this.#slotted('footer');
     host.hasHeader = header.length > 0;
     host.hasFooter = footer.length > 0;
+    host.hasState = this.#slotted('state').length > 0;
     toggleState(this.#internals, 'has-header', host.hasHeader);
     toggleState(this.#internals, 'has-footer', host.hasFooter);
     const headerViolations = host.hasHeader
@@ -148,7 +151,6 @@ export class CardSlotsController implements ReactiveController {
       els.filter((el) => !isViolationHidden(el));
     assignSlot(root, 'header', visible(header));
     assignSlot(root, 'footer', visible(footer));
-    assignSlot(root, 'range-flag', this.#slotted('range-flag'));
     assignSlot(root, 'state', this.#slotted('state'));
     assignSlot(root, 'content', this.#slotted('content'));
     assignSlot(root, '', defaultSlotNodes(this.#host));
@@ -227,16 +229,6 @@ export class CardSlotsController implements ReactiveController {
         devError(
           host,
           'Do not nest collapsible cards more than two levels. Use an Accordion for a set of foldable items.',
-        );
-    }
-    if (host.type === 'widget') {
-      if (
-        !host.range &&
-        host.querySelector(':scope > [slot="header"] prism-time-range-input')
-      )
-        devError(
-          host,
-          'A widget shows a TimeRangeInput only when it overrides the page range: set `range` too.',
         );
     }
     if (host.disabled && !host.descriptionText && (clickable || selectable))

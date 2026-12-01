@@ -283,7 +283,7 @@ test('in a card header it sits before the title and lines up with its first line
     `<prism-card standalone raised style="max-inline-size:420px">
       <prism-running-indicator id="r" slot="header" data-prism-card-icon size="sm" label="Export running"></prism-running-indicator>
       <prism-card-title id="t" slot="header" level="3">Lumen Bloom export</prism-card-title>
-      <prism-tag slot="header" job="status" tone="accent">In progress</prism-tag>
+      <prism-tag slot="header" tone="accent">In progress</prism-tag>
       <p>Preview render</p>
     </prism-card>`,
   );
