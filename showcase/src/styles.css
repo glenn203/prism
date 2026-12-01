@@ -218,42 +218,6 @@ main.site-main {
   max-inline-size: 100%;
 }
 
-.swatches {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(4.5rem, 1fr));
-  gap: var(--prism-space-2);
-  min-inline-size: 0;
-}
-
-.swatch {
-  display: grid;
-  gap: var(--prism-space-2);
-  min-inline-size: 0;
-  overflow-wrap: anywhere;
-  font-size: var(--prism-text-supporting-font-size);
-  line-height: var(--prism-text-supporting-line-height);
-  color: var(--prism-color-text-muted);
-}
-
-.swatch i {
-  display: block;
-  block-size: var(--prism-space-12);
-  border-radius: var(--prism-radius-1);
-  border: var(--prism-border-width) solid var(--prism-color-border);
-}
-
-.stage {
-  background: var(--prism-color-bg);
-  border-radius: var(--prism-radius-3);
-  overflow: hidden;
-}
-
-.stage svg {
-  display: block;
-  inline-size: 100%;
-  block-size: auto;
-}
-
 .compare {
   display: grid;
   gap: var(--prism-space-4);
@@ -363,13 +327,6 @@ code {
     padding: var(--prism-space-4);
   }
 }
-
-@container page (min-width: 44rem) {
-  .swatches {
-    grid-template-columns: repeat(7, minmax(0, 1fr));
-  }
-}
-
 .neutral-scope {
   /* Restore the default accent (ink) while the spectral accent sheet is on. */
   --prism-color-accent: var(--prism-color-ink);
