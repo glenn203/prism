@@ -175,11 +175,12 @@ export class PrismSelect extends FormControl(LitElement) {
   @property() placeholder = '';
   @property({ type: Boolean, reflect: true }) required = false;
 
-  @query('[part="trigger"]') private readonly trigger!: HTMLSelectElement;
+  @query('[part="trigger"]')
+  private readonly trigger!: HTMLSelectElement | null;
 
   readonly #nudge: SpringMotion<'n', 'anchor'> = new SpringMotion(
     ['n'],
-    { anchor: { el: () => this.renderRoot?.querySelector('[part="anchor"]') } },
+    { anchor: { el: () => this.shadowRoot?.querySelector('[part="anchor"]') } },
     (pose) => ({ anchor: { transform: nudgeLook(pose) } }),
   );
 
@@ -267,14 +268,16 @@ export class PrismSelect extends FormControl(LitElement) {
   }
 
   override updated(): void {
-    this.syncValidity(this.trigger);
+    this.syncValidity(this.trigger ?? undefined);
     const invalid = this.#validity.sync();
     // Error replaces helper text: describe by the error only while invalid.
-    syncFieldA11y(this.renderRoot, this.trigger, this.#id, invalid, {
-      hideDescriptionWhenInvalid: true,
-    });
-    this.renderRoot
-      .querySelector('[part="description"]')
+    const root = this.shadowRoot;
+    if (this.trigger && root)
+      syncFieldA11y(root, this.trigger, this.#id, invalid, {
+        hideDescriptionWhenInvalid: true,
+      });
+    root
+      ?.querySelector('[part="description"]')
       ?.toggleAttribute('hidden', invalid);
     this.setState('placeholder', this.value === '');
     if (invalid && !this.#wasInvalid && this.#canMove())
@@ -285,12 +288,13 @@ export class PrismSelect extends FormControl(LitElement) {
   #canMove(): boolean {
     return canPolishAnimate(
       this,
-      this.renderRoot?.querySelector('[part="anchor"]'),
+      this.shadowRoot?.querySelector('[part="anchor"]') ?? null,
     );
   }
 
   /** The native `input` event reaches the host as it is; take the value first. */
   #onInput(): void {
+    if (!this.trigger) return;
     this.value = this.trigger.value;
     this.#validity.touch();
   }
@@ -298,6 +302,10 @@ export class PrismSelect extends FormControl(LitElement) {
   /** A native `change` stays inside the shadow root, so say it again on the host. */
   #onChange(): void {
     this.dispatchEvent(new Event('change', { bubbles: true }));
+  }
+
+  #onBlur(): void {
+    this.#validity.touch();
   }
 
   override render() {
@@ -312,9 +320,9 @@ export class PrismSelect extends FormControl(LitElement) {
             id="control"
             ?required=${this.required}
             ?disabled=${this.isDisabled}
-            @input=${() => this.#onInput()}
-            @change=${() => this.#onChange()}
-            @blur=${() => this.#validity.touch()}
+            @input=${this.#onInput}
+            @change=${this.#onChange}
+            @blur=${this.#onBlur}
           >
             ${
               picked

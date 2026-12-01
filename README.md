@@ -19,6 +19,11 @@ element it stands for. You bring the design.
 - **Works anywhere.** Standard custom elements, usable from plain HTML or any
   framework.
 
+## Browser support
+
+Prism uses CustomStateSet (`:state()`) and `element.checkVisibility()`, which
+need Safari 17.4, Chrome 125, or Firefox 126 and later.
+
 ## Install
 
 The package is not on npm yet. Install it from git, and add the `lit` peer:

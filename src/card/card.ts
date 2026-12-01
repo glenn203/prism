@@ -459,12 +459,16 @@ export class PrismCard extends LitElement {
 
   /** Nearest ancestor (also across shadow roots) with the page range. */
   #rangeSource(): Element | null {
-    let node: Node | null =
-      this.parentNode ?? (this.getRootNode() as ShadowRoot).host ?? null;
+    let node: Node | null = this.parentNode;
+    if (!node) {
+      const root = this.getRootNode();
+      node = root instanceof ShadowRoot ? root.host : null;
+    }
     while (node) {
       if (node instanceof Element && node.hasAttribute(TIME_RANGE_ATTR))
         return node;
-      node = node.parentNode ?? (node as ShadowRoot).host ?? null;
+      const parent = node.parentNode;
+      node = parent ?? (node instanceof ShadowRoot ? node.host : null);
     }
     return null;
   }
@@ -538,8 +542,10 @@ export class PrismCard extends LitElement {
       attributes: true,
       attributeFilter: ['slot', 'variant', 'level', 'href', 'action', 'label'],
     });
-    this.#resize = new ResizeObserver(([entry]) => {
-      const w = entry?.borderBoxSize?.[0]?.inlineSize ?? this.offsetWidth;
+    this.#resize = new ResizeObserver((entries) => {
+      const entry = entries[0];
+      if (!entry) return;
+      const w = entry.borderBoxSize[0]?.inlineSize ?? this.offsetWidth;
       toggleState(this.#internals, 'narrow', w > 0 && w <= CARD_NARROW_PX);
     });
     this.#resize.observe(this);

@@ -1,13 +1,12 @@
-import { LitElement, css, html } from 'lit';
-import { property, query } from 'lit/decorators.js';
+import { css, html } from 'lit';
+import { property } from 'lit/decorators.js';
 import { ifDefined } from 'lit/directives/if-defined.js';
-import { FormAssociated } from '../internal/form-associated.js';
+import { ButtonBase } from '../internal/button-base.js';
 import {
   controlBox,
   controlSize,
   textRole,
 } from '../internal/control-styles.js';
-import { pressDepth, pressScale } from '../internal/press-scale.js';
 import { stateLayer } from '../internal/state-layer.js';
 
 /**
@@ -31,12 +30,7 @@ import { stateLayer } from '../internal/state-layer.js';
  * @cssprop --prism-text-label-font-size - Label role font size (also -line-height, -font-weight, -font-family).
  * @fires click - Native click; suppressed while disabled.
  */
-export class PrismButton extends FormAssociated(LitElement) {
-  static override shadowRootOptions: ShadowRootInit = {
-    ...LitElement.shadowRootOptions,
-    delegatesFocus: true,
-  };
-
+export class PrismButton extends ButtonBase {
   // Structural only: token-driven sizing and type, no color.
   static override styles = [
     controlSize,
@@ -68,9 +62,6 @@ export class PrismButton extends FormAssociated(LitElement) {
     stateLayer("[part='base']"),
   ];
 
-  /** Control height: sm, md or lg. Follows density. */
-  @property({ reflect: true }) size: 'sm' | 'md' | 'lg' = 'md';
-
   /**
    * Visual emphasis. Unset = `primary`. Headless: only the opt-in theme
    * paints variants. VARIANT NAMES PROVISIONAL.
@@ -83,78 +74,12 @@ export class PrismButton extends FormAssociated(LitElement) {
   @property({ reflect: true }) variant?:
     'primary' | 'secondary' | 'ghost' | 'outline' | 'destructive';
 
-  /** What the button does in a form. */
-  @property({ reflect: true }) type: 'button' | 'submit' | 'reset' = 'submit';
-
-  /** Value submitted with the form when this button submits it. */
-  @property() value = '';
-
-  /** Makes this a toggle button when set. `undefined` means not a toggle. */
-  @property({ type: Boolean, reflect: true }) pressed?: boolean;
-
-  @query('button') private readonly button!: HTMLButtonElement;
-
-  override focus(options?: FocusOptions): void {
-    this.button?.focus(options);
-  }
-
-  override willUpdate(changed: Map<PropertyKey, unknown>): void {
-    super.willUpdate(changed);
-    this.setState('pressed', this.pressed === true);
-  }
-
-  constructor() {
-    super();
-    pressScale(this, {
-      target: () => this.button,
-      depth: () => pressDepth(this.size, this.offsetWidth),
-      enabled: () => !this.isDisabled,
-      mark: true,
-    });
-    // Block clicks on the host while disabled (covers slotted content).
-    this.addEventListener(
-      'click',
-      (event) => {
-        if (this.isDisabled) {
-          event.preventDefault();
-          event.stopImmediatePropagation();
-        }
-      },
-      { capture: true },
-    );
-  }
-
-  #onClick(): void {
-    if (this.isDisabled) return;
-    if (this.pressed !== undefined) this.pressed = !this.pressed;
-    const form = this.form;
-    if (!form) return;
-    if (this.type === 'submit') {
-      if (this.name) {
-        // Submit our name/value via a temporary native submitter.
-        const proxy = document.createElement('button');
-        proxy.type = 'submit';
-        proxy.name = this.name;
-        proxy.value = this.value;
-        proxy.hidden = true;
-        form.append(proxy);
-        form.requestSubmit(proxy);
-        proxy.remove();
-      } else {
-        form.requestSubmit();
-      }
-    } else if (this.type === 'reset') {
-      form.reset();
-    }
-  }
-
   override render() {
     return html`<button
       part="base"
       type="button"
       ?disabled=${this.isDisabled}
       aria-pressed=${ifDefined(this.pressed === undefined ? undefined : String(this.pressed))}
-      @click=${this.#onClick}
     >
       <slot name="start"></slot><span part="label"><slot></slot></span
       ><slot name="end"></slot>

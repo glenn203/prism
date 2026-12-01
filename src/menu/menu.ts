@@ -83,8 +83,8 @@ export class PrismMenu extends LitElement {
   /** Which edge of the button the popup aligns to. Follows direction. */
   @property({ reflect: true }) align: 'end' | 'start' = 'end';
 
-  @query('[part="trigger"]') private readonly trigger!: HTMLElement;
-  @query('[part="popup"]') private readonly popup!: HTMLElement;
+  @query('[part="trigger"]') private readonly trigger!: HTMLElement | null;
+  @query('[part="popup"]') private readonly popup!: HTMLElement | null;
 
   readonly #internals = this.attachInternals();
   readonly #id = uniqueId('prism-menu');
@@ -112,7 +112,7 @@ export class PrismMenu extends LitElement {
   }
 
   override updated(changed: Map<PropertyKey, unknown>): void {
-    if (!changed.has('open')) return;
+    if (!changed.has('open') || !this.popup) return;
     const shown = this.popup.matches(':popover-open');
     if (this.open && !shown) {
       this.popup.showPopover();
@@ -143,6 +143,7 @@ export class PrismMenu extends LitElement {
   }
 
   #position(): void {
+    if (!this.popup || !this.trigger) return;
     if (canAnchorPopup()) {
       this.popup.style.left = '';
       this.popup.style.top = '';

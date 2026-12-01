@@ -205,9 +205,9 @@ export class PrismSegmentedControl extends FormControl(LitElement) {
   @property({ type: Boolean, reflect: true, attribute: 'full-width' })
   fullWidth = false;
 
-  @query('[part="group"]') private readonly group!: HTMLFieldSetElement;
-  @query('[part="track"]') private readonly track!: HTMLElement;
-  @query('[part="indicator"]') private readonly indicator!: HTMLElement;
+  @query('[part="group"]') private readonly group!: HTMLFieldSetElement | null;
+  @query('[part="track"]') private readonly track!: HTMLElement | null;
+  @query('[part="indicator"]') private readonly indicator!: HTMLElement | null;
 
   readonly #id = uniqueId('prism-segmented-control');
   readonly #validity = new FieldValidityController(this);
@@ -261,7 +261,7 @@ export class PrismSegmentedControl extends FormControl(LitElement) {
   }
 
   override firstUpdated(): void {
-    this.#sizes.observe(this.track);
+    if (this.track) this.#sizes.observe(this.track);
   }
 
   protected override validate(): [ValidityStateFlags, string] | null {
@@ -271,8 +271,14 @@ export class PrismSegmentedControl extends FormControl(LitElement) {
   }
 
   override updated(changed: Map<PropertyKey, unknown>): void {
-    this.syncValidity(this.#segments[0]?.input ?? this.group);
-    syncFieldA11y(this.renderRoot, this.group, this.#id, this.#validity.sync());
+    this.syncValidity(this.#segments[0]?.input ?? this.group ?? undefined);
+    if (this.group)
+      syncFieldA11y(
+        this.renderRoot,
+        this.group,
+        this.#id,
+        this.#validity.sync(),
+      );
     for (const segment of this.#segments) {
       const label = this.#labelOf(segment);
       if (label) this.#sizes.observe(label);
@@ -379,7 +385,8 @@ export class PrismSegmentedControl extends FormControl(LitElement) {
   /** Puts the indicator where the stylesheet cannot: the pose it rests at. */
   #rest(): void {
     const t = this.#motion.target;
-    if (t) Object.assign(this.indicator.style, indicatorLook(t, this.#bounds));
+    if (t && this.indicator)
+      Object.assign(this.indicator.style, indicatorLook(t, this.#bounds));
   }
 
   /** Layout changed (a resize, a font, a new segment): no move, just follow. */
@@ -439,7 +446,7 @@ export class PrismSegmentedControl extends FormControl(LitElement) {
   }
 
   #onFocusOut = (event: FocusEvent): void => {
-    if (!this.group.contains(event.relatedTarget as Node | null))
+    if (!this.group?.contains(event.relatedTarget as Node | null))
       this.#validity.touch();
   };
 
@@ -454,7 +461,9 @@ export class PrismSegmentedControl extends FormControl(LitElement) {
         .checked=${this.#isPicked(segment)}
         ?required=${this.required}
         ?disabled=${off}
-        ${ref((el) => (segment.input = (el as HTMLInputElement) ?? null))}
+        ${ref((el) => {
+          segment.input = el instanceof HTMLInputElement ? el : null;
+        })}
         @input=${() => this.#onInput(segment)}
         @change=${() => this.#onChange()}
       />

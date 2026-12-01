@@ -36,6 +36,20 @@ export function formContract(spec: FormContractSpec): void {
     Object.fromEntries(new FormData(document.querySelector('form')!));
 
   test.describe(`${tag}: form contract`, () => {
+    test('focus and select do not throw before the control is connected', async ({
+      page,
+    }) => {
+      await mount(page, '');
+      await page.evaluate(async (name) => {
+        await customElements.whenDefined(name);
+        const el = document.createElement(name) as HTMLElement & {
+          select?: () => void;
+        };
+        el.focus();
+        el.select?.();
+      }, tag);
+    });
+
     test('willValidate and labels', async ({ page }) => {
       await mount(page, `<form><label for="c">Outer</label>${host()}</form>`);
       const got = await page

@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { mount } from '../../test/fixture.js';
+import { captureSubmit, mount, submitted } from '../../test/fixture.js';
 import { expected, near, painted, PCT } from '../../test/paint.js';
 
 interface Win {
@@ -123,4 +123,32 @@ test('keyboard focus shows the shared ring; rest has zero-spread layers', async 
   await page.keyboard.press('Tab');
   await page.waitForTimeout(100);
   expect(await shadow()).toMatch(/4px/);
+});
+
+test('disabled by an ancestor fieldset', async ({ page }) => {
+  await setup(
+    page,
+    `<form><fieldset disabled><prism-icon-button label="Save">s</prism-icon-button></fieldset></form>`,
+  );
+  await expect(page.getByRole('button', { name: 'Save' })).toBeDisabled();
+});
+
+test('default type does not submit the form', async ({ page }) => {
+  await setup(
+    page,
+    `<form><input name="q" value="hi"><prism-icon-button name="action" value="save" label="Save">s</prism-icon-button></form>`,
+  );
+  await captureSubmit(page);
+  await page.getByRole('button', { name: 'Save' }).click();
+  expect(await submitted(page)).toBeUndefined();
+});
+
+test('type="submit" joins the form with name and value', async ({ page }) => {
+  await setup(
+    page,
+    `<form><input name="q" value="hi"><prism-icon-button type="submit" name="action" value="save" label="Save">s</prism-icon-button></form>`,
+  );
+  await captureSubmit(page);
+  await page.getByRole('button', { name: 'Save' }).click();
+  expect(await submitted(page)).toEqual({ q: 'hi', action: 'save' });
 });

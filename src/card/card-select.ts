@@ -135,7 +135,7 @@ export class PrismCardSelect extends LitElement {
   @property({ type: Number }) posinset?: number;
   @property({ type: Number }) setsize?: number;
 
-  @query('input') private readonly input!: HTMLInputElement;
+  @query('input') private readonly input!: HTMLInputElement | null;
   readonly #check = new CheckMark(this);
 
   override focus(options?: FocusOptions): void {
@@ -153,6 +153,7 @@ export class PrismCardSelect extends LitElement {
 
   #onChange = (event: Event): void => {
     event.stopPropagation();
+    if (!this.input) return;
     const checked = this.input.checked;
     // The card (or group) owns the truth; snap back, then let it re-render.
     this.input.checked = this.checked;

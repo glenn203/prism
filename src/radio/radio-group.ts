@@ -164,7 +164,7 @@ export class PrismRadioGroup extends FormControl(LitElement) {
   /** Size of every radio: sm, md or lg. */
   @property({ reflect: true }) size: 'sm' | 'md' | 'lg' = 'md';
 
-  @query('[part~="group"]') private readonly group!: HTMLFieldSetElement;
+  @query('[part~="group"]') private readonly group!: HTMLFieldSetElement | null;
 
   readonly #id = uniqueId('prism-radio-group');
   readonly #validity = new FieldValidityController(this);
@@ -220,16 +220,17 @@ export class PrismRadioGroup extends FormControl(LitElement) {
     const anchor = this.#radios.length
       ? (this.#radios[0]?.input ?? this.group)
       : this.group;
-    this.syncValidity(anchor);
-    syncFieldA11y(
-      this.renderRoot,
-      this.group,
-      this.#id,
-      this.#validity.sync(),
-      {
-        ariaInvalid: false,
-      },
-    );
+    this.syncValidity(anchor ?? undefined);
+    if (this.group)
+      syncFieldA11y(
+        this.renderRoot,
+        this.group,
+        this.#id,
+        this.#validity.sync(),
+        {
+          ariaInvalid: false,
+        },
+      );
     for (const option of this.#options.values()) option.settle();
   }
 
@@ -305,7 +306,7 @@ export class PrismRadioGroup extends FormControl(LitElement) {
   }
 
   #onFocusOut = (event: FocusEvent): void => {
-    if (!this.group.contains(event.relatedTarget as Node | null))
+    if (!this.group?.contains(event.relatedTarget as Node | null))
       this.#validity.touch();
   };
 
