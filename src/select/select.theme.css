@@ -1,0 +1,74 @@
+/*
+ * Default look for Select. Maps token variables onto ::part() hooks.
+ * Assembled into src/theme/theme.css by scripts/build-theme.mjs;
+ * do not edit the assembled file by hand.
+ */
+
+/* prism-theme-section: default */
+/* ---------- Select ----------
+ * Same outer focus ring as text field/button (D9: outer ring everywhere).
+ * Menu and option shadows come only from the shared --prism-elevation-* tokens. */
+prism-select {
+  color: var(--prism-color-text);
+}
+prism-select::part(label) {
+  margin-block-end: calc(var(--prism-space-1) / 2); /* 2px, half unit */
+}
+prism-select::part(trigger) {
+  border-color: var(--prism-color-border-strong);
+  background: var(--prism-color-bg);
+  color: var(--prism-color-text);
+  transition:
+    border-color var(--prism-duration-fast) var(--prism-ease-standard),
+    box-shadow var(--prism-duration-default) var(--prism-ease-spring);
+  /* Focus ring rests at zero spread so it can grow in. */
+  outline: 2px solid transparent; /* forced-colors fallback */
+  outline-offset: var(--prism-focus-ring-offset);
+  box-shadow:
+    0 0 0 0 var(--prism-color-bg),
+    0 0 0 0 var(--_focus-ring),
+    0 0 0 0 var(--_focus-halo),
+    inset 0 0 0 0 var(--_focus-border);
+}
+prism-select:hover::part(trigger) {
+  border-color: var(--prism-color-text-muted);
+}
+prism-select:state(placeholder)::part(trigger),
+prism-select::part(trigger)::picker-icon {
+  color: var(--prism-color-text-muted);
+}
+/* The popup is the browser's own, drawn in Prism's look; it sits under the
+ * field like a traditional select (placement lives in the component). */
+prism-select::part(trigger)::picker(select) {
+  /* 4px block, 2px inline (half unit). */
+  padding: var(--prism-space-1) calc(var(--prism-space-1) / 2);
+  border: var(--prism-border-width) solid var(--prism-color-border-popup);
+  border-radius: var(--prism-radius-7);
+  background: var(--prism-color-bg);
+  color: var(--prism-color-text);
+  box-shadow: var(--prism-elevation-default);
+}
+/* An option: the shared hover tint for the pointer and the keyboard, the
+ * selected fill, and a check mark as the non-colour cue. */
+prism-select::part(option) {
+  min-block-size: max(24px, calc(var(--_prism-control-height, 2.25rem) - 4px));
+  padding-inline: var(--prism-space-2);
+  border-radius: var(--prism-radius-5);
+  color: var(--prism-color-text);
+}
+prism-select::part(option):is(:hover, :focus-visible) {
+  background: var(--prism-color-surface-hover);
+}
+prism-select::part(option):checked {
+  background: var(--prism-color-surface-pressed);
+}
+prism-select::part(option):disabled {
+  color: var(--prism-color-text-muted);
+}
+prism-select::part(description) {
+  margin-block-start: var(--prism-space-1);
+  color: var(--prism-color-text-muted);
+}
+prism-select:state(invalid)::part(trigger) {
+  border-color: var(--prism-color-error);
+}

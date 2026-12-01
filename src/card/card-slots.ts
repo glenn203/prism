@@ -4,8 +4,9 @@
  * source; this file only encodes it. Part names beyond the spec are
  * provisional.
  *
- * An unapproved element is NOT rendered (`data-prism-invalid` + the card CSS
- * hides it) and one `console.error` explains why. The content slot is free.
+ * An unapproved element is NOT rendered (`data-prism-invalid` plus the
+ * card CSS `::slotted` rule) and one `console.error` explains why. The
+ * content slot is free.
  */
 
 import { devError } from '../internal/dev.js';
@@ -44,8 +45,11 @@ export function applyViolations(
   for (const v of violations) if (!bad.has(v.element)) bad.set(v.element, v);
   for (const el of candidates) {
     const v = bad.get(el);
-    if (v && v.hide !== false) el.setAttribute(INVALID_ATTR, v.message);
-    else el.removeAttribute(INVALID_ATTR);
+    if (v && v.hide !== false) {
+      el.setAttribute(INVALID_ATTR, v.message);
+    } else {
+      el.removeAttribute(INVALID_ATTR);
+    }
   }
   for (const v of violations) devError(v.element, v.message);
 }

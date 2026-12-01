@@ -1,0 +1,10 @@
+/*
+ * Default look for Search input. Maps token variables onto ::part() hooks.
+ * Assembled into src/theme/theme.css by scripts/build-theme.mjs;
+ * do not edit the assembled file by hand.
+ */
+
+/* prism-theme-section: default */
+prism-search-input::part(search-icon) {
+  color: var(--prism-color-text-muted);
+}

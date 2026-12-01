@@ -1,0 +1,98 @@
+/*
+ * Default look for OTP input. Maps token variables onto ::part() hooks.
+ * Assembled into src/theme/theme.css by scripts/build-theme.mjs;
+ * do not edit the assembled file by hand.
+ */
+
+/* prism-theme-section: default */
+/* ---------- OTP error: red text only ----------
+ * No fill or tuck. Sits where the description sits, but 5px below the
+ * boxes: the active box's focus ring reaches 4px, and a 4px gap would
+ * leave 0px clearance; 5px clears it by 1px. */
+prism-otp-input::part(message-box) {
+  margin: 0;
+  margin-block-start: calc(
+    var(--prism-focus-ring-offset) + var(--prism-focus-ring-width) +
+      var(--prism-focus-halo-width) + 1px
+  );
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  color: var(--prism-color-on-error-surface);
+  box-shadow: none;
+}
+prism-otp-input::part(message-box)::before,
+prism-otp-input::part(message-box)::after {
+  content: none;
+}
+prism-otp-input:state(invalid)::part(message-box) {
+  animation: prism-fade-in var(--prism-duration-default)
+    var(--prism-ease-standard) backwards;
+}
+
+/* ---------- OTP boxes: same box, ring and error styling as an input ---------- */
+prism-otp-input::part(cell) {
+  border-color: var(--prism-color-border-strong);
+  background: var(--prism-color-bg);
+  color: var(--prism-color-text);
+  font: 500 var(--prism-text-body-font-size) / 1
+    var(--prism-text-body-font-family);
+  transition:
+    border-color var(--prism-duration-fast) var(--prism-ease-standard),
+    box-shadow var(--prism-duration-default) var(--prism-ease-spring);
+  box-shadow:
+    0 0 0 0 var(--prism-color-bg),
+    0 0 0 0 var(--prism-color-focus-ring),
+    0 0 0 0 var(--prism-focus-halo);
+}
+prism-otp-input:hover::part(cell) {
+  border-color: var(--prism-color-text-muted);
+}
+prism-otp-input::part(cell-active) {
+  box-shadow:
+    0 0 0 var(--prism-focus-ring-offset) var(--prism-color-bg),
+    0 0 var(--prism-focus-ring-blur)
+      calc(var(--prism-focus-ring-offset) + var(--prism-focus-ring-width))
+      var(--prism-color-focus-ring),
+    0 0 0
+      calc(
+        var(--prism-focus-ring-offset) + var(--prism-focus-ring-width) +
+          var(--prism-focus-halo-width)
+      )
+      var(--prism-focus-halo);
+}
+prism-otp-input:state(invalid)::part(cell) {
+  border-color: var(--prism-color-error);
+}
+prism-otp-input:state(invalid)::part(cell-active) {
+  box-shadow:
+    0 0 0 var(--prism-focus-ring-offset) var(--prism-color-bg),
+    0 0 var(--prism-focus-ring-blur)
+      calc(var(--prism-focus-ring-offset) + var(--prism-focus-ring-width))
+      var(--prism-color-error),
+    0 0 0
+      calc(
+        var(--prism-focus-ring-offset) + var(--prism-focus-ring-width) +
+          var(--prism-focus-halo-width)
+      )
+      var(--prism-focus-halo);
+}
+prism-otp-input:state(disabled)::part(cell) {
+  border-color: var(--prism-color-border);
+  background: var(--prism-color-surface);
+  color: var(--prism-color-text-muted);
+}
+
+@keyframes prism-error-in {
+  from {
+    opacity: 0;
+    transform: translateY(calc(-1 * var(--prism-space-2)));
+  }
+}
+
+@keyframes prism-fade-in {
+  from {
+    opacity: 0;
+  }
+}

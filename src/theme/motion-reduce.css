@@ -1,0 +1,50 @@
+/*
+ * Reduced-motion token collapse and field motion cuts for the default theme. Assembled into src/theme/theme.css
+ * by scripts/build-theme.mjs; do not edit the assembled file by hand.
+ */
+
+/* prism-theme-section: default */
+@media (prefers-reduced-motion: reduce) {
+  /* Motion tokens collapse: near-zero durations, springs become linear so
+     nothing moves; only opacity may change. Extra specificity so this wins
+     over tokens.css's :root regardless of stylesheet order. */
+  :root:root {
+    --prism-duration-fast: 0.01ms;
+    --prism-duration-default: 0.01ms;
+    --prism-duration-slow: 0.01ms;
+    --prism-motion-switch: 0.01ms;
+    --prism-motion-segmented: 0.01ms;
+    --prism-ease-spring: linear;
+    --prism-ease-spring-bouncy: linear;
+  }
+  prism-select::part(trigger)::picker(select) {
+    transform: none; /* opacity only, no translate/scale */
+  }
+  :is(
+    prism-text-input,
+    prism-password-input,
+    prism-search-input,
+    prism-otp-input,
+    prism-text-area,
+    prism-text-field
+  )::part(input),
+  prism-select::part(trigger),
+  prism-otp-input::part(cell),
+  :is(prism-password-input, prism-search-input)::part(toggle),
+  :is(prism-password-input, prism-search-input)::part(clear) {
+    transition: none; /* ring appears instantly */
+  }
+  :is(
+    prism-text-input,
+    prism-password-input,
+    prism-search-input,
+    prism-text-area,
+    prism-text-field
+  )::part(message-box),
+  prism-select::part(message-box),
+  prism-otp-input::part(message-box) {
+    /* stylelint-disable-next-line declaration-no-important --
+       reduced motion must cancel the error-box reveal on the part. */
+    animation: none !important;
+  }
+}

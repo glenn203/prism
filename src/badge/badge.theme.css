@@ -1,0 +1,17 @@
+/*
+ * Default look for Badge. Maps token variables onto ::part() hooks.
+ * Assembled into src/theme/theme.css by scripts/build-theme.mjs;
+ * do not edit the assembled file by hand.
+ */
+
+/* prism-theme-section: default */
+/* ---------- Badge (count, status) ---------- */
+prism-badge::part(base) {
+  background-color: var(--_tone-high-bg);
+  color: var(--_tone-high-fg);
+}
+/* Process status is the quieter tint; a count is the solid pill. */
+prism-badge[job='status']::part(base) {
+  background-color: var(--_tone-low-bg);
+  color: var(--_tone-low-fg);
+}

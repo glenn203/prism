@@ -65,6 +65,8 @@ export const textRole = (role: 'label' | 'body' | 'supporting') => {
   }[role];
   const r = role;
   return css`
+    /* stylelint-disable custom-property-pattern --
+       Token names are --prism-text-{role}-font-*, with the role interpolated. */
     font-family: var(
       --prism-text-${unsafeCSS(r)}-font-family,
       Inter,
@@ -84,5 +86,6 @@ export const textRole = (role: 'label' | 'body' | 'supporting') => {
       --prism-text-${unsafeCSS(r)}-font-weight,
       ${unsafeCSS(fallback[2])}
     );
+    /* stylelint-enable custom-property-pattern */
   `;
 };

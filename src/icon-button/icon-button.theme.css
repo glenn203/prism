@@ -1,0 +1,55 @@
+/*
+ * Default look for Icon button. Maps token variables onto ::part() hooks.
+ * Assembled into src/theme/theme.css by scripts/build-theme.mjs;
+ * do not edit the assembled file by hand.
+ */
+
+/* prism-theme-section: default */
+/* ---------- Icon button (NAME PROVISIONAL) ----------
+ * Always ghost: transparent fill, on-colour overlay on hover and press. The
+ * icon rests muted and takes the full text colour on hover. */
+prism-icon-button::part(base),
+prism-menu::part(trigger-base) {
+  --_bg: transparent;
+  --_on: var(--prism-color-text);
+  --_bg-hover: var(--prism-color-surface-hover);
+  --_bg-pressed: var(--prism-color-surface-pressed);
+  --_bg-selected: var(--prism-color-surface-pressed);
+  color: var(--prism-color-text-muted);
+  user-select: none;
+  transition:
+    background-color var(--prism-duration-fast) var(--prism-ease-standard),
+    color var(--prism-duration-fast) var(--prism-ease-standard),
+    box-shadow var(--prism-duration-default) var(--prism-ease-spring);
+  outline: 2px solid transparent; /* forced-colors fallback */
+  outline-offset: var(--prism-focus-ring-offset);
+  /* Focus ring rests at zero spread so no sub-pixel fringe is drawn. */
+  box-shadow:
+    0 0 0 0 var(--prism-color-bg),
+    0 0 0 0 var(--prism-color-focus-ring),
+    0 0 0 0 var(--prism-focus-halo);
+}
+@media (hover: hover) {
+  prism-icon-button:not(:state(disabled))::part(base):hover,
+  prism-menu::part(trigger-base):hover {
+    color: var(--_on);
+  }
+}
+prism-icon-button::part(base):focus-visible,
+prism-menu::part(trigger-base):focus-visible {
+  color: var(--_on);
+  box-shadow:
+    0 0 0 var(--prism-focus-ring-offset) var(--prism-color-bg),
+    0 0 var(--prism-focus-ring-blur)
+      calc(var(--prism-focus-ring-offset) + var(--prism-focus-ring-width))
+      var(--prism-color-focus-ring),
+    0 0 0
+      calc(
+        var(--prism-focus-ring-offset) + var(--prism-focus-ring-width) +
+          var(--prism-focus-halo-width)
+      )
+      var(--prism-focus-halo);
+}
+prism-icon-button:state(disabled)::part(base) {
+  color: var(--prism-color-text-muted);
+}

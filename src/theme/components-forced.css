@@ -1,0 +1,51 @@
+/*
+ * Forced-colours rules for buttons, cards, tags, switch and segmented control for the default theme. Assembled into src/theme/theme.css
+ * by scripts/build-theme.mjs; do not edit the assembled file by hand.
+ */
+
+/* prism-theme-section: default */
+/* ---------- Forced colours: focus outline only while focused ----------
+ * Most controls rest with a transparent 2px outline so a focus ring can grow
+ * in. Forced colours paints a transparent outline in the text colour, so every
+ * control would wear a stray second border. Here the outline is off at rest and
+ * drawn in Highlight while focused (box shadows are dropped in this mode, so
+ * the outline is the focus indicator). The assembler keeps forced-colours
+ * blocks last in theme.css.
+ */
+@media (forced-colors: active) {
+  prism-button::part(base),
+  prism-icon-button::part(base),
+  prism-menu::part(trigger-base),
+  prism-card-title::part(toggle),
+  prism-card-handle::part(base),
+  prism-tag::part(base),
+  prism-tag::part(remove),
+  prism-switch::part(base),
+  prism-segmented-control::part(base) {
+    outline-style: none;
+  }
+  prism-button::part(base):focus-visible,
+  prism-icon-button::part(base):focus-visible,
+  prism-menu::part(trigger-base):focus-visible,
+  prism-card-title::part(toggle):focus-visible,
+  prism-card-handle::part(base):focus-visible,
+  prism-tag::part(base):focus-visible,
+  prism-tag::part(remove):focus-visible,
+  prism-switch::part(base):focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: var(--prism-focus-ring-offset);
+  }
+  /* The track is a span; with delegatesFocus the host is :focus, not always :focus-visible. */
+  prism-switch:focus::part(base) {
+    outline: 2px solid Highlight;
+    outline-offset: var(--prism-focus-ring-offset);
+  }
+  /* Inside the segment: on the Highlight indicator when picked, so it is HighlightText. */
+  prism-segmented-control::part(base):focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: -3px;
+  }
+  prism-segmented-control::part(base checked):focus-visible {
+    outline-color: HighlightText;
+  }
+}

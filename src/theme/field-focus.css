@@ -1,0 +1,61 @@
+/*
+ * Shared field focus for the default theme. Assembled into src/theme/theme.css
+ * by scripts/build-theme.mjs; do not edit the assembled file by hand.
+ */
+
+/* prism-theme-section: default */
+/* ---------- Field focus (text-style inputs and select) ----------
+ * The border turns the full focus colour and gains an inset line
+ * so it reads 2px without moving the content. The ring keeps its 1px gap, 2px
+ * band and 1px halo (4px reach) in that colour at 50% and 12%. The border
+ * carries the contrast, so the ring can be translucent. Invalid fields do the
+ * same from the error colour. */
+:is(
+  prism-text-input,
+  prism-password-input,
+  prism-search-input,
+  prism-otp-input,
+  prism-text-area,
+  prism-text-field
+)::part(input),
+prism-select::part(trigger) {
+  --_focus-border: var(--prism-color-focus-border);
+  --_focus-ring: var(--prism-focus-ring-color);
+  --_focus-halo: var(--prism-focus-halo-color);
+}
+:is(
+    prism-text-input,
+    prism-password-input,
+    prism-search-input,
+    prism-otp-input,
+    prism-text-area,
+    prism-text-field
+  ):state(invalid)::part(input),
+prism-select:state(invalid)::part(trigger) {
+  --_focus-border: var(--prism-color-error);
+  --_focus-ring: var(--prism-focus-ring-error-color);
+  --_focus-halo: var(--prism-focus-halo-error-color);
+}
+:is(
+    prism-text-input,
+    prism-password-input,
+    prism-search-input,
+    prism-otp-input,
+    prism-text-area,
+    prism-text-field
+  )::part(input):focus,
+prism-select::part(trigger):focus {
+  border-color: var(--_focus-border);
+  box-shadow:
+    0 0 0 var(--prism-focus-ring-offset) var(--prism-color-bg),
+    0 0 var(--prism-focus-ring-blur)
+      calc(var(--prism-focus-ring-offset) + var(--prism-focus-ring-width))
+      var(--_focus-ring),
+    0 0 0
+      calc(
+        var(--prism-focus-ring-offset) + var(--prism-focus-ring-width) +
+          var(--prism-focus-halo-width)
+      )
+      var(--_focus-halo),
+    inset 0 0 0 var(--prism-border-width, 1px) var(--_focus-border);
+}

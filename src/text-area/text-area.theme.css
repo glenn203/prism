@@ -1,0 +1,13 @@
+/*
+ * Default look for Text area. Maps token variables onto ::part() hooks.
+ * Assembled into src/theme/theme.css by scripts/build-theme.mjs;
+ * do not edit the assembled file by hand.
+ */
+
+/* prism-theme-section: default */
+prism-text-area::part(counter) {
+  color: var(--prism-color-text-muted);
+}
+prism-text-area:state(at-limit)::part(counter) {
+  color: var(--prism-color-error-text);
+}

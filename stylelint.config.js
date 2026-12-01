@@ -10,4 +10,16 @@ export default {
     ],
     'declaration-no-important': true,
   },
+  ignoreFiles: [
+    '**/*.test.ts',
+    '**/*.stories.ts',
+    '**/*.recipe.ts',
+    '**/test-results/**',
+  ],
+  overrides: [
+    {
+      files: ['**/*.ts'],
+      customSyntax: 'postcss-lit',
+    },
+  ],
 };
