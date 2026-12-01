@@ -37,6 +37,7 @@ const GLOBAL = [
   'control-padding',
   'state-',
   'motion-',
+  'opacity-',
 ];
 
 const usedRe =

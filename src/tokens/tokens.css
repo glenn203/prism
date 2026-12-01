@@ -218,6 +218,7 @@
   --prism-state-pressed: 12%;
   --prism-state-selected: 11%;
   --prism-state-selected-hover: 15%;
+  --prism-opacity-disabled: 0.5;
   --prism-focus-ring-width: 2px;
   --prism-focus-ring-offset: 1px;
   --prism-focus-ring-blur: 0.5px;
@@ -254,9 +255,9 @@
   --prism-tag-max-inline-size: calc(var(--prism-unit) * 64);
   --prism-tag-truncate-tail: 6;
   --prism-tag-group-gap: var(--prism-space-2);
-  --prism-gradient-spectrum: linear-gradient(90deg, var(--prism-color-violet-500), var(--prism-color-blue-500), var(--prism-color-cyan-500), var(--prism-color-green-500), var(--prism-color-amber-500), var(--prism-color-red-500), var(--prism-color-magenta-500));
-  --prism-gradient-refract: linear-gradient(135deg, var(--prism-color-violet-600), var(--prism-color-blue-500) 55%, var(--prism-color-cyan-500));
-  --prism-gradient-mist: linear-gradient(120deg, var(--prism-color-violet-100), var(--prism-color-blue-50) 40%, var(--prism-color-cyan-100) 70%, var(--prism-color-magenta-50));
+  --prism-gradient-spectrum: linear-gradient(in oklch 90deg, var(--prism-color-violet-500), var(--prism-color-blue-500), var(--prism-color-cyan-500), var(--prism-color-green-500), var(--prism-color-amber-500), var(--prism-color-red-500), var(--prism-color-magenta-500));
+  --prism-gradient-refract: linear-gradient(in oklch 135deg, var(--prism-color-violet-600), var(--prism-color-blue-500) 55%, var(--prism-color-cyan-500));
+  --prism-gradient-mist: linear-gradient(in oklch 120deg, var(--prism-color-violet-100), var(--prism-color-blue-50) 40%, var(--prism-color-cyan-100) 70%, var(--prism-color-magenta-50));
 }
 
 /* Display P3 screens: the full-chroma colours. */
@@ -298,15 +299,6 @@
     --prism-color-warning-text: oklch(0.42 0.108 60);
     --prism-color-danger-text: oklch(0.42 0.182 12);
     --prism-color-danger-surface: oklch(0.915 0.047 12);
-  }
-}
-
-/* Interpolate gradients in oklch where supported. */
-@supports (background-image: linear-gradient(in oklch, red, blue)) {
-  :root {
-    --prism-gradient-spectrum: linear-gradient(in oklch 90deg, var(--prism-color-violet-500), var(--prism-color-blue-500), var(--prism-color-cyan-500), var(--prism-color-green-500), var(--prism-color-amber-500), var(--prism-color-red-500), var(--prism-color-magenta-500));
-    --prism-gradient-refract: linear-gradient(in oklch 135deg, var(--prism-color-violet-600), var(--prism-color-blue-500) 55%, var(--prism-color-cyan-500));
-    --prism-gradient-mist: linear-gradient(in oklch 120deg, var(--prism-color-violet-100), var(--prism-color-blue-50) 40%, var(--prism-color-cyan-100) 70%, var(--prism-color-magenta-50));
   }
 }
 
@@ -374,7 +366,7 @@
   --prism-elevation-default: 0 1px 2px color-mix(in oklch, var(--prism-color-shadow) 6%, transparent), 0 4px 12px -2px color-mix(in oklch, var(--prism-color-shadow) 12%, transparent);
   --prism-elevation-hover: 0 1px 2px color-mix(in oklch, var(--prism-color-shadow) 8%, transparent), 0 2px 6px -1px color-mix(in oklch, var(--prism-color-shadow) 16%, transparent);
   --prism-elevation-track: inset 0 0 2px 0 var(--prism-color-track-shadow);
-  --prism-gradient-mist: linear-gradient(120deg, var(--prism-color-violet-900), var(--prism-color-blue-900) 40%, var(--prism-color-cyan-900) 70%, var(--prism-color-magenta-900));
+  --prism-gradient-mist: linear-gradient(in oklch 120deg, var(--prism-color-violet-900), var(--prism-color-blue-900) 40%, var(--prism-color-cyan-900) 70%, var(--prism-color-magenta-900));
 }
 @media (prefers-color-scheme: dark) {
   [data-prism-theme='auto'] {
@@ -430,7 +422,7 @@
     --prism-elevation-default: 0 1px 2px color-mix(in oklch, var(--prism-color-shadow) 6%, transparent), 0 4px 12px -2px color-mix(in oklch, var(--prism-color-shadow) 12%, transparent);
     --prism-elevation-hover: 0 1px 2px color-mix(in oklch, var(--prism-color-shadow) 8%, transparent), 0 2px 6px -1px color-mix(in oklch, var(--prism-color-shadow) 16%, transparent);
     --prism-elevation-track: inset 0 0 2px 0 var(--prism-color-track-shadow);
-    --prism-gradient-mist: linear-gradient(120deg, var(--prism-color-violet-900), var(--prism-color-blue-900) 40%, var(--prism-color-cyan-900) 70%, var(--prism-color-magenta-900));
+    --prism-gradient-mist: linear-gradient(in oklch 120deg, var(--prism-color-violet-900), var(--prism-color-blue-900) 40%, var(--prism-color-cyan-900) 70%, var(--prism-color-magenta-900));
   }
 }
 [data-prism-theme='light'] {
@@ -486,19 +478,5 @@
   --prism-elevation-default: 0 1px 2px color-mix(in oklch, var(--prism-color-shadow) 6%, transparent), 0 4px 12px -2px color-mix(in oklch, var(--prism-color-shadow) 12%, transparent);
   --prism-elevation-hover: 0 1px 2px color-mix(in oklch, var(--prism-color-shadow) 8%, transparent), 0 2px 6px -1px color-mix(in oklch, var(--prism-color-shadow) 16%, transparent);
   --prism-elevation-track: inset 0 0 2px 0 var(--prism-color-track-shadow);
-  --prism-gradient-mist: linear-gradient(120deg, var(--prism-color-violet-100), var(--prism-color-blue-50) 40%, var(--prism-color-cyan-100) 70%, var(--prism-color-magenta-50));
-}
-
-@supports (background-image: linear-gradient(in oklch, red, blue)) {
-  [data-prism-theme='dark'] {
-    --prism-gradient-mist: linear-gradient(in oklch 120deg, var(--prism-color-violet-900), var(--prism-color-blue-900) 40%, var(--prism-color-cyan-900) 70%, var(--prism-color-magenta-900));
-  }
-  @media (prefers-color-scheme: dark) {
-    [data-prism-theme='auto'] {
-      --prism-gradient-mist: linear-gradient(in oklch 120deg, var(--prism-color-violet-900), var(--prism-color-blue-900) 40%, var(--prism-color-cyan-900) 70%, var(--prism-color-magenta-900));
-    }
-  }
-  [data-prism-theme='light'] {
-    --prism-gradient-mist: linear-gradient(in oklch 120deg, var(--prism-color-violet-100), var(--prism-color-blue-50) 40%, var(--prism-color-cyan-100) 70%, var(--prism-color-magenta-50));
-  }
+  --prism-gradient-mist: linear-gradient(in oklch 120deg, var(--prism-color-violet-100), var(--prism-color-blue-50) 40%, var(--prism-color-cyan-100) 70%, var(--prism-color-magenta-50));
 }

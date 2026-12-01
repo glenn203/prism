@@ -90,31 +90,13 @@
   border-color: var(--prism-color-danger);
 }
 :is(
-    prism-text-input,
-    prism-password-input,
-    prism-search-input,
-    prism-otp-input,
-    prism-text-area
-  ):state(disabled)::part(label),
-:is(
-    prism-text-input,
-    prism-password-input,
-    prism-search-input,
-    prism-otp-input,
-    prism-text-area
-  ):state(disabled)::part(description) {
-  color: var(--prism-color-text-muted);
-}
-:is(
-    prism-text-input,
-    prism-password-input,
-    prism-search-input,
-    prism-otp-input,
-    prism-text-area
-  ):state(disabled)::part(input) {
-  border-color: var(--prism-color-border);
-  background: var(--prism-color-surface);
-  color: var(--prism-color-text-muted);
+  prism-text-input,
+  prism-password-input,
+  prism-search-input,
+  prism-otp-input,
+  prism-text-area
+):state(disabled) {
+  opacity: var(--prism-opacity-disabled);
   cursor: not-allowed;
 }
 
@@ -154,10 +136,6 @@
 }
 :is(prism-text-input)::part(prefix),
 :is(prism-text-input)::part(suffix) {
-  color: var(--prism-color-text-muted);
-}
-:is(prism-text-input):state(disabled)::part(prefix),
-:is(prism-text-input):state(disabled)::part(suffix) {
   color: var(--prism-color-text-muted);
 }
 /* Read-only: same edge, the surface fill, so it reads as not editable. It

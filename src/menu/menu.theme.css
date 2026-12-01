@@ -31,8 +31,8 @@ prism-menu:has(> prism-menu-item[checkable])
 prism-menu-item[checkable]::part(check) {
   color: var(--prism-color-text);
 }
-prism-menu-item:state(disabled)::part(base) {
-  color: var(--prism-color-text-muted);
+prism-menu-item:state(disabled) {
+  opacity: var(--prism-opacity-disabled);
 }
 prism-menu-item:state(active)::part(base) {
   outline: var(--prism-focus-ring-width) solid var(--prism-color-focus-ring);

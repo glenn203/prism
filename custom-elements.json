@@ -7638,15 +7638,6 @@
       "declarations": [
         {
           "kind": "function",
-          "name": "canAnchorPopup",
-          "return": {
-            "type": {
-              "text": "boolean"
-            }
-          }
-        },
-        {
-          "kind": "function",
           "name": "clampPopupToViewport",
           "return": {
             "type": {
@@ -7662,60 +7653,14 @@
             }
           ],
           "description": "Shift a positioned popup just enough to stay inside the viewport."
-        },
-        {
-          "kind": "function",
-          "name": "positionPopup",
-          "return": {
-            "type": {
-              "text": "void"
-            }
-          },
-          "parameters": [
-            {
-              "name": "popup",
-              "type": {
-                "text": "HTMLElement"
-              }
-            },
-            {
-              "name": "trigger",
-              "type": {
-                "text": "HTMLElement"
-              }
-            },
-            {
-              "name": "options",
-              "optional": true,
-              "type": {
-                "text": "{ gap?: number; align?: PopupAlign; matchWidth?: boolean }"
-              }
-            }
-          ]
         }
       ],
       "exports": [
         {
           "kind": "js",
-          "name": "canAnchorPopup",
-          "declaration": {
-            "name": "canAnchorPopup",
-            "module": "src/internal/popup-position.ts"
-          }
-        },
-        {
-          "kind": "js",
           "name": "clampPopupToViewport",
           "declaration": {
             "name": "clampPopupToViewport",
-            "module": "src/internal/popup-position.ts"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "positionPopup",
-          "declaration": {
-            "name": "positionPopup",
             "module": "src/internal/popup-position.ts"
           }
         }

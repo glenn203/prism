@@ -135,7 +135,7 @@ const semantic = [
   'on-danger-surface-subtle',
   'shadow',
   'shadow-urgent',
-  // Fallback-only (no color-mix()); components use the shared state layer.
+  // Hover and press fills for surfaces that do not use the shared state layer.
   'accent-hover',
   'accent-active',
   'surface-hover',
@@ -272,5 +272,24 @@ export const Elevation: StoryObj = {
               >
             </div>`,
         )}
+      </div>`,
+};
+
+/** Applied once on a disabled host or one wrapper part. Do not also mute inner colours. */
+export const Opacity: StoryObj = {
+  render: () =>
+    html`${styles}
+      <div class="f-grid">
+        <p class="f-muted">
+          Disabled controls fade with --prism-opacity-disabled (0.5), applied
+          once so inner parts are not double-faded.
+        </p>
+        <div class="f-row">
+          <span style="inline-size: 240px">--prism-opacity-disabled</span>
+          <div
+            class="f-box"
+            style="opacity: var(--prism-opacity-disabled)"
+          ></div>
+        </div>
       </div>`,
 };

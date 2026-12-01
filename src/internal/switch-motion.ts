@@ -328,8 +328,6 @@ export class SwitchMotion implements ReactiveController {
 
   /** Easing that maps a move's time to its colour progress, sample by sample. */
   #colorEase(values: number[]): string {
-    if (!CSS.supports('animation-timing-function', 'linear(0, 1)'))
-      return 'linear';
     return `linear(${values.map((v) => clamp01(v).toFixed(4)).join(', ')})`;
   }
 

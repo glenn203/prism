@@ -426,8 +426,7 @@ and read colour roles (`color-info`, `color-info-text`, `color-info-surface`
 and the same for success, warning and danger; `color-accent`,
 `color-accent-text`, `color-accent-surface`; `color-neutral`,
 `color-neutral-surface`), so every intent follows the theme. The tints sit at L 0.915 (dark L 0.30) with real chroma, and the text roles run near the Display P3 edge, so tags read as colour rather than grey-white; every pair is still 4.5:1 or more. Solid fills use
-`color-on-solid` for their text (white in light, ink in dark). A hex fallback
-sits in each `var()`. `test/tokens.test.mjs` checks every intent in both themes,
+`color-on-solid` for their text (white in light, ink in dark). `test/tokens.test.mjs` checks every intent in both themes,
 on sRGB and on Display P3: low text 4.5:1 on its tint, page and surface, high
 text 4.5:1 on its fill, and the fill 3:1 against the page and the progress
 track.
@@ -709,13 +708,11 @@ untouched.
 
 ## Polish layer (opt-in)
 
-An optional layer for demos and products that want a slightly more finished feel. It changes corners and holds the springy motion that used to be on by default. It never changes layout, type, colour roles or focus visibility, and it does nothing unless an ancestor carries `data-prism-polish`.
+An optional layer for demos and products that want a slightly more finished feel. It holds the springy motion that used to be on by default. It never changes layout, type, colour roles or focus visibility, and it does nothing unless an ancestor carries `data-prism-polish`.
 
-- **On and off.** `data-prism-polish` on any ancestor (the page root for a global setting): empty or `all` turns on every effect, or list `squircle`, `motion`. `off` (or `none`) turns it off again inside a scope. Load `@glenn203/prism/polish.css` after the theme. Motion springs also read the attribute directly. The Storybook toolbar sets the attribute for you.
-- **Squircle corners.** `--prism-corner-shape` becomes `squircle`, and radii on buttons, icon buttons, tags, text fields, checkbox boxes, cards, menus and menu items are multiplied by `--prism-corner-scale` (1.5). Both are gated by `@supports (corner-shape: squircle)`; where it is not supported nothing changes, so the normal radius stays. The scale is there because a squircle at the same radius reads tighter than a round corner. Pills and the switch track are left alone.
+- **On and off.** `data-prism-polish` on any ancestor (the page root for a global setting): empty or `all` turns on motion, or list `motion`. `off` (or `none`) turns it off again inside a scope. Load `@glenn203/prism/polish.css` after the theme. Motion springs also read the attribute directly. The Storybook toolbar sets the attribute for you.
 - **Motion.** Press-scale (button, icon button, tag, card, card title, segment), the invalid-field nudge, the floating-label spring, checkbox and radio squish, the check-mark draw, and the segmented indicator springs. Off, the default stays still and readable: the segmented control keeps a static selected surface, and a check mark simply appears. The switch is not part of this effect.
-- **Reduced motion.** Corners still apply, and the motion springs do not play.
-- **Support.** `corner-shape` is new and not in every browser yet; where it is missing the corners stay round.
+- **Reduced motion.** The motion springs do not play.
 
 ## Design file mapping
 

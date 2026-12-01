@@ -53,20 +53,9 @@ prism-switch::part(base):has(:focus-visible) {
       )
       var(--prism-focus-halo);
 }
-/* Disabled: shared inert look. The thumb position still says on or off. */
-prism-switch:state(disabled)::part(base) {
-  --_bg: var(--prism-color-surface);
-  --_on: var(--prism-color-text-muted);
-  border-color: var(--prism-color-border);
-}
-prism-switch:state(disabled)::part(thumb) {
-  background: var(--prism-color-border-strong);
-}
-prism-switch:state(disabled):state(checked)::part(wash) {
-  background: var(--prism-color-border);
-}
-prism-switch:state(disabled)::part(label) {
-  color: var(--prism-color-text-muted);
+/* Disabled: opacity once on the host. The thumb position still says on or off. */
+prism-switch:state(disabled) {
+  opacity: var(--prism-opacity-disabled);
 }
 @media (prefers-reduced-motion: reduce) {
   prism-switch::part(base) {

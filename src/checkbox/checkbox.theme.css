@@ -94,28 +94,16 @@ prism-radio-group::part(option-description) {
   margin-block-start: var(--prism-space-1);
   color: var(--prism-color-text-muted);
 }
-/* Disabled: shared inert look. The mark and dot still say on or off. */
-prism-checkbox:state(disabled)::part(edge),
-prism-radio-group::part(edge disabled) {
-  border-color: var(--prism-color-border);
+/* Disabled: opacity once on the host, or on one option. The mark and dot
+   still say on or off. */
+prism-checkbox:state(disabled) {
+  opacity: var(--prism-opacity-disabled);
 }
-prism-checkbox:state(disabled)::part(fill) {
-  background: var(--prism-color-border-strong);
+prism-radio-group:state(disabled) {
+  opacity: var(--prism-opacity-disabled);
 }
-prism-checkbox:state(disabled)::part(mark) {
-  color: var(--prism-color-bg);
-}
-prism-radio-group::part(ring disabled) {
-  border-color: var(--prism-color-border-strong);
-}
-prism-radio-group::part(dot disabled) {
-  background: var(--prism-color-border-strong);
-}
-prism-checkbox:state(disabled)::part(label),
-prism-checkbox:state(disabled)::part(description),
-prism-radio-group::part(option-label disabled),
-prism-radio-group::part(option-description disabled) {
-  color: var(--prism-color-text-muted);
+prism-radio-group:not(:state(disabled))::part(option):has(:disabled) {
+  opacity: var(--prism-opacity-disabled);
 }
 @media (prefers-reduced-motion: reduce) {
   :is(prism-checkbox, prism-radio-group)::part(base) {

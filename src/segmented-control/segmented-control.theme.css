@@ -20,8 +20,8 @@ prism-segmented-control::part(track) {
 prism-segmented-control::part(indicator) {
   background: var(--prism-color-accent);
 }
-prism-segmented-control:state(disabled)::part(indicator) {
-  background: var(--prism-color-text-muted);
+prism-segmented-control:state(disabled) {
+  opacity: var(--prism-opacity-disabled);
 }
 prism-segmented-control:state(invalid)::part(track) {
   border-color: var(--prism-color-danger);
@@ -60,11 +60,8 @@ prism-segmented-control::part(segment checked) {
   --_on: var(--prism-color-on-accent);
   --_ring: var(--prism-color-on-accent);
 }
-prism-segmented-control::part(segment disabled) {
-  --_on: var(--prism-color-text-muted);
-}
-prism-segmented-control::part(segment checked disabled) {
-  --_on: var(--prism-color-bg);
+prism-segmented-control:not(:state(disabled))::part(segment disabled) {
+  opacity: var(--prism-opacity-disabled);
 }
 prism-segmented-control::part(base):focus-visible {
   outline-color: var(--_ring);

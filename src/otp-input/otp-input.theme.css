@@ -78,10 +78,9 @@ prism-otp-input:state(invalid)::part(cell-active) {
       )
       var(--prism-focus-halo);
 }
-prism-otp-input:state(disabled)::part(cell) {
-  border-color: var(--prism-color-border);
-  background: var(--prism-color-surface);
-  color: var(--prism-color-text-muted);
+prism-otp-input:state(disabled) {
+  opacity: var(--prism-opacity-disabled);
+  cursor: not-allowed;
 }
 
 @keyframes prism-error-in {

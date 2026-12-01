@@ -64,9 +64,9 @@ prism-card:state(selected):state(focus-ring)::part(base) {
     var(--_sh-focus), var(--_sh-sel), var(--_elev, 0 0 0 0 transparent);
 }
 /* Disabled: inert, no state layer (the util skips it). The reason is text in
-   the description. */
-prism-card:state(disabled)::part(base) {
-  --_on: var(--prism-color-text-muted);
+   the description. Opacity is applied once on the host. */
+prism-card:state(disabled) {
+  opacity: var(--prism-opacity-disabled);
 }
 prism-card-description,
 prism-card-meta {

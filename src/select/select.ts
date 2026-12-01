@@ -114,21 +114,19 @@ export class PrismSelect extends FormControl(LitElement) {
             display var(--prism-duration-default, 200ms) allow-discrete;
           ${textRole('body')}
         }
-        @supports (top: anchor(bottom)) {
-          [part='trigger'] {
-            anchor-name: --prism-select-trigger;
-          }
-          [part='trigger']::picker(select) {
-            position-anchor: --prism-select-trigger;
-            inset: unset;
-            top: calc(anchor(bottom) + var(--prism-space-1, 0.25rem));
-            left: anchor(left);
-            right: auto;
-            bottom: auto;
-            inline-size: anchor-size(width);
-            min-inline-size: anchor-size(width);
-            position-try-fallbacks: flip-block;
-          }
+        [part='trigger'] {
+          anchor-name: --prism-select-trigger;
+        }
+        [part='trigger']::picker(select) {
+          position-anchor: --prism-select-trigger;
+          inset: unset;
+          top: calc(anchor(bottom) + var(--prism-space-1, 0.25rem));
+          left: anchor(left);
+          right: auto;
+          bottom: auto;
+          inline-size: anchor-size(width);
+          min-inline-size: anchor-size(width);
+          position-try-fallbacks: flip-block;
         }
         [part='trigger']:not(:open)::picker(select) {
           opacity: 0;

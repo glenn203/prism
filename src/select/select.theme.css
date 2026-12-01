@@ -62,8 +62,8 @@ prism-select::part(option):is(:hover, :focus-visible) {
 prism-select::part(option):checked {
   background: var(--prism-color-surface-pressed);
 }
-prism-select::part(option):disabled {
-  color: var(--prism-color-text-muted);
+prism-select:not(:state(disabled))::part(option):disabled {
+  opacity: var(--prism-opacity-disabled);
 }
 prism-select::part(description) {
   margin-block-start: var(--prism-space-1);
