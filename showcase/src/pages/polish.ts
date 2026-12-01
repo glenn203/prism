@@ -61,7 +61,7 @@ export const polishPage = () => html`
   <div class="page-head">
     <h1>Polish</h1>
     <p>
-      An opt-in layer for squircle corners and motion. Load
+      An opt-in layer for motion. Load
       <code>prism/polish.css</code> after the theme, and set
       <code>data-prism-polish</code> on <code>html</code> or on a section. The
       panels below set their own scope, so they look the same whatever the
@@ -73,12 +73,8 @@ export const polishPage = () => html`
     ${panel('Polish on', 'all', sample())}
   </div>
   <div class="panel-grid">
-    ${panel('Round corners', 'off', sample())}
-    ${panel('Squircle corners', 'squircle', sample())}
-  </div>
-  <div class="panel-grid">
     ${panel('Motion off', 'off', sample())}
-    ${panel('Motion only', 'motion', sample())}
+    ${panel('Motion on', 'motion', sample())}
   </div>
   <section class="section" style="max-inline-size:480px">
     ${panel(

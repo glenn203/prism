@@ -7,13 +7,10 @@ import '../src/theme/theme.css';
 import '../src/theme/polish.css';
 import './preview.css';
 import '../src/define.js';
-import { DEFAULT_FONT, FONTS, applyFont } from './fonts.js';
 
 setCustomElementsManifest(customElements);
 
 const preview: Preview = {
-  // Toolbar: preview-only font. Sets the font-family variable on the preview
-  // root; tokens and text styles are unchanged. Inter is the default.
   globalTypes: {
     theme: {
       description: 'Color theme (sets data-prism-theme on the preview root)',
@@ -30,30 +27,19 @@ const preview: Preview = {
     },
     polish: {
       description:
-        'Polish (opt-in layer): squircle corners and motion. Sets data-prism-polish on the preview root.',
+        'Motion polish (opt-in layer). Sets data-prism-polish on the preview root.',
       toolbar: {
         title: 'Polish',
         icon: 'sparkles',
         dynamicTitle: true,
         items: [
-          { value: 'off', title: 'Polish: off' },
-          { value: 'all', title: 'Polish: all' },
-          { value: 'squircle', title: 'Squircle corners only' },
-          { value: 'motion', title: 'Motion only' },
+          { value: 'off', title: 'Motion: off' },
+          { value: 'motion', title: 'Motion: on' },
         ],
       },
     },
-    font: {
-      description: 'Preview font (docs only; the package ships no fonts)',
-      toolbar: {
-        title: 'Font',
-        icon: 'paintbrush',
-        dynamicTitle: true,
-        items: FONTS.map((f) => ({ value: f.name, title: f.name })),
-      },
-    },
   },
-  initialGlobals: { font: DEFAULT_FONT, theme: 'light', polish: 'off' },
+  initialGlobals: { theme: 'light', polish: 'off' },
   decorators: [
     (story, context) => {
       document.documentElement.dataset['prismTheme'] = String(
@@ -63,10 +49,6 @@ const preview: Preview = {
       if (polish === 'off')
         delete document.documentElement.dataset['prismPolish'];
       else document.documentElement.dataset['prismPolish'] = polish;
-      applyFont(
-        String(context.globals['font'] ?? DEFAULT_FONT),
-        document.documentElement,
-      );
       return story();
     },
   ],

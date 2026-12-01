@@ -255,31 +255,13 @@ prism-button[variant='solid'][intent='warning']::part(base) {
   border-color: var(--prism-color-danger);
 }
 :is(
-    prism-text-input,
-    prism-password-input,
-    prism-search-input,
-    prism-otp-input,
-    prism-text-area
-  ):state(disabled)::part(label),
-:is(
-    prism-text-input,
-    prism-password-input,
-    prism-search-input,
-    prism-otp-input,
-    prism-text-area
-  ):state(disabled)::part(description) {
-  color: var(--prism-color-text-muted);
-}
-:is(
-    prism-text-input,
-    prism-password-input,
-    prism-search-input,
-    prism-otp-input,
-    prism-text-area
-  ):state(disabled)::part(input) {
-  border-color: var(--prism-color-border);
-  background: var(--prism-color-surface);
-  color: var(--prism-color-text-muted);
+  prism-text-input,
+  prism-password-input,
+  prism-search-input,
+  prism-otp-input,
+  prism-text-area
+):state(disabled) {
+  opacity: var(--prism-opacity-disabled);
   cursor: not-allowed;
 }
 
@@ -340,8 +322,8 @@ prism-select::part(option):is(:hover, :focus-visible) {
 prism-select::part(option):checked {
   background: var(--prism-color-surface-pressed);
 }
-prism-select::part(option):disabled {
-  color: var(--prism-color-text-muted);
+prism-select:not(:state(disabled))::part(option):disabled {
+  opacity: var(--prism-opacity-disabled);
 }
 prism-select::part(description) {
   margin-block-start: var(--prism-space-1);
@@ -503,14 +485,8 @@ prism-select:state(invalid)::part(message-box) {
   animation: prism-error-in var(--prism-duration-default)
     var(--prism-ease-standard) backwards;
 }
-prism-select:state(disabled)::part(label),
-prism-select:state(disabled)::part(description) {
-  color: var(--prism-color-text-muted);
-}
-prism-select:state(disabled)::part(trigger) {
-  border-color: var(--prism-color-border);
-  background: var(--prism-color-surface);
-  color: var(--prism-color-text-muted);
+prism-select:state(disabled) {
+  opacity: var(--prism-opacity-disabled);
   cursor: not-allowed;
 }
 /* ---------- Floating label, affixes and read-only (text inputs) ----------
@@ -548,10 +524,6 @@ prism-select:state(disabled)::part(trigger) {
 }
 :is(prism-text-input)::part(prefix),
 :is(prism-text-input)::part(suffix) {
-  color: var(--prism-color-text-muted);
-}
-:is(prism-text-input):state(disabled)::part(prefix),
-:is(prism-text-input):state(disabled)::part(suffix) {
   color: var(--prism-color-text-muted);
 }
 /* Read-only: same edge, the surface fill, so it reads as not editable. It
@@ -686,10 +658,9 @@ prism-otp-input:state(invalid)::part(cell-active) {
       )
       var(--prism-focus-halo);
 }
-prism-otp-input:state(disabled)::part(cell) {
-  border-color: var(--prism-color-border);
-  background: var(--prism-color-surface);
-  color: var(--prism-color-text-muted);
+prism-otp-input:state(disabled) {
+  opacity: var(--prism-opacity-disabled);
+  cursor: not-allowed;
 }
 
 @keyframes prism-error-in {
@@ -893,8 +864,8 @@ prism-menu:has(> prism-menu-item[checkable])
 prism-menu-item[checkable]::part(check) {
   color: var(--prism-color-text);
 }
-prism-menu-item:state(disabled)::part(base) {
-  color: var(--prism-color-text-muted);
+prism-menu-item:state(disabled) {
+  opacity: var(--prism-opacity-disabled);
 }
 prism-menu-item:state(active)::part(base) {
   outline: var(--prism-focus-ring-width) solid var(--prism-color-focus-ring);
@@ -959,9 +930,9 @@ prism-card:state(selected):state(focus-ring)::part(base) {
     var(--_sh-focus), var(--_sh-sel), var(--_elev, 0 0 0 0 transparent);
 }
 /* Disabled: inert, no state layer (the util skips it). The reason is text in
-   the description. */
-prism-card:state(disabled)::part(base) {
-  --_on: var(--prism-color-text-muted);
+   the description. Opacity is applied once on the host. */
+prism-card:state(disabled) {
+  opacity: var(--prism-opacity-disabled);
 }
 prism-card-description,
 prism-card-meta {
@@ -1300,8 +1271,8 @@ prism-tag::part(remove):focus-visible {
       )
       var(--prism-focus-halo);
 }
-prism-tag:state(disabled)::part(base) {
-  opacity: 0.6;
+prism-tag:state(disabled) {
+  opacity: var(--prism-opacity-disabled);
 }
 
 /* Light mid-chroma solids darken on press and selected-hover so the
@@ -1517,20 +1488,9 @@ prism-switch::part(base):has(:focus-visible) {
       )
       var(--prism-focus-halo);
 }
-/* Disabled: shared inert look. The thumb position still says on or off. */
-prism-switch:state(disabled)::part(base) {
-  --_bg: var(--prism-color-surface);
-  --_on: var(--prism-color-text-muted);
-  border-color: var(--prism-color-border);
-}
-prism-switch:state(disabled)::part(thumb) {
-  background: var(--prism-color-border-strong);
-}
-prism-switch:state(disabled):state(checked)::part(wash) {
-  background: var(--prism-color-border);
-}
-prism-switch:state(disabled)::part(label) {
-  color: var(--prism-color-text-muted);
+/* Disabled: opacity once on the host. The thumb position still says on or off. */
+prism-switch:state(disabled) {
+  opacity: var(--prism-opacity-disabled);
 }
 @media (prefers-reduced-motion: reduce) {
   prism-switch::part(base) {
@@ -1646,28 +1606,19 @@ prism-radio-group::part(option-description) {
   margin-block-start: var(--prism-space-1);
   color: var(--prism-color-text-muted);
 }
-/* Disabled: shared inert look. The mark and dot still say on or off. */
-prism-checkbox:state(disabled)::part(edge),
-prism-radio-group::part(edge disabled) {
-  border-color: var(--prism-color-border);
+/* Disabled: opacity once on the host, or on one option. Skip when a
+   disabled card already applied the token, so the result stays 0.5.
+   The mark and dot still say on or off. */
+prism-checkbox:state(disabled):not(:is(prism-card:state(disabled) *)) {
+  opacity: var(--prism-opacity-disabled);
 }
-prism-checkbox:state(disabled)::part(fill) {
-  background: var(--prism-color-border-strong);
+prism-radio-group:state(disabled):not(:is(prism-card:state(disabled) *)) {
+  opacity: var(--prism-opacity-disabled);
 }
-prism-checkbox:state(disabled)::part(mark) {
-  color: var(--prism-color-bg);
-}
-prism-radio-group::part(ring disabled) {
-  border-color: var(--prism-color-border-strong);
-}
-prism-radio-group::part(dot disabled) {
-  background: var(--prism-color-border-strong);
-}
-prism-checkbox:state(disabled)::part(label),
-prism-checkbox:state(disabled)::part(description),
-prism-radio-group::part(option-label disabled),
-prism-radio-group::part(option-description disabled) {
-  color: var(--prism-color-text-muted);
+prism-radio-group:not(:state(disabled)):not(
+    :is(prism-card:state(disabled) *)
+  )::part(option):has(:disabled) {
+  opacity: var(--prism-opacity-disabled);
 }
 @media (prefers-reduced-motion: reduce) {
   :is(prism-checkbox, prism-radio-group)::part(base) {
@@ -1731,8 +1682,8 @@ prism-segmented-control::part(track) {
 prism-segmented-control::part(indicator) {
   background: var(--prism-color-accent);
 }
-prism-segmented-control:state(disabled)::part(indicator) {
-  background: var(--prism-color-text-muted);
+prism-segmented-control:state(disabled) {
+  opacity: var(--prism-opacity-disabled);
 }
 prism-segmented-control:state(invalid)::part(track) {
   border-color: var(--prism-color-danger);
@@ -1771,11 +1722,8 @@ prism-segmented-control::part(segment checked) {
   --_on: var(--prism-color-on-accent);
   --_ring: var(--prism-color-on-accent);
 }
-prism-segmented-control::part(segment disabled) {
-  --_on: var(--prism-color-text-muted);
-}
-prism-segmented-control::part(segment checked disabled) {
-  --_on: var(--prism-color-bg);
+prism-segmented-control:not(:state(disabled))::part(segment disabled) {
+  opacity: var(--prism-opacity-disabled);
 }
 prism-segmented-control::part(base):focus-visible {
   outline-color: var(--_ring);

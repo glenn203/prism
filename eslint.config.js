@@ -5,6 +5,7 @@ import tseslint from 'typescript-eslint';
 import { configs as litConfigs } from 'eslint-plugin-lit';
 import { configs as wcConfigs } from 'eslint-plugin-wc';
 import litA11y from 'eslint-plugin-lit-a11y';
+import prism from './scripts/eslint-plugin-prism.mjs';
 
 export default tseslint.config(
   {
@@ -58,21 +59,12 @@ export default tseslint.config(
   {
     files: ['src/**/*.{ts,js}'],
     ignores: ['src/**/*.test.ts', 'src/**/*.stories.ts'],
+    plugins: { prism },
     rules: {
-      'no-restricted-syntax': [
-        'error',
-        {
-          selector:
-            'CallExpression[callee.property.name=/^(setAttribute|toggleAttribute|hasAttribute|getAttribute|removeAttribute)$/] > Literal[value=/^data-(?!prism-)/]',
-          message: 'Data attributes must use the data-prism- prefix.',
-        },
-        {
-          selector:
-            'CallExpression[callee.property.name=/^(append|appendChild|prepend|insertBefore|before|after|replaceChildren)$/]',
-          message:
-            'A-6: a component never inserts nodes into its own light DOM. Documented exceptions need a line-level eslint-disable citing A-6.',
-        },
-      ],
+      // A-6: a component never inserts nodes into its own light DOM.
+      // Tests and stories may still do this when they assemble fixtures.
+      'prism/no-light-dom-insert': 'error',
+      'prism/no-file-disable-a6': 'error',
     },
   },
   {

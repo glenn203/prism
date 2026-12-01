@@ -106,13 +106,7 @@ prism-select:state(invalid)::part(message-box) {
   animation: prism-error-in var(--prism-duration-default)
     var(--prism-ease-standard) backwards;
 }
-prism-select:state(disabled)::part(label),
-prism-select:state(disabled)::part(description) {
-  color: var(--prism-color-text-muted);
-}
-prism-select:state(disabled)::part(trigger) {
-  border-color: var(--prism-color-border);
-  background: var(--prism-color-surface);
-  color: var(--prism-color-text-muted);
+prism-select:state(disabled) {
+  opacity: var(--prism-opacity-disabled);
   cursor: not-allowed;
 }

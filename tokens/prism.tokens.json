@@ -907,6 +907,14 @@
       "$description": "A selected surface under the pointer."
     }
   },
+  "opacity": {
+    "$description": "Applied once on a disabled host, or on one wrapper part. Do not also mute colours on inner parts.",
+    "disabled": {
+      "$type": "number",
+      "$value": 0.5,
+      "$description": "Opacity of a disabled control."
+    }
+  },
   "focus": {
     "$description": "Focus indicator that grows in: ring-offset gap (1px) in color-bg, a ring-width ring (2px, ring-blur edge) in color-focus-ring (fields: ring-color, the focus border at 50%), then a halo-width halo (1px). Total reach = 4px, so label (space-1) and description (space-2) gaps stay normal.",
     "ring-width": {
@@ -1137,7 +1145,7 @@
   },
   "gradient": {
     "$type": "gradient",
-    "$description": "Prism light. Interpolated in oklch where supported; a plain linear-gradient elsewhere. Backgrounds only: never put text on spectrum or refract without checking contrast.",
+    "$description": "Prism light. Interpolated in oklch. Backgrounds only: never put text on spectrum or refract without checking contrast.",
     "spectrum": {
       "$value": "linear-gradient(in oklch 90deg, {color.violet.500}, {color.blue.500}, {color.cyan.500}, {color.green.500}, {color.amber.500}, {color.red.500}, {color.magenta.500})",
       "$description": "The full refraction spectrum, violet to magenta."

@@ -44,7 +44,7 @@ export abstract class ButtonBase extends FormAssociated(LitElement) {
         proxy.name = this.name;
         proxy.value = this.value;
         proxy.hidden = true;
-        // eslint-disable-next-line no-restricted-syntax -- A-6: a temporary native submitter must live in the form's light DOM.
+        // eslint-disable-next-line prism/no-light-dom-insert -- A-6: a temporary native submitter must live in the form's light DOM.
         form.append(proxy);
         form.requestSubmit(proxy);
         proxy.remove();

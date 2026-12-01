@@ -50,11 +50,11 @@ The palette is small and built around light: one hued **neutral** band (`--prism
 | 700  | Text on light                                         |
 | 900  | Deep tint fill for dark surfaces                      |
 
-**Display P3.** The 500, 600 and 700 steps are written beyond sRGB. `tokens.css` declares the gamut-mapped sRGB value (same lightness and hue, less chroma), then the full value in `@media (color-gamut: p3)`, then hex for engines without `oklch()`. The resolved JSON marks these colours `"gamut": "p3"` and always carries the sRGB `hex`.
+**Display P3.** The 500, 600 and 700 steps are written beyond sRGB. `tokens.css` declares the gamut-mapped sRGB value (same lightness and hue, less chroma), then the full value in `@media (color-gamut: p3)`. The resolved JSON marks these colours `"gamut": "p3"` and always carries the sRGB `hex`.
 
 **Roles.** Use these, not the ramps: `color-bg`, `-surface`, `-text`, `-text-muted`, `-border`, `-border-strong`, `-border-popup`, `-accent` (near-black / near-white by default; spectral when `accent.css` is loaded), `-on-accent`, `-accent-text`, `-accent-surface`, `-focus-ring`, `-focus-border` (the focused field's border, a meaning colour; the 50% ring and 12% halo follow it), and the tone families `-info`, `-success`, `-warning`, `-danger` (each with `-text` and `-surface`), `-neutral` and `-neutral-surface`, `-on-solid` (text on solid tone fills), `-lift` (near-white, mixed into a progress fill's left end), `-track-shadow` (the progress track's inset edge), plus the message-box danger fill (`-danger-surface-subtle`, `-danger-surface-subtle-base`, `-on-danger-surface-subtle`, `-danger-status-text`), and the MessageBox info fill (`-message-box-tint`).
 
-**Gradients.** `--prism-gradient-spectrum` (violet to magenta), `--prism-gradient-refract` (violet through blue into cyan) and `--prism-gradient-mist` (pale tints, safe behind `color-text`). They interpolate in OKLCH where supported and fall back to a plain gradient.
+**Gradients.** `--prism-gradient-spectrum` (violet to magenta), `--prism-gradient-refract` (violet through blue into cyan) and `--prism-gradient-mist` (pale tints, safe behind `color-text`). They interpolate in OKLCH.
 
 **Dark theme.** Light is the default. Set `data-prism-theme="dark"` on any element, or `data-prism-theme="auto"` to follow `prefers-color-scheme`. Every role and everything built from one (focus halo, elevation, mist) is re-declared in that scope; the resolved JSON lists them under `themes.dark`. In dark the solid fills lighten and their text switches to ink.
 

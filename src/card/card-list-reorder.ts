@@ -202,7 +202,7 @@ export class CardListReorderController implements ReactiveController {
       let item = have[k];
       if (!item) {
         item = document.createElement('prism-menu-item');
-        // eslint-disable-next-line no-restricted-syntax -- A-6: Move items are added to the author's menu in light DOM.
+        // eslint-disable-next-line prism/no-light-dom-insert -- A-6: Move items are added to the author's menu in light DOM.
         menu.append(item);
       }
       if (item.dataset['prismMove'] !== spec.dir)
@@ -279,7 +279,6 @@ export class CardListReorderController implements ReactiveController {
         i === 0 ? 'title' : 'text',
       );
       line.textContent = text;
-      // eslint-disable-next-line no-restricted-syntax -- A-6: the drag copy is assembled in light DOM before it is attached to the page.
       copy.append(line);
     });
     return copy;
@@ -352,13 +351,13 @@ export class CardListReorderController implements ReactiveController {
     const others = target.cardItems.filter((c) => c !== card);
     const before = others[index];
     if (before)
-      // eslint-disable-next-line no-restricted-syntax -- A-6: reordering moves the author's cards in the list's light DOM.
+      // eslint-disable-next-line prism/no-light-dom-insert -- A-6: reordering moves the author's cards in the list's light DOM.
       before.before(card);
     else if (others.length)
-      // eslint-disable-next-line no-restricted-syntax -- A-6: reordering moves the author's cards in the list's light DOM.
+      // eslint-disable-next-line prism/no-light-dom-insert -- A-6: reordering moves the author's cards in the list's light DOM.
       (others[others.length - 1] as PrismCard).after(card);
     else
-      // eslint-disable-next-line no-restricted-syntax -- A-6: reordering moves the author's cards in the list's light DOM.
+      // eslint-disable-next-line prism/no-light-dom-insert -- A-6: reordering moves the author's cards in the list's light DOM.
       target.prepend(card);
     this.#history = undefined;
     targetCtl.#history = { card, source, index: from };
@@ -473,13 +472,13 @@ export class CardListReorderController implements ReactiveController {
     const others = source.cardItems.filter((c) => c !== card);
     const before = others[index];
     if (before)
-      // eslint-disable-next-line no-restricted-syntax -- A-6: reordering moves the author's cards in the list's light DOM.
+      // eslint-disable-next-line prism/no-light-dom-insert -- A-6: reordering moves the author's cards in the list's light DOM.
       before.before(card);
     else if (others.length)
-      // eslint-disable-next-line no-restricted-syntax -- A-6: reordering moves the author's cards in the list's light DOM.
+      // eslint-disable-next-line prism/no-light-dom-insert -- A-6: reordering moves the author's cards in the list's light DOM.
       (others[others.length - 1] as PrismCard).after(card);
     else
-      // eslint-disable-next-line no-restricted-syntax -- A-6: reordering moves the author's cards in the list's light DOM.
+      // eslint-disable-next-line prism/no-light-dom-insert -- A-6: reordering moves the author's cards in the list's light DOM.
       source.prepend(card);
     void card.updateComplete.then(() => {
       const sourceCtl = listReorder(source) ?? this;

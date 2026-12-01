@@ -3,16 +3,14 @@
  * Turn it on for a whole page or any section with an attribute:
  *
  *   <html data-prism-polish>                  everything below
- *   <section data-prism-polish="squircle">    one effect (or several, space separated)
+ *   <section data-prism-polish="motion">      motion only
  *
- * Values: (empty) or `all`, `squircle`, `motion`. `off` (or
- * `none`) turns the layer off again inside a section of a page that has it on.
+ * Values: (empty) or `all`, `motion`. `off` (or `none`) turns the layer off
+ * again inside a section of a page that has it on.
  *
  * Everything here reads tokens that default to "off", so with the layer loaded
  * but no attribute set, nothing changes.
  *
- * @cssprop [--prism-corner-shape=round] - Corner shape: `round` (default) or `squircle`.
- * @cssprop [--prism-corner-scale=1] - Multiplier on corner radii. Defaults to 1; 1.5 under squircle, so the curve reads as round as it did before.
  *   --prism-polish-motion     0 (default) or 1: press-scale, label springs,
  *                             invalid nudges, check-mark draw, choice squish,
  *                             the segmented indicator springs, and the
@@ -24,71 +22,15 @@
  */
 
 :root {
-  --prism-corner-shape: round;
-  --prism-corner-scale: 1;
   --prism-polish-motion: 0;
 }
 
 /* Off inside an "on" page. Matches the same properties the layer sets. */
 :is([data-prism-polish='off'], [data-prism-polish='none']) {
-  --prism-corner-shape: round;
-  --prism-corner-scale: 1;
   --prism-polish-motion: 0;
 }
 
-/* ---------- 1. Squircle corners ---------- */
-:is(
-  [data-prism-polish=''],
-  [data-prism-polish~='all'],
-  [data-prism-polish~='squircle']
-) {
-  --prism-corner-shape: squircle;
-}
-/* A squircle bulges toward its corner, so it needs a larger radius than a
-   circular corner to look as round. Only where the shape is supported. */
-@supports (corner-shape: squircle) {
-  :is(
-    [data-prism-polish=''],
-    [data-prism-polish~='all'],
-    [data-prism-polish~='squircle']
-  ) {
-    --prism-corner-scale: 1.5;
-  }
-  :is(prism-button, prism-icon-button)::part(base) {
-    corner-shape: var(--prism-corner-shape);
-    border-radius: calc(var(--prism-radius-5) * var(--prism-corner-scale));
-  }
-  prism-tag::part(base),
-  prism-checkbox::part(box),
-  prism-checkbox::part(edge) {
-    corner-shape: var(--prism-corner-shape);
-    border-radius: calc(var(--prism-radius-3) * var(--prism-corner-scale));
-  }
-  :is(
-    prism-text-input,
-    prism-password-input,
-    prism-search-input,
-    prism-text-area
-  )::part(input) {
-    corner-shape: var(--prism-corner-shape);
-    border-radius: calc(var(--prism-radius-5) * var(--prism-corner-scale));
-  }
-  prism-card::part(base) {
-    corner-shape: var(--prism-corner-shape);
-    border-radius: calc(var(--prism-radius-7) * var(--prism-corner-scale));
-  }
-  prism-menu::part(popup) {
-    corner-shape: var(--prism-corner-shape);
-    border-radius: calc(var(--prism-radius-7) * var(--prism-corner-scale));
-  }
-  prism-menu-item::part(base) {
-    corner-shape: var(--prism-corner-shape);
-    border-radius: calc(var(--prism-radius-5) * var(--prism-corner-scale));
-  }
-  /* The switch and the progress bar are pills (radius-full) and are left alone. */
-}
-
-/* ---------- 2. Motion (press, springs, nudges) ----------
+/* ---------- Motion (press, springs, nudges) ----------
  * The springs themselves live in the components (the switch's in a private
  * controller). This token is 1 inside a motion (or all) scope so a theme can
  * tell the layer is on. */

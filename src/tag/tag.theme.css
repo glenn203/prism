@@ -50,8 +50,8 @@ prism-tag::part(remove):focus-visible {
       )
       var(--prism-focus-halo);
 }
-prism-tag:state(disabled)::part(base) {
-  opacity: 0.6;
+prism-tag:state(disabled) {
+  opacity: var(--prism-opacity-disabled);
 }
 
 /* Light mid-chroma solids darken on press and selected-hover so the

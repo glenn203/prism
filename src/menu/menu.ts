@@ -3,11 +3,7 @@ import { ifDefined } from 'lit/directives/if-defined.js';
 import { property, query } from 'lit/decorators.js';
 import { iconMore } from '../internal/icons.js';
 import { uniqueId } from '../internal/ids.js';
-import {
-  canAnchorPopup,
-  clampPopupToViewport,
-  positionPopup,
-} from '../internal/popup-position.js';
+import { clampPopupToViewport } from '../internal/popup-position.js';
 import '../icon-button/define.js';
 import { PrismMenuItem } from './menu-item.js';
 import { toggleState } from '../internal/states.js';
@@ -49,22 +45,20 @@ export class PrismMenu extends LitElement {
       max-block-size: min(20rem, 100vh - 1rem);
       overflow: auto;
     }
-    @supports (top: anchor(bottom)) {
-      [part='trigger'] {
-        anchor-name: --prism-menu-trigger;
-      }
-      [part='popup'] {
-        position-anchor: --prism-menu-trigger;
-        inset: unset;
-        top: calc(anchor(bottom) + var(--prism-space-1, 0.25rem));
-        right: anchor(right);
-        left: auto;
-        position-try-fallbacks: flip-block;
-      }
-      :host([align='start']) [part='popup'] {
-        left: anchor(left);
-        right: auto;
-      }
+    [part='trigger'] {
+      anchor-name: --prism-menu-trigger;
+    }
+    [part='popup'] {
+      position-anchor: --prism-menu-trigger;
+      inset: unset;
+      top: calc(anchor(bottom) + var(--prism-space-1, 0.25rem));
+      right: anchor(right);
+      left: auto;
+      position-try-fallbacks: flip-block;
+    }
+    :host([align='start']) [part='popup'] {
+      left: anchor(left);
+      right: auto;
     }
   `;
 
@@ -137,14 +131,10 @@ export class PrismMenu extends LitElement {
 
   #position(): void {
     if (!this.popup || !this.trigger) return;
-    if (canAnchorPopup()) {
-      this.popup.style.left = '';
-      this.popup.style.top = '';
-      this.popup.style.right = '';
-      clampPopupToViewport(this.popup);
-      return;
-    }
-    positionPopup(this.popup, this.trigger, { align: this.align });
+    this.popup.style.left = '';
+    this.popup.style.top = '';
+    this.popup.style.right = '';
+    clampPopupToViewport(this.popup);
   }
 
   #onToggle = (event: ToggleEvent): void => {

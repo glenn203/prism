@@ -1236,6 +1236,11 @@
         "type": "percentage",
         "value": "15%"
       },
+      "opacity.disabled": {
+        "cssVar": "--prism-opacity-disabled",
+        "type": "number",
+        "value": 0.5
+      },
       "focus.ring-width": {
         "cssVar": "--prism-focus-ring-width",
         "type": "dimension",
@@ -2713,6 +2718,11 @@
         "type": "percentage",
         "value": "15%"
       },
+      "opacity.disabled": {
+        "cssVar": "--prism-opacity-disabled",
+        "type": "number",
+        "value": 0.5
+      },
       "focus.ring-width": {
         "cssVar": "--prism-focus-ring-width",
         "type": "dimension",
@@ -4189,6 +4199,11 @@
         "cssVar": "--prism-state-selected-hover",
         "type": "percentage",
         "value": "15%"
+      },
+      "opacity.disabled": {
+        "cssVar": "--prism-opacity-disabled",
+        "type": "number",
+        "value": 0.5
       },
       "focus.ring-width": {
         "cssVar": "--prism-focus-ring-width",
