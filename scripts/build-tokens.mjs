@@ -150,14 +150,8 @@ function resolveMix(v, mode, seen, theme) {
 }
 
 // ---------- Emit CSS ----------
-const OKLCH_TEST = '(color: oklch(0 0 0))';
-const hexify = (s) => s.replace(/oklch\([^)]*\)/g, (m) => oklchToHex(m));
 const isLiteral = (t) =>
   t.type === 'color' && typeof t.value === 'string' && /^oklch\(/.test(t.value);
-const hasMix = (t, theme) => {
-  const v = valueOf(t, theme);
-  return typeof v === 'string' && v.includes('color-mix(');
-};
 const indent2 = (str) =>
   str
     .split('\n')
@@ -214,7 +208,7 @@ const themed = fixed.filter((t) => dependsOnDark(t));
 
 // Display P3: a literal that leaves sRGB is written gamut-mapped (chroma
 // lowered at the same lightness and hue) in the base declaration, and in full
-// inside @media (color-gamut: p3). Engines without oklch() get hex.
+// inside @media (color-gamut: p3).
 const vivid = fixed.filter((t) => isLiteral(t) && !inSrgb(t.value));
 const baseCss = (t) => {
   if (isLiteral(t) && !inSrgb(t.value)) return mapToGamut(t.value);
@@ -234,7 +228,6 @@ if (vivid.length) {
   );
   css += `}\n`;
 }
-const mixed = fixed.filter((t) => hasMix(t, 'light'));
 css += `\n:root,\n[data-prism-density] {\n`;
 for (const t of scoped) css += `  ${cssName(t.path.join('.'))}: ${toCss(t)};\n`;
 css += `}\n`;
@@ -268,38 +261,6 @@ for (const ctx of ctxs) {
     ]),
   );
 }
-// Engines without oklch(): hex for every literal colour, and for mixed
-// tokens (with alpha) in every theme scope. Last, so it wins where it applies.
-const literals = fixed.filter(isLiteral);
-css += `\n/* Fallback for engines without oklch(): sRGB hex. */\n@supports not ${OKLCH_TEST} {\n`;
-css += block(
-  ':root',
-  [
-    ...literals.map(
-      (t) => `${cssName(t.path.join('.'))}: ${oklchToHex(t.value)}`,
-    ),
-    ...mixed.map(
-      (t) =>
-        `${cssName(t.path.join('.'))}: ${hexify(resolveValue(t.path.join('.'), 'default'))}`,
-    ),
-  ],
-  '  ',
-);
-for (const ctx of ctxs) {
-  const needsHex = themed.filter(
-    (t) =>
-      hasMix(t, ctx.theme) || /^oklch\(/.test(String(valueOf(t, ctx.theme))),
-  );
-  const inner = block(
-    ctx.sel,
-    needsHex.map(
-      (t) =>
-        `${cssName(t.path.join('.'))}: ${hexify(resolveValue(t.path.join('.'), 'default', new Set(), ctx.theme))}`,
-    ),
-  );
-  css += indent2(wrap(ctx, inner));
-}
-css += `}\n`;
 
 // ---------- Emit resolved JSON ----------
 const resolved = {

@@ -22,9 +22,6 @@
 prism-button::part(base) {
   --_bg: var(--_intent-high-bg, var(--prism-color-accent));
   --_on: var(--_intent-high-fg, var(--prism-color-on-accent));
-  --_bg-hover: var(--prism-color-accent-hover);
-  --_bg-pressed: var(--prism-color-accent-active);
-  --_bg-selected: var(--prism-color-accent-active);
   justify-content: center;
   gap: var(--prism-space-2);
   /* Solid: the border follows the fill. */
@@ -56,41 +53,16 @@ prism-button[variant='solid']::part(base) {
   --_bg: var(--_intent-high-bg);
   --_on: var(--_intent-high-fg, var(--prism-color-on-solid));
 }
-/* Non-accent solid fills have no dedicated hover token; the state layer
- * mixes the on-colour into the fill. Accent keeps accent-hover/active. */
-prism-button[variant='solid']:not([intent='accent'])::part(base) {
-  --_bg-hover: color-mix(
-    in oklch,
-    var(--_bg),
-    var(--_on) var(--prism-state-hover, 6%)
-  );
-  --_bg-pressed: color-mix(
-    in oklch,
-    var(--_bg),
-    var(--_on) var(--prism-state-pressed, 12%)
-  );
-  --_bg-selected: color-mix(
-    in oklch,
-    var(--_bg),
-    var(--_on) var(--prism-state-selected, 11%)
-  );
-}
 /* Soft: the intent's light tint and coloured text, for every intent. */
 prism-button[variant='soft']::part(base) {
   --_bg: var(--_intent-low-bg);
   --_on: var(--_intent-low-fg);
-  --_bg-hover: var(--prism-color-surface-hover);
-  --_bg-pressed: var(--prism-color-surface-pressed);
-  --_bg-selected: var(--prism-color-surface-pressed);
 }
 /* Ghost: transparent, no visible border, intent-coloured text, on-colour
  * veil on hover. */
 prism-button[variant='ghost']::part(base) {
   --_bg: transparent;
   --_on: var(--_intent-low-fg);
-  --_bg-hover: var(--prism-color-surface-hover);
-  --_bg-pressed: var(--prism-color-surface-pressed);
-  --_bg-selected: var(--prism-color-surface-pressed);
   --_border: transparent;
 }
 /* Outline: transparent fill, an intent-coloured border that never changes
@@ -98,9 +70,6 @@ prism-button[variant='ghost']::part(base) {
 prism-button[variant='outline']::part(base) {
   --_bg: transparent;
   --_on: var(--_intent-low-fg);
-  --_bg-hover: var(--prism-color-surface-hover);
-  --_bg-pressed: var(--prism-color-surface-pressed);
-  --_bg-selected: var(--prism-color-surface-pressed);
   --_border: var(--_intent-high-bg);
 }
 /* Outline + neutral keeps the former border-strong edge (neutral-500),
@@ -614,9 +583,6 @@ prism-select:state(invalid)::part(label) {
 :is(prism-password-input, prism-search-input, prism-text-input)::part(clear) {
   --_bg: transparent;
   --_on: var(--prism-color-text);
-  --_bg-hover: var(--prism-color-surface-hover);
-  --_bg-pressed: var(--prism-color-surface-pressed);
-  --_bg-selected: var(--prism-color-surface-pressed);
   border-radius: var(--prism-radius-3);
   color: var(--prism-color-text-muted);
   transition:
@@ -795,9 +761,6 @@ prism-icon-button::part(base),
 prism-menu::part(trigger-base) {
   --_bg: transparent;
   --_on: var(--prism-color-text);
-  --_bg-hover: var(--prism-color-surface-hover);
-  --_bg-pressed: var(--prism-color-surface-pressed);
-  --_bg-selected: var(--prism-color-surface-pressed);
   border-color: var(--_border, transparent);
   color: var(--prism-color-text-muted);
   user-select: none;
@@ -839,37 +802,16 @@ prism-menu::part(trigger-base):focus-visible {
 prism-icon-button[variant='solid']::part(base) {
   --_bg: var(--_intent-high-bg);
   --_on: var(--_intent-high-fg, var(--prism-color-on-solid));
-  --_bg-hover: color-mix(
-    in oklch,
-    var(--_bg),
-    var(--_on) var(--prism-state-hover, 6%)
-  );
-  --_bg-pressed: color-mix(
-    in oklch,
-    var(--_bg),
-    var(--_on) var(--prism-state-pressed, 12%)
-  );
-  --_bg-selected: color-mix(
-    in oklch,
-    var(--_bg),
-    var(--_on) var(--prism-state-selected, 11%)
-  );
   color: var(--_on);
 }
 prism-icon-button[variant='soft']::part(base) {
   --_bg: var(--_intent-low-bg);
   --_on: var(--_intent-low-fg);
-  --_bg-hover: var(--prism-color-surface-hover);
-  --_bg-pressed: var(--prism-color-surface-pressed);
-  --_bg-selected: var(--prism-color-surface-pressed);
   color: var(--_on);
 }
 prism-icon-button[variant='outline']::part(base) {
   --_bg: transparent;
   --_on: var(--_intent-low-fg);
-  --_bg-hover: var(--prism-color-surface-hover);
-  --_bg-pressed: var(--prism-color-surface-pressed);
-  --_bg-selected: var(--prism-color-surface-pressed);
   --_border: var(--_intent-high-bg);
   color: var(--_on);
 }
@@ -882,9 +824,6 @@ prism-icon-button[variant='outline'][intent='neutral']::part(base) {
 prism-icon-button[variant='ghost']::part(base) {
   --_bg: transparent;
   --_on: var(--_intent-low-fg);
-  --_bg-hover: var(--prism-color-surface-hover);
-  --_bg-pressed: var(--prism-color-surface-pressed);
-  --_bg-selected: var(--prism-color-surface-pressed);
   --_border: transparent;
   color: var(--_on);
 }
@@ -940,9 +879,6 @@ prism-menu::part(popup) {
 prism-menu-item::part(base) {
   --_bg: transparent;
   --_on: var(--prism-color-text);
-  --_bg-hover: var(--prism-color-surface-hover);
-  --_bg-pressed: var(--prism-color-surface-pressed);
-  --_bg-selected: var(--prism-color-surface-pressed);
   border-radius: var(--prism-radius-5);
   min-block-size: 24px;
 }
@@ -974,9 +910,6 @@ prism-card::part(base) {
      card tints on hover and press, every selected card shows 11% / 15%. */
   --_bg: var(--prism-color-bg);
   --_on: var(--prism-color-text);
-  --_bg-hover: var(--prism-color-surface-hover);
-  --_bg-pressed: var(--prism-color-surface-pressed);
-  --_bg-selected: var(--prism-color-surface-pressed);
   /* Not a token: selection ring width, same 2px as the focus ring. */
   --_ring: var(--prism-focus-ring-width);
   /* Selected ring: drawn inside the edge, so nothing shifts. */
@@ -1073,9 +1006,6 @@ prism-card-meta {
 prism-card-title::part(toggle) {
   --_bg: transparent;
   --_on: var(--prism-color-text);
-  --_bg-hover: var(--prism-color-surface-hover);
-  --_bg-pressed: var(--prism-color-surface-pressed);
-  --_bg-selected: var(--prism-color-surface-pressed);
   border-radius: var(--prism-radius-3);
   outline: 2px solid transparent; /* forced-colors fallback */
   outline-offset: var(--prism-focus-ring-offset);
@@ -1204,9 +1134,6 @@ prism-card-list::part(busy) {
 prism-card-handle::part(base) {
   --_bg: transparent;
   --_on: var(--prism-color-text);
-  --_bg-hover: var(--prism-color-surface-hover);
-  --_bg-pressed: var(--prism-color-surface-pressed);
-  --_bg-selected: var(--prism-color-surface-pressed);
   color: var(--prism-color-text-muted);
   cursor: grab;
   outline: 2px solid transparent; /* forced-colors fallback */
@@ -1553,9 +1480,6 @@ prism-switch {
 prism-switch::part(base) {
   --_bg: var(--prism-color-surface);
   --_on: var(--prism-color-text);
-  --_bg-hover: var(--prism-color-surface-hover);
-  --_bg-pressed: var(--prism-color-surface-pressed);
-  --_bg-selected: var(--prism-color-surface-pressed);
   border-color: var(--prism-color-border-strong);
   /* The border colour is moved by the switch itself, on the thumb's clock. */
   transition: box-shadow var(--prism-duration-default) var(--prism-ease-spring);
@@ -1575,9 +1499,6 @@ prism-switch::part(wash) {
 }
 prism-switch:state(checked)::part(base) {
   --_on: var(--prism-color-on-accent);
-  --_bg-hover: var(--prism-color-accent-hover);
-  --_bg-pressed: var(--prism-color-accent-active);
-  --_bg-selected: var(--prism-color-accent-active);
   border-color: var(--prism-color-accent);
 }
 prism-switch:state(checked)::part(thumb) {
@@ -1837,8 +1758,6 @@ prism-segmented-control::part(message-box)::after {
 prism-segmented-control::part(segment) {
   --_bg: transparent;
   --_on: var(--prism-color-text);
-  --_bg-hover: var(--prism-color-surface-hover);
-  --_bg-pressed: var(--prism-color-surface-pressed);
   color: var(--_on);
   /* Leaving: quick, so the old label is dark again as the indicator moves off. */
   transition: color 80ms var(--prism-ease-standard);

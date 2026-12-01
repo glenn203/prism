@@ -15,9 +15,6 @@ prism-icon-button::part(base),
 prism-menu::part(trigger-base) {
   --_bg: transparent;
   --_on: var(--prism-color-text);
-  --_bg-hover: var(--prism-color-surface-hover);
-  --_bg-pressed: var(--prism-color-surface-pressed);
-  --_bg-selected: var(--prism-color-surface-pressed);
   border-color: var(--_border, transparent);
   color: var(--prism-color-text-muted);
   user-select: none;
@@ -59,37 +56,16 @@ prism-menu::part(trigger-base):focus-visible {
 prism-icon-button[variant='solid']::part(base) {
   --_bg: var(--_intent-high-bg);
   --_on: var(--_intent-high-fg, var(--prism-color-on-solid));
-  --_bg-hover: color-mix(
-    in oklch,
-    var(--_bg),
-    var(--_on) var(--prism-state-hover, 6%)
-  );
-  --_bg-pressed: color-mix(
-    in oklch,
-    var(--_bg),
-    var(--_on) var(--prism-state-pressed, 12%)
-  );
-  --_bg-selected: color-mix(
-    in oklch,
-    var(--_bg),
-    var(--_on) var(--prism-state-selected, 11%)
-  );
   color: var(--_on);
 }
 prism-icon-button[variant='soft']::part(base) {
   --_bg: var(--_intent-low-bg);
   --_on: var(--_intent-low-fg);
-  --_bg-hover: var(--prism-color-surface-hover);
-  --_bg-pressed: var(--prism-color-surface-pressed);
-  --_bg-selected: var(--prism-color-surface-pressed);
   color: var(--_on);
 }
 prism-icon-button[variant='outline']::part(base) {
   --_bg: transparent;
   --_on: var(--_intent-low-fg);
-  --_bg-hover: var(--prism-color-surface-hover);
-  --_bg-pressed: var(--prism-color-surface-pressed);
-  --_bg-selected: var(--prism-color-surface-pressed);
   --_border: var(--_intent-high-bg);
   color: var(--_on);
 }
@@ -102,9 +78,6 @@ prism-icon-button[variant='outline'][intent='neutral']::part(base) {
 prism-icon-button[variant='ghost']::part(base) {
   --_bg: transparent;
   --_on: var(--_intent-low-fg);
-  --_bg-hover: var(--prism-color-surface-hover);
-  --_bg-pressed: var(--prism-color-surface-pressed);
-  --_bg-selected: var(--prism-color-surface-pressed);
   --_border: transparent;
   color: var(--_on);
 }

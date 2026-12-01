@@ -240,8 +240,7 @@ export const Palette: StoryObj = {
             spectral hues. Defaults use the band; colour is for meaning (error
             and focus). Each spectral hue has seven steps, and the vivid ones
             are written for Display P3 in OKLCH. Screens that cannot show P3 get
-            the same color pulled back into sRGB at the same lightness and hue,
-            and engines without oklch() get the hex.
+            the same color pulled back into sRGB at the same lightness and hue.
           </p>
           <div class="c-bars">
             <div

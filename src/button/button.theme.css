@@ -14,9 +14,6 @@
 prism-button::part(base) {
   --_bg: var(--_intent-high-bg, var(--prism-color-accent));
   --_on: var(--_intent-high-fg, var(--prism-color-on-accent));
-  --_bg-hover: var(--prism-color-accent-hover);
-  --_bg-pressed: var(--prism-color-accent-active);
-  --_bg-selected: var(--prism-color-accent-active);
   justify-content: center;
   gap: var(--prism-space-2);
   /* Solid: the border follows the fill. */
@@ -48,41 +45,16 @@ prism-button[variant='solid']::part(base) {
   --_bg: var(--_intent-high-bg);
   --_on: var(--_intent-high-fg, var(--prism-color-on-solid));
 }
-/* Non-accent solid fills have no dedicated hover token; the state layer
- * mixes the on-colour into the fill. Accent keeps accent-hover/active. */
-prism-button[variant='solid']:not([intent='accent'])::part(base) {
-  --_bg-hover: color-mix(
-    in oklch,
-    var(--_bg),
-    var(--_on) var(--prism-state-hover, 6%)
-  );
-  --_bg-pressed: color-mix(
-    in oklch,
-    var(--_bg),
-    var(--_on) var(--prism-state-pressed, 12%)
-  );
-  --_bg-selected: color-mix(
-    in oklch,
-    var(--_bg),
-    var(--_on) var(--prism-state-selected, 11%)
-  );
-}
 /* Soft: the intent's light tint and coloured text, for every intent. */
 prism-button[variant='soft']::part(base) {
   --_bg: var(--_intent-low-bg);
   --_on: var(--_intent-low-fg);
-  --_bg-hover: var(--prism-color-surface-hover);
-  --_bg-pressed: var(--prism-color-surface-pressed);
-  --_bg-selected: var(--prism-color-surface-pressed);
 }
 /* Ghost: transparent, no visible border, intent-coloured text, on-colour
  * veil on hover. */
 prism-button[variant='ghost']::part(base) {
   --_bg: transparent;
   --_on: var(--_intent-low-fg);
-  --_bg-hover: var(--prism-color-surface-hover);
-  --_bg-pressed: var(--prism-color-surface-pressed);
-  --_bg-selected: var(--prism-color-surface-pressed);
   --_border: transparent;
 }
 /* Outline: transparent fill, an intent-coloured border that never changes
@@ -90,9 +62,6 @@ prism-button[variant='ghost']::part(base) {
 prism-button[variant='outline']::part(base) {
   --_bg: transparent;
   --_on: var(--_intent-low-fg);
-  --_bg-hover: var(--prism-color-surface-hover);
-  --_bg-pressed: var(--prism-color-surface-pressed);
-  --_bg-selected: var(--prism-color-surface-pressed);
   --_border: var(--_intent-high-bg);
 }
 /* Outline + neutral keeps the former border-strong edge (neutral-500),
