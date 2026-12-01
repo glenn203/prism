@@ -88,11 +88,11 @@ export class PrismTag extends LitElement {
         min-inline-size: 0;
         overflow: hidden;
         text-overflow: ellipsis;
-        white-space: nowrap;
+        white-space: pre;
       }
       .end {
         flex: none;
-        white-space: nowrap;
+        white-space: pre;
       }
       button[part='base'] {
         cursor: var(--prism-button-cursor, pointer);

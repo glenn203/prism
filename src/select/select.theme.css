@@ -62,7 +62,9 @@ prism-select::part(option):is(:hover, :focus-visible) {
 prism-select::part(option):checked {
   background: var(--prism-color-surface-pressed);
 }
-prism-select:not(:state(disabled))::part(option):disabled {
+prism-select:not(:state(disabled)):not(:is(prism-card:state(disabled) *))::part(
+    option
+  ):disabled {
   opacity: var(--prism-opacity-disabled);
 }
 prism-select::part(description) {

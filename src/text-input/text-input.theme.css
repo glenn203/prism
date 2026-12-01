@@ -90,12 +90,12 @@
   border-color: var(--prism-color-danger);
 }
 :is(
-  prism-text-input,
-  prism-password-input,
-  prism-search-input,
-  prism-otp-input,
-  prism-text-area
-):state(disabled) {
+    prism-text-input,
+    prism-password-input,
+    prism-search-input,
+    prism-otp-input,
+    prism-text-area
+  ):state(disabled):not(:is(prism-card:state(disabled) *)) {
   opacity: var(--prism-opacity-disabled);
   cursor: not-allowed;
 }

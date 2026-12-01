@@ -25,7 +25,7 @@ export const homePage = () => html`
         >Polish</prism-card-title
       >
       <prism-card-description slot="header"
-        >Motion, and a running job.</prism-card-description
+        >Polish motion and a running job.</prism-card-description
       >
     </prism-card>
     <prism-card type="clickable">

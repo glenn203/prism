@@ -364,6 +364,28 @@ import { polishMotion } from '../../test/polish-motion.js';
       expect(r.width).toBeLessThanOrEqual(80);
     });
 
+    test('a space at the middle-truncate split stays visible', async ({
+      page,
+    }) => {
+      const label = 'soft accent';
+      await setup(page, `<prism-tag id="t">${label}</prism-tag>`);
+      const r = await page.locator('#t').evaluate((el) => {
+        const root = el.shadowRoot!;
+        const start = root.querySelector('.start');
+        const end = root.querySelector('.end');
+        return {
+          start: start?.textContent ?? '',
+          end: end?.textContent ?? '',
+          startSpace: start ? getComputedStyle(start).whiteSpace : '',
+          endSpace: end ? getComputedStyle(end).whiteSpace : '',
+        };
+      });
+      expect(r.start).toBe('soft ');
+      expect(r.end).toBe('accent');
+      expect(r.startSpace).toBe('pre');
+      expect(r.endSpace).toBe('pre');
+    });
+
     test('a short label is not split', async ({ page }) => {
       await setup(page, '<prism-tag id="t">Prism</prism-tag>');
       expect(

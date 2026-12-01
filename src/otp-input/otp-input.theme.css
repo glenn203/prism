@@ -78,7 +78,7 @@ prism-otp-input:state(invalid)::part(cell-active) {
       )
       var(--prism-focus-halo);
 }
-prism-otp-input:state(disabled) {
+prism-otp-input:state(disabled):not(:is(prism-card:state(disabled) *)) {
   opacity: var(--prism-opacity-disabled);
   cursor: not-allowed;
 }

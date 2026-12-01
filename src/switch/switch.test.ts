@@ -195,6 +195,23 @@ test.describe('prism-switch: disabled', () => {
     await page.locator('#s').hover({ force: true });
     expect(await overlayAlpha(page)).toBe(0);
   });
+
+  test('inside a disabled card, a disabled switch stays at 0.5 overall', async ({
+    page,
+  }) => {
+    await setup(
+      page,
+      `<prism-switch id="alone" label="Alone" disabled></prism-switch>
+       <prism-card id="card" disabled>
+         <prism-switch id="boxed" label="Boxed" disabled></prism-switch>
+       </prism-card>`,
+    );
+    const opacity = (id: string) =>
+      page.locator(id).evaluate((el) => Number(getComputedStyle(el).opacity));
+    expect(await opacity('#alone')).toBe(0.5);
+    expect(await opacity('#card')).toBe(0.5);
+    expect(await opacity('#boxed')).toBe(1);
+  });
 });
 
 test.describe('prism-switch: forms', () => {
