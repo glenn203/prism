@@ -281,7 +281,7 @@ import { expected, near, painted, PCT } from '../../test/paint.js';
     });
   }
 
-  test('ghost has no visible border; outline uses the intent solid as its border', async ({
+  test('ghost has no visible border; outline + neutral uses the border-strong edge', async ({
     page,
   }) => {
     await setup(page);
@@ -289,7 +289,7 @@ import { expected, near, painted, PCT } from '../../test/paint.js';
       await probe(page, 'transparent', 'border-top-color'),
     );
     expect(await css(page.locator('#outline'), 'border-top-color')).toBe(
-      await probe(page, 'var(--prism-color-neutral)', 'border-top-color'),
+      await probe(page, 'var(--prism-color-border-strong)', 'border-top-color'),
     );
   });
 
