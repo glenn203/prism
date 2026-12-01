@@ -1390,7 +1390,7 @@ import {
       ).toBeVisible();
     });
 
-    test('metric: PROPOSED 28/36/600 with tabular figures; label under it', async ({
+    test('metric: 28/36/600 with tabular figures; label under it', async ({
       page,
     }) => {
       await setup(page, WIDGET());

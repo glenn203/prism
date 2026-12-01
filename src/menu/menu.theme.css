@@ -5,7 +5,7 @@
  */
 
 /* prism-theme-section: default */
-/* ---------- Menu (NAME PROVISIONAL) ----------
+/* ---------- Menu ----------
  * Popup uses the shared elevation level, like the select popup. */
 prism-menu::part(popup) {
   background: var(--prism-color-bg);

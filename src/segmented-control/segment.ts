@@ -5,19 +5,11 @@ import { toggleState } from '../internal/states.js';
 import { devError } from '../internal/dev.js';
 
 /**
- * One choice in a `prism-segmented-control`: `<prism-segment value="week">Week</prism-segment>`.
- * The control draws the native radio input and a real `<label>` for it, owns
- * the selected value, the form value and the sliding indicator, and puts this
- * element inside that label. A segment on its own selects nothing.
- *
- * - It holds what the choice says: its text and an optional icon. The text
- *   names the input. An icon-only segment needs `label`, which is then read as
- *   its name; where there is text, the text is the name and `label` is not used.
- * - Segments must be direct children of the control.
- * - `checked` is set by the control from its `value`. Set the control's
- *   `value`, not this.
- * - Pressing, colours, motion and forced colors belong to the control (see
- *   `prism-segmented-control`).
+ * One choice in a `prism-segmented-control`: `<prism-segment
+ * value="week">Week</prism-segment>`. The control draws the native radio input
+ * and a real `<label>` for it, owns the selected value, the form value and the
+ * sliding indicator, and puts this element inside that label. A segment on its
+ * own selects nothing.
  *
  * @tag prism-segment
  * @slot - The label.

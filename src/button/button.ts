@@ -28,6 +28,9 @@ import { stateLayer } from '../internal/state-layer.js';
  * @cssprop [--prism-control-padding-inline=0.75rem] - Inline padding (density-aware).
  * @cssprop [--prism-radius-5=5px] - Corner radius.
  * @cssprop [--prism-border-width=1px] - Border width, drawn inside the height.
+ * @cssprop [--prism-button-cursor=pointer] - Cursor on the button.
+ * @cssprop [--prism-button-cursor-disabled=default] - Cursor when the button is disabled.
+ * @cssprop [--prism-button-gap=0] - Gap between the start slot, label and end slot.
  * @cssprop --prism-text-label-font-size - Label role font size (also -line-height, -font-weight, -font-family).
  * @fires click - Native click; suppressed while disabled.
  */
@@ -66,7 +69,7 @@ export class PrismButton extends ButtonBase {
 
   /**
    * Visual emphasis. Unset = `primary`. Headless: only the opt-in theme
-   * paints variants. VARIANT NAMES PROVISIONAL.
+   * paints variants.
    * - `primary` solid accent (default)
    * - `secondary` accent tint with accent text
    * - `ghost` transparent, no border

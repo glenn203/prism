@@ -1,0 +1,66 @@
+import { Canvas, Controls, Meta } from '@storybook/blocks';
+import * as Stories from './segmented-control.stories';
+
+<Meta of={Stories} />
+
+# Segmented control
+
+A row of mutually exclusive choices that share one sliding indicator, like a
+set of radio buttons drawn as a switch between views: `<prism-segmented-control
+label="Range"><prism-segment value="day">Day</prism-segment>…`.
+
+- A native `<fieldset>` with a `<legend>` carrying `label` (`hide-label`
+  keeps it for screen readers only). Put help text in the `description` slot
+  and the message for a failed check in the `error` slot.
+- Each child `prism-segment` is drawn as a native `<input type="radio">` inside
+  a real `<label>`, all in this one shadow root so they share a name. Tab
+  stop, arrow keys (all four, skipping disabled segments) and Space are the
+  browser's, with no key handling here. Chrome and Firefox also wrap round at
+  the ends and flip Left and Right in right-to-left text; WebKit does
+  neither, as for any native radios.
+- `value` is the picked segment's `value` (empty: none, and no indicator).
+  It is what is submitted under `name`. `required` fails validation while
+  none is picked. A segment with `checked` in the markup sets the starting
+  value. Resets to the starting value with the form.
+- Fires `input` and `change` after each user pick.
+- Disabling the control disables every segment in it.
+- With polish motion on, pressing scales the segment evenly (about 3%) and
+  it eases back. Otherwise, and under `prefers-reduced-motion: reduce`, only
+  the press colour shows.
+- Each segment's parts also carry `checked` and `disabled` while they apply,
+  so a theme can target `::part(segment checked)`.
+- Sizes `sm`, `md`, `lg` follow the control heights and density. `full-width`
+  shares the row equally.
+- With polish motion on, the indicator slides to the picked segment on two
+  springs (one per edge) so it stretches on the way, about 525ms
+  (`--prism-motion-segmented`), with a small overshoot that never leaves the
+  track. A new pick during the move turns it round from where it is.
+  Transform and opacity only. Nothing moves on first paint, on a resize, or
+  when the width of a segment changes: the indicator just follows. A change
+  from code moves the same way as a click. Without polish motion, and under
+  `prefers-reduced-motion: reduce`, the indicator jumps to a static selected
+  surface and the colours change at once.
+
+## Segment
+
+One choice in a `prism-segmented-control`: `<prism-segment value="week">Week</prism-segment>`.
+The control draws the native radio input and a real `<label>` for it, owns
+the selected value, the form value and the sliding indicator, and puts this
+element inside that label. A segment on its own selects nothing.
+
+- It holds what the choice says: its text and an optional icon. The text
+  names the input. An icon-only segment needs `label`, which is then read as
+  its name; where there is text, the text is the name and `label` is not used.
+- Segments must be direct children of the control.
+- `checked` is set by the control from its `value`. Set the control's
+  `value`, not this.
+- Pressing, colours, motion and forced colors belong to the control (see
+  `prism-segmented-control`).
+
+Style the look with `::part()` and `:state()`. Global color, typography, space
+and motion tokens are documented under Foundations.
+
+## Examples
+
+<Canvas of={Stories.Playground} />
+<Controls of={Stories.Playground} />

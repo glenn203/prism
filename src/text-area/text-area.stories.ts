@@ -15,7 +15,7 @@ interface Args {
 const reference = { parameters: { controls: { disable: true } } };
 
 const meta: Meta<Args> = {
-  title: 'Components/Text area',
+  title: 'Forms/Text area',
   component: 'prism-text-area',
   args: {
     label: 'Notes',

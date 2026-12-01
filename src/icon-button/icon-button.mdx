@@ -1,0 +1,25 @@
+import { Canvas, Controls, Meta } from '@storybook/blocks';
+import * as Stories from './icon-button.stories';
+
+<Meta of={Stories} />
+
+# Icon button
+
+A square, icon-only button.
+
+Always ghost in the theme: transparent fill, text-colour overlay on hover and
+press. Joins the surrounding form through ElementInternals: it respects a
+disabled fieldset and can submit or reset when `type` is set. `type`
+defaults to `button` so it does not submit unless you ask. Size is sm, md
+or lg and follows density (sm is 24px at compact). `label` is required
+because there is no visible text; it becomes the accessible name.
+When the button lives in a card, put the card's title in the label ("More
+options for Onboarding guide").
+
+Style the look with `::part()` and `:state()`. Global color, typography, space
+and motion tokens are documented under Foundations.
+
+## Examples
+
+<Canvas of={Stories.Playground} />
+<Controls of={Stories.Playground} />

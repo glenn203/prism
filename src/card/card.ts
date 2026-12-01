@@ -27,47 +27,7 @@ export {
 };
 
 /**
- * One self-contained item with its own surface. NAMES PROVISIONAL except
- * Card, CardTitle and CardDescription (settled names).
- *
- * Three slots: `header`, `content` and `footer`. Header and footer accept only
- * the approved parts (see card-slots.ts); anything else is hidden with a dev
- * error. Unslotted children go to `content`, which is free.
- *
- * ```html
- * <prism-card>
- *   <prism-card-title slot="header" level="3">Onboarding guide</prism-card-title>
- *   <prism-card-description slot="header">Owner: Design</prism-card-description>
- *   <p>Free content.</p>
- *   <prism-card-meta slot="footer">Updated 2 min ago</prism-card-meta>
- *   <prism-card-actions slot="footer">
- *     <prism-button variant="ghost">View all</prism-button>
- *   </prism-card-actions>
- * </prism-card>
- * ```
- *
- * Accessibility: the card has no role of its own beyond `group` (standalone),
- * `listitem` (inside `prism-card-list`) or none (inside an `li`). Its name is
- * the CardTitle text, copied to `aria-label` because ID references cannot cross
- * shadow roots. It is never a landmark. An author `role` or `aria-label` wins.
- *
- * Types: `default`, `borderless`, `clickable`, `selectable` (`kind`),
- * `widget` and `collapsible`. Draggable cards come later.
- *
- * Widget (a Card in a Grid; there is no Widget component): the header holds
- * the title, a scope description and up to two actions (plus a compact
- * TimeRangeInput only when the widget overrides the page range). The time range
- * is set at page level: put `data-prism-time-range="Last 24 hours"` on the
- * Toolbar or page element; every widget below it follows it. A widget with its
- * own `range` overrides it, shows that range in its header and is marked
- * "Overridden" (text, not colour only). The card fires `prism-card-range` when
- * its effective range changes. `state="loading|error|empty"` replaces the
- * content only; header and footer stay. There is no resize here.
- *
- * Collapsible: the title row is the toggle button (`aria-expanded`, and
- * `aria-controls` pointing at the content), `open` is the state, and
- * `storage-key` remembers it for the session. Header actions sit beside the
- * toggle. Nest at most two levels.
+ * One self-contained item with its own surface.
  *
  * @tag prism-card
  * @slot header - CardTitle (required), CardDescription, icon or avatar, Tag or Badge, CardActions.
@@ -95,7 +55,7 @@ export class PrismCard extends LitElement {
    * border or shadow (replaces Panel); it is never clickable or selectable.
    * `clickable` makes the whole card one link or button through the stretched
    * title. `selectable` needs `kind`. Widget and collapsible arrive later.
-   * Interactive types take the stronger edge so it meets 3:1. NAME PROVISIONAL.
+   * Interactive types take the stronger edge so it meets 3:1.
    */
   @property({ reflect: true }) type: CardType = 'default';
 
@@ -105,14 +65,14 @@ export class PrismCard extends LitElement {
   /**
    * Collapsible only: remembers open or closed for the session under this key
    * (sessionStorage). A page may also put the state in the URL from the
-   * `prism-card-open-change` event. NAME PROVISIONAL.
+   * `prism-card-open-change` event.
    */
   @property({ attribute: 'storage-key' }) storageKey?: string;
 
   /**
    * Widget (and any card in a list): `loading` shows a skeleton, `error` says
    * what failed with a Retry, `empty` says "No data for this range" and offers
-   * "Change range" on a widget. Only the content is replaced. NAMES PROVISIONAL.
+   * "Change range" on a widget. Only the content is replaced.
    */
   @property({ reflect: true }) state?: 'loading' | 'error' | 'empty';
 
@@ -126,7 +86,7 @@ export class PrismCard extends LitElement {
    * Selectable cards only. `choice` (plan picker, option grid) toggles when you
    * click anywhere on it and has no other controls. `collection` (a resource in a
    * list you bulk-act on) toggles only through its control, and its title stays
-   * a link or button. NAMES PROVISIONAL.
+   * a link or button.
    */
   @property({ reflect: true }) kind?: 'choice' | 'collection';
 
@@ -148,20 +108,20 @@ export class PrismCard extends LitElement {
   /**
    * Elevation treatment: a shadow from the predefined elevation level, plus a
    * transparent border (kept visible in forced-colors mode). Ignored on
-   * borderless cards. NAME PROVISIONAL.
+   * borderless cards.
    */
   @property({ type: Boolean, reflect: true }) raised = false;
 
   /**
    * A standalone task card: its footer may hold one primary button. Without
-   * it the footer takes ghost and secondary only. NAME PROVISIONAL.
+   * it the footer takes ghost and secondary only.
    */
   @property({ type: Boolean, reflect: true }) standalone = false;
 
   /**
    * A reorderable card (set by `prism-card-list[reorderable]`): its header takes
-   * a drag handle first. NAME PROVISIONAL (not `draggable`: that is a native
-   * attribute with its own meaning).
+   * a drag handle first. Not `draggable`: that is a native attribute with
+   * its own meaning.
    */
   @property({ type: Boolean, reflect: true }) reorderable = false;
 

@@ -6,13 +6,6 @@ import { TextControl } from '../internal/text-control.js';
 /**
  * A one-time code input.
  *
- * One real `<input>` (autocomplete="one-time-code", inputmode="numeric")
- * drawn as `length` visual boxes. A single input keeps one accessible name,
- * one tab stop and one value for screen readers, and is what mobile
- * SMS-code autofill and password managers target; N separate inputs break
- * autofill, paste and screen-reader reading. The boxes are aria-hidden
- * decoration; the input sits invisibly on top of them.
- *
  * @tag prism-otp-input
  * @slot description - Helper text (e.g. "Sent to •••• 1234").
  * @slot error - Error text, shown in the MessageBox when invalid.

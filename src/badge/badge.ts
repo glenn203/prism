@@ -19,18 +19,6 @@ const STATUS_TEXT: Record<BadgeStatus, string> = {
  * page): a **count** (how many) or a process **status** (Live, Running,
  * Stopped). For words on a row (priority, keywords, workflow) use Tag.
  *
- * - `job="count"` (default): `count` is the number; above `max` (default 99)
- *   it reads "99+". A zero count is hidden unless `show-zero`. The badge is
- *   not a button: you click the parent. Put it inside the control it counts,
- *   so the control reads "Updates 48".
- * - `job="status"`: `status` is `live`, `running` or `stopped` and the badge
- *   says the word. A small prefix dot shows by default (a soft pulse for Live,
- *   which stops under reduced motion); put your own icon in the `icon` slot.
- *   The word is always there, so colour and pulse are never the only signal.
- *
- * `tone` is NAME PROVISIONAL for Badge (Design maps tone; Tag's enum is used).
- * Defaults: count `accent`, live `success`, running `info`, stopped `neutral`.
- *
  * @tag prism-badge
  * @slot icon - Status only. Replaces the default dot. Decorative.
  * @csspart base - The badge box.
@@ -43,7 +31,7 @@ export class PrismBadge extends LitElement {
     visuallyHidden,
     css`
       :host {
-        /* PROPOSED badge text: 12/16, weight 600, tabular figures. */
+        /* Badge text: 12/16, weight 600, tabular figures. */
         --_badge-font-size: var(--prism-text-supporting-font-size, 0.75rem);
         --_badge-line-height: var(--prism-font-line-height-16, 1rem);
         --_badge-font-weight: var(--prism-font-weight-semibold, 600);

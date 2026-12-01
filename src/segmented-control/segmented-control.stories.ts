@@ -12,7 +12,7 @@ interface Args {
 }
 
 const meta: Meta<Args> = {
-  title: 'Components/Segmented control',
+  title: 'Forms/Segmented control',
   component: 'prism-segmented-control',
   args: {
     label: 'Time range',

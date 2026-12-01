@@ -14,7 +14,7 @@ interface Args {
 const reference = { parameters: { controls: { disable: true } } };
 
 const meta: Meta<Args> = {
-  title: 'Components/Button',
+  title: 'Actions/Button',
   component: 'prism-button',
   args: {
     label: 'Save',

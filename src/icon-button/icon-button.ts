@@ -8,20 +8,13 @@ import { pressDepth } from '../internal/press-scale.js';
 import { stateLayer } from '../internal/state-layer.js';
 
 /**
- * A square, icon-only button. NAME PROVISIONAL.
- *
- * Always ghost in the theme: transparent fill, text-colour overlay on hover and
- * press. Joins the surrounding form through ElementInternals: it respects a
- * disabled fieldset and can submit or reset when `type` is set. `type`
- * defaults to `button` so it does not submit unless you ask. Size is sm, md
- * or lg and follows density (sm is 24px at compact). `label` is required
- * because there is no visible text; it becomes the accessible name.
- * When the button lives in a card, put the card's title in the label ("More
- * options for Onboarding guide").
+ * A square, icon-only button.
  *
  * @tag prism-icon-button
  * @slot - The icon (decorative; hidden from assistive tech by the component).
  * @csspart base - The native button.
+ * @cssprop [--prism-button-cursor=pointer] - Cursor on the button.
+ * @cssprop [--prism-button-cursor-disabled=default] - Cursor when the button is disabled.
  * @cssstate disabled - The button is disabled.
  * @cssstate pressed - A toggle button is pressed.
  * @fires click - Native click; suppressed while disabled.

@@ -1,8 +1,8 @@
 import { LitElement, css, html } from 'lit';
 
 /**
- * Supporting text under the title. NAME SETTLED (CardDescription). Two lines, then clamps with an ellipsis. Secondary
- * colour comes from the theme.
+ * Supporting text under the title. Two lines, then clamps with an ellipsis.
+ * Secondary colour comes from the theme.
  *
  * @tag prism-card-description
  * @slot - The description text.

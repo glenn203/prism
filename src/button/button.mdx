@@ -1,0 +1,17 @@
+import { Canvas, Controls, Meta } from '@storybook/blocks';
+import * as Stories from './button.stories';
+
+<Meta of={Stories} />
+
+# Button
+
+A headless button. Renders a native `<button>` in shadow DOM and joins the
+surrounding form through ElementInternals.
+
+Style the look with `::part()` and `:state()`. Global color, typography, space
+and motion tokens are documented under Foundations.
+
+## Examples
+
+<Canvas of={Stories.Playground} />
+<Controls of={Stories.Playground} />

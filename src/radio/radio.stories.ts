@@ -12,7 +12,7 @@ interface Args {
 }
 
 const meta: Meta<Args> = {
-  title: 'Components/Radio',
+  title: 'Forms/Radio',
   component: 'prism-radio-group',
   args: {
     label: 'Delivery speed',

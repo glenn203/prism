@@ -17,17 +17,8 @@ const isItem = (el: Element): el is PrismMenuItem =>
   el instanceof PrismMenuItem;
 
 /**
- * A menu button with a popup of actions (WAI-ARIA APG "Menu Button"). NAME
- * PROVISIONAL; a minimal stand-in until the full Menu
- * component. Used for a card's overflow menu and its Move menu.
- *
- * Keys on the button: Enter, Space and ArrowDown open on the first item;
- * ArrowUp opens on the last. In the menu: ArrowDown/ArrowUp (wrap), Home, End,
- * type-ahead, Enter/Space activate, Esc closes and returns focus to the
- * button, Tab closes. The popup is a native `popover="auto"` in the top
- * layer, so light dismiss is platform behaviour and no card or scroll
- * container clips it. It sits under the trigger (CSS anchor, with a JS
- * fallback) and flips above when there is no room below.
+ * A menu button with a popup of actions (WAI-ARIA APG "Menu Button"). Used for
+ * a card's overflow menu and its Move menu.
  *
  * @tag prism-menu
  * @slot - `prism-menu-item` children.
@@ -78,7 +69,7 @@ export class PrismMenu extends LitElement {
 
   /** Required. Names the button and the menu: "More options for {title}". */
   @property() label = '';
-  /** Trigger size, passed to its icon button. NAME PROVISIONAL. */
+  /** Trigger size, passed to its icon button. */
   @property({ reflect: true }) size?: 'sm' | 'md' | 'lg';
   @property({ type: Boolean, reflect: true }) open = false;
   /** Which edge of the button the popup aligns to. Follows direction. */

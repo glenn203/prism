@@ -16,16 +16,7 @@ export function initialsOf(name: string): string {
 
 /**
  * A picture or initials that stands for a person or thing. Common props:
- * `name`, `src`, `size`, `shape`. NAMES PROVISIONAL.
- *
- * - With `src` it shows the image, and falls back to initials if the image
- *   fails to load. With no `src` it shows the initials of `name`.
- * - The accessible name is `name` (role `img`). When the name is already
- *   written next to the avatar (a card title, a list row), set `decorative`
- *   so it is hidden from assistive tech instead of read twice.
- * - Sizes are 24 / 32 / 40 / 48 / 64px: `xs`, `sm`, `md` (default), `lg`, `xl`.
- * - Initials sit on a neutral fill; the picture or letters carry the meaning,
- *   never a colour per person.
+ * `name`, `src`, `size`, `shape`.
  *
  * @tag prism-avatar
  * @csspart base - The circle or square.

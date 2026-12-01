@@ -10,7 +10,7 @@ interface Args {
 const reference = { parameters: { controls: { disable: true } } };
 
 const meta: Meta<Args> = {
-  title: 'Components/OTP input',
+  title: 'Forms/OTP input',
   component: 'prism-otp-input',
   args: { length: 6, disabled: false },
   argTypes: {

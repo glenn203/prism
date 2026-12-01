@@ -12,7 +12,7 @@ interface Args {
 const reference = { parameters: { controls: { disable: true } } };
 
 const meta: Meta<Args> = {
-  title: 'Components/Badge',
+  title: 'Feedback/Badge',
   component: 'prism-badge',
   args: { count: 48, max: 99, showZero: false },
   render: ({ count, max, showZero }) =>

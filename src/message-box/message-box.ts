@@ -14,10 +14,8 @@ const PLACEMENTS = new Set<MessageBoxPlacement>(['top', 'bottom']);
 const ANNOUNCES = new Set<MessageBoxAnnounce>(['polite', 'assertive', 'off']);
 
 /**
- * A short text box that tucks against a neighbor on one side. The host is
- * the painted box; there is no inner part. Error uses a fill and on-fill
- * text. Info uses a neutral tint and muted text. Neither intent draws a
- * border. The box tucks under the neighbor by the field corner radius.
+ * A short text box that tucks against a neighbor on one side. The host is the
+ * painted box; there is no inner part. Error uses a fill and on-fill text.
  *
  * @tag prism-message-box
  * @slot - The message text only. Required to show the box.

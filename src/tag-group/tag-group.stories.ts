@@ -6,7 +6,7 @@ import '../tag/define.js';
 const reference = { parameters: { controls: { disable: true } } };
 
 const meta: Meta = {
-  title: 'Components/Tag Group',
+  title: 'Data display/Tag group',
   component: 'prism-tag-group',
   parameters: {
     docs: {

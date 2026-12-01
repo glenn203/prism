@@ -17,7 +17,7 @@ const PHOTO =
   );
 
 const meta: Meta<Args> = {
-  title: 'Components/Avatar',
+  title: 'Data display/Avatar',
   component: 'prism-avatar',
   args: { name: 'Iris Vale', size: 'md', shape: 'circle', decorative: false },
   argTypes: {

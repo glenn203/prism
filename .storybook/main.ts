@@ -2,7 +2,7 @@ import type { InlineConfig } from 'vite';
 import type { StorybookConfig } from '@storybook/web-components-vite';
 
 const config: StorybookConfig = {
-  stories: ['../src/docs/*.mdx', '../src/**/*.stories.ts'],
+  stories: ['../src/**/*.mdx', '../src/**/*.stories.ts'],
   addons: ['@storybook/addon-essentials', '@storybook/addon-a11y'],
   framework: { name: '@storybook/web-components-vite', options: {} },
   // GitHub Pages serves from /prism/; set STORYBOOK_BASE=/prism/ in CI.

@@ -14,7 +14,7 @@ interface Args {
 }
 
 const meta: Meta<Args> = {
-  title: 'Components/Checkbox',
+  title: 'Forms/Checkbox',
   component: 'prism-checkbox',
   args: {
     label: 'Email me a weekly summary',

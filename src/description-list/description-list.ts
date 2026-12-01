@@ -4,16 +4,8 @@ import { ifDefined } from 'lit/directives/if-defined.js';
 
 /**
  * Label and value pairs about one thing: OS, Lumen OS; Version, 7.14.2. This
- * is a description list (it is not a Tag).
- * `prism-description-list` holds `prism-description-list-item`s. PROVISIONAL props:
- * `orientation` and `label`.
- *
- * - `orientation="horizontal"` (default): labels in one column, values in the
- *   next, aligned across rows. `vertical` puts each label above its value.
- * - Semantics: a native `<dl>`. Each item is a `<dt>` term and a `<dd>`
- *   definition, so a screen reader says "Version, 7.14.2". Give the list a
- *   `label` when it is not already named by a heading. Item hosts use
- *   `display: contents` so the term and definition sit on this list's grid.
+ * is a description list (it is not a Tag). `prism-description-list` holds
+ * `prism-description-list-item`s.
  *
  * @tag prism-description-list
  * @slot - The `prism-description-list-item`s.

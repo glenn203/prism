@@ -50,7 +50,7 @@ prism-button:state(pressed)::part(base) {
   text-decoration: underline 2px;
   text-underline-offset: 3px;
 }
-/* Variants (NAMES PROVISIONAL). Each only names its
+/* Variants. Each only names its
  * colours; hover/pressed/selected/disabled come from the shared state layer. */
 /* Secondary: opaque 8% accent tint over the page bg, accent text (the
  * accent-text role, which is AA on the tint in both themes). */
@@ -752,7 +752,7 @@ prism-otp-input:state(disabled)::part(cell) {
   }
 }
 
-/* ---------- Icon button (NAME PROVISIONAL) ----------
+/* ---------- Icon button ----------
  * Always ghost: transparent fill, on-colour overlay on hover and press. The
  * icon rests muted and takes the full text colour on hover. */
 prism-icon-button::part(base),
@@ -800,7 +800,7 @@ prism-menu::part(trigger-base):focus-visible {
 prism-icon-button:state(disabled)::part(base) {
   color: var(--prism-color-text-muted);
 }
-/* ---------- Menu (NAME PROVISIONAL) ----------
+/* ---------- Menu ----------
  * Popup uses the shared elevation level, like the select popup. */
 prism-menu::part(popup) {
   background: var(--prism-color-bg);
@@ -836,10 +836,10 @@ prism-menu-item:state(active)::part(base) {
   outline: var(--prism-focus-ring-width) solid var(--prism-color-focus-ring);
   outline-offset: -2px;
 }
-/* ---------- Card (names provisional except Card, CardTitle, CardDescription) ----------
+/* ---------- Card ----------
  * Colours, border, radius and elevation only; padding and layout live in the
  * component. Elevation uses the predefined levels (hover = raised at rest,
- * default = the dragged copy in a later milestone, urgent is never used).
+ * default = the dragged copy, urgent is never used).
  * A card is either bordered or raised, never both; borderless has neither. */
 prism-card::part(base) {
   /* Fill and text come through the shared state layer: a clickable or choice
@@ -849,7 +849,7 @@ prism-card::part(base) {
   --_bg-hover: var(--prism-color-surface-hover);
   --_bg-pressed: var(--prism-color-surface-pressed);
   --_bg-selected: var(--prism-color-surface-pressed);
-  /* PROPOSED (not a token): selection ring width, same 2px as the focus ring. */
+  /* Not a token: selection ring width, same 2px as the focus ring. */
   --_ring: var(--prism-focus-ring-width);
   /* Selected ring: drawn inside the edge, so nothing shifts. */
   --_sh-sel: inset 0 0 0 var(--_ring) var(--prism-color-accent);
@@ -921,8 +921,8 @@ prism-card-meta {
   }
 }
 
-/* ---------- Widget, collapsible, metric, skeleton, card list (Milestone 3) ----------
- * Names provisional. Colours, borders and radii only; layout is in the
+/* ---------- Widget, collapsible, metric, skeleton, card list ----------
+ * Colours, borders and radii only; layout is in the
  * components. Skeleton lines are decorative (aria-hidden, the state is text). */
 /* Widget: the range line under the description. "Overridden" is text, so the
    override never relies on colour alone. */
@@ -1076,8 +1076,8 @@ prism-card-list::part(busy) {
   }
 }
 
-/* ---------- Reorder: handle, dragging, drop line, copy (Milestone 4) ----------
- * Names provisional. The handle is a ghost icon button with a grab cursor and a
+/* ---------- Reorder: handle, dragging, drop line, copy ----------
+ * The handle is a ghost icon button with a grab cursor and a
  * tint on hover. The original dims to 40% while its copy follows the pointer at
  * the predefined default elevation (the copy is never rotated). The drop line
  * is 2px in the accent colour with an 8px dot at the start. A moved card

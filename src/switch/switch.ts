@@ -13,27 +13,6 @@ import { SwitchMotion } from '../internal/switch-motion.js';
  * switch. Use it for a setting ("Auto-refresh"), not for a choice that is only
  * saved when a form is submitted (use a checkbox there).
  *
- * - A native `<input type="checkbox" switch>` in shadow DOM, labelled only by
- *   a `<label for>`. Where the `switch` attribute is not supported, it stays
- *   a labelled checkbox (the accessible fallback). Space toggles it; it takes
- *   part in the tab order. The track keeps a 24px minimum target.
- * - Named by `label` (and any default-slot content). The label is visible by
- *   default; `hide-label` hides it from sight only.
- * - Joins the surrounding form: submits `value` (default "on") under `name`
- *   while on, and nothing while off. `required` makes an off switch fail
- *   validation. Resets to its starting state with the form.
- * - Fires `input` and `change` after each user toggle.
- * - Default look is still and readable: a flat track and pill thumb, the
- *   thumb at the start when off and at the end when on, the accent fill
- *   on or off at once. Stretch, glint, press-grow, springs and drag live in
- *   the polish layer and play only inside a polish motion scope
- *   (`data-prism-polish` with `motion`, `all`, or an empty attribute). Under
- *   `prefers-reduced-motion: reduce` the thumb jumps and the colour changes
- *   over 120ms.
- * - State is never colour alone: the thumb sits at the start when off and at
- *   the end when on.
- * - The hover, selected and pressed fills come from the shared state layer.
- *
  * @tag prism-switch
  * @slot - Extra label content, shown after `label`.
  * @csspart container - Wraps the control and its label.
@@ -46,6 +25,8 @@ import { SwitchMotion } from '../internal/switch-motion.js';
  * @cssstate invalid - Fails validation (after interaction or submit).
  * @fires input - After the user toggles the switch.
  * @fires change - After the user toggles the switch.
+ * @cssprop [--prism-switch-cursor=pointer] - Cursor on the switch.
+ * @cssprop [--prism-switch-cursor-disabled=default] - Cursor when the switch is disabled.
  * @cssprop [--prism-switch-duration=400ms] - Time the move takes to settle (both directions). Defaults to `--prism-motion-switch`.
  */
 export class PrismSwitch extends FormControl(LitElement) {

@@ -1,7 +1,9 @@
-# Prism design rules (for agents building components)
+# Prism design rules
 
-Read this before adding or changing a component. Variant names are
-**provisional** until they are confirmed.
+Read this before adding or changing a component. Contribution rules are in
+[`CONTRIBUTING.md`](./CONTRIBUTING.md). Usage for each component is in
+Storybook. Earlier card-family milestone labels are recorded in
+[`docs/design-history.md`](./docs/design-history.md).
 
 ## Prefixes
 
@@ -112,7 +114,7 @@ prism-tab::part(base) {
 - If a pair fails, **don't silently change colours**. Flag it with the
   numbers and options.
 
-## Button variants (names provisional)
+## Button variants
 
 | Variant                 | Fill (`--_bg`)                                                 | Text (`--_on`)      | Border          |
 | ----------------------- | -------------------------------------------------------------- | ------------------- | --------------- |
@@ -125,11 +127,7 @@ prism-tab::part(base) {
 All variants use the shared state layer, the same focus ring and the same
 inert disabled look.
 
-## Card family (Milestone 1: shared Card, names provisional)
-
-Settled names: Card, CardTitle, CardDescription, TimeRangeInput. Everything else here is **provisional**: `prism-card-actions`, `prism-card-meta`,
-`prism-icon-button`, `prism-menu`, `prism-menu-item`, the `type`, `raised` and
-`standalone` attributes.
+## Card family
 
 | Element                  | Job                                                                             |
 | ------------------------ | ------------------------------------------------------------------------------- |
@@ -141,7 +139,7 @@ Settled names: Card, CardTitle, CardDescription, TimeRangeInput. Everything else
 | `prism-card-select`      | Visible native checkbox or radio of a selectable card.                          |
 | `prism-card-group`       | Selection group: single (radio) or multi (checkbox), by item id.                |
 | `prism-card-list`        | Grid or list of cards: columns 1/2/3/4, paging, selection across pages.         |
-| `prism-card-metric`      | A big number for a widget, with a label (PROPOSED metric style).                |
+| `prism-card-metric`      | A big number for a widget, with a label (28px / 36px, weight 600).              |
 | `prism-card-skeleton`    | Decorative loading placeholder (`text` lines or a whole `card`).                |
 | `prism-card-handle`      | Drag handle of a reorderable card (grip). `menu` makes it the Move menu button. |
 | `prism-icon-button`      | Square ghost icon button. `label` is required (the accessible name).            |
@@ -153,8 +151,7 @@ Settled names: Card, CardTitle, CardDescription, TimeRangeInput. Everything else
 place that lists them). An unapproved element is **not rendered**
 (`data-prism-invalid` + `display: none`) and one `console.error` says why.
 `content` is free. Header: one CardTitle (required), one CardDescription, one
-icon or avatar, one Tag or Badge, a drag handle and a selection control (later
-milestones), and one CardActions with at most two ghost icon buttons or an
+icon or avatar, one Tag or Badge, a drag handle and a selection control when those are in use, and one CardActions with at most two ghost icon buttons or an
 overflow menu. **No text buttons in the header.** Footer: one CardMeta and one
 CardActions with at most two actions: ghost and secondary (soft), plus **one
 primary only on a `standalone` card**. Outline and destructive are never
@@ -175,10 +172,10 @@ the bottom of cards in the same row. Never position it with absolute placement.
 - **Hover is the state layer only.** No lift, no transform, no shadow change.
   `--prism-elevation-hover` is used by `prism-card[raised]` and nowhere else;
   `--prism-elevation-urgent` is never used on a card. A test guards both.
-- A dragged copy (later milestone) uses `--prism-elevation-default`.
+- A dragged copy uses `--prism-elevation-default`.
 - Interactive cards (later) take `color-border-strong` so the edge meets 3:1.
 
-### Interactive cards (Milestone 2, names provisional)
+### Interactive cards
 
 | Type                      | Whole-card click | Title                         | Control                                | Tab stops                                    |
 | ------------------------- | ---------------- | ----------------------------- | -------------------------------------- | -------------------------------------------- |
@@ -216,13 +213,13 @@ the bottom of cards in the same row. Never position it with absolute placement.
   `group.selected` (ids), `clear()`, listen for `prism-selection-change`. Ids of
   cards that are not on screen stay selected. `SelectionController` is the
   plain, reusable store behind it. The visible count and "Clear selection"
-  button belong to the card list (Milestone 3).
+  button belong to the card list.
 - **Control labels.** IDs cannot cross shadow roots, so the select's name and
   description are copied from the title and description. A disabled card's
   reason must be in its description (dev error otherwise). A nested control's
   label must include the card title (dev error otherwise).
 
-### Widget, collapsible and card list (Milestone 3, names provisional)
+### Widget, collapsible and card list
 
 - **Widget** (`type="widget"`, a Card in a Grid; there is no Widget component).
   Header: title, a scope description, up to two actions (refresh icon button,
@@ -247,7 +244,7 @@ the bottom of cards in the same row. Never position it with absolute placement.
   "Change range" (`prism-card-change-range`). Controls the card generates for
   these are light-DOM children (`data-prism-generated`, `display: contents`),
   because the theme cannot style a `prism-button` inside a shadow root.
-- **Metric.** `prism-card-metric` shows the number in the PROPOSED metric style
+- **Metric.** `prism-card-metric` shows the number in the metric text style (28px / 36px, weight 600)
   (28/36, 600, tabular figures; `--_metric-*`, private) with a 12/20 label under
   it. No Display style inside a card.
 - **Collapsible** (`type="collapsible"`). The title row is a real `<button>` in
@@ -283,7 +280,7 @@ the bottom of cards in the same row. Never position it with absolute placement.
   `no-matches` ("No matches", Clear filters), `error` (what failed, Retry). One
   failed card uses `state="error"` on that card.
 
-### Reorder (Milestone 4, names provisional)
+### Reorder
 
 `prism-card-list[reorderable]` lets people reorder cards. Every card gets a
 `prism-card-handle` in its header (the grip). The handle is the pointer way; the
@@ -325,12 +322,11 @@ fromList, toList }`, positions are 1-based) and `prism-card-reorder-failed`
 - **Not built (dagger items).** Alt+Arrow shortcuts, "Move to position" form,
   stacked copy for a multi-selection drag.
 
-### Primitives (card-primitives, names provisional unless noted)
+### Primitives (card-primitives)
 
-Extracted from the card stories and recipes. Names follow the settled spec
-where it exists: **Tag** (`job`, `emphasis`, `tone`), **Badge** (`job`
-count or status), **Description list** (label/value pairs). Avatar and Progress have no
-settled spec yet, so those names and props are provisional.
+Extracted from the card stories and recipes. Names follow the existing
+spec where it exists: **Tag** (`job`, `emphasis`, `tone`), **Badge** (`job`
+count or status), **Description list** (label/value pairs).
 
 | Element                  | Role and props                                                                                                                                                                     |
 | ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -370,7 +366,7 @@ Not built: a **status dot** (it would duplicate Tag `health` and `presence`,
 and Badge `status`; status stays as words) and **prism-icon**
 (the icon system is undecided; stories keep a placeholder svg).
 
-### Switch and Running indicator (names provisional)
+### Switch and Running indicator
 
 | Element                   | Role and props                                                                                                                                                                                                                                                                                   |
 | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -465,7 +461,7 @@ three are built. (2) Tag `size` and Badge `tone` are not in the specs.
   `prism-card-reorder` and returns focus to the card's menu button. While a
   pointer drag runs, the dimmed original is `inert` (a placeholder).
 
-### Checkbox, Radio and Radio group (names provisional)
+### Checkbox, Radio and Radio group
 
 | Element             | Role and props                                                                                                                                                                                                                                                                                                                                                                                                                |
 | ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -571,7 +567,7 @@ shows through the rounded corners. There is no mask and no fillet.
 `off` and rely on `aria-invalid` and `aria-describedby`. An empty default slot
 hides the box.
 
-### Text input and Select motion (names provisional)
+### Text input and Select motion
 
 Same rules as the switch, checkbox and radio: transform and opacity only, one spring driver
 (`SpringMotion`), every move can be taken over from its exact position and speed, nothing
@@ -629,7 +625,7 @@ a change from code moves like a user's, and reduced motion changes state at once
   shadows are dropped in this mode, so the outline is the focus indicator). Any new control
   that rests with a transparent outline must be added to that block; a test walks the list.
 
-### Press, check draw and Segmented control (names provisional)
+### Press, check draw and Segmented control
 
 **Press (shared).** `pressScale()` (`src/internal/press-scale.ts`) animates the CSS
 `scale` property of the pressed element, so it stacks with any `transform`.
@@ -701,11 +697,11 @@ need its own timing and placement per component.
   inset ring. Forced colors: Highlight indicator, HighlightText for the picked segment,
   GrayText when disabled, a focus outline only while focused.
 
-### PROPOSED, not tokens yet
+### Typography values not yet in the token file
 
 These values live as component-private `--_*` custom properties built from
 existing primitives. They are **not** in `tokens/*.json` and Typography is
-untouched. They wait for approval.
+untouched.
 
 | Private property   | Value                                   | Where                                                                     |
 | ------------------ | --------------------------------------- | ------------------------------------------------------------------------- |

@@ -1,0 +1,30 @@
+import { Canvas, Controls, Meta } from '@storybook/blocks';
+import * as Stories from './badge.stories';
+
+<Meta of={Stories} />
+
+# Badge
+
+A small label that sits on another control, for one of two jobs (the Badge
+page): a **count** (how many) or a process **status** (Live, Running,
+Stopped). For words on a row (priority, keywords, workflow) use Tag.
+
+- `job="count"` (default): `count` is the number; above `max` (default 99)
+  it reads "99+". A zero count is hidden unless `show-zero`. The badge is
+  not a button: you click the parent. Put it inside the control it counts,
+  so the control reads "Updates 48".
+- `job="status"`: `status` is `live`, `running` or `stopped` and the badge
+  says the word. A small prefix dot shows by default (a soft pulse for Live,
+  which stops under reduced motion); put your own icon in the `icon` slot.
+  The word is always there, so colour and pulse are never the only signal.
+
+Badge uses Tag's `tone` enum (the design file maps tone).
+Defaults: count `accent`, live `success`, running `info`, stopped `neutral`.
+
+Style the look with `::part()` and `:state()`. Global color, typography, space
+and motion tokens are documented under Foundations.
+
+## Examples
+
+<Canvas of={Stories.Playground} />
+<Controls of={Stories.Playground} />

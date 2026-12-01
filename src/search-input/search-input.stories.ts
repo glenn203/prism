@@ -12,7 +12,7 @@ interface Args {
 const reference = { parameters: { controls: { disable: true } } };
 
 const meta: Meta<Args> = {
-  title: 'Components/Search input',
+  title: 'Forms/Search input',
   component: 'prism-search-input',
   args: {
     label: 'Search lenses',

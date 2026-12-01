@@ -13,7 +13,7 @@ interface Args {
 }
 
 const meta: Meta<Args> = {
-  title: 'Components/Switch',
+  title: 'Forms/Switch',
   component: 'prism-switch',
   args: {
     label: 'Auto-refresh',

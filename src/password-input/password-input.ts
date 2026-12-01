@@ -7,13 +7,6 @@ import { iconEye, iconEyeOff } from '../internal/icons.js';
 /**
  * A password input with a show/hide toggle.
  *
- * The toggle is a real button with a constant accessible name and
- * `aria-pressed`, so screen readers hear "Show password, toggle button,
- * pressed/not pressed". Toggling keeps focus, caret and selection in the
- * input. The value is never reflected to an attribute; spellcheck and
- * autocapitalize are off so a revealed value isn't sent to spelling
- * services; the field re-hides on form reset and submit.
- *
  * @tag prism-password-input
  * @slot description - Helper text (e.g. password rules).
  * @slot error - Error text, shown in the MessageBox when invalid.

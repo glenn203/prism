@@ -1,8 +1,7 @@
 /**
  * What a Card's restricted slots accept. The card spec ("Header slot:
  * approved parts", "Footer slot: approved parts", "Content-only cards") is the
- * source; this file only encodes it. Part names beyond the spec are
- * provisional.
+ * source; this file only encodes it.
  *
  * An unapproved element is NOT rendered (`data-prism-invalid` plus the
  * card CSS `::slotted` rule) and one `console.error` explains why. The
@@ -15,15 +14,15 @@ export const INVALID_ATTR = 'data-prism-invalid';
 
 export { devError };
 
-/** What the card currently allows. Later milestones turn more of these on. */
+/** What the card currently allows. Selectable, draggable, and widget cards turn more of these on. */
 export interface CardCapabilities {
   /** A standalone task card may hold one primary footer button. */
   standalone: boolean;
-  /** Selectable cards show a Checkbox or Radio at the start (Milestone 2). */
+  /** Selectable cards show a Checkbox or Radio at the start. */
   selectable: boolean;
-  /** Draggable cards show a drag handle first (Milestone 4). */
+  /** Draggable cards show a drag handle first. */
   draggable: boolean;
-  /** Widget cards may add a compact TimeRangeInput to header actions (Milestone 3). */
+  /** Widget cards may add a compact TimeRangeInput to header actions. */
   widget: boolean;
 }
 

@@ -1,0 +1,19 @@
+import { Canvas, Controls, Meta } from '@storybook/blocks';
+import * as Stories from './search-input.stories';
+
+<Meta of={Stories} />
+
+# Search input
+
+A search input (`type=search`, so its role is searchbox) with a clear
+button. The clear button appears when there is a value; Escape also
+clears. Clearing returns focus to the input. Enter fires `search`
+(cancelable) and then submits the owning form, if any.
+
+Style the look with `::part()` and `:state()`. Global color, typography, space
+and motion tokens are documented under Foundations.
+
+## Examples
+
+<Canvas of={Stories.Playground} />
+<Controls of={Stories.Playground} />

@@ -1,5 +1,5 @@
 /** @internal */
-/** PROPOSED (page: "about 280px or less †"): the narrow breakpoint. */
+/** Narrow breakpoint: about 280px or less. */
 export const CARD_NARROW_PX = 280;
 
 export const CARD_TYPES = [

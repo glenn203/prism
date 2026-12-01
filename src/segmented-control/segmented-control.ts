@@ -32,46 +32,18 @@ import { devError } from '../internal/dev.js';
 
 /**
  * A row of mutually exclusive choices that share one sliding indicator, like a
- * set of radio buttons drawn as a switch between views: `<prism-segmented-control
- * label="Range"><prism-segment value="day">Day</prism-segment>…`.
- *
- * - A native `<fieldset>` with a `<legend>` carrying `label` (`hide-label`
- *   keeps it for screen readers only). Put help text in the `description` slot
- *   and the message for a failed check in the `error` slot.
- * - Each child `prism-segment` is drawn as a native `<input type="radio">` inside
- *   a real `<label>`, all in this one shadow root so they share a name. Tab
- *   stop, arrow keys (all four, skipping disabled segments) and Space are the
- *   browser's, with no key handling here. Chrome and Firefox also wrap round at
- *   the ends and flip Left and Right in right-to-left text; WebKit does
- *   neither, as for any native radios.
- * - `value` is the picked segment's `value` (empty: none, and no indicator).
- *   It is what is submitted under `name`. `required` fails validation while
- *   none is picked. A segment with `checked` in the markup sets the starting
- *   value. Resets to the starting value with the form.
- * - Fires `input` and `change` after each user pick.
- * - Disabling the control disables every segment in it.
- * - With polish motion on, pressing scales the segment evenly (about 3%) and
- *   it eases back. Otherwise, and under `prefers-reduced-motion: reduce`, only
- *   the press colour shows.
- * - Each segment's parts also carry `checked` and `disabled` while they apply,
- *   so a theme can target `::part(segment checked)`.
- * - Sizes `sm`, `md`, `lg` follow the control heights and density. `full-width`
- *   shares the row equally.
- * - With polish motion on, the indicator slides to the picked segment on two
- *   springs (one per edge) so it stretches on the way, about 525ms
- *   (`--prism-motion-segmented`), with a small overshoot that never leaves the
- *   track. A new pick during the move turns it round from where it is.
- *   Transform and opacity only. Nothing moves on first paint, on a resize, or
- *   when the width of a segment changes: the indicator just follows. A change
- *   from code moves the same way as a click. Without polish motion, and under
- *   `prefers-reduced-motion: reduce`, the indicator jumps to a static selected
- *   surface and the colours change at once.
+ * set of radio buttons drawn as a switch between views:
+ * `<prism-segmented-control label="Range"><prism-segment
+ * value="day">Day</prism-segment>…`.
  *
  * @tag prism-segmented-control
  * @slot - The `prism-segment` choices.
  * @slot description - Help text under the label.
  * @slot error - Message shown while the control is invalid.
  * @cssprop [--prism-segmented-duration=525ms] - Time the indicator takes to settle on a segment. Defaults to `--prism-motion-segmented`.
+ * @cssprop [--prism-segmented-padding=2px] - Padding inside the track around the segments.
+ * @cssprop [--prism-button-cursor=pointer] - Cursor on a segment.
+ * @cssprop [--prism-button-cursor-disabled=default] - Cursor when a segment is disabled.
  * @csspart group - The fieldset.
  * @csspart label - The control's legend.
  * @csspart description - The help text.
