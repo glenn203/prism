@@ -15,9 +15,6 @@ prism-icon-button::part(base),
 prism-menu::part(trigger-base) {
   --_bg: transparent;
   --_on: var(--prism-color-text);
-  --_bg-hover: var(--prism-color-surface-hover);
-  --_bg-pressed: var(--prism-color-surface-pressed);
-  --_bg-selected: var(--prism-color-surface-pressed);
   border-color: var(--_border, transparent);
   color: var(--prism-color-text-muted);
   user-select: none;
@@ -59,46 +56,28 @@ prism-menu::part(trigger-base):focus-visible {
 prism-icon-button[variant='solid']::part(base) {
   --_bg: var(--_intent-high-bg);
   --_on: var(--_intent-high-fg, var(--prism-color-on-solid));
-  --_bg-hover: color-mix(
-    in oklch,
-    var(--_bg),
-    var(--_on) var(--prism-state-hover, 6%)
-  );
-  --_bg-pressed: color-mix(
-    in oklch,
-    var(--_bg),
-    var(--_on) var(--prism-state-pressed, 12%)
-  );
-  --_bg-selected: color-mix(
-    in oklch,
-    var(--_bg),
-    var(--_on) var(--prism-state-selected, 11%)
-  );
   color: var(--_on);
 }
 prism-icon-button[variant='soft']::part(base) {
   --_bg: var(--_intent-low-bg);
   --_on: var(--_intent-low-fg);
-  --_bg-hover: var(--prism-color-surface-hover);
-  --_bg-pressed: var(--prism-color-surface-pressed);
-  --_bg-selected: var(--prism-color-surface-pressed);
   color: var(--_on);
 }
 prism-icon-button[variant='outline']::part(base) {
   --_bg: transparent;
   --_on: var(--_intent-low-fg);
-  --_bg-hover: var(--prism-color-surface-hover);
-  --_bg-pressed: var(--prism-color-surface-pressed);
-  --_bg-selected: var(--prism-color-surface-pressed);
   --_border: var(--_intent-high-bg);
   color: var(--_on);
 }
+/* Outline + neutral keeps the former border-strong edge (neutral-500),
+ * which holds 3:1 on the page. Other intents still use the high fill. */
+prism-icon-button[variant='outline'][intent='neutral']::part(base) {
+  --_border: var(--prism-color-border-strong);
+}
+
 prism-icon-button[variant='ghost']::part(base) {
   --_bg: transparent;
   --_on: var(--_intent-low-fg);
-  --_bg-hover: var(--prism-color-surface-hover);
-  --_bg-pressed: var(--prism-color-surface-pressed);
-  --_bg-selected: var(--prism-color-surface-pressed);
   --_border: transparent;
   color: var(--_on);
 }
@@ -118,50 +97,27 @@ prism-icon-button[variant='ghost'][intent]:state(disabled)::part(base) {
   --_border: transparent;
 }
 
-/* Light theme only: mid-chroma solid fills darken on press and on
- * selected-hover so the on-solid label stays at least 4.5:1. The default
- * state layer mixes the light on-colour into the fill and lifts those
- * solids too far. Accent stays on the default overlay: its fill is already
- * near-black. */
-:root:not([data-prism-theme='dark'], [data-prism-theme='auto'])
-  prism-icon-button[variant='solid'][intent='info']::part(base),
-:root:not([data-prism-theme='dark'], [data-prism-theme='auto'])
-  prism-icon-button[variant='solid'][intent='success']::part(base),
-:root:not([data-prism-theme='dark'], [data-prism-theme='auto'])
-  prism-icon-button[variant='solid'][intent='warning']::part(base),
-[data-prism-theme='light']
-  prism-icon-button[variant='solid'][intent='info']::part(base),
-[data-prism-theme='light']
-  prism-icon-button[variant='solid'][intent='success']::part(base),
-[data-prism-theme='light']
-  prism-icon-button[variant='solid'][intent='warning']::part(base) {
-  --_prism-ov-pressed: color-mix(
-    in srgb,
-    CanvasText var(--prism-state-pressed, 12%),
-    transparent
-  );
-  --_prism-ov-selected-hover: color-mix(
-    in srgb,
-    CanvasText var(--prism-state-selected-hover, 15%),
-    transparent
-  );
-}
-@media (prefers-color-scheme: light) {
-  [data-prism-theme='auto']
-    prism-icon-button[variant='solid'][intent='info']::part(base),
-  [data-prism-theme='auto']
-    prism-icon-button[variant='solid'][intent='success']::part(base),
-  [data-prism-theme='auto']
-    prism-icon-button[variant='solid'][intent='warning']::part(base) {
-    --_prism-ov-pressed: color-mix(
+/* Light mid-chroma solids darken on press and selected-hover so the
+ * on-solid label stays at least 4.5:1. The token is unset in dark, so
+ * the fallback is the usual on-colour mix. Accent stays on that mix:
+ * its fill is already near-black. */
+prism-icon-button[variant='solid'][intent='info']::part(base),
+prism-icon-button[variant='solid'][intent='success']::part(base),
+prism-icon-button[variant='solid'][intent='warning']::part(base) {
+  --_prism-ov-pressed: var(
+    --_prism-solid-mid-ov-pressed,
+    color-mix(
       in srgb,
-      CanvasText var(--prism-state-pressed, 12%),
+      var(--_on, transparent) var(--prism-state-pressed, 12%),
       transparent
-    );
-    --_prism-ov-selected-hover: color-mix(
+    )
+  );
+  --_prism-ov-selected-hover: var(
+    --_prism-solid-mid-ov-selected-hover,
+    color-mix(
       in srgb,
-      CanvasText var(--prism-state-selected-hover, 15%),
+      var(--_on, transparent) var(--prism-state-selected-hover, 15%),
       transparent
-    );
-  }
+    )
+  );
 }

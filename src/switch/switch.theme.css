@@ -16,9 +16,6 @@ prism-switch {
 prism-switch::part(base) {
   --_bg: var(--prism-color-surface);
   --_on: var(--prism-color-text);
-  --_bg-hover: var(--prism-color-surface-hover);
-  --_bg-pressed: var(--prism-color-surface-pressed);
-  --_bg-selected: var(--prism-color-surface-pressed);
   border-color: var(--prism-color-border-strong);
   /* The border colour is moved by the switch itself, on the thumb's clock. */
   transition: box-shadow var(--prism-duration-default) var(--prism-ease-spring);
@@ -38,9 +35,6 @@ prism-switch::part(wash) {
 }
 prism-switch:state(checked)::part(base) {
   --_on: var(--prism-color-on-accent);
-  --_bg-hover: var(--prism-color-accent-hover);
-  --_bg-pressed: var(--prism-color-accent-active);
-  --_bg-selected: var(--prism-color-accent-active);
   border-color: var(--prism-color-accent);
 }
 prism-switch:state(checked)::part(thumb) {

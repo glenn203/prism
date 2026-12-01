@@ -34,9 +34,8 @@ Storybook. Earlier card-family milestone labels are recorded in
   so the everyday look is near black and white. Colour is reserved for meaning
   (error and focus). The spectral accent is opt-in: `prism/accent.css`.
 - Vivid colours are written for Display P3. `tokens.css` declares the
-  gamut-mapped sRGB value first, the full-chroma value inside
-  `@media (color-gamut: p3)`, and a hex value inside
-  `@supports not (color: oklch(0 0 0))`.
+  gamut-mapped sRGB value first, and the full-chroma value inside
+  `@media (color-gamut: p3)`.
 - Light is the default theme. `data-prism-theme="dark"` (or `"auto"`, which
   follows the system) on any element re-declares the roles. Never branch on
   the theme in a component: read a role.
@@ -65,9 +64,7 @@ element's own text colour `--_on` on top as an alpha overlay:
 
 The overlay is implemented as
 `background-image: linear-gradient(X, X)` with
-`X = color-mix(in srgb, var(--_on) N%, transparent)`. Without `color-mix()`
-support, the utility swaps the fill for `--_bg-hover`, `--_bg-pressed` and
-`--_bg-selected`.
+`X = color-mix(in srgb, var(--_on) N%, transparent)`.
 
 - **Selected needs a non-colour cue** (check mark, underline, weight, icon).
   Colour is never the only signal (WCAG 1.4.1).
@@ -99,9 +96,6 @@ export class PrismTab extends LitElement {
 prism-tab::part(base) {
   --_bg: transparent;
   --_on: var(--prism-color-text);
-  --_bg-hover: var(--prism-color-surface-hover); /* no-color-mix fallbacks */
-  --_bg-pressed: var(--prism-color-surface-pressed);
-  --_bg-selected: var(--prism-color-surface-pressed);
 }
 ```
 

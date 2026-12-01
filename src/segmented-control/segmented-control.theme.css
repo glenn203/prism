@@ -47,8 +47,6 @@ prism-segmented-control::part(message-box)::after {
 prism-segmented-control::part(segment) {
   --_bg: transparent;
   --_on: var(--prism-color-text);
-  --_bg-hover: var(--prism-color-surface-hover);
-  --_bg-pressed: var(--prism-color-surface-pressed);
   color: var(--_on);
   /* Leaving: quick, so the old label is dark again as the indicator moves off. */
   transition: color 80ms var(--prism-ease-standard);

@@ -15,9 +15,6 @@ prism-card::part(base) {
      card tints on hover and press, every selected card shows 11% / 15%. */
   --_bg: var(--prism-color-bg);
   --_on: var(--prism-color-text);
-  --_bg-hover: var(--prism-color-surface-hover);
-  --_bg-pressed: var(--prism-color-surface-pressed);
-  --_bg-selected: var(--prism-color-surface-pressed);
   /* Not a token: selection ring width, same 2px as the focus ring. */
   --_ring: var(--prism-focus-ring-width);
   /* Selected ring: drawn inside the edge, so nothing shifts. */
@@ -114,9 +111,6 @@ prism-card-meta {
 prism-card-title::part(toggle) {
   --_bg: transparent;
   --_on: var(--prism-color-text);
-  --_bg-hover: var(--prism-color-surface-hover);
-  --_bg-pressed: var(--prism-color-surface-pressed);
-  --_bg-selected: var(--prism-color-surface-pressed);
   border-radius: var(--prism-radius-3);
   outline: 2px solid transparent; /* forced-colors fallback */
   outline-offset: var(--prism-focus-ring-offset);
@@ -245,9 +239,6 @@ prism-card-list::part(busy) {
 prism-card-handle::part(base) {
   --_bg: transparent;
   --_on: var(--prism-color-text);
-  --_bg-hover: var(--prism-color-surface-hover);
-  --_bg-pressed: var(--prism-color-surface-pressed);
-  --_bg-selected: var(--prism-color-surface-pressed);
   color: var(--prism-color-text-muted);
   cursor: grab;
   outline: 2px solid transparent; /* forced-colors fallback */

@@ -56,6 +56,26 @@ export default tseslint.config(
     },
   },
   {
+    files: ['src/**/*.{ts,js}'],
+    ignores: ['src/**/*.test.ts', 'src/**/*.stories.ts'],
+    rules: {
+      'no-restricted-syntax': [
+        'error',
+        {
+          selector:
+            'CallExpression[callee.property.name=/^(setAttribute|toggleAttribute|hasAttribute|getAttribute|removeAttribute)$/] > Literal[value=/^data-(?!prism-)/]',
+          message: 'Data attributes must use the data-prism- prefix.',
+        },
+        {
+          selector:
+            'CallExpression[callee.property.name=/^(append|appendChild|prepend|insertBefore|before|after|replaceChildren)$/]',
+          message:
+            'A-6: a component never inserts nodes into its own light DOM. Documented exceptions need a line-level eslint-disable citing A-6.',
+        },
+      ],
+    },
+  },
+  {
     files: ['**/*.test.ts', 'test/**'],
     rules: {
       '@typescript-eslint/no-non-null-assertion': 'off',

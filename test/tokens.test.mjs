@@ -143,7 +143,7 @@ test('the palette has a real Display P3 range: at least 12 colours sit outside s
   assert.ok(vivid.length >= 12, `${vivid.length} P3 colours`);
 });
 
-test('tokens.css: P3 colours are gated by color-gamut, with a mapped sRGB base and a hex tier', () => {
+test('tokens.css: P3 colours are gated by color-gamut, with a mapped sRGB base', () => {
   const css = readFileSync(
     new URL('../src/tokens/tokens.css', import.meta.url),
     'utf8',
@@ -161,11 +161,8 @@ test('tokens.css: P3 colours are gated by color-gamut, with a mapped sRGB base a
     assert.ok(p3.includes(`${name}: ${t.value};`), `${name} full chroma in p3`);
     const m = new RegExp(`${name}: (oklch\\([^)]*\\));`).exec(base);
     assert.ok(m && inSrgb(m[1]), `${key} base ${m?.[1]} must be inside sRGB`);
-    const hex = new RegExp(
-      `@supports not \\(color: oklch\\(0 0 0\\)\\) \\{[^]*?${name}: ${t.hex};`,
-    );
-    assert.match(css, hex, `${name} hex fallback`);
   }
+  assert.doesNotMatch(css, /@supports not \(color: oklch\(0 0 0\)\)/);
 });
 
 test('dark theme: scopes exist and re-declare roles, elevation and halo', () => {
@@ -516,15 +513,15 @@ test('spring settle times match their duration tokens (±10%)', () => {
     );
   }
 });
-test('tokens.css: springs ship linear() with an @supports cubic-bezier fallback', () => {
+test('tokens.css: springs ship linear() with no @supports fallback', () => {
   const css = readFileSync(
     new URL('../src/tokens/tokens.css', import.meta.url),
     'utf8',
   );
   assert.match(css, /--prism-ease-spring: linear\(/);
-  assert.match(
+  assert.doesNotMatch(
     css,
-    /@supports not \(animation-timing-function: linear\(0, 1\)\)[\s\S]*--prism-ease-spring: cubic-bezier/,
+    /@supports not \(animation-timing-function: linear\(0, 1\)\)/,
   );
 });
 test('theme: reduced motion zeroes durations and flattens springs', () => {
@@ -726,9 +723,9 @@ test('elevation and focus halo are built from roles with exact former values', (
     css,
     /--prism-elevation-default: 0 1px 2px color-mix\(in oklch, var\(--prism-color-shadow\)/,
   );
-  assert.match(
+  assert.doesNotMatch(
     css,
-    /@supports not \(color: color-mix\(in oklch, red, blue\)\) \{[\s\S]*--prism-elevation-default: 0 1px 2px oklch\(/,
+    /@supports not \(color: color-mix\(in oklch, red, blue\)\)/,
   );
 });
 
@@ -851,7 +848,7 @@ const MATRIX = [
     [
       ['color.text', 'text'],
       ['color.text-muted', 'text'],
-      ['color.neutral', 'border'],
+      ['color.border-strong', 'border'],
     ],
   ],
   [

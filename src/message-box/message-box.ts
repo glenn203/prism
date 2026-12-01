@@ -72,11 +72,16 @@ export class PrismMessageBox extends LitElement {
   readonly #internals = this.attachInternals();
 
   override willUpdate(): void {
-    if (!PLACEMENTS.has(this.placement)) this.placement = 'bottom';
+    if (!PLACEMENTS.has(this.placement)) {
+      devError(
+        this,
+        `Unknown placement "${this.placement}". Falling back to the default.`,
+      );
+    }
     if (!SHIPPED_INTENTS.has(this.intent)) {
       devError(
         this,
-        `Unknown intent "${this.intent}". Falling back to danger.`,
+        `Unknown intent "${this.intent}". Falling back to the default.`,
       );
     }
     if (!ANNOUNCES.has(this.announce)) this.announce = 'polite';
