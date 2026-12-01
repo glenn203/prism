@@ -222,6 +222,39 @@ test.describe('prism-checkbox: disabled', () => {
     await host(page).hover({ force: true });
     expect(await overlayAlpha(page)).toBe(0);
   });
+
+  test('inside a disabled card, a disabled checkbox or radio stays at 0.5 overall', async ({
+    page,
+  }) => {
+    await setup(
+      page,
+      `<prism-checkbox id="alone" label="Alone" disabled></prism-checkbox>
+       <prism-card id="card" disabled>
+         <prism-checkbox id="boxed" label="Boxed" disabled></prism-checkbox>
+         <prism-radio-group id="group" label="Group" disabled>
+           <prism-radio value="x" label="X"></prism-radio>
+         </prism-radio-group>
+         <prism-radio-group id="one" label="One">
+           <prism-radio value="a" label="A"></prism-radio>
+           <prism-radio value="b" label="B" disabled></prism-radio>
+         </prism-radio-group>
+       </prism-card>`,
+    );
+    const opacity = (id: string) =>
+      host(page, id).evaluate((el) => Number(getComputedStyle(el).opacity));
+    const optionOpacity = (group: string) =>
+      host(page, group).evaluate((el) => {
+        const option = el.shadowRoot!.querySelector(
+          '[part~="option"]:has(:disabled)',
+        );
+        return option ? Number(getComputedStyle(option).opacity) : NaN;
+      });
+    expect(await opacity('#alone')).toBe(0.5);
+    expect(await opacity('#card')).toBe(0.5);
+    expect(await opacity('#boxed')).toBe(1);
+    expect(await opacity('#group')).toBe(1);
+    expect(await optionOpacity('#one')).toBe(1);
+  });
 });
 
 test.describe('prism-checkbox: forms', () => {

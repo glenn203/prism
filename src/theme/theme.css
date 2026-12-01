@@ -1606,15 +1606,18 @@ prism-radio-group::part(option-description) {
   margin-block-start: var(--prism-space-1);
   color: var(--prism-color-text-muted);
 }
-/* Disabled: opacity once on the host, or on one option. The mark and dot
-   still say on or off. */
-prism-checkbox:state(disabled) {
+/* Disabled: opacity once on the host, or on one option. Skip when a
+   disabled card already applied the token, so the result stays 0.5.
+   The mark and dot still say on or off. */
+prism-checkbox:state(disabled):not(:is(prism-card:state(disabled) *)) {
   opacity: var(--prism-opacity-disabled);
 }
-prism-radio-group:state(disabled) {
+prism-radio-group:state(disabled):not(:is(prism-card:state(disabled) *)) {
   opacity: var(--prism-opacity-disabled);
 }
-prism-radio-group:not(:state(disabled))::part(option):has(:disabled) {
+prism-radio-group:not(:state(disabled)):not(
+    :is(prism-card:state(disabled) *)
+  )::part(option):has(:disabled) {
   opacity: var(--prism-opacity-disabled);
 }
 @media (prefers-reduced-motion: reduce) {

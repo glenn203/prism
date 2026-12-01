@@ -81,13 +81,6 @@ export class PrismCardSelect extends LitElement {
       :host([control='radio']) [part='check'] {
         display: none;
       }
-      :host([control='checkbox'][disabled]) [part='input'] {
-        border-color: var(--prism-color-border, currentColor);
-      }
-      :host([control='checkbox'][disabled]) [part='input']:checked {
-        background: var(--prism-color-text-muted, currentColor);
-        border-color: var(--prism-color-text-muted, currentColor);
-      }
       @media (forced-colors: active) {
         :host([control='checkbox']) [part='input'] {
           border-color: ButtonText;

@@ -60,11 +60,16 @@ element's own text colour `--_on` on top as an alpha overlay:
 | pressed        | 12% (`--prism-state-pressed`)        | `:active` or `[data-prism-pressed]`                                       |
 | selected       | 11% (`--prism-state-selected`)       | `aria-selected/pressed/checked=true`, `aria-current`, `:state(selected)`  |
 | selected+hover | 15% (`--prism-state-selected-hover`) | both                                                                      |
-| disabled       | no change (inert)                    | `:disabled`, `aria-disabled=true`, `:state(disabled)`                     |
+| disabled       | no layer (inert)                     | `:disabled`, `aria-disabled=true`, `:state(disabled)`                     |
 
 The overlay is implemented as
 `background-image: linear-gradient(X, X)` with
 `X = color-mix(in srgb, var(--_on) N%, transparent)`.
+
+Disabled still has no state-layer overlay. Non-button controls also fade with
+`--prism-opacity-disabled` (0.5), applied once on the host or one wrapper
+part so inner parts are not double-faded. Buttons and icon buttons keep the
+inert look without that fade.
 
 - **Selected needs a non-colour cue** (check mark, underline, weight, icon).
   Colour is never the only signal (WCAG 1.4.1).
@@ -134,7 +139,9 @@ text colour on hover. The message box keeps its own 8% danger tint
 (`danger-surface-subtle`); it is not the Tag/Button soft fill.
 
 All variants use the shared state layer, the same focus ring and the same
-inert disabled look.
+inert disabled look. Non-button controls (including Tag) fade with
+`--prism-opacity-disabled` (0.5), applied once on the host or one wrapper
+part; buttons and icon buttons do not.
 
 ## Card family
 
@@ -369,7 +376,7 @@ Running indicator for an in-progress job) and **prism-icon**
   not after a property change.
 - State layer: the track uses `stateLayer()` like every clickable surface, with the
   overlay drawn above the wash and below the thumb. Off: hover 6%, pressed 12%. On
-  (selected): 11%, and 15% when hovered. Disabled: no change.
+  (selected): 11%, and 15% when hovered. Disabled: no state-layer change; the host fades with `--prism-opacity-disabled` (0.5).
 - Motion is opt-in polish motion (`data-prism-polish` with `motion`, `all`, or an empty attribute). Without it the thumb jumps and the fill and colours change at once. With it on (`--prism-motion-switch`, about 400ms, the same on and off), two springs,
   one per thumb edge, move the thumb: the edge heading for the destination leads
   (natural frequency 25, damping 0.7, about 4% overshoot) and the other follows
@@ -460,7 +467,7 @@ three are built. (2) Tag `size` and Badge `intent` are not in the specs.
   only thing that squishes; the focus ring sits on the hit area.
 - State layer: `stateLayer()` on the hit area, with the overlay drawn by the box above
   the fill and below the mark. Off: hover 6%, pressed 12%. Selected (checked,
-  indeterminate or the picked radio): 11%, 15% when hovered. Disabled: no change.
+  indeterminate or the picked radio): 11%, 15% when hovered. Disabled: no state-layer change; the control fades with `--prism-opacity-disabled` (0.5), applied once (and not again when already inside a disabled card).
 - Motion (opt-in polish motion; without it the box, fill and mark snap to rest) is a pose of a few numbers, each on its own spring (`internal/spring.ts`,
   the switch's closed-form maths), drawn by one pure function and played by the Web
   Animations API on every layer at once (`internal/spring-motion.ts`). One clock, so
@@ -718,6 +725,6 @@ An optional layer for demos and products that want a slightly more finished feel
 
 - States: add a **fill layer** above the resting fill using the element's
   **text colour variable** at **6%** (hover), **12%** (pressed), **11%**
-  (selected) or **15%** (selected+hover) opacity. Disabled has no layer.
+  (selected) or **15%** (selected+hover) opacity. Disabled has no state layer. Non-button controls also use `--prism-opacity-disabled` (0.5), applied once on the host or one wrapper part; buttons and icon buttons do not.
 - Token names map 1:1. `--prism-color-text` is the design-file variable `color/text`. Resolved
   px values come from `prism.tokens.resolved.json`.

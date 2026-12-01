@@ -147,7 +147,7 @@ pnpm exec playwright install chromium
 
 Testing has three tiers. `pnpm check` is the fast local loop: the same lint, format, and token tests as the CI lint job. On a pull request, Chromium tests follow what changed: docs or showcase-only changes skip the browser suite (the showcase still builds); a change in one component folder runs that folder's tests; shared tokens, theme, or config run the full four-shard Chromium suite. Pushes to `main` always run the full Chromium suite. Firefox and WebKit run nightly and on demand, not after every push to `main`. A newer push on the same branch cancels an in-progress CI run, including on `main`.
 
-The Storybook toolbar can switch light and dark, turn polish on or off, and (preview-only) change the font (Inter, Geist with Geist Mono, Figtree, Manrope, Plus Jakarta Sans, Onest). The font switcher sets `--prism-font-family-sans` on the preview root and loads the font from Google Fonts. Tokens and text styles do not change, and Inter stays the default. Stories are the neutral reference; polish is off until you turn it on.
+The Storybook toolbar can switch Theme (light and dark) and Polish (motion on or off). Inter is the default. Tokens and text styles do not change. Stories are the neutral reference; polish is off until you turn it on.
 
 On GitHub Pages, Storybook stays at the site root ([glenn203.github.io/prism](https://glenn203.github.io/prism/)) and the theme showcase is at [`/showcase`](https://glenn203.github.io/prism/showcase/). The showcase uses the built package, loads tokens, `theme.css`, `accent.css` and polish, and has a switcher for a neutral default vs the spectral accent, light and dark, and polish on or off.
 
