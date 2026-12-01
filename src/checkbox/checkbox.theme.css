@@ -82,7 +82,7 @@ prism-radio-group::part(dot) {
   border: none;
   border-radius: 0;
   background: transparent;
-  color: var(--prism-color-error-text);
+  color: var(--prism-color-danger-text);
   box-shadow: none;
 }
 :is(prism-checkbox, prism-radio-group)::part(message-box)::before,

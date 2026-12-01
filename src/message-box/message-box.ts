@@ -3,6 +3,7 @@ import { property, state } from 'lit/decorators.js';
 import { textRole } from '../internal/control-styles.js';
 import { visuallyHidden } from '../internal/visually-hidden.js';
 import { toggleState } from '../internal/states.js';
+import { devError } from '../internal/dev.js';
 import type { Intent } from '../internal/types.js';
 
 export type MessageBoxPlacement = 'top' | 'bottom';
@@ -72,7 +73,12 @@ export class PrismMessageBox extends LitElement {
 
   override willUpdate(): void {
     if (!PLACEMENTS.has(this.placement)) this.placement = 'bottom';
-    if (!SHIPPED_INTENTS.has(this.intent)) this.intent = 'danger';
+    if (!SHIPPED_INTENTS.has(this.intent)) {
+      devError(
+        this,
+        `Unknown intent "${this.intent}". Falling back to danger.`,
+      );
+    }
     if (!ANNOUNCES.has(this.announce)) this.announce = 'polite';
     this.#syncEmpty(this.message);
   }

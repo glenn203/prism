@@ -24,6 +24,7 @@ export function selectionBarTemplate(
       count > 0
         ? html`<prism-button
             variant="ghost"
+            intent="neutral"
             size="sm"
             type="button"
             @click=${onClear}
@@ -112,6 +113,7 @@ export function pagerTemplate(
   return html`<nav aria-label="Pagination" data-prism-pager>
     <prism-button
       variant="ghost"
+      intent="neutral"
       size="sm"
       type="button"
       ?disabled=${current <= 1}
@@ -121,6 +123,7 @@ export function pagerTemplate(
     <span data-prism-page>Page ${current} of ${pages}</span>
     <prism-button
       variant="ghost"
+      intent="neutral"
       size="sm"
       type="button"
       ?disabled=${current >= pages}

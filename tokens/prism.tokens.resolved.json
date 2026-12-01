@@ -1184,13 +1184,6 @@
         "hex": "#ff5e7e14",
         "gamut": "p3"
       },
-      "color.error-text": {
-        "cssVar": "--prism-color-error-text",
-        "type": "color",
-        "value": "oklch(0.42 0.183 12)",
-        "hex": "#920034",
-        "gamut": "p3"
-      },
       "color.danger-surface-subtle-base": {
         "cssVar": "--prism-color-danger-surface-subtle-base",
         "type": "color",
@@ -1281,15 +1274,15 @@
         "value": "oklch(0.5 0.12 255 / 0.12)",
         "hex": "#2e64a61f"
       },
-      "focus.ring-error-color": {
-        "cssVar": "--prism-focus-ring-error-color",
+      "focus.ring-danger-color": {
+        "cssVar": "--prism-focus-ring-danger-color",
         "type": "color",
         "value": "oklch(0.5 0.218 12 / 0.5)",
         "hex": "#b8004480",
         "gamut": "p3"
       },
-      "focus.halo-error-color": {
-        "cssVar": "--prism-focus-halo-error-color",
+      "focus.halo-danger-color": {
+        "cssVar": "--prism-focus-halo-danger-color",
         "type": "color",
         "value": "oklch(0.5 0.218 12 / 0.12)",
         "hex": "#b800441f",
@@ -2668,13 +2661,6 @@
         "hex": "#ff5e7e14",
         "gamut": "p3"
       },
-      "color.error-text": {
-        "cssVar": "--prism-color-error-text",
-        "type": "color",
-        "value": "oklch(0.42 0.183 12)",
-        "hex": "#920034",
-        "gamut": "p3"
-      },
       "color.danger-surface-subtle-base": {
         "cssVar": "--prism-color-danger-surface-subtle-base",
         "type": "color",
@@ -2765,15 +2751,15 @@
         "value": "oklch(0.5 0.12 255 / 0.12)",
         "hex": "#2e64a61f"
       },
-      "focus.ring-error-color": {
-        "cssVar": "--prism-focus-ring-error-color",
+      "focus.ring-danger-color": {
+        "cssVar": "--prism-focus-ring-danger-color",
         "type": "color",
         "value": "oklch(0.5 0.218 12 / 0.5)",
         "hex": "#b8004480",
         "gamut": "p3"
       },
-      "focus.halo-error-color": {
-        "cssVar": "--prism-focus-halo-error-color",
+      "focus.halo-danger-color": {
+        "cssVar": "--prism-focus-halo-danger-color",
         "type": "color",
         "value": "oklch(0.5 0.218 12 / 0.12)",
         "hex": "#b800441f",
@@ -4152,13 +4138,6 @@
         "hex": "#ff5e7e14",
         "gamut": "p3"
       },
-      "color.error-text": {
-        "cssVar": "--prism-color-error-text",
-        "type": "color",
-        "value": "oklch(0.42 0.183 12)",
-        "hex": "#920034",
-        "gamut": "p3"
-      },
       "color.danger-surface-subtle-base": {
         "cssVar": "--prism-color-danger-surface-subtle-base",
         "type": "color",
@@ -4249,15 +4228,15 @@
         "value": "oklch(0.5 0.12 255 / 0.12)",
         "hex": "#2e64a61f"
       },
-      "focus.ring-error-color": {
-        "cssVar": "--prism-focus-ring-error-color",
+      "focus.ring-danger-color": {
+        "cssVar": "--prism-focus-ring-danger-color",
         "type": "color",
         "value": "oklch(0.5 0.218 12 / 0.5)",
         "hex": "#b8004480",
         "gamut": "p3"
       },
-      "focus.halo-error-color": {
-        "cssVar": "--prism-focus-halo-error-color",
+      "focus.halo-danger-color": {
+        "cssVar": "--prism-focus-halo-danger-color",
         "type": "color",
         "value": "oklch(0.5 0.218 12 / 0.12)",
         "hex": "#b800441f",
@@ -4683,12 +4662,6 @@
         "value": "oklch(0.3 0.111 12)",
         "hex": "#58071f"
       },
-      "color.error-text": {
-        "cssVar": "--prism-color-error-text",
-        "type": "color",
-        "value": "oklch(0.82 0.1 12)",
-        "hex": "#fea9b3"
-      },
       "color.on-danger-surface-subtle": {
         "cssVar": "--prism-color-on-danger-surface-subtle",
         "type": "color",
@@ -4727,15 +4700,15 @@
         "value": "oklch(0.75 0.08 255 / 0.12)",
         "hex": "#8cb1e01f"
       },
-      "focus.ring-error-color": {
-        "cssVar": "--prism-focus-ring-error-color",
+      "focus.ring-danger-color": {
+        "cssVar": "--prism-focus-ring-danger-color",
         "type": "color",
         "value": "oklch(0.7 0.24 12 / 0.5)",
         "hex": "#ff5e7e80",
         "gamut": "p3"
       },
-      "focus.halo-error-color": {
-        "cssVar": "--prism-focus-halo-error-color",
+      "focus.halo-danger-color": {
+        "cssVar": "--prism-focus-halo-danger-color",
         "type": "color",
         "value": "oklch(0.7 0.24 12 / 0.12)",
         "hex": "#ff5e7e1f",

@@ -213,16 +213,26 @@ test.describe('prism-message-box', () => {
   test('unshipped or unknown intent and placement fall back to the defaults', async ({
     page,
   }) => {
-    await setup(
+    const errors = await setup(
       page,
-      `<prism-message-box id="m" intent="warning" placement="start">Fallback</prism-message-box>`,
+      `<prism-message-box id="m" intent="warning" placement="start">Fallback</prism-message-box>
+       <prism-message-box id="d">Fallback</prism-message-box>`,
     );
     const attrs = await page.locator('#m').evaluate((el) => ({
       intent: el.getAttribute('intent'),
       placement: el.getAttribute('placement'),
     }));
-    expect(attrs.intent).toBe('danger');
+    expect(attrs.intent).toBe('warning');
     expect(attrs.placement).toBe('bottom');
+    const looks = await page.evaluate(() => {
+      const color = (id: string) =>
+        getComputedStyle(document.getElementById(id)!).backgroundColor;
+      return { unknown: color('m'), fallback: color('d') };
+    });
+    expect(looks.unknown).toBe(looks.fallback);
+    expect(errors.some((e) => e.includes('Unknown intent "warning"'))).toBe(
+      true,
+    );
   });
 });
 

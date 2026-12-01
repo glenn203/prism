@@ -339,12 +339,16 @@ const themePanel = (theme: 'light' | 'dark') =>
       )}
     </div>
     <div class="c-row">
-      <prism-button type="button">Primary</prism-button>
+      <prism-button type="button">Solid</prism-button>
       <prism-button type="button" variant="soft" intent="accent"
-        >Secondary</prism-button
+        >Soft</prism-button
       >
-      <prism-button type="button" variant="outline">Outline</prism-button>
-      <prism-button type="button" variant="ghost">Ghost</prism-button>
+      <prism-button type="button" variant="outline" intent="neutral"
+        >Outline</prism-button
+      >
+      <prism-button type="button" variant="ghost" intent="neutral"
+        >Ghost</prism-button
+      >
       <prism-button type="button" variant="soft" intent="danger"
         >Delete</prism-button
       >

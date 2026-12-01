@@ -14,7 +14,7 @@ const sample = () => html`
   <div class="preview-row">
     <prism-button>Save</prism-button>
     <prism-button variant="soft" intent="accent">Export</prism-button>
-    <prism-button variant="outline">Outline</prism-button>
+    <prism-button variant="outline" intent="neutral">Outline</prism-button>
     <prism-tag intent="accent" variant="solid">Accent</prism-tag>
     <prism-progress
       label="Render"

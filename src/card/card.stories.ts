@@ -47,7 +47,7 @@ const meta: Meta<Args> = {
         <p style="margin:0">Runs when a new member joins.</p>
         <prism-card-meta slot="footer">Updated 2 min ago</prism-card-meta>
         <prism-card-actions slot="footer">
-          <prism-button variant="ghost">View all</prism-button>
+          <prism-button variant="ghost" intent="neutral">View all</prism-button>
         </prism-card-actions>
       </prism-card>`,
     ),
@@ -88,7 +88,7 @@ export const Variants: Story = {
           A standalone task may hold one primary footer button.
         </p>
         <prism-card-actions slot="footer">
-          <prism-button variant="ghost">Snooze</prism-button>
+          <prism-button variant="ghost" intent="neutral">Snooze</prism-button>
           <prism-button>Renew now</prism-button>
         </prism-card-actions>
       </prism-card>

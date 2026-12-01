@@ -585,7 +585,7 @@ import { axBusy, axRole, cardListPosition, menuItem } from '../../test/ax.js';
       await setup(
         page,
         `<prism-button variant="soft" intent="accent" id="ref-retry">Retry</prism-button>
-         <prism-button variant="ghost" disabled id="ref-prev">Previous</prism-button>
+         <prism-button variant="ghost" intent="neutral" disabled id="ref-prev">Previous</prism-button>
          <prism-card-skeleton shape="card" id="ref-sk"></prism-card-skeleton>
          <prism-card-list id="l" label="Resources" state="error" state-message="The resources service is down."></prism-card-list>
          <prism-card-list id="m" label="Loading resources" state="loading" skeleton-count="2"></prism-card-list>

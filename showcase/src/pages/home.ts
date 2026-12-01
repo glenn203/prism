@@ -14,7 +14,7 @@ export const homePage = () => html`
   <div class="preview-row">
     <prism-button>Save plate</prism-button>
     <prism-button variant="soft" intent="accent">Export</prism-button>
-    <prism-button variant="outline">Preview</prism-button>
+    <prism-button variant="outline" intent="neutral">Preview</prism-button>
     <prism-tag intent="accent">Accent</prism-tag>
     <prism-tag intent="success" variant="solid">Online</prism-tag>
     <prism-tag intent="success" size="sm">Live</prism-tag>

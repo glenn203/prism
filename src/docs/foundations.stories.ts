@@ -131,7 +131,6 @@ const semantic = [
   'danger-status-text',
   'focus-ring',
   'focus-halo',
-  'error-text',
   'danger-surface-subtle',
   'on-danger-surface-subtle',
   'shadow',

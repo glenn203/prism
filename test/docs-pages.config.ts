@@ -13,7 +13,7 @@ export default defineConfig({
   use: { baseURL: 'http://127.0.0.1:6007', trace: 'on-first-retry' },
   projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
   webServer: {
-    command: 'node scripts/serve-static.mjs storybook-static 6007',
+    command: 'node scripts/serve-docs.mjs',
     cwd: repo,
     url: 'http://127.0.0.1:6007/index.json',
     reuseExistingServer: !process.env.CI,

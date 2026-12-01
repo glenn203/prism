@@ -128,6 +128,53 @@ prism-button[variant='ghost'][intent]:state(disabled)::part(base) {
   --_bg: transparent;
   --_border: transparent;
 }
+/* Light theme only: mid-chroma solid fills darken on press and on
+ * selected-hover so the on-solid label stays at least 4.5:1. The default
+ * state layer mixes the light on-colour into the fill and lifts those
+ * solids too far. Accent stays on the default overlay: its fill is already
+ * near-black. */
+:root:not([data-prism-theme='dark'], [data-prism-theme='auto'])
+  prism-button[variant='solid'][intent='info']::part(base),
+:root:not([data-prism-theme='dark'], [data-prism-theme='auto'])
+  prism-button[variant='solid'][intent='success']::part(base),
+:root:not([data-prism-theme='dark'], [data-prism-theme='auto'])
+  prism-button[variant='solid'][intent='warning']::part(base),
+[data-prism-theme='light']
+  prism-button[variant='solid'][intent='info']::part(base),
+[data-prism-theme='light']
+  prism-button[variant='solid'][intent='success']::part(base),
+[data-prism-theme='light']
+  prism-button[variant='solid'][intent='warning']::part(base) {
+  --_prism-ov-pressed: color-mix(
+    in srgb,
+    CanvasText var(--prism-state-pressed, 12%),
+    transparent
+  );
+  --_prism-ov-selected-hover: color-mix(
+    in srgb,
+    CanvasText var(--prism-state-selected-hover, 15%),
+    transparent
+  );
+}
+@media (prefers-color-scheme: light) {
+  [data-prism-theme='auto']
+    prism-button[variant='solid'][intent='info']::part(base),
+  [data-prism-theme='auto']
+    prism-button[variant='solid'][intent='success']::part(base),
+  [data-prism-theme='auto']
+    prism-button[variant='solid'][intent='warning']::part(base) {
+    --_prism-ov-pressed: color-mix(
+      in srgb,
+      CanvasText var(--prism-state-pressed, 12%),
+      transparent
+    );
+    --_prism-ov-selected-hover: color-mix(
+      in srgb,
+      CanvasText var(--prism-state-selected-hover, 15%),
+      transparent
+    );
+  }
+}
 
 /* ---------- Text inputs (TextInput, PasswordInput, SearchInput, OtpInput,
  * TextArea) ---------- */
@@ -314,7 +361,7 @@ prism-select:state(invalid)::part(trigger) {
  * so it reads 2px without moving the content. The ring keeps its 1px gap, 2px
  * band and 1px halo (4px reach) in that colour at 50% and 12%. The border
  * carries the contrast, so the ring can be translucent. Invalid fields do the
- * same from the error colour. */
+ * same from the danger colour. */
 :is(
   prism-text-input,
   prism-password-input,
@@ -336,8 +383,8 @@ prism-select::part(trigger) {
   ):state(invalid)::part(input),
 prism-select:state(invalid)::part(trigger) {
   --_focus-border: var(--prism-color-danger);
-  --_focus-ring: var(--prism-focus-ring-error-color);
-  --_focus-halo: var(--prism-focus-halo-error-color);
+  --_focus-ring: var(--prism-focus-ring-danger-color);
+  --_focus-halo: var(--prism-focus-halo-danger-color);
 }
 :is(
     prism-text-input,
@@ -535,7 +582,7 @@ prism-select:state(disabled)::part(trigger) {
     prism-text-area
   ):state(invalid)::part(label),
 prism-select:state(invalid)::part(label) {
-  color: var(--prism-color-error-text);
+  color: var(--prism-color-danger-text);
 }
 /* ---------- Text input adornments (password toggle, search clear) ----------
  * Transparent icon buttons on the shared state layer (on-colour veil). */
@@ -574,7 +621,7 @@ prism-text-area::part(counter) {
   color: var(--prism-color-text-muted);
 }
 prism-text-area:state(at-limit)::part(counter) {
-  color: var(--prism-color-error-text);
+  color: var(--prism-color-danger-text);
 }
 /* ---------- OTP error: red text only ----------
  * No fill or tuck. Sits where the description sits, but 5px below the
@@ -825,6 +872,54 @@ prism-icon-button[variant][intent]:state(disabled)::part(base) {
 prism-icon-button[variant='ghost'][intent]:state(disabled)::part(base) {
   --_bg: transparent;
   --_border: transparent;
+}
+
+/* Light theme only: mid-chroma solid fills darken on press and on
+ * selected-hover so the on-solid label stays at least 4.5:1. The default
+ * state layer mixes the light on-colour into the fill and lifts those
+ * solids too far. Accent stays on the default overlay: its fill is already
+ * near-black. */
+:root:not([data-prism-theme='dark'], [data-prism-theme='auto'])
+  prism-icon-button[variant='solid'][intent='info']::part(base),
+:root:not([data-prism-theme='dark'], [data-prism-theme='auto'])
+  prism-icon-button[variant='solid'][intent='success']::part(base),
+:root:not([data-prism-theme='dark'], [data-prism-theme='auto'])
+  prism-icon-button[variant='solid'][intent='warning']::part(base),
+[data-prism-theme='light']
+  prism-icon-button[variant='solid'][intent='info']::part(base),
+[data-prism-theme='light']
+  prism-icon-button[variant='solid'][intent='success']::part(base),
+[data-prism-theme='light']
+  prism-icon-button[variant='solid'][intent='warning']::part(base) {
+  --_prism-ov-pressed: color-mix(
+    in srgb,
+    CanvasText var(--prism-state-pressed, 12%),
+    transparent
+  );
+  --_prism-ov-selected-hover: color-mix(
+    in srgb,
+    CanvasText var(--prism-state-selected-hover, 15%),
+    transparent
+  );
+}
+@media (prefers-color-scheme: light) {
+  [data-prism-theme='auto']
+    prism-icon-button[variant='solid'][intent='info']::part(base),
+  [data-prism-theme='auto']
+    prism-icon-button[variant='solid'][intent='success']::part(base),
+  [data-prism-theme='auto']
+    prism-icon-button[variant='solid'][intent='warning']::part(base) {
+    --_prism-ov-pressed: color-mix(
+      in srgb,
+      CanvasText var(--prism-state-pressed, 12%),
+      transparent
+    );
+    --_prism-ov-selected-hover: color-mix(
+      in srgb,
+      CanvasText var(--prism-state-selected-hover, 15%),
+      transparent
+    );
+  }
 }
 /* ---------- Menu ----------
  * Popup uses the shared elevation level, like the select popup. */
@@ -1274,6 +1369,54 @@ prism-tag::part(remove):focus-visible {
 prism-tag:state(disabled)::part(base) {
   opacity: 0.6;
 }
+
+/* Light theme only: mid-chroma solid fills darken on press and on
+ * selected-hover so the on-solid label stays at least 4.5:1. The default
+ * state layer mixes the light on-colour into the fill and lifts those
+ * solids too far. Accent stays on the default overlay: its fill is already
+ * near-black. */
+:root:not([data-prism-theme='dark'], [data-prism-theme='auto'])
+  prism-tag[variant='solid'][intent='info']::part(base),
+:root:not([data-prism-theme='dark'], [data-prism-theme='auto'])
+  prism-tag[variant='solid'][intent='success']::part(base),
+:root:not([data-prism-theme='dark'], [data-prism-theme='auto'])
+  prism-tag[variant='solid'][intent='warning']::part(base),
+[data-prism-theme='light']
+  prism-tag[variant='solid'][intent='info']::part(base),
+[data-prism-theme='light']
+  prism-tag[variant='solid'][intent='success']::part(base),
+[data-prism-theme='light']
+  prism-tag[variant='solid'][intent='warning']::part(base) {
+  --_prism-ov-pressed: color-mix(
+    in srgb,
+    CanvasText var(--prism-state-pressed, 12%),
+    transparent
+  );
+  --_prism-ov-selected-hover: color-mix(
+    in srgb,
+    CanvasText var(--prism-state-selected-hover, 15%),
+    transparent
+  );
+}
+@media (prefers-color-scheme: light) {
+  [data-prism-theme='auto']
+    prism-tag[variant='solid'][intent='info']::part(base),
+  [data-prism-theme='auto']
+    prism-tag[variant='solid'][intent='success']::part(base),
+  [data-prism-theme='auto']
+    prism-tag[variant='solid'][intent='warning']::part(base) {
+    --_prism-ov-pressed: color-mix(
+      in srgb,
+      CanvasText var(--prism-state-pressed, 12%),
+      transparent
+    );
+    --_prism-ov-selected-hover: color-mix(
+      in srgb,
+      CanvasText var(--prism-state-selected-hover, 15%),
+      transparent
+    );
+  }
+}
 /* ---------- Tag Group ---------- */
 prism-tag-group::part(label) {
   margin-block-end: calc(var(--prism-space-1) / 2);
@@ -1588,7 +1731,7 @@ prism-radio-group::part(dot) {
   border: none;
   border-radius: 0;
   background: transparent;
-  color: var(--prism-color-error-text);
+  color: var(--prism-color-danger-text);
   box-shadow: none;
 }
 :is(prism-checkbox, prism-radio-group)::part(message-box)::before,
@@ -1702,7 +1845,7 @@ prism-segmented-control::part(message-box) {
   border: none;
   border-radius: 0;
   background: transparent;
-  color: var(--prism-color-error-text);
+  color: var(--prism-color-danger-text);
   box-shadow: none;
 }
 prism-segmented-control::part(message-box)::before,

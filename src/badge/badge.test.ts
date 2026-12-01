@@ -28,7 +28,7 @@ test.describe('prism-badge', () => {
   }) => {
     const errors = await setup(
       page,
-      '<prism-button id="b" variant="ghost">Updates <prism-badge count="48"></prism-badge></prism-button>',
+      '<prism-button id="b" variant="ghost" intent="neutral">Updates <prism-badge count="48"></prism-badge></prism-button>',
     );
     expect(errors).toEqual([]);
     await expect(page.getByRole('button', { name: 'Updates 48' })).toHaveCount(
@@ -41,7 +41,7 @@ test.describe('prism-badge', () => {
   }) => {
     await setup(
       page,
-      '<prism-button variant="ghost">Resources <prism-badge id="b" count="128"></prism-badge></prism-button>',
+      '<prism-button variant="ghost" intent="neutral">Resources <prism-badge id="b" count="128"></prism-badge></prism-button>',
     );
     const r = await page.locator('#b').evaluate((el) => {
       const base = el.shadowRoot!.querySelector('[part="base"]')!;
@@ -85,7 +85,7 @@ test.describe('prism-badge', () => {
 
 axeInThemes(
   'badge',
-  `<prism-button variant="ghost">Updates <prism-badge count="12"></prism-badge></prism-button>
+  `<prism-button variant="ghost" intent="neutral">Updates <prism-badge count="12"></prism-badge></prism-button>
    <prism-badge count="3" intent="danger"></prism-badge>`,
   setup,
 );

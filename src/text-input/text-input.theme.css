@@ -181,5 +181,5 @@
     prism-text-area
   ):state(invalid)::part(label),
 prism-select:state(invalid)::part(label) {
-  color: var(--prism-color-error-text);
+  color: var(--prism-color-danger-text);
 }

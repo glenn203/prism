@@ -75,8 +75,6 @@ const pairs = [
   ['accent-text', 'accent-surface', 4.5],
   ['accent', 'bg', 3],
   ['accent', 'surface-pressed', 3], // progress fill on its track
-  ['error-text', 'bg', 4.5],
-  ['error-text', 'surface', 4.5], // invalid label on a read-only field's fill
   ['border-strong', 'bg', 3],
   ['border-strong', 'surface', 3], // interactive card edge on a surface page
   ['focus-ring', 'bg', 3],
@@ -353,9 +351,12 @@ test('field focus colours are the focus border and the error colour at 50% and 1
     const error = colorIn(theme, 'danger');
     assert.equal(tokIn(theme, 'focus.ring-color'), withAlpha(border, 0.5));
     assert.equal(tokIn(theme, 'focus.halo-color'), withAlpha(border, 0.12));
-    assert.equal(tokIn(theme, 'focus.ring-error-color'), withAlpha(error, 0.5));
     assert.equal(
-      tokIn(theme, 'focus.halo-error-color'),
+      tokIn(theme, 'focus.ring-danger-color'),
+      withAlpha(error, 0.5),
+    );
+    assert.equal(
+      tokIn(theme, 'focus.halo-danger-color'),
       withAlpha(error, 0.12),
     );
   }
@@ -871,7 +872,7 @@ const MATRIX = [
     'color.surface',
     'color.text',
     [
-      ['color.neutral', 'border'], // track edge
+      ['color.border-strong', 'border'], // track edge
       ['color.text-muted', 'icon'], // thumb on the track
     ],
   ],
@@ -923,7 +924,7 @@ const MATRIX = [
     [
       ['color.text', 'text'], // title
       ['color.text-muted', 'text'], // description, meta
-      ['color.neutral', 'border'], // the visible edge (1.4.11)
+      ['color.border-strong', 'border'], // the visible edge (1.4.11)
       ['color.accent', 'border'], // selected ring
       ['color.text', 'icon'], // check mark / radio dot
     ],
@@ -947,7 +948,7 @@ const MATRIX = [
     [
       ['color.text', 'text'], // "3 selected", page status
       ['color.text-muted', 'text'], // "Per page"
-      ['color.neutral', 'border'], // page-size select edge
+      ['color.border-strong', 'border'], // page-size select edge
     ],
   ],
   // The drag handle (grip icon, tinted on hover and press), the drop line
@@ -961,7 +962,7 @@ const MATRIX = [
       ['color.text-muted', 'icon'], // grip icon
       ['color.text', 'icon'], // grip icon on hover and focus
       ['color.accent', 'border'], // drop line and dot
-      ['color.neutral', 'border'], // the copy's edge
+      ['color.border-strong', 'border'], // the copy's edge
       ['color.text', 'text'], // copy title
       ['color.text-muted', 'text'], // copy description and meta
     ],

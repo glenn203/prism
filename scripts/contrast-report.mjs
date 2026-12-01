@@ -33,8 +33,6 @@ const pairs = [
   ['accent-text', 'bg', 4.5],
   ['accent-text', 'surface', 4.5],
   ['accent-text', 'accent-surface', 4.5],
-  ['error-text', 'bg', 4.5],
-  ['error-text', 'surface', 4.5],
   ['on-solid', 'neutral', 4.5],
   ['accent', 'bg', 3],
   ['accent', 'surface-pressed', 3],
@@ -44,7 +42,7 @@ const pairs = [
   ['focus-ring', 'surface', 3],
   ['focus-border', 'bg', 3],
   ['focus-border', 'surface', 3],
-  ['error', 'bg', 3],
+  ['danger', 'bg', 3],
   ['neutral', 'bg', 3],
   ['neutral', 'surface-pressed', 3],
   ...['info', 'success', 'warning', 'danger'].flatMap((t) => [

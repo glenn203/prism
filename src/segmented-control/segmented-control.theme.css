@@ -37,7 +37,7 @@ prism-segmented-control::part(message-box) {
   border: none;
   border-radius: 0;
   background: transparent;
-  color: var(--prism-color-error-text);
+  color: var(--prism-color-danger-text);
   box-shadow: none;
 }
 prism-segmented-control::part(message-box)::before,

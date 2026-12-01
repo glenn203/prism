@@ -13,7 +13,7 @@ Property and value renames:
 | Button                             | `variant="primary"` (default)   | `variant="solid"` + `intent="accent"`             |
 | Button                             | `variant="secondary"`           | `variant="soft"` + `intent="accent"`              |
 | Button                             | `variant="outline"`             | `variant="outline"` + `intent="neutral"`          |
-| Button                             | `variant="ghost"`               | `variant="ghost"`                                 |
+| Button                             | `variant="ghost"`               | `variant="ghost"` + `intent="neutral"`            |
 | Button                             | `variant="destructive"`         | `variant="soft"` + `intent="danger"`              |
 | Icon button                        | (none)                          | `variant="ghost"` + `intent="neutral"` (defaults) |
 | Tag                                | `tone`                          | `intent` (default `neutral`)                      |
@@ -21,6 +21,8 @@ Property and value renames:
 | Badge, Progress, Running indicator | `tone`                          | `intent` (default `accent`)                       |
 | Message box                        | `intent="error"` (default)      | `intent="danger"`                                 |
 | Card skeleton                      | `shape` (`text` / `card`)       | unchanged (already renamed in the lean card API)  |
+
+Visual changes: soft, outline and ghost now follow `intent`. Soft uses the intent's light tint for every intent (an unmatched soft no longer falls through to solid accent). Outline uses the intent's high colour for the border and its text colour for the label. Ghost uses the intent's text colour on a transparent fill. Because Button defaults to `intent="accent"`, a bare `variant="outline"` or `variant="ghost"` is now accent-coloured. Set `intent="neutral"` for the former look.
 
 Event renames:
 
@@ -49,14 +51,17 @@ Badge no longer exposes `effectiveTone` or `:state(tone-accent)` / `:state(tone-
 
 Removed: the `prism-text-field` tag, its `PrismTextField` export, the `@glenn203/prism/text-field` and `.../text-field/define` subpaths, and its docs. Use `prism-text-input`.
 
-Token values and typography are unchanged. Public colour tokens were renamed to match `intent="danger"`:
+Token values and typography are unchanged. Public colour tokens were renamed so each colour has one name, matching `intent="danger"`:
 
-| Before                             | After                                           |
-| ---------------------------------- | ----------------------------------------------- |
-| `--prism-color-error`              | removed (same values as `--prism-color-danger`) |
-| `--prism-color-error-surface`      | `--prism-color-danger-surface-subtle`           |
-| `--prism-color-error-surface-base` | `--prism-color-danger-surface-subtle-base`      |
-| `--prism-color-on-error-surface`   | `--prism-color-on-danger-surface-subtle`        |
-| `--prism-color-error-status-text`  | `--prism-color-danger-status-text`              |
+| Before                             | After                                                    |
+| ---------------------------------- | -------------------------------------------------------- |
+| `--prism-color-error`              | removed (same values as `--prism-color-danger`)          |
+| `--prism-color-error-surface`      | `--prism-color-danger-surface-subtle`                    |
+| `--prism-color-error-surface-base` | `--prism-color-danger-surface-subtle-base`               |
+| `--prism-color-on-error-surface`   | `--prism-color-on-danger-surface-subtle`                 |
+| `--prism-color-error-status-text`  | `--prism-color-danger-status-text`                       |
+| `--prism-color-error-text`         | removed (invalid labels use `--prism-color-danger-text`) |
+| `--prism-focus-ring-error-color`   | `--prism-focus-ring-danger-color`                        |
+| `--prism-focus-halo-error-color`   | `--prism-focus-halo-danger-color`                        |
 
-`--prism-color-error-text`, `--prism-focus-ring-error-color` and `--prism-focus-halo-error-color` stay as form-validation tokens (the focus tokens now mix `--prism-color-danger`). Component-private palette properties `--_tone-*` are now `--_intent-*`.
+Component-private palette properties `--_tone-*` are now `--_intent-*`.

@@ -16,7 +16,7 @@ const meta: Meta<Args> = {
   component: 'prism-badge',
   args: { count: 48, max: 99, showZero: false },
   render: ({ count, max, showZero }) =>
-    html`<prism-button variant="ghost"
+    html`<prism-button variant="ghost" intent="neutral"
       >Updates
       <prism-badge
         count=${count}

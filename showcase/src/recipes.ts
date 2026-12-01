@@ -71,7 +71,7 @@ const kpi = (
     </div>
     <prism-card-meta slot="footer">Updated 2 min ago</prism-card-meta>
     <prism-card-actions slot="footer">
-      <prism-button variant="ghost">View all</prism-button>
+      <prism-button variant="ghost" intent="neutral">View all</prism-button>
     </prism-card-actions>
   </prism-card>`;
 
@@ -306,7 +306,7 @@ export const userProfile = () =>
       )}
       <prism-card-meta slot="footer">Active today</prism-card-meta>
       <prism-card-actions slot="footer">
-        <prism-button variant="ghost">Message</prism-button>
+        <prism-button variant="ghost" intent="neutral">Message</prism-button>
         <prism-button variant="soft" intent="accent">View profile</prism-button>
       </prism-card-actions>
     </prism-card>`,
@@ -331,7 +331,7 @@ export const settingsGroups = () =>
           </prism-select>
         </div>
         <prism-card-actions slot="footer">
-          <prism-button variant="ghost">Reset</prism-button>
+          <prism-button variant="ghost" intent="neutral">Reset</prism-button>
           <prism-button variant="soft" intent="accent">Save</prism-button>
         </prism-card-actions>
       </prism-card>
@@ -462,7 +462,7 @@ export const activityFeed = () =>
       </ol>
       <prism-card-meta slot="footer">Showing the last 5 events</prism-card-meta>
       <prism-card-actions slot="footer">
-        <prism-button variant="ghost"
+        <prism-button variant="ghost" intent="neutral"
           >Unread <prism-badge count="12"></prism-badge
         ></prism-button>
       </prism-card-actions>

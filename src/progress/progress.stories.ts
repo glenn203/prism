@@ -69,7 +69,7 @@ export const Indeterminate: Story = {
     </div>`,
 };
 
-export const Tones: Story = {
+export const Intents: Story = {
   ...reference,
   render: () =>
     html`<div style="display:grid;gap:12px;max-inline-size:320px">

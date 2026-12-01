@@ -209,7 +209,6 @@
   --prism-color-danger-text: oklch(0.42 0.168 12);
   --prism-color-danger-surface: oklch(0.915 0.0443 12);
   --prism-color-danger-border: var(--prism-color-danger-surface-subtle);
-  --prism-color-error-text: var(--prism-color-red-700);
   --prism-color-danger-surface-subtle-base: var(--prism-color-red-500);
   --prism-color-danger-surface-subtle: color-mix(in oklch, var(--prism-color-danger-surface-subtle-base) 8%, transparent);
   --prism-color-on-danger-surface-subtle: var(--prism-color-red-800);
@@ -226,8 +225,8 @@
   --prism-focus-halo: var(--prism-color-focus-halo);
   --prism-focus-ring-color: color-mix(in oklch, var(--prism-color-focus-border) 50%, transparent);
   --prism-focus-halo-color: color-mix(in oklch, var(--prism-color-focus-border) 12%, transparent);
-  --prism-focus-ring-error-color: color-mix(in oklch, var(--prism-color-danger) 50%, transparent);
-  --prism-focus-halo-error-color: color-mix(in oklch, var(--prism-color-danger) 12%, transparent);
+  --prism-focus-ring-danger-color: color-mix(in oklch, var(--prism-color-danger) 50%, transparent);
+  --prism-focus-halo-danger-color: color-mix(in oklch, var(--prism-color-danger) 12%, transparent);
   --prism-duration-fast: 120ms;
   --prism-duration-default: 200ms;
   --prism-duration-slow: 320ms;
@@ -320,8 +319,8 @@
     --prism-color-message-box-tint: oklch(0.2 0.011 255 / 0.06);
     --prism-focus-ring-color: oklch(0.5 0.12 255 / 0.5);
     --prism-focus-halo-color: oklch(0.5 0.12 255 / 0.12);
-    --prism-focus-ring-error-color: oklch(0.5 0.218 12 / 0.5);
-    --prism-focus-halo-error-color: oklch(0.5 0.218 12 / 0.12);
+    --prism-focus-ring-danger-color: oklch(0.5 0.218 12 / 0.5);
+    --prism-focus-halo-danger-color: oklch(0.5 0.218 12 / 0.12);
     --prism-elevation-default: 0 1px 2px oklch(0.155 0.01 255 / 0.06), 0 4px 12px -2px oklch(0.155 0.01 255 / 0.12);
     --prism-elevation-hover: 0 1px 2px oklch(0.155 0.01 255 / 0.08), 0 2px 6px -1px oklch(0.155 0.01 255 / 0.16);
     --prism-elevation-urgent: 0 1px 2px oklch(0.5 0.218 12 / 0.12), 0 4px 12px -2px oklch(0.5 0.218 12 / 0.24);
@@ -385,15 +384,14 @@
   --prism-color-danger: var(--prism-color-red-500);
   --prism-color-danger-text: oklch(0.83 0.115 12);
   --prism-color-danger-surface: oklch(0.3 0.111 12);
-  --prism-color-error-text: var(--prism-color-red-300);
   --prism-color-on-danger-surface-subtle: var(--prism-color-red-100);
   --prism-color-danger-status-text: var(--prism-color-on-danger-surface-subtle);
   --prism-color-message-box-tint: color-mix(in oklch, var(--prism-neutral-0) 6%, transparent);
   --prism-focus-halo: var(--prism-color-focus-halo);
   --prism-focus-ring-color: color-mix(in oklch, var(--prism-color-focus-border) 50%, transparent);
   --prism-focus-halo-color: color-mix(in oklch, var(--prism-color-focus-border) 12%, transparent);
-  --prism-focus-ring-error-color: color-mix(in oklch, var(--prism-color-danger) 50%, transparent);
-  --prism-focus-halo-error-color: color-mix(in oklch, var(--prism-color-danger) 12%, transparent);
+  --prism-focus-ring-danger-color: color-mix(in oklch, var(--prism-color-danger) 50%, transparent);
+  --prism-focus-halo-danger-color: color-mix(in oklch, var(--prism-color-danger) 12%, transparent);
   --prism-progress-fill-lift: 45%;
   --prism-progress-head-mix: 80%;
   --prism-progress-head-alpha: 25%;
@@ -442,15 +440,14 @@
     --prism-color-danger: var(--prism-color-red-500);
     --prism-color-danger-text: oklch(0.83 0.115 12);
     --prism-color-danger-surface: oklch(0.3 0.111 12);
-    --prism-color-error-text: var(--prism-color-red-300);
     --prism-color-on-danger-surface-subtle: var(--prism-color-red-100);
     --prism-color-danger-status-text: var(--prism-color-on-danger-surface-subtle);
     --prism-color-message-box-tint: color-mix(in oklch, var(--prism-neutral-0) 6%, transparent);
     --prism-focus-halo: var(--prism-color-focus-halo);
     --prism-focus-ring-color: color-mix(in oklch, var(--prism-color-focus-border) 50%, transparent);
     --prism-focus-halo-color: color-mix(in oklch, var(--prism-color-focus-border) 12%, transparent);
-    --prism-focus-ring-error-color: color-mix(in oklch, var(--prism-color-danger) 50%, transparent);
-    --prism-focus-halo-error-color: color-mix(in oklch, var(--prism-color-danger) 12%, transparent);
+    --prism-focus-ring-danger-color: color-mix(in oklch, var(--prism-color-danger) 50%, transparent);
+    --prism-focus-halo-danger-color: color-mix(in oklch, var(--prism-color-danger) 12%, transparent);
     --prism-progress-fill-lift: 45%;
     --prism-progress-head-mix: 80%;
     --prism-progress-head-alpha: 25%;
@@ -499,15 +496,14 @@
   --prism-color-danger: var(--prism-color-red-600);
   --prism-color-danger-text: oklch(0.42 0.182 12);
   --prism-color-danger-surface: oklch(0.915 0.047 12);
-  --prism-color-error-text: var(--prism-color-red-700);
   --prism-color-on-danger-surface-subtle: var(--prism-color-red-800);
   --prism-color-danger-status-text: var(--prism-color-on-danger-surface-subtle);
   --prism-color-message-box-tint: color-mix(in oklch, var(--prism-neutral-900) 6%, transparent);
   --prism-focus-halo: var(--prism-color-focus-halo);
   --prism-focus-ring-color: color-mix(in oklch, var(--prism-color-focus-border) 50%, transparent);
   --prism-focus-halo-color: color-mix(in oklch, var(--prism-color-focus-border) 12%, transparent);
-  --prism-focus-ring-error-color: color-mix(in oklch, var(--prism-color-danger) 50%, transparent);
-  --prism-focus-halo-error-color: color-mix(in oklch, var(--prism-color-danger) 12%, transparent);
+  --prism-focus-ring-danger-color: color-mix(in oklch, var(--prism-color-danger) 50%, transparent);
+  --prism-focus-halo-danger-color: color-mix(in oklch, var(--prism-color-danger) 12%, transparent);
   --prism-progress-fill-lift: 30%;
   --prism-progress-head-mix: 16%;
   --prism-progress-head-alpha: 12%;
@@ -539,8 +535,8 @@
     --prism-color-message-box-tint: oklch(0.995 0.002 255 / 0.06);
     --prism-focus-ring-color: oklch(0.75 0.08 255 / 0.5);
     --prism-focus-halo-color: oklch(0.75 0.08 255 / 0.12);
-    --prism-focus-ring-error-color: oklch(0.7 0.24 12 / 0.5);
-    --prism-focus-halo-error-color: oklch(0.7 0.24 12 / 0.12);
+    --prism-focus-ring-danger-color: oklch(0.7 0.24 12 / 0.5);
+    --prism-focus-halo-danger-color: oklch(0.7 0.24 12 / 0.12);
     --prism-elevation-default: 0 1px 2px oklch(0 0 255 / 0.06), 0 4px 12px -2px oklch(0 0 255 / 0.12);
     --prism-elevation-hover: 0 1px 2px oklch(0 0 255 / 0.08), 0 2px 6px -1px oklch(0 0 255 / 0.16);
   }
@@ -551,8 +547,8 @@
       --prism-color-message-box-tint: oklch(0.995 0.002 255 / 0.06);
       --prism-focus-ring-color: oklch(0.75 0.08 255 / 0.5);
       --prism-focus-halo-color: oklch(0.75 0.08 255 / 0.12);
-      --prism-focus-ring-error-color: oklch(0.7 0.24 12 / 0.5);
-      --prism-focus-halo-error-color: oklch(0.7 0.24 12 / 0.12);
+      --prism-focus-ring-danger-color: oklch(0.7 0.24 12 / 0.5);
+      --prism-focus-halo-danger-color: oklch(0.7 0.24 12 / 0.12);
       --prism-elevation-default: 0 1px 2px oklch(0 0 255 / 0.06), 0 4px 12px -2px oklch(0 0 255 / 0.12);
       --prism-elevation-hover: 0 1px 2px oklch(0 0 255 / 0.08), 0 2px 6px -1px oklch(0 0 255 / 0.16);
     }
@@ -563,8 +559,8 @@
     --prism-color-message-box-tint: oklch(0.2 0.011 255 / 0.06);
     --prism-focus-ring-color: oklch(0.5 0.12 255 / 0.5);
     --prism-focus-halo-color: oklch(0.5 0.12 255 / 0.12);
-    --prism-focus-ring-error-color: oklch(0.5 0.218 12 / 0.5);
-    --prism-focus-halo-error-color: oklch(0.5 0.218 12 / 0.12);
+    --prism-focus-ring-danger-color: oklch(0.5 0.218 12 / 0.5);
+    --prism-focus-halo-danger-color: oklch(0.5 0.218 12 / 0.12);
     --prism-elevation-default: 0 1px 2px oklch(0.155 0.01 255 / 0.06), 0 4px 12px -2px oklch(0.155 0.01 255 / 0.12);
     --prism-elevation-hover: 0 1px 2px oklch(0.155 0.01 255 / 0.08), 0 2px 6px -1px oklch(0.155 0.01 255 / 0.16);
   }
@@ -650,8 +646,8 @@
     --prism-color-message-box-tint: #13161b0f;
     --prism-focus-ring-color: #2e64a680;
     --prism-focus-halo-color: #2e64a61f;
-    --prism-focus-ring-error-color: #b8004480;
-    --prism-focus-halo-error-color: #b800441f;
+    --prism-focus-ring-danger-color: #b8004480;
+    --prism-focus-halo-danger-color: #b800441f;
     --prism-elevation-default: 0 1px 2px #090c100f, 0 4px 12px -2px #090c101f;
     --prism-elevation-hover: 0 1px 2px #090c1014, 0 2px 6px -1px #090c1029;
     --prism-elevation-urgent: 0 1px 2px #b800441f, 0 4px 12px -2px #b800443d;
@@ -672,8 +668,8 @@
     --prism-color-message-box-tint: #fcfdff0f;
     --prism-focus-ring-color: #8cb1e080;
     --prism-focus-halo-color: #8cb1e01f;
-    --prism-focus-ring-error-color: #ff5e7e80;
-    --prism-focus-halo-error-color: #ff5e7e1f;
+    --prism-focus-ring-danger-color: #ff5e7e80;
+    --prism-focus-halo-danger-color: #ff5e7e1f;
     --prism-elevation-default: 0 1px 2px #0000000f, 0 4px 12px -2px #0000001f;
     --prism-elevation-hover: 0 1px 2px #00000014, 0 2px 6px -1px #00000029;
   }
@@ -694,8 +690,8 @@
       --prism-color-message-box-tint: #fcfdff0f;
       --prism-focus-ring-color: #8cb1e080;
       --prism-focus-halo-color: #8cb1e01f;
-      --prism-focus-ring-error-color: #ff5e7e80;
-      --prism-focus-halo-error-color: #ff5e7e1f;
+      --prism-focus-ring-danger-color: #ff5e7e80;
+      --prism-focus-halo-danger-color: #ff5e7e1f;
       --prism-elevation-default: 0 1px 2px #0000000f, 0 4px 12px -2px #0000001f;
       --prism-elevation-hover: 0 1px 2px #00000014, 0 2px 6px -1px #00000029;
     }
@@ -715,8 +711,8 @@
     --prism-color-message-box-tint: #13161b0f;
     --prism-focus-ring-color: #2e64a680;
     --prism-focus-halo-color: #2e64a61f;
-    --prism-focus-ring-error-color: #b8004480;
-    --prism-focus-halo-error-color: #b800441f;
+    --prism-focus-ring-danger-color: #b8004480;
+    --prism-focus-halo-danger-color: #b800441f;
     --prism-elevation-default: 0 1px 2px #090c100f, 0 4px 12px -2px #090c101f;
     --prism-elevation-hover: 0 1px 2px #090c1014, 0 2px 6px -1px #090c1029;
   }

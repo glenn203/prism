@@ -160,7 +160,8 @@ import { needsBaseSelect } from '../../test/select.js';
     },
     {
       name: 'outline button',
-      markup: '<prism-button variant="outline">Go</prism-button>',
+      markup:
+        '<prism-button variant="outline" intent="neutral">Go</prism-button>',
       path: ['prism-button', 'base'],
     },
     {

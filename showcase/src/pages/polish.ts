@@ -38,14 +38,14 @@ const sample = () => html`
     <p style="margin:0">Raised, with a static body.</p>
     <prism-card-meta slot="footer">Static card</prism-card-meta>
     <prism-card-actions slot="footer">
-      <prism-button variant="ghost">Dismiss</prism-button>
+      <prism-button variant="ghost" intent="neutral">Dismiss</prism-button>
     </prism-card-actions>
   </prism-card>
   <div class="preview-row">
-    <prism-button>Primary</prism-button>
-    <prism-button variant="soft" intent="accent">Secondary</prism-button>
-    <prism-button variant="outline">Outline</prism-button>
-    <prism-button variant="ghost">Ghost</prism-button>
+    <prism-button>Solid</prism-button>
+    <prism-button variant="soft" intent="accent">Soft</prism-button>
+    <prism-button variant="outline" intent="neutral">Outline</prism-button>
+    <prism-button variant="ghost" intent="neutral">Ghost</prism-button>
     <prism-button disabled>Disabled</prism-button>
   </div>
   <div class="preview-row">

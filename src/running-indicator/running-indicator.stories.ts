@@ -63,7 +63,7 @@ export const Sizes: Story = {
 };
 
 /** The intent colours the dot and the ring together. Use success for "online", accent for a running job. */
-export const Tones: Story = {
+export const Intents: Story = {
   ...reference,
   render: () =>
     html`<div style="display:flex;gap:24px;align-items:center;flex-wrap:wrap">

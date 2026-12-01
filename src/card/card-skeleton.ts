@@ -72,6 +72,14 @@ export class PrismCardSkeleton extends LitElement {
       margin-block-start: auto;
       inline-size: 30%;
     }
+    @media (forced-colors: active) {
+      [part='line'] {
+        background: GrayText;
+      }
+      :host([shape='card']) [part='base'] {
+        border-color: CanvasText;
+      }
+    }
   `;
 
   @property({ reflect: true }) shape: 'text' | 'card' = 'text';

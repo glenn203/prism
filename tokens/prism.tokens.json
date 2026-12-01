@@ -862,13 +862,6 @@
       "$value": "{color.danger-surface-subtle}",
       "$description": "MessageBox danger border. Matches color-danger-surface-subtle so the box reads as filled, with no visible outline."
     },
-    "error-text": {
-      "$value": "{color.red.700}",
-      "$description": "Error message text. AA on bg.",
-      "$extensions": {
-        "prism.dark": "{color.red.300}"
-      }
-    },
     "danger-surface-subtle-base": {
       "$value": "{color.red.500}",
       "$description": "Opaque red behind color-danger-surface-subtle. Lets opaque surfaces mix the exact message-box danger tint over color-bg."
@@ -950,15 +943,15 @@
       "$value": "color-mix(in oklch, {color.focus-border} 12%, transparent)",
       "$description": "Field focus halo band: the focus border colour at 12%."
     },
-    "ring-error-color": {
+    "ring-danger-color": {
       "$type": "color",
       "$value": "color-mix(in oklch, {color.danger} 50%, transparent)",
-      "$description": "Invalid field focus ring: the error colour at 50%."
+      "$description": "Invalid field focus ring: the danger colour at 50%."
     },
-    "halo-error-color": {
+    "halo-danger-color": {
       "$type": "color",
       "$value": "color-mix(in oklch, {color.danger} 12%, transparent)",
-      "$description": "Invalid field focus halo band: the error colour at 12%."
+      "$description": "Invalid field focus halo band: the danger colour at 12%."
     }
   },
   "duration": {
