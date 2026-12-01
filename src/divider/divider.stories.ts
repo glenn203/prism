@@ -1,0 +1,49 @@
+import type { Meta, StoryObj } from '@storybook/web-components';
+import { html } from 'lit';
+import './define.js';
+
+const reference = { parameters: { controls: { disable: true } } };
+
+const meta: Meta = {
+  title: 'Data display/Divider',
+  component: 'prism-divider',
+};
+export default meta;
+type Story = StoryObj;
+
+/** A decorative horizontal rule. Hidden from assistive tech. */
+export const Horizontal: Story = {
+  ...reference,
+  render: () => html`<prism-divider></prism-divider>`,
+};
+
+/** A decorative vertical rule, stretched in a row. */
+export const Vertical: Story = {
+  ...reference,
+  render: () =>
+    html`<div
+      style="display:flex;align-items:stretch;gap:var(--prism-space-4);min-block-size:var(--prism-space-16)"
+    >
+      <span>Left</span>
+      <prism-divider orientation="vertical"></prism-divider>
+      <span>Right</span>
+    </div>`,
+};
+
+/** `semantic` exposes a separator, with aria-orientation set in both directions. */
+export const Semantic: Story = {
+  ...reference,
+  render: () =>
+    html`<div style="display:grid;gap:var(--prism-space-4)">
+      <span>Above</span>
+      <prism-divider semantic></prism-divider>
+      <span>Below</span>
+      <div
+        style="display:flex;align-items:stretch;gap:var(--prism-space-4);min-block-size:var(--prism-space-16)"
+      >
+        <span>Left</span>
+        <prism-divider semantic orientation="vertical"></prism-divider>
+        <span>Right</span>
+      </div>
+    </div>`,
+};

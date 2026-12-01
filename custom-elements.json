@@ -5874,6 +5874,83 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/divider/divider.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A thin rule that separates content. Decorative by default (hidden from\nassistive tech). Set `semantic` to expose it as a separator.\n\nThe host is the rule. A shadow `<hr>` would always be a separator, needs\nuser-agent style resets, and cannot express vertical orientation on its\nown, so ElementInternals on the host is the simpler correct API.",
+          "name": "PrismDivider",
+          "members": [
+            {
+              "kind": "field",
+              "name": "orientation",
+              "type": {
+                "text": "DividerOrientation"
+              },
+              "default": "'horizontal'",
+              "description": "`horizontal` (default) or `vertical`.",
+              "attribute": "orientation",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "semantic",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Expose a separator to assistive tech. Off: decorative, hidden from AT.",
+              "attribute": "semantic",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "#internals",
+              "privacy": "private",
+              "readonly": true
+            }
+          ],
+          "attributes": [
+            {
+              "name": "orientation",
+              "type": {
+                "text": "DividerOrientation"
+              },
+              "default": "'horizontal'",
+              "description": "`horizontal` (default) or `vertical`.",
+              "fieldName": "orientation"
+            },
+            {
+              "name": "semantic",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Expose a separator to assistive tech. Off: decorative, hidden from AT.",
+              "fieldName": "semantic"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "prism-divider",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "PrismDivider",
+          "declaration": {
+            "name": "PrismDivider",
+            "module": "src/divider/divider.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/events.ts",
       "declarations": [
         {

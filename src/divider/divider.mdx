@@ -1,0 +1,20 @@
+import { Canvas, Meta } from '@storybook/blocks';
+import * as Stories from './divider.stories';
+
+<Meta of={Stories} />
+
+# Divider
+
+A thin rule that separates content. Decorative by default (hidden from
+assistive tech). Set `semantic` to expose it as a separator, with
+`aria-orientation` set for both horizontal and vertical. Use
+`orientation="vertical"` for a vertical rule.
+
+Style the look with the host and the opt-in theme. Global color, typography,
+space and motion tokens are documented under Foundations.
+
+## Examples
+
+<Canvas of={Stories.Horizontal} />
+<Canvas of={Stories.Vertical} />
+<Canvas of={Stories.Semantic} />

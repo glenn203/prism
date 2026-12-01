@@ -1766,6 +1766,16 @@ prism-segmented-control::part(base):focus-visible {
     border-width: 3px;
   }
 }
+/* ---------- Divider ---------- */
+prism-divider {
+  background-color: var(--prism-color-border);
+}
+
+@media (forced-colors: active) {
+  prism-divider {
+    background-color: CanvasText;
+  }
+}
 
 /* ---------- Forced colours: field focus outline only while focused ----------
  * Most controls rest with a transparent 2px outline so a focus ring can grow

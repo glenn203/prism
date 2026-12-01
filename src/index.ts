@@ -48,6 +48,8 @@ export { PrismRadioGroup } from './radio/radio-group.js';
 export { PrismSegment } from './segmented-control/segment.js';
 export { PrismSegmentedControl } from './segmented-control/segmented-control.js';
 export { PrismDescriptionList } from './description-list/description-list.js';
+export { PrismDivider } from './divider/divider.js';
+export type { DividerOrientation } from './divider/divider.js';
 export { PrismDescriptionListItem } from './description-list/description-list-item.js';
 export { PrismCard } from './card/card.js';
 export { PrismCardTitle } from './card/card-title.js';

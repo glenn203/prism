@@ -252,6 +252,14 @@
       "types": "./dist/description-list/define.d.ts",
       "import": "./dist/description-list/define.js"
     },
+    "./divider": {
+      "types": "./dist/divider/divider.d.ts",
+      "import": "./dist/divider/divider.js"
+    },
+    "./divider/define": {
+      "types": "./dist/divider/define.d.ts",
+      "import": "./dist/divider/define.js"
+    },
     "./menu-item": {
       "types": "./dist/menu/menu-item.d.ts",
       "import": "./dist/menu/menu-item.js"

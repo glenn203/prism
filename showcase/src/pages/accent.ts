@@ -18,7 +18,7 @@ const sample = () => html`
 
 export const accentPage = () => html`
   <div class="page-head">
-    <h1>Spectral accent</h1>
+    <h1>Accent</h1>
     <p>
       Defaults keep accent on ink, with colour only for meaning (error and
       focus). Load <code>prism/accent.css</code> after the theme to restore the
@@ -32,7 +32,7 @@ export const accentPage = () => html`
       ${sample()}
     </section>
     <section class="panel accent-scope">
-      <h2>Spectral accent</h2>
+      <h2>Accent</h2>
       ${sample()}
     </section>
   </div>
