@@ -141,7 +141,13 @@ prism-card-title::part(toggle):focus-visible {
 prism-card-skeleton::part(line) {
   background: var(
     --prism-card-skeleton-fill,
-    var(--prism-color-surface-pressed)
+    var(
+      --prism-color-surface-pressed,
+      var(
+        --prism-color-neutral-surface,
+        color-mix(in srgb, CanvasText 18%, Canvas)
+      )
+    )
   );
   border-radius: var(--prism-radius-3);
   animation: prism-card-pulse 1.6s var(--prism-ease-standard) infinite;

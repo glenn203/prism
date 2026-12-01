@@ -43,8 +43,20 @@ Event renames:
 | `prism-card-reorder`                | `prism-card-list-reorder`                      |
 | `prism-card-reorder-failed`         | `prism-card-list-reorder-revert`               |
 
-Internal events (not public API): `prism-option-change`, `prism-radio-change` and `prism-segment-change` no longer bubble; the parent listens in the capture phase. `prism-card-toggle` and `prism-card-expand` are removed in favour of direct method calls (`toggleFromControl`, `toggleOpen`). Native `input` and `change` on form controls are unchanged.
+Internal events (not public API): `prism-option-change`, `prism-radio-change` and `prism-segment-change` no longer bubble; the parent listens in the capture phase. `prism-card-toggle` and `prism-card-expand` are removed in favour of direct method calls (`toggleFromControl`, `toggleOpen`; both `@internal`). Native `input` and `change` on form controls are unchanged.
+
+Badge no longer exposes `effectiveTone` or `:state(tone-accent)` / `:state(tone-*)`; it keys its palette off the reflected `intent` attribute. Icon button gains public `variant` and `intent` (defaults `ghost` and `neutral`).
 
 Removed: the `prism-text-field` tag, its `PrismTextField` export, the `@glenn203/prism/text-field` and `.../text-field/define` subpaths, and its docs. Use `prism-text-input`.
 
-Token values and typography are unchanged. No public token was renamed. Component-private palette properties `--_tone-*` are now `--_intent-*`.
+Token values and typography are unchanged. Public colour tokens were renamed to match `intent="danger"`:
+
+| Before                             | After                                           |
+| ---------------------------------- | ----------------------------------------------- |
+| `--prism-color-error`              | removed (same values as `--prism-color-danger`) |
+| `--prism-color-error-surface`      | `--prism-color-danger-surface-subtle`           |
+| `--prism-color-error-surface-base` | `--prism-color-danger-surface-subtle-base`      |
+| `--prism-color-on-error-surface`   | `--prism-color-on-danger-surface-subtle`        |
+| `--prism-color-error-status-text`  | `--prism-color-danger-status-text`              |
+
+`--prism-color-error-text`, `--prism-focus-ring-error-color` and `--prism-focus-halo-error-color` stay as form-validation tokens (the focus tokens now mix `--prism-color-danger`). Component-private palette properties `--_tone-*` are now `--_intent-*`.

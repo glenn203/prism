@@ -127,8 +127,8 @@ test.describe('prism-message-box', () => {
       return {
         e: read('e'),
         i: read('i'),
-        errorSurface: probe('--prism-color-error-surface'),
-        onError: probe('--prism-color-on-error-surface'),
+        errorSurface: probe('--prism-color-danger-surface-subtle'),
+        onError: probe('--prism-color-on-danger-surface-subtle'),
         muted: probe('--prism-color-text-muted'),
         tint: probe('--prism-color-message-box-tint'),
       };

@@ -85,6 +85,82 @@ export type EmitOptions = {
   cancelable?: boolean;
 };
 
+/** Defaults for every public event. All bubble and compose; only submit is cancelable. */
+export const PUBLIC_EVENT_OPTIONS = {
+  'prism-menu-select': { bubbles: true, composed: true, cancelable: false },
+  'prism-otp-input-complete': {
+    bubbles: true,
+    composed: true,
+    cancelable: false,
+  },
+  'prism-search-input-submit': {
+    bubbles: true,
+    composed: true,
+    cancelable: true,
+  },
+  'prism-tag-remove-request': {
+    bubbles: true,
+    composed: true,
+    cancelable: false,
+  },
+  'prism-tag-selected-change': {
+    bubbles: true,
+    composed: true,
+    cancelable: false,
+  },
+  'prism-tag-trigger': { bubbles: true, composed: true, cancelable: false },
+  'prism-card-open-change': {
+    bubbles: true,
+    composed: true,
+    cancelable: false,
+  },
+  'prism-card-selected-change': {
+    bubbles: true,
+    composed: true,
+    cancelable: false,
+  },
+  'prism-card-group-selection-change': {
+    bubbles: true,
+    composed: true,
+    cancelable: false,
+  },
+  'prism-card-list-selection-change': {
+    bubbles: true,
+    composed: true,
+    cancelable: false,
+  },
+  'prism-card-list-page-change': {
+    bubbles: true,
+    composed: true,
+    cancelable: false,
+  },
+  'prism-card-list-load-more-request': {
+    bubbles: true,
+    composed: true,
+    cancelable: false,
+  },
+  'prism-card-list-retry-request': {
+    bubbles: true,
+    composed: true,
+    cancelable: false,
+  },
+  'prism-card-list-clear-filters-request': {
+    bubbles: true,
+    composed: true,
+    cancelable: false,
+  },
+  'prism-card-list-reorder': {
+    bubbles: true,
+    composed: true,
+    cancelable: false,
+  },
+  'prism-card-list-reorder-revert': {
+    bubbles: true,
+    composed: true,
+    cancelable: false,
+  },
+} as const satisfies { [K in keyof PrismEventMap]: Required<EmitOptions> };
+
 /**
  * Dispatch a public Prism event. Names are literals from `PrismEventMap`.
  * Defaults: bubbling, composed, not cancelable.
@@ -100,12 +176,13 @@ export function emit<K extends keyof PrismEventMap>(
 ): boolean {
   const detail = rest[0];
   const options = rest[1] ?? {};
+  const defaults = PUBLIC_EVENT_OPTIONS[name];
   return host.dispatchEvent(
     new CustomEvent(name, {
       detail,
-      bubbles: options.bubbles ?? true,
-      composed: options.composed ?? true,
-      cancelable: options.cancelable ?? false,
+      bubbles: options.bubbles ?? defaults.bubbles,
+      composed: options.composed ?? defaults.composed,
+      cancelable: options.cancelable ?? defaults.cancelable,
     }),
   );
 }

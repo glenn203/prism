@@ -73,7 +73,7 @@ prism-radio-group::part(dot) {
   background: var(--prism-color-accent);
 }
 :is(prism-checkbox, prism-radio-group):state(invalid)::part(edge) {
-  border-color: var(--prism-color-error);
+  border-color: var(--prism-color-danger);
 }
 :is(prism-checkbox, prism-radio-group)::part(message-box) {
   margin: 0;

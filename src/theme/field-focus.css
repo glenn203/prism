@@ -30,7 +30,7 @@ prism-select::part(trigger) {
     prism-text-area
   ):state(invalid)::part(input),
 prism-select:state(invalid)::part(trigger) {
-  --_focus-border: var(--prism-color-error);
+  --_focus-border: var(--prism-color-danger);
   --_focus-ring: var(--prism-focus-ring-error-color);
   --_focus-halo: var(--prism-focus-halo-error-color);
 }

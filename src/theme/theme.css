@@ -20,8 +20,8 @@
 
 /* ---------- Button ---------- */
 prism-button::part(base) {
-  --_bg: var(--prism-color-accent);
-  --_on: var(--prism-color-on-accent);
+  --_bg: var(--_intent-high-bg, var(--prism-color-accent));
+  --_on: var(--_intent-high-fg, var(--prism-color-on-accent));
   --_bg-hover: var(--prism-color-accent-hover);
   --_bg-pressed: var(--prism-color-accent-active);
   --_bg-selected: var(--prism-color-accent-active);
@@ -52,59 +52,56 @@ prism-button:state(pressed)::part(base) {
 }
 /* Variants. Each only names its
  * colours; hover/pressed/selected/disabled come from the shared state layer. */
-/* Soft accent: opaque 8% accent tint over the page bg, accent text (the
- * accent-text role, which is AA on the tint in both themes). */
-prism-button[variant='soft'][intent='accent']::part(base) {
-  --_bg: color-mix(
+prism-button[variant='solid']::part(base) {
+  --_bg: var(--_intent-high-bg);
+  --_on: var(--_intent-high-fg, var(--prism-color-on-solid));
+}
+/* Non-accent solid fills have no dedicated hover token; the state layer
+ * mixes the on-colour into the fill. Accent keeps accent-hover/active. */
+prism-button[variant='solid']:not([intent='accent'])::part(base) {
+  --_bg-hover: color-mix(
     in oklch,
-    var(--prism-color-bg),
-    var(--prism-color-accent) 8%
+    var(--_bg),
+    var(--_on) var(--prism-state-hover, 6%)
   );
-  --_on: var(--prism-color-accent-text);
+  --_bg-pressed: color-mix(
+    in oklch,
+    var(--_bg),
+    var(--_on) var(--prism-state-pressed, 12%)
+  );
+  --_bg-selected: color-mix(
+    in oklch,
+    var(--_bg),
+    var(--_on) var(--prism-state-selected, 11%)
+  );
+}
+/* Soft: the intent's light tint and coloured text, for every intent. */
+prism-button[variant='soft']::part(base) {
+  --_bg: var(--_intent-low-bg);
+  --_on: var(--_intent-low-fg);
   --_bg-hover: var(--prism-color-surface-hover);
   --_bg-pressed: var(--prism-color-surface-pressed);
   --_bg-selected: var(--prism-color-surface-pressed);
 }
-@supports not (color: color-mix(in oklch, red, blue)) {
-  prism-button[variant='soft'][intent='accent']::part(base) {
-    --_bg: var(--prism-color-surface-hover);
-  }
-  prism-button[variant='soft'][intent='danger']::part(base) {
-    --_bg: var(--prism-color-error-surface);
-  }
-}
-/* Ghost: transparent, no visible border, on-colour veil on hover. */
+/* Ghost: transparent, no visible border, intent-coloured text, on-colour
+ * veil on hover. */
 prism-button[variant='ghost']::part(base) {
   --_bg: transparent;
-  --_on: var(--prism-color-text);
+  --_on: var(--_intent-low-fg);
   --_bg-hover: var(--prism-color-surface-hover);
   --_bg-pressed: var(--prism-color-surface-pressed);
   --_bg-selected: var(--prism-color-surface-pressed);
   --_border: transparent;
 }
-/* Soft danger: the error box's soft tint, made opaque. An srgb mix of the
- * error-surface base over color-bg is exactly what the 8% translucent
- * error-surface composites to, so the button matches the error box. */
-prism-button[variant='soft'][intent='danger']::part(base) {
-  --_bg: color-mix(
-    in srgb,
-    var(--prism-color-bg),
-    var(--prism-color-error-surface-base) 8%
-  );
-  --_on: var(--prism-color-on-error-surface);
-  --_bg-hover: var(--prism-color-surface-hover);
-  --_bg-pressed: var(--prism-color-surface-pressed);
-  --_bg-selected: var(--prism-color-surface-pressed);
-}
-/* Outline: transparent fill, a >= 3:1 border that never changes with state,
- * on-colour veil on hover. */
+/* Outline: transparent fill, an intent-coloured border that never changes
+ * with state, on-colour veil on hover. */
 prism-button[variant='outline']::part(base) {
   --_bg: transparent;
-  --_on: var(--prism-color-text);
+  --_on: var(--_intent-low-fg);
   --_bg-hover: var(--prism-color-surface-hover);
   --_bg-pressed: var(--prism-color-surface-pressed);
   --_bg-selected: var(--prism-color-surface-pressed);
-  --_border: var(--prism-color-border-strong);
+  --_border: var(--_intent-high-bg);
 }
 prism-button::part(base):focus-visible {
   box-shadow:
@@ -121,7 +118,7 @@ prism-button::part(base):focus-visible {
 }
 /* Disabled: shared inert look, no state-layer change. Ghost stays
  * transparent and borderless. Selectors include [variant][intent] so they
- * beat the two-attribute variant rules. */
+ * beat the variant and intent rules. */
 prism-button[variant][intent]:state(disabled)::part(base) {
   --_bg: var(--prism-color-surface);
   --_on: var(--prism-color-text-muted);
@@ -214,7 +211,7 @@ prism-button[variant='ghost'][intent]:state(disabled)::part(base) {
     prism-otp-input,
     prism-text-area
   ):state(invalid)::part(input) {
-  border-color: var(--prism-color-error);
+  border-color: var(--prism-color-danger);
 }
 :is(
     prism-text-input,
@@ -310,7 +307,7 @@ prism-select::part(description) {
   color: var(--prism-color-text-muted);
 }
 prism-select:state(invalid)::part(trigger) {
-  border-color: var(--prism-color-error);
+  border-color: var(--prism-color-danger);
 }
 /* ---------- Field focus (text-style inputs and select) ----------
  * The border turns the full focus colour and gains an inset line
@@ -338,7 +335,7 @@ prism-select::part(trigger) {
     prism-text-area
   ):state(invalid)::part(input),
 prism-select:state(invalid)::part(trigger) {
-  --_focus-border: var(--prism-color-error);
+  --_focus-border: var(--prism-color-danger);
   --_focus-ring: var(--prism-focus-ring-error-color);
   --_focus-halo: var(--prism-focus-halo-error-color);
 }
@@ -397,8 +394,8 @@ prism-message-box {
   );
   box-sizing: border-box;
   border: none;
-  background: var(--prism-color-error-surface);
-  color: var(--prism-color-on-error-surface);
+  background: var(--prism-color-danger-surface-subtle);
+  color: var(--prism-color-on-danger-surface-subtle);
   box-shadow: none;
   pointer-events: none;
 }
@@ -449,8 +446,8 @@ prism-select::part(message-box) {
   padding-inline: var(--prism-space-3);
   border: none;
   border-radius: 0 0 var(--prism-radius-5) var(--prism-radius-5);
-  background: var(--prism-color-error-surface);
-  color: var(--prism-color-on-error-surface);
+  background: var(--prism-color-danger-surface-subtle);
+  color: var(--prism-color-on-danger-surface-subtle);
   box-shadow: none;
   pointer-events: none;
 }
@@ -593,7 +590,7 @@ prism-otp-input::part(message-box) {
   border: none;
   border-radius: 0;
   background: transparent;
-  color: var(--prism-color-on-error-surface);
+  color: var(--prism-color-on-danger-surface-subtle);
   box-shadow: none;
 }
 prism-otp-input::part(message-box)::before,
@@ -637,14 +634,14 @@ prism-otp-input::part(cell-active) {
       var(--prism-focus-halo);
 }
 prism-otp-input:state(invalid)::part(cell) {
-  border-color: var(--prism-color-error);
+  border-color: var(--prism-color-danger);
 }
 prism-otp-input:state(invalid)::part(cell-active) {
   box-shadow:
     0 0 0 var(--prism-focus-ring-offset) var(--prism-color-bg),
     0 0 var(--prism-focus-ring-blur)
       calc(var(--prism-focus-ring-offset) + var(--prism-focus-ring-width))
-      var(--prism-color-error),
+      var(--prism-color-danger),
     0 0 0
       calc(
         var(--prism-focus-ring-offset) + var(--prism-focus-ring-width) +
@@ -721,8 +718,8 @@ prism-otp-input:state(disabled)::part(cell) {
 }
 
 /* ---------- Icon button ----------
- * Always ghost: transparent fill, on-colour overlay on hover and press. The
- * icon rests muted and takes the full text colour on hover. */
+ * Default: ghost, transparent fill, on-colour overlay on hover and press.
+ * The icon rests muted and takes the full text colour on hover. */
 prism-icon-button::part(base),
 prism-menu::part(trigger-base) {
   --_bg: transparent;
@@ -730,6 +727,7 @@ prism-menu::part(trigger-base) {
   --_bg-hover: var(--prism-color-surface-hover);
   --_bg-pressed: var(--prism-color-surface-pressed);
   --_bg-selected: var(--prism-color-surface-pressed);
+  border-color: var(--_border, transparent);
   color: var(--prism-color-text-muted);
   user-select: none;
   transition:
@@ -765,8 +763,68 @@ prism-menu::part(trigger-base):focus-visible {
       )
       var(--prism-focus-halo);
 }
-prism-icon-button:state(disabled)::part(base) {
+/* Variant sets weight; intent supplies colour from the host palette.
+ * Menu trigger is not part of this matrix. */
+prism-icon-button[variant='solid']::part(base) {
+  --_bg: var(--_intent-high-bg);
+  --_on: var(--_intent-high-fg, var(--prism-color-on-solid));
+  --_bg-hover: color-mix(
+    in oklch,
+    var(--_bg),
+    var(--_on) var(--prism-state-hover, 6%)
+  );
+  --_bg-pressed: color-mix(
+    in oklch,
+    var(--_bg),
+    var(--_on) var(--prism-state-pressed, 12%)
+  );
+  --_bg-selected: color-mix(
+    in oklch,
+    var(--_bg),
+    var(--_on) var(--prism-state-selected, 11%)
+  );
+  color: var(--_on);
+}
+prism-icon-button[variant='soft']::part(base) {
+  --_bg: var(--_intent-low-bg);
+  --_on: var(--_intent-low-fg);
+  --_bg-hover: var(--prism-color-surface-hover);
+  --_bg-pressed: var(--prism-color-surface-pressed);
+  --_bg-selected: var(--prism-color-surface-pressed);
+  color: var(--_on);
+}
+prism-icon-button[variant='outline']::part(base) {
+  --_bg: transparent;
+  --_on: var(--_intent-low-fg);
+  --_bg-hover: var(--prism-color-surface-hover);
+  --_bg-pressed: var(--prism-color-surface-pressed);
+  --_bg-selected: var(--prism-color-surface-pressed);
+  --_border: var(--_intent-high-bg);
+  color: var(--_on);
+}
+prism-icon-button[variant='ghost']::part(base) {
+  --_bg: transparent;
+  --_on: var(--_intent-low-fg);
+  --_bg-hover: var(--prism-color-surface-hover);
+  --_bg-pressed: var(--prism-color-surface-pressed);
+  --_bg-selected: var(--prism-color-surface-pressed);
+  --_border: transparent;
+  color: var(--_on);
+}
+/* Default ghost + neutral keeps a muted rest colour; hover still uses --_on. */
+prism-icon-button[variant='ghost'][intent='neutral']::part(base) {
   color: var(--prism-color-text-muted);
+  --_on: var(--prism-color-text);
+}
+prism-icon-button[variant][intent]:state(disabled)::part(base) {
+  --_bg: var(--prism-color-surface);
+  --_on: var(--prism-color-text-muted);
+  --_border: var(--prism-color-border);
+  color: var(--prism-color-text-muted);
+}
+prism-icon-button[variant='ghost'][intent]:state(disabled)::part(base) {
+  --_bg: transparent;
+  --_border: transparent;
 }
 /* ---------- Menu ----------
  * Popup uses the shared elevation level, like the select popup. */
@@ -940,7 +998,13 @@ prism-card-title::part(toggle):focus-visible {
 prism-card-skeleton::part(line) {
   background: var(
     --prism-card-skeleton-fill,
-    var(--prism-color-surface-pressed)
+    var(
+      --prism-color-surface-pressed,
+      var(
+        --prism-color-neutral-surface,
+        color-mix(in srgb, CanvasText 18%, Canvas)
+      )
+    )
   );
   border-radius: var(--prism-radius-3);
   animation: prism-card-pulse 1.6s var(--prism-ease-standard) infinite;
@@ -1515,7 +1579,7 @@ prism-radio-group::part(dot) {
   background: var(--prism-color-accent);
 }
 :is(prism-checkbox, prism-radio-group):state(invalid)::part(edge) {
-  border-color: var(--prism-color-error);
+  border-color: var(--prism-color-danger);
 }
 :is(prism-checkbox, prism-radio-group)::part(message-box) {
   margin: 0;
@@ -1625,7 +1689,7 @@ prism-segmented-control:state(disabled)::part(indicator) {
   background: var(--prism-color-text-muted);
 }
 prism-segmented-control:state(invalid)::part(track) {
-  border-color: var(--prism-color-error);
+  border-color: var(--prism-color-danger);
 }
 prism-segmented-control::part(description) {
   margin-block-start: var(--prism-space-1);

@@ -121,15 +121,23 @@ prism-tab::part(base) {
 Colour meaning is `intent` (`neutral`, `accent`, `info`, `success`, `warning`,
 `danger`). Visual weight is `variant` (`solid`, `soft`, `outline`, `ghost`).
 Button defaults to `solid` + `accent`. Icon button defaults to `ghost` +
-`neutral`. The former `destructive` look is `soft` + `danger`.
+`neutral`. The former `destructive` look is `soft` + `danger`. Button, Icon
+button and Tag all read one intent table of custom properties
+(`--_intent-low-bg/fg`, `--_intent-high-bg/fg` from `src/internal/tones.ts`).
+Variant only picks the weight:
 
-| Variant + intent (defaults in bold) | Fill (`--_bg`)                                                | Text (`--_on`)      | Border          |
-| ----------------------------------- | ------------------------------------------------------------- | ------------------- | --------------- |
-| **`solid` + `accent`**              | `color-accent` (solid)                                        | `color-on-accent`   | transparent     |
-| `soft` + `accent`                   | `color-mix(in oklch, bg, accent 8%)`, about an 8% accent tint | `color-accent-text` | transparent     |
-| `ghost`                             | transparent                                                   | `color-text`        | none            |
-| `outline` + `neutral`               | transparent                                                   | `color-text`        | `border-strong` |
-| `soft` + `danger`                   | soft red tint, identical to the error box over `bg`           | `on-error-surface`  | transparent     |
+| Variant   | Fill (`--_bg`)             | Text (`--_on`)                      | Border              |
+| --------- | -------------------------- | ----------------------------------- | ------------------- |
+| `solid`   | `--_intent-high-bg`        | `--_intent-high-fg` (or `on-solid`) | transparent         |
+| `soft`    | `--_intent-low-bg` (light) | `--_intent-low-fg`                  | transparent         |
+| `outline` | transparent                | `--_intent-low-fg`                  | `--_intent-high-bg` |
+| `ghost`   | transparent                | `--_intent-low-fg`                  | none                |
+
+So `soft` stays a light tint for every intent, `solid` + `danger` is the solid
+danger red, and `outline` / `ghost` follow the intent colour. Icon button
+defaults (`ghost` + `neutral`) keep a muted rest colour and pick up the full
+text colour on hover. The message box keeps its own 8% danger tint
+(`danger-surface-subtle`); it is not the Tag/Button soft fill.
 
 All variants use the shared state layer, the same focus ring and the same
 inert disabled look.
@@ -313,13 +321,13 @@ fromList, toList }`, positions are 1-based) and `prism-card-list-reorder-revert`
 Extracted from the card stories and recipes. **Tag** (`variant`, `intent`), **Badge** (count), **Description list**
 (label/value pairs).
 
-| Element                  | Role and props                                                                                                                                                                     |
-| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `prism-tag`              | Short word with meaning. `variant` (solid, soft, ghost), `intent`, `size` (sm 20px, md 24px). Behaviors: read-only, `dismissible`, `selectable`, `trigger`.                        |
-| `prism-badge`            | A count on another control (`count`, `max` 99, `show-zero`, optional `tone`). Not clickable. The parent carries the name, the badge the number. For a status word, use Tag.        |
-| `prism-avatar`           | Person or entity. `name` (initials fallback, accessible name), `src`, `size` xs to xl (24, 32, 40, 48, 64px), `shape`, `decorative` when the name is written beside it.            |
-| `prism-progress`         | Native `<progress>` named by `<label for>`. `label` (required), `value`, `max`, `value-text` (also `aria-valuetext`), `show-value`, `hide-label`, `tone`. No value: indeterminate. |
-| `prism-description-list` | Native `<dl>` of `<dt>`/`<dd>` pairs. `label`, `orientation` (horizontal, vertical). Children `prism-description-list-item` with `label`.                                          |
+| Element                  | Role and props                                                                                                                                                                       |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `prism-tag`              | Short word with meaning. `variant` (solid, soft, ghost), `intent`, `size` (sm 20px, md 24px). Behaviors: read-only, `dismissible`, `selectable`, `trigger`.                          |
+| `prism-badge`            | A count on another control (`count`, `max` 99, `show-zero`, optional `intent`). Not clickable. The parent carries the name, the badge the number. For a status word, use Tag.        |
+| `prism-avatar`           | Person or entity. `name` (initials fallback, accessible name), `src`, `size` xs to xl (24, 32, 40, 48, 64px), `shape`, `decorative` when the name is written beside it.              |
+| `prism-progress`         | Native `<progress>` named by `<label for>`. `label` (required), `value`, `max`, `value-text` (also `aria-valuetext`), `show-value`, `hide-label`, `intent`. No value: indeterminate. |
+| `prism-description-list` | Native `<dl>` of `<dt>`/`<dd>` pairs. `label`, `orientation` (horizontal, vertical). Children `prism-description-list-item` with `label`.                                            |
 
 Rules: the word carries the meaning, never colour alone (Tag text, Progress
 value text, Description list labels). Tag selected shows a solid border.
@@ -355,7 +363,7 @@ Running indicator for an in-progress job) and **prism-icon**
 | Element                   | Role and props                                                                                                                                                                                                                                                                                   |
 | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `prism-switch`            | On/off setting that applies at once. Native `input type="checkbox" switch` (a labelled checkbox where `switch` is not supported), named only by a `<label for>`. `label` (required), `checked`, `disabled`, `name`, `value` (default "on"), `size` (sm, md, lg), `hide-label`, `label-position`. |
-| `prism-running-indicator` | Something is running now. `role="status"`. `label` (default "Running"), `show-label`, `size` (sm 16px, md 24px, lg 40px), `tone` (default accent).                                                                                                                                               |
+| `prism-running-indicator` | Something is running now. `role="status"`. `label` (default "Running"), `show-label`, `size` (sm 16px, md 24px, lg 40px), `intent` (default accent).                                                                                                                                             |
 
 **Switch.**
 
@@ -402,7 +410,7 @@ Running indicator for an in-progress job) and **prism-icon**
 
 **Running indicator.**
 
-- One solid dot and one ring, both in the tone's solid colour, drawn in a 24 unit
+- One solid dot and one ring, both in the intent's solid colour, drawn in a 24 unit
   box that scales to 16, 24 or 40px. The ring grows from radius 4 to 9 and fades
   from 60% opacity to nothing (stroke 2) while the dot swells from 4 to 4.6 and
   from 100% to 85% opacity and back, both on the same clock.
@@ -410,29 +418,29 @@ Running indicator for an in-progress job) and **prism-icon**
   in all, repeating. In the rest the ring is invisible and the dot is at rest.
   Written as CSS keyframes with linear easing; `--prism-running-cycle` sets the
   whole cycle (the pulse is the first 70.6% of it).
-- The dot is the tone's solid colour, >= 3:1 on the page in every tone and both
+- The dot is the intent's solid colour, >= 3:1 on the page in every intent and both
   themes. The label is always in the page for screen readers.
 - With `prefers-reduced-motion: reduce` nothing moves; the dot stays with a faint ring.
 - In a card header use `size="sm"` with `data-prism-card-icon`, which seats it ahead
   of the title (see the Running job recipe). Swap it for a Tag when the job ends.
 
-#### Tone palette
+#### Intent palette
 
-Six tones: neutral, info, success, warning, danger, accent. They live in
+Six intents: neutral, info, success, warning, danger, accent. They live in
 `src/internal/tones.ts` as private `--_intent-low-bg/fg` and `--_intent-high-bg/fg`
 and read colour roles (`color-info`, `color-info-text`, `color-info-surface`
 and the same for success, warning and danger; `color-accent`,
 `color-accent-text`, `color-accent-surface`; `color-neutral`,
-`color-neutral-surface`), so every tone follows the theme. The tints sit at L 0.915 (dark L 0.30) with real chroma, and the text roles run near the Display P3 edge, so tags read as colour rather than grey-white; every pair is still 4.5:1 or more. Solid fills use
+`color-neutral-surface`), so every intent follows the theme. The tints sit at L 0.915 (dark L 0.30) with real chroma, and the text roles run near the Display P3 edge, so tags read as colour rather than grey-white; every pair is still 4.5:1 or more. Solid fills use
 `color-on-solid` for their text (white in light, ink in dark). A hex fallback
-sits in each `var()`. `test/tokens.test.mjs` checks every tone in both themes,
+sits in each `var()`. `test/tokens.test.mjs` checks every intent in both themes,
 on sRGB and on Display P3: low text 4.5:1 on its tint, page and surface, high
 text 4.5:1 on its fill, and the fill 3:1 against the page and the progress
 track.
 
 Open questions: (1) Tag `variant`: the Tag spec lists solid, soft and ghost, the
 a second spec says ghost was dropped and outline is deferred. All
-three are built. (2) Tag `size` and Badge `tone` are not in the specs.
+three are built. (2) Tag `size` and Badge `intent` are not in the specs.
 (3) Whether Avatar gets a presence `status`.
 
 - **Dashboard rows** (recipe, `showcase/recipes/dashboard-rows.ts`): three

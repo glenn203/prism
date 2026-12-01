@@ -24,7 +24,7 @@ prism-segmented-control:state(disabled)::part(indicator) {
   background: var(--prism-color-text-muted);
 }
 prism-segmented-control:state(invalid)::part(track) {
-  border-color: var(--prism-color-error);
+  border-color: var(--prism-color-danger);
 }
 prism-segmented-control::part(description) {
   margin-block-start: var(--prism-space-1);

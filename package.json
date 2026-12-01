@@ -265,7 +265,7 @@
     "lint": "eslint . && stylelint 'src/**/*.css' 'showcase/**/*.css' 'src/**/*.ts' && node scripts/check-prefixes.mjs && node scripts/build-theme.mjs check && tsc --noEmit && node scripts/check-cssprop.mjs && node scripts/check-manifest.mjs",
     "format": "prettier . --write",
     "format:check": "prettier . --check",
-    "check": "pnpm lint && pnpm format:check && node --test test/tokens.test.mjs",
+    "check": "pnpm lint && pnpm format:check && node --test test/tokens.test.mjs && pnpm test:docs",
     "test": "node --test test/tokens.test.mjs && playwright test --project=chromium",
     "test:browsers": "playwright test --project=firefox --project=webkit",
     "test:docs": "playwright test --config test/docs-pages.config.ts --project=chromium",

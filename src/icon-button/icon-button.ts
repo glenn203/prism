@@ -6,6 +6,7 @@ import { contextControlSize, controlSize } from '../internal/control-styles.js';
 import { devError } from '../internal/dev.js';
 import { pressDepth } from '../internal/press-scale.js';
 import { stateLayer } from '../internal/state-layer.js';
+import { intentPalette } from '../internal/tones.js';
 import type { Intent, Variant } from '../internal/types.js';
 
 /**
@@ -23,6 +24,7 @@ import type { Intent, Variant } from '../internal/types.js';
  */
 export class PrismIconButton extends ButtonBase {
   static override styles = [
+    intentPalette('intent', 'neutral'),
     controlSize,
     contextControlSize,
     css`

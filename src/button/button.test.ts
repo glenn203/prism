@@ -112,21 +112,21 @@ import { expected, near, painted, PCT } from '../../test/paint.js';
   const ATTR: Record<(typeof V)[number], string> = {
     solid: 'variant="solid" intent="accent"',
     soft: 'variant="soft" intent="accent"',
-    ghost: 'variant="ghost"',
-    outline: 'variant="outline"',
+    ghost: 'variant="ghost" intent="neutral"',
+    outline: 'variant="outline" intent="neutral"',
     danger: 'variant="soft" intent="danger"',
   };
   const BG: Record<(typeof V)[number], [string, string]> = {
     solid: ['var(--prism-color-accent)', 'var(--prism-color-on-accent)'],
     soft: [
-      'color-mix(in oklch, var(--prism-color-bg), var(--prism-color-accent) 8%)',
+      'var(--prism-color-accent-surface)',
       'var(--prism-color-accent-text)',
     ],
     ghost: ['transparent', 'var(--prism-color-text)'],
     outline: ['transparent', 'var(--prism-color-text)'],
     danger: [
-      'color-mix(in srgb, var(--prism-color-bg), var(--prism-color-error-surface-base) 8%)',
-      'var(--prism-color-on-error-surface)',
+      'var(--prism-color-danger-surface)',
+      'var(--prism-color-danger-text)',
     ],
   };
 
@@ -281,7 +281,7 @@ import { expected, near, painted, PCT } from '../../test/paint.js';
     });
   }
 
-  test('ghost has no visible border; outline keeps a border-strong border', async ({
+  test('ghost has no visible border; outline uses the intent solid as its border', async ({
     page,
   }) => {
     await setup(page);
@@ -289,40 +289,22 @@ import { expected, near, painted, PCT } from '../../test/paint.js';
       await probe(page, 'transparent', 'border-top-color'),
     );
     expect(await css(page.locator('#outline'), 'border-top-color')).toBe(
-      await probe(page, 'var(--prism-color-border-strong)', 'border-top-color'),
+      await probe(page, 'var(--prism-color-neutral)', 'border-top-color'),
     );
   });
 
-  test('soft danger rest fill equals the error box (error-surface) over bg', async ({
+  test('soft danger rest fill is the light danger-surface tint', async ({
     page,
   }) => {
     await setup(page);
-    const box = await page.evaluate(() => {
-      const c = document.createElement('canvas');
-      c.width = c.height = 1;
-      const x = c.getContext('2d')!;
-      const cs = getComputedStyle(document.documentElement);
-      x.fillStyle = cs.getPropertyValue('--prism-color-bg');
-      x.fillRect(0, 0, 1, 1);
-      const p = document.createElement('div');
-      p.style.color = 'var(--prism-color-error-surface)';
-      document.body.append(p);
-      x.fillStyle = getComputedStyle(p).color;
-      p.remove();
-      x.fillRect(0, 0, 1, 1);
-      return [...x.getImageData(0, 0, 1, 1).data.slice(0, 3)];
-    });
-    const btn = await page.locator('#danger').evaluate((el) => {
-      const c = document.createElement('canvas');
-      c.width = c.height = 1;
-      const x = c.getContext('2d')!;
-      x.fillStyle = getComputedStyle(
-        el.shadowRoot!.querySelector('[part=base]')!,
-      ).backgroundColor;
-      x.fillRect(0, 0, 1, 1);
-      return [...x.getImageData(0, 0, 1, 1).data.slice(0, 3)];
-    });
-    console.log('error box', box, 'button', btn);
-    btn.forEach((v, i) => expect(Math.abs(v - box[i]!)).toBeLessThanOrEqual(1));
+    expect(await css(page.locator('#danger'), 'background-color')).toBe(
+      await probe(page, 'var(--prism-color-danger-surface)'),
+    );
+    expect(await css(page.locator('#danger'), 'background-color')).not.toBe(
+      await probe(page, 'var(--prism-color-danger)'),
+    );
+    expect(await css(page.locator('#danger'), 'color')).toBe(
+      await probe(page, 'var(--prism-color-danger-text)', 'color'),
+    );
   });
 }

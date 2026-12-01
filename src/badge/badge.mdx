@@ -7,14 +7,14 @@ import * as Stories from './badge.stories';
 
 A small count that sits on another control. The parent carries the name; the
 badge carries the number. For a short status word (Live, Running, Stopped)
-use Tag with a `tone`.
+use Tag with an `intent`.
 
 `count` is the number; above `max` (default 99) it reads "99+". A zero count
 is hidden unless `show-zero`. The badge is not a button: you click the
 parent. Put it inside the control it counts, so the control reads
 "Updates 48".
 
-`tone` uses Tag's enum and defaults to `accent`.
+`intent` uses Tag's enum and defaults to `accent`.
 
 Style the look with `::part()` and `:state()`. Global color, typography, space
 and motion tokens are documented under Foundations.

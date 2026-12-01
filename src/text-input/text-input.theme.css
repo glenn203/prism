@@ -87,7 +87,7 @@
     prism-otp-input,
     prism-text-area
   ):state(invalid)::part(input) {
-  border-color: var(--prism-color-error);
+  border-color: var(--prism-color-danger);
 }
 :is(
     prism-text-input,

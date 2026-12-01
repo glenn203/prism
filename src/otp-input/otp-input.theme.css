@@ -19,7 +19,7 @@ prism-otp-input::part(message-box) {
   border: none;
   border-radius: 0;
   background: transparent;
-  color: var(--prism-color-on-error-surface);
+  color: var(--prism-color-on-danger-surface-subtle);
   box-shadow: none;
 }
 prism-otp-input::part(message-box)::before,
@@ -63,14 +63,14 @@ prism-otp-input::part(cell-active) {
       var(--prism-focus-halo);
 }
 prism-otp-input:state(invalid)::part(cell) {
-  border-color: var(--prism-color-error);
+  border-color: var(--prism-color-danger);
 }
 prism-otp-input:state(invalid)::part(cell-active) {
   box-shadow:
     0 0 0 var(--prism-focus-ring-offset) var(--prism-color-bg),
     0 0 var(--prism-focus-ring-blur)
       calc(var(--prism-focus-ring-offset) + var(--prism-focus-ring-width))
-      var(--prism-color-error),
+      var(--prism-color-danger),
     0 0 0
       calc(
         var(--prism-focus-ring-offset) + var(--prism-focus-ring-width) +

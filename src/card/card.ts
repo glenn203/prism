@@ -332,7 +332,11 @@ export class PrismCard extends LitElement {
     this.toggleFromControl(!this.selected);
   };
 
-  /** The title of a collapsible card asked to flip open. */
+  /**
+   * The title of a collapsible card asked to flip open.
+   *
+   * @internal
+   */
   toggleOpen(): void {
     this.#collapse.toggle();
   }

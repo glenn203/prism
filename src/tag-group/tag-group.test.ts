@@ -121,7 +121,7 @@ test.describe('prism-tag-group', () => {
         });
     });
     await page.getByRole('button', { name: 'Remove tag: Aperture' }).click();
-    await expect(page.getByText('Aperture')).toHaveCount(0);
+    await expect(page.getByText('Aperture', { exact: true })).toHaveCount(0);
 
     await page.waitForFunction(() => {
       const host = document.getElementById('g');

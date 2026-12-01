@@ -9,6 +9,7 @@ import {
   textRole,
 } from '../internal/control-styles.js';
 import { stateLayer } from '../internal/state-layer.js';
+import { intentPalette } from '../internal/tones.js';
 import type { Intent, Variant } from '../internal/types.js';
 
 /**
@@ -38,6 +39,7 @@ import type { Intent, Variant } from '../internal/types.js';
 export class PrismButton extends ButtonBase {
   // Structural only: token-driven sizing and type, no color.
   static override styles = [
+    intentPalette('intent', 'accent'),
     controlSize,
     contextButtonSize,
     css`
