@@ -22,7 +22,7 @@ Property and value renames:
 | Message box                        | `intent="error"` (default)      | `intent="danger"`                                 |
 | Card skeleton                      | `shape` (`text` / `card`)       | unchanged (already renamed in the lean card API)  |
 
-Visual changes: soft, outline and ghost now follow `intent`. Soft uses the intent's light tint for every intent (an unmatched soft no longer falls through to solid accent). Outline uses the intent's high colour for the border and its text colour for the label. Ghost uses the intent's text colour on a transparent fill. Because Button defaults to `intent="accent"`, a bare `variant="outline"` or `variant="ghost"` is now accent-coloured. Set `intent="neutral"` for the former look.
+Visual changes: soft, outline and ghost now follow `intent`. Soft uses the intent's light tint for every intent (an unmatched soft no longer falls through to solid accent). Outline uses the intent's high colour for the border and its text colour for the label, except outline + neutral, which keeps the former border-strong (neutral-500) edge. Ghost uses the intent's text colour on a transparent fill. Because Button defaults to `intent="accent"`, a bare `variant="outline"` or `variant="ghost"` is now accent-coloured. Set `intent="neutral"` for the former look.
 
 Event renames:
 

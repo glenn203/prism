@@ -17,5 +17,8 @@ export default defineConfig({
     cwd: repo,
     url: 'http://127.0.0.1:6007/index.json',
     reuseExistingServer: !process.env.CI,
+    // Storybook is built first when storybook-static is missing; 60s is tight
+    // on a slow machine.
+    timeout: 300_000,
   },
 });

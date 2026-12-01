@@ -103,6 +103,12 @@ prism-button[variant='outline']::part(base) {
   --_bg-selected: var(--prism-color-surface-pressed);
   --_border: var(--_intent-high-bg);
 }
+/* Outline + neutral keeps the former border-strong edge (neutral-500),
+ * which holds 3:1 on the page. Other intents still use the high fill. */
+prism-button[variant='outline'][intent='neutral']::part(base) {
+  --_border: var(--prism-color-border-strong);
+}
+
 prism-button::part(base):focus-visible {
   box-shadow:
     0 0 0 var(--prism-focus-ring-offset) var(--prism-color-bg),
@@ -128,52 +134,71 @@ prism-button[variant='ghost'][intent]:state(disabled)::part(base) {
   --_bg: transparent;
   --_border: transparent;
 }
-/* Light theme only: mid-chroma solid fills darken on press and on
- * selected-hover so the on-solid label stays at least 4.5:1. The default
- * state layer mixes the light on-colour into the fill and lifts those
- * solids too far. Accent stays on the default overlay: its fill is already
- * near-black. */
-:root:not([data-prism-theme='dark'], [data-prism-theme='auto'])
-  prism-button[variant='solid'][intent='info']::part(base),
-:root:not([data-prism-theme='dark'], [data-prism-theme='auto'])
-  prism-button[variant='solid'][intent='success']::part(base),
-:root:not([data-prism-theme='dark'], [data-prism-theme='auto'])
-  prism-button[variant='solid'][intent='warning']::part(base),
-[data-prism-theme='light']
-  prism-button[variant='solid'][intent='info']::part(base),
-[data-prism-theme='light']
-  prism-button[variant='solid'][intent='success']::part(base),
-[data-prism-theme='light']
-  prism-button[variant='solid'][intent='warning']::part(base) {
-  --_prism-ov-pressed: color-mix(
+/* Mid-chroma solid press/selected-hover darken, scoped to the nearest
+ * theme. Set on the theme root or section so a nested dark section on a
+ * light page does not inherit a light-root descendant rule. Dark scopes
+ * set the properties to initial so the component rule's var() fallback
+ * (the usual on-colour mix) applies. */
+:root:not([data-prism-theme='dark'], [data-prism-theme='auto']),
+[data-prism-theme='light'] {
+  --_prism-solid-mid-ov-pressed: color-mix(
     in srgb,
     CanvasText var(--prism-state-pressed, 12%),
     transparent
   );
-  --_prism-ov-selected-hover: color-mix(
+  --_prism-solid-mid-ov-selected-hover: color-mix(
     in srgb,
     CanvasText var(--prism-state-selected-hover, 15%),
     transparent
   );
 }
 @media (prefers-color-scheme: light) {
-  [data-prism-theme='auto']
-    prism-button[variant='solid'][intent='info']::part(base),
-  [data-prism-theme='auto']
-    prism-button[variant='solid'][intent='success']::part(base),
-  [data-prism-theme='auto']
-    prism-button[variant='solid'][intent='warning']::part(base) {
-    --_prism-ov-pressed: color-mix(
+  [data-prism-theme='auto'] {
+    --_prism-solid-mid-ov-pressed: color-mix(
       in srgb,
       CanvasText var(--prism-state-pressed, 12%),
       transparent
     );
-    --_prism-ov-selected-hover: color-mix(
+    --_prism-solid-mid-ov-selected-hover: color-mix(
       in srgb,
       CanvasText var(--prism-state-selected-hover, 15%),
       transparent
     );
   }
+}
+[data-prism-theme='dark'] {
+  --_prism-solid-mid-ov-pressed: initial;
+  --_prism-solid-mid-ov-selected-hover: initial;
+}
+@media (prefers-color-scheme: dark) {
+  [data-prism-theme='auto'] {
+    --_prism-solid-mid-ov-pressed: initial;
+    --_prism-solid-mid-ov-selected-hover: initial;
+  }
+}
+/* Light mid-chroma solids darken on press and selected-hover so the
+ * on-solid label stays at least 4.5:1. The token is unset in dark, so
+ * the fallback is the usual on-colour mix. Accent stays on that mix:
+ * its fill is already near-black. */
+prism-button[variant='solid'][intent='info']::part(base),
+prism-button[variant='solid'][intent='success']::part(base),
+prism-button[variant='solid'][intent='warning']::part(base) {
+  --_prism-ov-pressed: var(
+    --_prism-solid-mid-ov-pressed,
+    color-mix(
+      in srgb,
+      var(--_on, transparent) var(--prism-state-pressed, 12%),
+      transparent
+    )
+  );
+  --_prism-ov-selected-hover: var(
+    --_prism-solid-mid-ov-selected-hover,
+    color-mix(
+      in srgb,
+      var(--_on, transparent) var(--prism-state-selected-hover, 15%),
+      transparent
+    )
+  );
 }
 
 /* ---------- Text inputs (TextInput, PasswordInput, SearchInput, OtpInput,
@@ -450,8 +475,7 @@ prism-message-box[intent='info'] {
   background: var(--prism-color-message-box-tint);
   color: var(--prism-color-text-muted);
 }
-prism-message-box:not([placement]),
-prism-message-box[placement='bottom'] {
+prism-message-box:not([placement='top']) {
   margin-block-start: calc(-1 * var(--_prism-status-overlap));
   margin-inline: 0;
   padding-block: calc(var(--_prism-status-overlap) + var(--prism-space-3))
@@ -849,6 +873,12 @@ prism-icon-button[variant='outline']::part(base) {
   --_border: var(--_intent-high-bg);
   color: var(--_on);
 }
+/* Outline + neutral keeps the former border-strong edge (neutral-500),
+ * which holds 3:1 on the page. Other intents still use the high fill. */
+prism-icon-button[variant='outline'][intent='neutral']::part(base) {
+  --_border: var(--prism-color-border-strong);
+}
+
 prism-icon-button[variant='ghost']::part(base) {
   --_bg: transparent;
   --_on: var(--_intent-low-fg);
@@ -874,52 +904,29 @@ prism-icon-button[variant='ghost'][intent]:state(disabled)::part(base) {
   --_border: transparent;
 }
 
-/* Light theme only: mid-chroma solid fills darken on press and on
- * selected-hover so the on-solid label stays at least 4.5:1. The default
- * state layer mixes the light on-colour into the fill and lifts those
- * solids too far. Accent stays on the default overlay: its fill is already
- * near-black. */
-:root:not([data-prism-theme='dark'], [data-prism-theme='auto'])
-  prism-icon-button[variant='solid'][intent='info']::part(base),
-:root:not([data-prism-theme='dark'], [data-prism-theme='auto'])
-  prism-icon-button[variant='solid'][intent='success']::part(base),
-:root:not([data-prism-theme='dark'], [data-prism-theme='auto'])
-  prism-icon-button[variant='solid'][intent='warning']::part(base),
-[data-prism-theme='light']
-  prism-icon-button[variant='solid'][intent='info']::part(base),
-[data-prism-theme='light']
-  prism-icon-button[variant='solid'][intent='success']::part(base),
-[data-prism-theme='light']
-  prism-icon-button[variant='solid'][intent='warning']::part(base) {
-  --_prism-ov-pressed: color-mix(
-    in srgb,
-    CanvasText var(--prism-state-pressed, 12%),
-    transparent
-  );
-  --_prism-ov-selected-hover: color-mix(
-    in srgb,
-    CanvasText var(--prism-state-selected-hover, 15%),
-    transparent
-  );
-}
-@media (prefers-color-scheme: light) {
-  [data-prism-theme='auto']
-    prism-icon-button[variant='solid'][intent='info']::part(base),
-  [data-prism-theme='auto']
-    prism-icon-button[variant='solid'][intent='success']::part(base),
-  [data-prism-theme='auto']
-    prism-icon-button[variant='solid'][intent='warning']::part(base) {
-    --_prism-ov-pressed: color-mix(
+/* Light mid-chroma solids darken on press and selected-hover so the
+ * on-solid label stays at least 4.5:1. The token is unset in dark, so
+ * the fallback is the usual on-colour mix. Accent stays on that mix:
+ * its fill is already near-black. */
+prism-icon-button[variant='solid'][intent='info']::part(base),
+prism-icon-button[variant='solid'][intent='success']::part(base),
+prism-icon-button[variant='solid'][intent='warning']::part(base) {
+  --_prism-ov-pressed: var(
+    --_prism-solid-mid-ov-pressed,
+    color-mix(
       in srgb,
-      CanvasText var(--prism-state-pressed, 12%),
+      var(--_on, transparent) var(--prism-state-pressed, 12%),
       transparent
-    );
-    --_prism-ov-selected-hover: color-mix(
+    )
+  );
+  --_prism-ov-selected-hover: var(
+    --_prism-solid-mid-ov-selected-hover,
+    color-mix(
       in srgb,
-      CanvasText var(--prism-state-selected-hover, 15%),
+      var(--_on, transparent) var(--prism-state-selected-hover, 15%),
       transparent
-    );
-  }
+    )
+  );
 }
 /* ---------- Menu ----------
  * Popup uses the shared elevation level, like the select popup. */
@@ -1370,52 +1377,29 @@ prism-tag:state(disabled)::part(base) {
   opacity: 0.6;
 }
 
-/* Light theme only: mid-chroma solid fills darken on press and on
- * selected-hover so the on-solid label stays at least 4.5:1. The default
- * state layer mixes the light on-colour into the fill and lifts those
- * solids too far. Accent stays on the default overlay: its fill is already
- * near-black. */
-:root:not([data-prism-theme='dark'], [data-prism-theme='auto'])
-  prism-tag[variant='solid'][intent='info']::part(base),
-:root:not([data-prism-theme='dark'], [data-prism-theme='auto'])
-  prism-tag[variant='solid'][intent='success']::part(base),
-:root:not([data-prism-theme='dark'], [data-prism-theme='auto'])
-  prism-tag[variant='solid'][intent='warning']::part(base),
-[data-prism-theme='light']
-  prism-tag[variant='solid'][intent='info']::part(base),
-[data-prism-theme='light']
-  prism-tag[variant='solid'][intent='success']::part(base),
-[data-prism-theme='light']
-  prism-tag[variant='solid'][intent='warning']::part(base) {
-  --_prism-ov-pressed: color-mix(
-    in srgb,
-    CanvasText var(--prism-state-pressed, 12%),
-    transparent
-  );
-  --_prism-ov-selected-hover: color-mix(
-    in srgb,
-    CanvasText var(--prism-state-selected-hover, 15%),
-    transparent
-  );
-}
-@media (prefers-color-scheme: light) {
-  [data-prism-theme='auto']
-    prism-tag[variant='solid'][intent='info']::part(base),
-  [data-prism-theme='auto']
-    prism-tag[variant='solid'][intent='success']::part(base),
-  [data-prism-theme='auto']
-    prism-tag[variant='solid'][intent='warning']::part(base) {
-    --_prism-ov-pressed: color-mix(
+/* Light mid-chroma solids darken on press and selected-hover so the
+ * on-solid label stays at least 4.5:1. The token is unset in dark, so
+ * the fallback is the usual on-colour mix. Accent stays on that mix:
+ * its fill is already near-black. */
+prism-tag[variant='solid'][intent='info']::part(base),
+prism-tag[variant='solid'][intent='success']::part(base),
+prism-tag[variant='solid'][intent='warning']::part(base) {
+  --_prism-ov-pressed: var(
+    --_prism-solid-mid-ov-pressed,
+    color-mix(
       in srgb,
-      CanvasText var(--prism-state-pressed, 12%),
+      var(--_on, transparent) var(--prism-state-pressed, 12%),
       transparent
-    );
-    --_prism-ov-selected-hover: color-mix(
+    )
+  );
+  --_prism-ov-selected-hover: var(
+    --_prism-solid-mid-ov-selected-hover,
+    color-mix(
       in srgb,
-      CanvasText var(--prism-state-selected-hover, 15%),
+      var(--_on, transparent) var(--prism-state-selected-hover, 15%),
       transparent
-    );
-  }
+    )
+  );
 }
 /* ---------- Tag Group ---------- */
 prism-tag-group::part(label) {

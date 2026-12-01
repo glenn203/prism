@@ -223,14 +223,28 @@ test.describe('prism-message-box', () => {
       placement: el.getAttribute('placement'),
     }));
     expect(attrs.intent).toBe('warning');
-    expect(attrs.placement).toBe('bottom');
+    expect(attrs.placement).toBe('start');
     const looks = await page.evaluate(() => {
-      const color = (id: string) =>
-        getComputedStyle(document.getElementById(id)!).backgroundColor;
-      return { unknown: color('m'), fallback: color('d') };
+      const cs = (id: string) => getComputedStyle(document.getElementById(id)!);
+      const box = (id: string) => {
+        const s = cs(id);
+        return {
+          backgroundColor: s.backgroundColor,
+          marginBlockStart: s.marginBlockStart,
+          borderStartStartRadius: s.borderStartStartRadius,
+          borderEndEndRadius: s.borderEndEndRadius,
+        };
+      };
+      return { unknown: box('m'), fallback: box('d') };
     });
-    expect(looks.unknown).toBe(looks.fallback);
+    expect(looks.unknown).toEqual(looks.fallback);
     expect(errors.some((e) => e.includes('Unknown intent "warning"'))).toBe(
+      true,
+    );
+    expect(errors.some((e) => e.includes('Unknown placement "start"'))).toBe(
+      true,
+    );
+    expect(errors.every((e) => e.includes('Falling back to the default'))).toBe(
       true,
     );
   });

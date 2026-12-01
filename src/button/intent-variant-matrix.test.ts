@@ -277,10 +277,18 @@ for (const theme of THEMES) {
           } else if (variant === 'outline') {
             await sameColor(page, bg, transparent);
             await sameColor(page, color, lowFg);
+            const outlineBorder =
+              intent === 'neutral'
+                ? await probe(
+                    page,
+                    'var(--prism-color-border-strong)',
+                    'border-top-color',
+                  )
+                : highBorder;
             await sameColor(
               page,
               await css(el, 'border-top-color'),
-              highBorder,
+              outlineBorder,
             );
           } else {
             await sameColor(page, bg, transparent);
@@ -367,3 +375,34 @@ for (const theme of THEMES) {
     }
   });
 }
+
+test('the light mid-solid darken does not apply inside a nested dark theme', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await mount(
+    page,
+    `<prism-button id="light" variant="solid" intent="success">light</prism-button>
+     <div id="dark-scope" data-prism-theme="dark">
+       <prism-button id="nested" variant="solid" intent="success">nested</prism-button>
+     </div>`,
+  );
+  await page.addStyleTag({ path: 'src/tokens/tokens.css' });
+  await page.addStyleTag({ path: 'src/theme/theme.css' });
+  await page.addStyleTag({
+    content:
+      '*, *::before, *::after, ::part(base) { transition: none !important; animation: none !important; }',
+  });
+  await page.evaluate(() => {
+    document.documentElement.setAttribute('data-prism-theme', 'light');
+  });
+  const overlay = (id: string) =>
+    page.locator(`#${id}`).evaluate((node) => {
+      const base = node.shadowRoot!.querySelector('[part=base]') as HTMLElement;
+      base.setAttribute('data-prism-pressed', '');
+      return getComputedStyle(base).getPropertyValue('--_prism-ov-pressed');
+    });
+  const light = await overlay('light');
+  const nested = await overlay('nested');
+  expect(light.trim()).not.toBe(nested.trim());
+});

@@ -851,7 +851,7 @@ const MATRIX = [
     [
       ['color.text', 'text'],
       ['color.text-muted', 'text'],
-      ['color.neutral', 'border'],
+      ['color.border-strong', 'border'],
     ],
   ],
   [

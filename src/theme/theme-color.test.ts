@@ -415,7 +415,7 @@ import { needsBaseSelect } from '../../test/select.js';
     await setup(page);
     const o = page.locator('#outline');
     const border = await partStyle(o, 'base', 'border-top-color');
-    expect(border).toBe(await probe(page, 'var(--prism-color-neutral)'));
+    expect(border).toBe(await probe(page, 'var(--prism-color-border-strong)'));
     expect(await partStyle(o, 'base', 'background-color')).toBe(
       'rgba(0, 0, 0, 0)',
     );

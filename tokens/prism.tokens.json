@@ -456,7 +456,7 @@
       },
       "800": {
         "$value": "oklch(0.368 0.147 12)",
-        "$description": "Status text on the danger-surface-subtle fill (exact former error-status-text)."
+        "$description": "Status text on the danger-surface-subtle fill."
       },
       "900": {
         "$value": "oklch(0.28 0.08 12)"
