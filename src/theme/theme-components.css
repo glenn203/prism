@@ -362,11 +362,15 @@ prism-card-title::part(toggle):focus-visible {
 }
 /* Skeleton */
 prism-card-skeleton::part(line) {
-  background: var(--prism-color-surface-pressed);
+  background: var(
+    --prism-card-skeleton-fill,
+    var(--prism-color-surface-pressed)
+  );
   border-radius: var(--prism-radius-3);
   animation: prism-card-pulse 1.6s var(--prism-ease-standard) infinite;
 }
-prism-card-skeleton[variant='card']::part(base) {
+prism-card-skeleton[variant='card']::part(base),
+prism-card-skeleton[shape='card']::part(base) {
   border: var(--prism-border-width) solid var(--prism-color-border);
   border-radius: var(--prism-radius-7);
 }
@@ -439,7 +443,8 @@ prism-card-list::part(busy) {
   prism-card-skeleton::part(line) {
     background: GrayText;
   }
-  prism-card-skeleton[variant='card']::part(base) {
+  prism-card-skeleton[variant='card']::part(base),
+  prism-card-skeleton[shape='card']::part(base) {
     border-color: CanvasText;
   }
   prism-card-list::part(busy) {

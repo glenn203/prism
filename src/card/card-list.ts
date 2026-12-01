@@ -1,70 +1,26 @@
-import { css, html, type TemplateResult } from 'lit';
+import { html } from 'lit';
 import { property, state } from 'lit/decorators.js';
 import { ifDefined } from 'lit/directives/if-defined.js';
 import { PrismCardGroup } from './card-group.js';
+import type { DropIndicator } from '../internal/reorder.js';
 import { devError } from './card-slots.js';
-import { authored, renderLight } from './light-dom.js';
 import type { PrismCard } from './card.js';
-import type { PrismCardHandle } from './card-handle.js';
-import { reorderMessages } from './card-announcer.js';
-import { iconGrip } from '../internal/icons.js';
+import { authored } from './light-dom.js';
+import { cardListStyles } from './card-list-styles.js';
 import {
-  ReorderDrag,
-  REORDER_COPY_MAX_PX,
-  type DropIndicator,
-  type DropPoint,
-  type ReorderTarget,
-} from '../internal/reorder.js';
+  CARD_LIST_PAGE_SIZES,
+  listStateTemplate,
+  pagerTemplate,
+  selectionBarTemplate,
+  skeletonTemplate,
+  type CardListPageSize,
+  type ListState,
+} from './card-list-chrome.js';
+import { CardListReorderController, moveSpecs } from './card-list-reorder.js';
 
-type MoveDir = 'top' | 'up' | 'down' | 'bottom';
-interface MoveSpec {
-  dir: MoveDir;
-  text: string;
-  name: string;
-  disabled: boolean;
-}
-/** Controls that make a card "have other controls" (so it drags by handle only). */
-const OTHER_CONTROLS =
-  'a[href], button, input, select, textarea, prism-button, prism-icon-button, prism-menu, prism-card-select, prism-card-title[href], prism-card-title[action]';
-
-/** The Move menu items. Wording from the card spec; a grid reads start/end. */
-export function moveSpecs(
-  grid: boolean,
-  title: string,
-  index: number,
-  count: number,
-): MoveSpec[] {
-  const first = index <= 0;
-  const last = index >= count - 1;
-  const words: [MoveDir, string, boolean][] = grid
-    ? [
-        ['top', 'Move to start', first],
-        ['up', 'Move earlier', first],
-        ['down', 'Move later', last],
-        ['bottom', 'Move to end', last],
-      ]
-    : [
-        ['top', 'Move to top', first],
-        ['up', 'Move up', first],
-        ['down', 'Move down', last],
-        ['bottom', 'Move to bottom', last],
-      ];
-  // The visible text stays the start of the name (WCAG 2.5.3); the card follows.
-  return words.map(([dir, text, disabled]) => ({
-    dir,
-    text,
-    name: `${text}, ${title}`,
-    disabled,
-  }));
-}
-
-/** Page sizes the card spec names ("Common page sizes are 12, 24 and 48"). */
-export const CARD_LIST_PAGE_SIZES = [12, 24, 48] as const;
-export type CardListPageSize = (typeof CARD_LIST_PAGE_SIZES)[number];
-/** PROPOSED (page: "Cards stay at least 280px wide"). */
+export { moveSpecs };
+export { CARD_LIST_PAGE_SIZES, type CardListPageSize };
 export const CARD_LIST_MIN_PX = 280;
-
-type ListState = 'loading' | 'refreshing' | 'empty' | 'no-matches' | 'error';
 
 /**
  * A grid or single-column list of cards, with paging, selection that is kept
@@ -130,107 +86,7 @@ type ListState = 'loading' | 'refreshing' | 'empty' | 'no-matches' | 'error';
  * @fires prism-card-reorder-failed - `rollback()` put a card back; show a Toast.
  */
 export class PrismCardList extends PrismCardGroup {
-  static override styles = [
-    PrismCardGroup.styles,
-    css`
-      :host {
-        display: block;
-        container-type: inline-size;
-      }
-      [part='grid'] {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr);
-        gap: var(--prism-space-4, 1rem);
-        align-items: stretch;
-      }
-      /* Columns follow the list's width (same four widths as the page). */
-      @container (min-width: 640px) {
-        [part='grid'] {
-          grid-template-columns: repeat(2, minmax(0, 1fr));
-        }
-      }
-      @container (min-width: 1024px) {
-        [part='grid'] {
-          grid-template-columns: repeat(3, minmax(0, 1fr));
-        }
-      }
-      @container (min-width: 1280px) {
-        [part='grid'] {
-          grid-template-columns: repeat(4, minmax(0, 1fr));
-        }
-      }
-      :host([columns='1']) [part='grid'] {
-        grid-template-columns: minmax(0, 1fr);
-      }
-      ::slotted(prism-card),
-      ::slotted(prism-card-skeleton) {
-        min-inline-size: 0;
-      }
-      [part='toolbar'],
-      [part='pager'],
-      [part='state'] {
-        display: block;
-      }
-      [part='toolbar']:not(:has(::slotted(*))),
-      [part='pager']:not(:has(::slotted(*))) {
-        display: none;
-      }
-      [part='toolbar'] {
-        margin-block-end: var(--prism-space-3, 0.75rem);
-      }
-      [part='pager'] {
-        margin-block-start: var(--prism-space-4, 1rem);
-      }
-      [part='busy'] {
-        display: block;
-        block-size: 2px;
-        margin-block-end: var(--prism-space-2, 0.5rem);
-      }
-      [part='busy'][hidden] {
-        display: none;
-      }
-      :host {
-        position: relative;
-      }
-      /* PROPOSED (page: a 2px line with an 8px dot): private sizes. */
-      [part='drop-line'] {
-        --_drop-line-width: 2px;
-        --_drop-dot-size: 8px;
-        position: absolute;
-        pointer-events: none;
-        z-index: 2;
-      }
-      [part='drop-line'][hidden] {
-        display: none;
-      }
-      [part='drop-line']:not([data-prism-vertical]) {
-        block-size: var(--_drop-line-width);
-        margin-block-start: calc(var(--_drop-line-width) / -2);
-      }
-      [part='drop-line'][data-prism-vertical] {
-        inline-size: var(--_drop-line-width);
-        margin-inline-start: calc(var(--_drop-line-width) / -2);
-      }
-      [part='drop-dot'] {
-        position: absolute;
-        inline-size: var(--_drop-dot-size);
-        block-size: var(--_drop-dot-size);
-        border-radius: 50%;
-      }
-      [part='drop-line']:not([data-prism-vertical]) [part='drop-dot'] {
-        inset-inline-start: 0;
-        inset-block-start: calc(
-          (var(--_drop-line-width) - var(--_drop-dot-size)) / 2
-        );
-      }
-      [part='drop-line'][data-prism-vertical] [part='drop-dot'] {
-        inset-block-start: 0;
-        inset-inline-start: calc(
-          (var(--_drop-line-width) - var(--_drop-dot-size)) / 2
-        );
-      }
-    `,
-  ];
+  static override styles = [PrismCardGroup.styles, ...cardListStyles];
 
   /** Pins one column ("1") for an Aside, Drawer or Modal. Otherwise automatic. */
   @property({ reflect: true }) columns?: '1';
@@ -257,29 +113,28 @@ export class PrismCardList extends PrismCardGroup {
   @property({ type: Boolean, reflect: true }) reorderable = false;
   /** Lists with the same group let a card move between them. */
   @property({ attribute: 'reorder-group' }) reorderGroup = '';
-  @state() private line: DropIndicator | null = null;
+  /** @internal */
+  @state() line: DropIndicator | null = null;
 
   #hadCards = false;
   #hasItems = false;
   #lastTotal?: number;
-  #drag?: ReorderDrag;
   #resize?: ResizeObserver;
-  #history?: { card: PrismCard; source: PrismCardList; index: number };
+  readonly #reorder = new CardListReorderController(this);
 
   override connectedCallback(): void {
     super.connectedCallback();
-    this.addEventListener('prism-menu-select', this.#onMenuSelect);
+    this.addEventListener('prism-menu-select', this.#reorder.onMenuSelect);
     this.#resize = new ResizeObserver(() => {
-      if (this.reorderable) this.#syncReorder();
+      if (this.reorderable) this.#reorder.sync();
     });
     this.#resize.observe(this);
   }
   override disconnectedCallback(): void {
     super.disconnectedCallback();
-    this.removeEventListener('prism-menu-select', this.#onMenuSelect);
+    this.removeEventListener('prism-menu-select', this.#reorder.onMenuSelect);
     this.#resize?.disconnect();
-    this.#drag?.detach();
-    this.#drag = undefined;
+    this.#reorder.detach();
   }
 
   /** No role on the host: the `list` is the inner wrapper around the cards. */
@@ -316,7 +171,7 @@ export class PrismCardList extends PrismCardGroup {
           [...levels].join(', ') +
           '.',
       );
-    this.#syncReorder();
+    this.#reorder.sync();
     if (cards.length > 0 !== this.#hasItems) {
       this.#hasItems = cards.length > 0;
       this.requestUpdate();
@@ -368,128 +223,8 @@ export class PrismCardList extends PrismCardGroup {
     if (this.columns !== undefined && String(this.columns) !== '1')
       devError(this, '`columns` takes "1" only; other widths are automatic.');
     this.setHostBusy(this.state === 'loading' || this.state === 'refreshing');
-    if (changed.has('reorderable')) this.#setupDrag();
+    if (changed.has('reorderable')) this.#reorder.setupDrag();
     this.synced();
-    this.#renderBars();
-  }
-
-  /** Everything the list adds itself goes in the light DOM (see light-dom.ts). */
-  #renderBars(): void {
-    // Selected count + Clear selection.
-    const showBar =
-      !this.hideSelectionBar &&
-      !authored(this, 'toolbar') &&
-      (this.#hadCards || this.count > 0);
-    renderLight(
-      this,
-      'toolbar',
-      showBar
-        ? html`<div data-prism-selection-bar>
-            <span data-prism-count tabindex="-1">${this.count} selected</span>
-            ${
-              this.count > 0
-                ? html`<prism-button
-                    variant="ghost"
-                    size="sm"
-                    type="button"
-                    @click=${this.#onClear}
-                    >Clear selection</prism-button
-                  >`
-                : null
-            }
-          </div>`
-        : null,
-    );
-
-    // Skeleton cards while loading.
-    renderLight(
-      this,
-      'skeleton',
-      this.state === 'loading'
-        ? html`${Array.from(
-            { length: Math.max(1, Math.min(48, this.skeletonCount)) },
-            () =>
-              html`<prism-card-skeleton variant="card"></prism-card-skeleton>`,
-          )}`
-        : null,
-    );
-
-    // Whole-list states.
-    let stateTpl: TemplateResult | null = null;
-    if (this.state === 'no-matches')
-      stateTpl = html`<div data-prism-list-state="no-matches">
-        <p>No matches</p>
-        <prism-button
-          variant="secondary"
-          type="button"
-          @click=${this.#emitClearFilters}
-          >Clear filters</prism-button
-        >
-      </div>`;
-    else if (this.state === 'error')
-      stateTpl = html`<div data-prism-list-state="error">
-        <p>${this.stateMessage || "The cards couldn't be loaded."}</p>
-        <prism-button
-          variant="secondary"
-          type="button"
-          @click=${this.#emitRetry}
-          >Retry</prism-button
-        >
-      </div>`;
-    else if (this.state === 'empty' && !authored(this, 'empty'))
-      stateTpl = html`<div data-prism-list-state="empty">
-        <p>Nothing here yet</p>
-      </div>`;
-    renderLight(this, 'state', stateTpl);
-
-    // Pager or Load more.
-    let pager: TemplateResult | null = null;
-    if (!authored(this, 'pagination')) {
-      if (this.loadMore)
-        pager = html`<div data-prism-pager>
-          <prism-button
-            variant="secondary"
-            type="button"
-            @click=${this.#emitLoadMore}
-            >Load more</prism-button
-          >
-        </div>`;
-      else if (this.total !== undefined) {
-        const pages = Math.max(1, Math.ceil(this.total / this.pageSize));
-        const page = Math.min(Math.max(1, this.page), pages);
-        pager = html`<nav aria-label="Pagination" data-prism-pager>
-          <prism-button
-            variant="ghost"
-            size="sm"
-            type="button"
-            ?disabled=${page <= 1}
-            @click=${() => this.#go(page - 1)}
-            >Previous</prism-button
-          >
-          <span data-prism-page>Page ${page} of ${pages}</span>
-          <prism-button
-            variant="ghost"
-            size="sm"
-            type="button"
-            ?disabled=${page >= pages}
-            @click=${() => this.#go(page + 1)}
-            >Next</prism-button
-          >
-          <label data-prism-page-size
-            >Per page
-            <select @change=${this.#onSize}>
-              ${CARD_LIST_PAGE_SIZES.map(
-                (n) =>
-                  html`<option value=${n} ?selected=${n === this.pageSize}>
-                    ${n}
-                  </option>`,
-              )}
-            </select>
-          </label>
-        </nav>`;
-      }
-    }
-    renderLight(this, 'pagination', pager);
   }
 
   #emitPage(): void {
@@ -544,195 +279,110 @@ export class PrismCardList extends PrismCardGroup {
   #onClear = async (): Promise<void> => {
     this.clear();
     await this.updateComplete;
-    this.querySelector<HTMLElement>('[data-prism-count]')?.focus();
+    this.shadowRoot?.querySelector<HTMLElement>('[data-prism-count]')?.focus();
   };
 
-  // ---- Reordering ----------------------------------------------------------
-
-  get #offset(): number {
-    return this.total !== undefined && !this.loadMore
-      ? (Math.max(1, this.page) - 1) * this.pageSize
-      : 0;
-  }
-  /** 1-based position of the card at in-page index `i`, from the data. */
-  #position(i: number): number {
-    return this.#offset + i + 1;
-  }
-  get #count(): number {
-    return this.total ?? this.#items.length;
+  moveCardTo(
+    card: PrismCard,
+    target: PrismCardList,
+    index?: number,
+  ): Promise<void> {
+    return this.#reorder.moveCardTo(card, target, index);
   }
 
-  #isGrid(cards: PrismCard[]): boolean {
-    const first = cards[0];
-    return (
-      !!first &&
-      cards.some((c) => Math.abs(c.offsetLeft - first.offsetLeft) > 2)
+  rollback(): void {
+    this.#reorder.rollback();
+  }
+
+  /** Visually hidden polite live region; clears first so a repeat is heard. */
+  announce(text: string): void {
+    this.message = '';
+    void this.updateComplete.then(() => {
+      this.message = text;
+    });
+  }
+
+  #onChromeSlot = (): void => {
+    this.requestUpdate();
+  };
+
+  override render() {
+    const state = this.state;
+    const whole =
+      state === 'empty' || state === 'no-matches' || state === 'error';
+    const listed =
+      state !== 'loading' && !(this.reorderable && !this.#hasItems);
+    const chrome = listStateTemplate(
+      state,
+      this.stateMessage,
+      this.#emitClearFilters,
+      this.#emitRetry,
     );
-  }
-
-  #hasOtherControls(card: PrismCard): boolean {
-    return [...card.querySelectorAll(OTHER_CONTROLS)].some(
-      (el) => !el.closest('prism-card-handle'),
-    );
-  }
-
-  /** Handles, Move items and the drag-anywhere flag, kept in step with the cards. */
-  #syncReorder(): void {
-    const cards = this.#items;
-    const grid = this.#isGrid(cards);
-    cards.forEach((card, i) => {
-      if (card.reorderable !== this.reorderable)
-        card.reorderable = this.reorderable;
-      card.toggleAttribute(
-        'data-prism-grabbable',
-        this.reorderable && !this.#hasOtherControls(card),
-      );
-      const handle = card.querySelector<PrismCardHandle>(
-        ':scope > prism-card-handle',
-      );
-      const own = card.querySelector<HTMLElement>(
-        ':scope > prism-card-actions > prism-menu',
-      );
-      const title = card.titleText;
-      const specs = this.reorderable
-        ? moveSpecs(grid, title, i, cards.length)
-        : [];
-      if (this.reorderable && !handle)
-        devError(
-          card,
-          'A reorderable card needs a <prism-card-handle slot="header"> first in its header.',
-        );
-      if (own) {
-        // The card's overflow menu carries the Move items; the handle is a
-        // plain drag button. Never both.
-        if (handle && handle.menu) handle.menu = false;
-        if (handle) renderLight(handle, '', null);
-        this.#syncMoveItems(own, specs);
-      } else if (handle) {
-        // No overflow menu: the handle is the menu button.
-        if (handle.menu !== this.reorderable) handle.menu = this.reorderable;
-        renderLight(
-          handle,
-          '',
-          this.reorderable
-            ? html`<prism-menu size="sm" label=${`Reorder ${title}`}>
-                <span slot="trigger">${iconGrip()}</span>
-                ${specs.map(
-                  (s) =>
-                    html`<prism-menu-item
-                      data-prism-move=${s.dir}
-                      aria-label=${s.name}
-                      ?disabled=${s.disabled}
-                      >${s.text}</prism-menu-item
-                    >`,
-                )}
-              </prism-menu>`
-            : null,
-        );
+    const showBar =
+      !this.hideSelectionBar && (this.#hadCards || this.count > 0);
+    return html`<div part="toolbar">
+        <slot name="toolbar" @slotchange=${this.#onChromeSlot}
+          >${
+            showBar && !authored(this, 'toolbar')
+              ? selectionBarTemplate(this.count, () => {
+                  void this.#onClear();
+                })
+              : null
+          }</slot
+        >
+      </div>
+      <div
+        part="busy"
+        aria-hidden="true"
+        ?hidden=${state !== 'refreshing'}
+      ></div>
+      ${
+        whole
+          ? html`<div part="state">
+              <slot name="state" @slotchange=${this.#onChromeSlot}
+                >${authored(this, 'state') ? null : chrome.state}</slot
+              ><slot name="empty" @slotchange=${this.#onChromeSlot}
+                >${authored(this, 'empty') ? null : chrome.empty}</slot
+              >
+            </div>`
+          : html`<div
+              part="grid"
+              role=${ifDefined(listed ? 'list' : undefined)}
+              aria-label=${ifDefined(listed ? this.label || undefined : undefined)}
+            >
+              ${
+                state === 'loading'
+                  ? html`<slot name="skeleton" @slotchange=${this.#onChromeSlot}
+                      >${
+                        authored(this, 'skeleton')
+                          ? null
+                          : skeletonTemplate(this.skeletonCount)
+                      }</slot
+                    >`
+                  : html`<slot></slot>`
+              }
+            </div>`
       }
-    });
-  }
-
-  /** Adds, updates or removes the Move items of an author's menu in place. */
-  #syncMoveItems(menu: HTMLElement, specs: MoveSpec[]): void {
-    const have = [
-      ...menu.querySelectorAll<HTMLElement & { disabled: boolean }>(
-        ':scope > prism-menu-item[data-prism-move]',
-      ),
-    ];
-    specs.forEach((spec, k) => {
-      let item = have[k];
-      if (!item) {
-        item = document.createElement('prism-menu-item');
-        menu.append(item);
-      }
-      if (item.dataset['prismMove'] !== spec.dir)
-        item.dataset['prismMove'] = spec.dir;
-      if (item.textContent !== spec.text) item.textContent = spec.text;
-      if (item.getAttribute('aria-label') !== spec.name)
-        item.setAttribute('aria-label', spec.name);
-      if (item.disabled !== spec.disabled) item.disabled = spec.disabled;
-    });
-    for (const extra of have.slice(specs.length)) extra.remove();
-  }
-
-  #setupDrag(): void {
-    this.#drag?.detach();
-    this.#drag = undefined;
-    if (!this.reorderable) return;
-    this.#drag = new ReorderDrag(this, {
-      grab: (path) => this.#grab(path),
-      targets: () => this.#dropTargets(),
-      makeCopy: (item) => this.#makeCopy(item as PrismCard),
-      indicator: (info) => this.#showLine(info),
-      start: (item) => this.#onDragStart(item as PrismCard),
-      drop: (item, to) => this.#onDrop(item as PrismCard, to),
-    });
-    this.#drag.attach();
-  }
-
-  /** From the handle, or from anywhere on a card with no other controls. */
-  #grab(path: EventTarget[]): PrismCard | null {
-    const card = path.find(
-      (n): n is PrismCard =>
-        n instanceof HTMLElement &&
-        n.localName === 'prism-card' &&
-        n.parentElement === this,
-    );
-    if (!card) return null;
-    const handle = card.querySelector(':scope > prism-card-handle');
-    if (handle && path.includes(handle)) return card;
-    if (this.#hasOtherControls(card)) return null;
-    // A press on a control of the card (it has none) or its text starts a drag.
-    return card;
-  }
-
-  #dropTargets(): ReorderTarget[] {
-    const lists = [this as PrismCardList];
-    if (this.reorderGroup)
-      for (const l of document.querySelectorAll<PrismCardList>(
-        'prism-card-list[reorderable]',
-      ))
-        if (l !== this && l.reorderGroup === this.reorderGroup) lists.push(l);
-    return lists.map((list) => ({ list, items: list.cardItems }));
-  }
-
-  /** The simplified copy: at most three pieces of information, about 280px. */
-  #makeCopy(card: PrismCard): HTMLElement {
-    const copy = document.createElement('div');
-    copy.setAttribute('data-prism-drag-copy', '');
-    copy.setAttribute('aria-hidden', 'true');
-    const r = card.getBoundingClientRect();
-    copy.style.width = `${String(Math.min(r.width, REORDER_COPY_MAX_PX))}px`;
-    const pieces = [
-      card.titleText,
-      card.descriptionText,
-      card
-        .querySelector(':scope > prism-card-meta[slot="footer"]')
-        ?.textContent?.replace(/\s+/g, ' ')
-        .trim() ?? '',
-    ].filter(Boolean);
-    pieces.forEach((text, i) => {
-      const line = document.createElement('div');
-      line.setAttribute(
-        'data-prism-drag-copy-line',
-        i === 0 ? 'title' : 'text',
-      );
-      line.textContent = text;
-      copy.append(line);
-    });
-    return copy;
-  }
-
-  #showLine(info: DropIndicator | null): void {
-    for (const l of document.querySelectorAll<PrismCardList>(
-      'prism-card-list[reorderable]',
-    ))
-      l.#setLine(info && info.list === l ? info : null);
-    this.#setLine(info && info.list === this ? info : null);
-  }
-  #setLine(info: DropIndicator | null): void {
-    this.line = info;
+      <div part="pager">
+        <slot name="pagination" @slotchange=${this.#onChromeSlot}
+          >${
+            authored(this, 'pagination')
+              ? null
+              : pagerTemplate(
+                  this.loadMore,
+                  this.total,
+                  this.page,
+                  this.pageSize,
+                  this.#emitLoadMore,
+                  (p) => this.#go(p),
+                  (p) => this.#go(p),
+                  this.#onSize,
+                )
+          }</slot
+        >
+      </div>
+      ${this.#renderLine()}
+      <output part="status">${this.message}</output>`;
   }
 
   #renderLine() {
@@ -749,242 +399,5 @@ export class PrismCardList extends PrismCardGroup {
     >
       <span part="drop-dot"></span>
     </div>`;
-  }
-
-  #onDragStart(card: PrismCard): void {
-    card.setAttribute('data-prism-dragging', '');
-    // The dimmed original is a placeholder while its copy moves: inactive.
-    card.inert = true;
-    // Close any open menu or tooltip when the drag starts.
-    for (const m of document.querySelectorAll<HTMLElement & { open: boolean }>(
-      'prism-menu[open]',
-    ))
-      m.open = false;
-    const i = this.#items.indexOf(card);
-    this.announce(
-      reorderMessages.pickedUp(card.titleText, this.#position(i), this.#count),
-    );
-  }
-
-  #onDrop(card: PrismCard, to: DropPoint | null): void {
-    card.removeAttribute('data-prism-dragging');
-    card.inert = false;
-    const target = to?.list as PrismCardList | undefined;
-    if (!to || !target) {
-      this.#announceStay(card);
-      this.#focusHandle(card);
-      return;
-    }
-    void this.#applyMove(card, target, to.index, 'handle');
-  }
-
-  #announceStay(card: PrismCard): void {
-    const i = this.#items.indexOf(card);
-    this.announce(
-      reorderMessages.canceled(card.titleText, this.#position(i), this.#count),
-    );
-  }
-
-  /** Visually hidden polite live region; clears first so a repeat is heard. */
-  announce(text: string): void {
-    this.message = '';
-    void this.updateComplete.then(() => {
-      this.message = text;
-    });
-  }
-
-  /** Moves `card` so it ends at `index` among `target`'s other cards. */
-  async #applyMove(
-    card: PrismCard,
-    target: PrismCardList,
-    index: number,
-    via: 'handle' | 'menu',
-  ): Promise<void> {
-    const source = (card.parentElement as PrismCardList | null) ?? this;
-    const from = source.cardItems.indexOf(card);
-    const fromPos = source.#position(from);
-    if (target === source && index === from) {
-      this.#announceStay(card);
-      if (via === 'handle') this.#focusHandle(card);
-      return;
-    }
-    const others = target.cardItems.filter((c) => c !== card);
-    const before = others[index];
-    if (before) before.before(card);
-    else if (others.length)
-      (others[others.length - 1] as PrismCard).after(card);
-    else target.prepend(card);
-    this.#history = undefined;
-    target.#history = { card, source, index: from };
-    await Promise.all([card.updateComplete, target.updateComplete]);
-    target.#syncReorder();
-    const now = target.cardItems.indexOf(card);
-    const pos = target.#position(now);
-    const total = target.#count;
-    target.announce(
-      target === source
-        ? reorderMessages.moved(card.titleText, fromPos, pos, total)
-        : reorderMessages.betweenLists(
-            card.titleText,
-            source.label || 'the list',
-            target.label || 'the list',
-            pos,
-            total,
-          ),
-    );
-    target.dispatchEvent(
-      new CustomEvent('prism-card-reorder', {
-        bubbles: true,
-        composed: true,
-        detail: {
-          value: card.value,
-          card,
-          from: fromPos,
-          to: pos,
-          fromList: source,
-          toList: target,
-        },
-      }),
-    );
-    target.#flash(card);
-    if (via === 'handle') target.#focusHandle(card);
-  }
-
-  /**
-   * Moves `card` into `target` (another list of the same `reorder-group`, or
-   * this one) at `index` among the target's other cards, or to the end. Meant
-   * for an app's own menu items such as "Move to row 2". It says what a drag
-   * says (the card, both list labels and the new position), fires
-   * `prism-card-reorder` and flashes the card. Focus goes back to the control
-   * the person used, the card's menu button, so they can press it again.
-   */
-  async moveCardTo(
-    card: PrismCard,
-    target: PrismCardList,
-    index?: number,
-  ): Promise<void> {
-    const at = index ?? target.cardItems.filter((c) => c !== card).length;
-    await this.#applyMove(card, target, at, 'menu');
-    await new Promise<void>((r) => requestAnimationFrame(() => r()));
-    const menu =
-      card.querySelector<HTMLElement>(
-        ':scope > prism-card-actions > prism-menu',
-      ) ??
-      card.querySelector<HTMLElement>(':scope > prism-card-handle prism-menu');
-    menu?.shadowRoot?.querySelector<HTMLElement>('[part="trigger"]')?.focus();
-  }
-
-  /** Flash the moved card once, unless reduced motion is on. */
-  #flash(card: PrismCard): void {
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    card.removeAttribute('data-prism-flash');
-    void card.offsetWidth;
-    card.setAttribute('data-prism-flash', '');
-    const clear = (): void => card.removeAttribute('data-prism-flash');
-    card.addEventListener('animationend', clear, { once: true });
-    setTimeout(clear, 1200);
-  }
-
-  /** Focus stays on the control that was used (the handle after a drag). */
-  #focusHandle(card: PrismCard): void {
-    const handle = card.querySelector<PrismCardHandle>(
-      ':scope > prism-card-handle',
-    );
-    handle?.focusControl();
-  }
-
-  readonly #onMenuSelect = (event: Event): void => {
-    const { item } = (event as CustomEvent<{ item: HTMLElement }>).detail;
-    const dir = item.dataset['prismMove'] as MoveDir | undefined;
-    if (!dir) return;
-    const card = item.closest<PrismCard>('prism-card');
-    if (!card || card.parentElement !== this) return;
-    const menu = event.target as HTMLElement;
-    const cards = this.#items;
-    const i = cards.indexOf(card);
-    const j =
-      dir === 'top'
-        ? 0
-        : dir === 'bottom'
-          ? cards.length - 1
-          : dir === 'up'
-            ? Math.max(0, i - 1)
-            : Math.min(cards.length - 1, i + 1);
-    void this.#applyMove(card, this, j, 'menu').then(() => {
-      // After a move, focus returns to the control you used, so you can press
-      // it again (the menu button of this card).
-      requestAnimationFrame(() =>
-        menu.shadowRoot
-          ?.querySelector<HTMLElement>('[part="trigger"]')
-          ?.focus(),
-      );
-    });
-  };
-
-  /**
-   * Saving the new order failed: put the card back and say so. Show a Toast
-   * from `prism-card-reorder-failed`. Undoes the latest move of this list.
-   */
-  rollback(): void {
-    const h = this.#history;
-    if (!h) return;
-    this.#history = undefined;
-    const { card, source, index } = h;
-    const others = source.cardItems.filter((c) => c !== card);
-    const before = others[index];
-    if (before) before.before(card);
-    else if (others.length)
-      (others[others.length - 1] as PrismCard).after(card);
-    else source.prepend(card);
-    void card.updateComplete.then(() => {
-      source.#syncReorder();
-      const pos = source.#position(source.cardItems.indexOf(card));
-      source.announce(
-        reorderMessages.saveFailed(card.titleText, pos, source.#count),
-      );
-      source.dispatchEvent(
-        new CustomEvent('prism-card-reorder-failed', {
-          bubbles: true,
-          composed: true,
-          detail: { value: card.value, card },
-        }),
-      );
-    });
-  }
-
-  override render() {
-    const state = this.state;
-    const whole =
-      state === 'empty' || state === 'no-matches' || state === 'error';
-    // An empty reorderable list is only a drop zone: a list with no items is
-    // not a list for assistive tech.
-    const listed =
-      state !== 'loading' && !(this.reorderable && !this.#hasItems);
-    return html`<div part="toolbar"><slot name="toolbar"></slot></div>
-      <div
-        part="busy"
-        aria-hidden="true"
-        ?hidden=${state !== 'refreshing'}
-      ></div>
-      ${
-        whole
-          ? html`<div part="state">
-              <slot name="state"></slot><slot name="empty"></slot>
-            </div>`
-          : html`<div
-              part="grid"
-              role=${ifDefined(listed ? 'list' : undefined)}
-              aria-label=${ifDefined(listed ? this.label || undefined : undefined)}
-            >
-              ${
-                state === 'loading'
-                  ? html`<slot name="skeleton"></slot>`
-                  : html`<slot></slot>`
-              }
-            </div>`
-      }
-      <div part="pager"><slot name="pagination"></slot></div>
-      ${this.#renderLine()}
-      <output part="status">${this.message}</output>`;
   }
 }
