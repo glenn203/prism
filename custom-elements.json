@@ -5878,8 +5878,20 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "A thin rule that separates content. Decorative by default (hidden from\nassistive tech). Set `semantic` to expose it as a separator.\n\nThe host is the rule. A shadow `<hr>` would always be a separator, needs\nuser-agent style resets, and cannot express vertical orientation on its\nown, so ElementInternals on the host is the simpler correct API.",
+          "description": "A thin rule that separates content. Decorative by default (hidden from\nassistive tech). Set `semantic` to expose it as a separator. The default\nslot is an optional label; when it is empty the divider is a single line.\n\nThe host is the rule. A shadow `<hr>` would always be a separator, needs\nuser-agent style resets, and cannot express vertical orientation on its\nown, so ElementInternals on the host is the simpler correct API.\n\nLabels are horizontal only. When `orientation` is `vertical`, the slot is\nignored and the divider stays a single vertical line.",
           "name": "PrismDivider",
+          "cssParts": [
+            {
+              "description": "A line segment on either side of the label.",
+              "name": "line"
+            }
+          ],
+          "slots": [
+            {
+              "description": "Optional label. Ignored when `orientation` is `vertical`.",
+              "name": ""
+            }
+          ],
           "members": [
             {
               "kind": "field",
@@ -5905,9 +5917,83 @@
             },
             {
               "kind": "field",
+              "name": "labelPosition",
+              "type": {
+                "text": "DividerLabelPosition"
+              },
+              "default": "'center'",
+              "description": "Where the label sits when the slot is filled. `start` and `end` keep a\nshort line on the near side. Horizontal only.",
+              "attribute": "label-position",
+              "reflects": true
+            },
+            {
+              "kind": "field",
               "name": "#internals",
               "privacy": "private",
               "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#hasLabel",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "#labelText",
+              "privacy": "private",
+              "type": {
+                "text": "string"
+              },
+              "default": "''"
+            },
+            {
+              "kind": "field",
+              "name": "#onSlotChange",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#isVertical",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#syncLabelledState",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#syncAria",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#warnIfVerticalLabel",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
             }
           ],
           "attributes": [
@@ -5928,6 +6014,21 @@
               "default": "false",
               "description": "Expose a separator to assistive tech. Off: decorative, hidden from AT.",
               "fieldName": "semantic"
+            },
+            {
+              "name": "label-position",
+              "type": {
+                "text": "DividerLabelPosition"
+              },
+              "default": "'center'",
+              "description": "Where the label sits when the slot is filled. `start` and `end` keep a\nshort line on the near side. Horizontal only.",
+              "fieldName": "labelPosition"
+            }
+          ],
+          "cssStates": [
+            {
+              "description": "The default slot has content and the divider is horizontal.",
+              "name": "labelled"
             }
           ],
           "superclass": {

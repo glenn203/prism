@@ -47,3 +47,19 @@ export const Semantic: Story = {
       </div>
     </div>`,
 };
+
+/** A labelled rule, centered by default. */
+export const Labelled: Story = {
+  ...reference,
+  render: () => html`<prism-divider>Or</prism-divider>`,
+};
+
+/** `label-position` start and end keep a short line on the near side. */
+export const LabelStartEnd: Story = {
+  ...reference,
+  render: () =>
+    html`<div style="display:grid;gap:var(--prism-space-6)">
+      <prism-divider label-position="start">Near</prism-divider>
+      <prism-divider label-position="end">Far</prism-divider>
+    </div>`,
+};
