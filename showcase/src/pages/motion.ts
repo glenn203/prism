@@ -25,9 +25,9 @@ export const motionPage = () => html`
 
 const demo = () => html`
   <div class="preview-row">
-    <prism-button>Primary</prism-button>
-    <prism-button variant="secondary" pressed>Selected</prism-button>
-    <prism-button variant="outline">Outline</prism-button>
+    <prism-button>Solid</prism-button>
+    <prism-button variant="soft" intent="accent" pressed>Selected</prism-button>
+    <prism-button variant="outline" intent="neutral">Outline</prism-button>
     <prism-tag selectable selected>Lumen OS</prism-tag>
     <prism-tag selectable>Spectra OS</prism-tag>
   </div>

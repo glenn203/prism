@@ -13,8 +13,9 @@ import { property } from 'lit/decorators.js';
  * - `shape="card"`: a whole card the same size as a real one (title line,
  *   description line, two content lines, a footer line).
  *
- * Line fill comes from `--prism-card-skeleton-fill`, falling back to the
- * surface-pressed token so it paints inside a card or list shadow.
+ * Line fill comes from `--prism-card-skeleton-fill`, then the
+ * surface-pressed token, then a CanvasText-on-Canvas mix so it stays a
+ * visible grey when no tokens are loaded.
  *
  * @tag prism-card-skeleton
  * @csspart base - The skeleton surface.
@@ -53,7 +54,10 @@ export class PrismCardSkeleton extends LitElement {
         --prism-card-skeleton-fill,
         var(
           --prism-color-surface-pressed,
-          var(--prism-color-neutral-surface, CanvasText)
+          var(
+            --prism-color-neutral-surface,
+            color-mix(in srgb, CanvasText 18%, Canvas)
+          )
         )
       );
     }
@@ -67,6 +71,14 @@ export class PrismCardSkeleton extends LitElement {
     :host([shape='card']) [part='line'][data-prism-footer] {
       margin-block-start: auto;
       inline-size: 30%;
+    }
+    @media (forced-colors: active) {
+      [part='line'] {
+        background: GrayText;
+      }
+      :host([shape='card']) [part='base'] {
+        border-color: CanvasText;
+      }
     }
   `;
 

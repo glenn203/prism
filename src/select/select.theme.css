@@ -70,5 +70,5 @@ prism-select::part(description) {
   color: var(--prism-color-text-muted);
 }
 prism-select:state(invalid)::part(trigger) {
-  border-color: var(--prism-color-error);
+  border-color: var(--prism-color-danger);
 }

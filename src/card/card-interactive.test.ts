@@ -42,7 +42,7 @@ import { axDisabled, axName, axRole } from '../../test/ax.js';
       <prism-card-description slot="header">Steps for welcoming new members.</prism-card-description>
       <div id="body">Some content that is not a control.</div>
       <prism-card-actions slot="footer">
-        <prism-button id="nested" variant="ghost">Share Onboarding guide</prism-button>
+        <prism-button id="nested" variant="ghost" intent="neutral">Share Onboarding guide</prism-button>
       </prism-card-actions>
     </prism-card>`;
   const box = (page: Page, sel: string) =>
@@ -393,7 +393,7 @@ import { axDisabled, axName, axRole } from '../../test/ax.js';
         page,
         `<prism-card type="clickable" style="width:420px"><prism-card-title slot="header" level="3" href="#x">Many</prism-card-title>
           <prism-card-actions slot="header"><prism-icon-button label="Pin Many">p</prism-icon-button><prism-icon-button label="Share Many">s</prism-icon-button></prism-card-actions>
-          <prism-card-actions slot="footer"><prism-button variant="ghost">One</prism-button><prism-button variant="secondary">Two</prism-button></prism-card-actions></prism-card>`,
+          <prism-card-actions slot="footer"><prism-button variant="ghost" intent="neutral">One</prism-button><prism-button variant="soft" intent="accent">Two</prism-button></prism-card-actions></prism-card>`,
       );
       expect(errors).toEqual([]);
     });
@@ -427,7 +427,7 @@ import { axDisabled, axName, axRole } from '../../test/ax.js';
     <prism-card-title slot="header" level="3" href="#opened">Onboarding guide</prism-card-title>
     <prism-card-description slot="header">Steps for welcoming new members.</prism-card-description>
     <div id="body" style="padding:24px 0">Some content that is not a control.</div>
-    <prism-card-actions slot="footer"><prism-button id="nested" variant="ghost">Share Onboarding guide</prism-button></prism-card-actions>
+    <prism-card-actions slot="footer"><prism-button id="nested" variant="ghost" intent="neutral">Share Onboarding guide</prism-button></prism-card-actions>
   </prism-card>`;
   const c = (page: Page) => page.locator('#c');
   const body = (page: Page) => page.locator('#body');
@@ -834,7 +834,7 @@ import { axDisabled, axName, axRole } from '../../test/ax.js';
     await page.evaluate(() => {
       const w = window as unknown as Win;
       w.events = [];
-      document.addEventListener('prism-selection-change', (e) =>
+      document.addEventListener('prism-card-group-selection-change', (e) =>
         w.events!.push(
           (e as CustomEvent<{ selected: string[]; count: number }>).detail,
         ),

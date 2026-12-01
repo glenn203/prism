@@ -186,7 +186,7 @@ test.describe('prism-running-indicator', () => {
   }) => {
     await setup(
       page,
-      '<prism-running-indicator id="r"></prism-running-indicator><prism-running-indicator id="s" tone="success"></prism-running-indicator>',
+      '<prism-running-indicator id="r"></prism-running-indicator><prism-running-indicator id="s" intent="success"></prism-running-indicator>',
     );
     const colours = (id: string) =>
       page.locator(id).evaluate((el) => {
@@ -283,7 +283,7 @@ test('in a card header it sits before the title and lines up with its first line
     `<prism-card standalone raised style="max-inline-size:420px">
       <prism-running-indicator id="r" slot="header" data-prism-card-icon size="sm" label="Export running"></prism-running-indicator>
       <prism-card-title id="t" slot="header" level="3">Lumen Bloom export</prism-card-title>
-      <prism-tag slot="header" tone="accent">In progress</prism-tag>
+      <prism-tag slot="header" intent="accent">In progress</prism-tag>
       <p>Preview render</p>
     </prism-card>`,
   );
@@ -331,7 +331,7 @@ for (const theme of ['light', 'dark']) {
     test(`dot is >= 3:1 on the page (${theme}, ${tone})`, async ({ page }) => {
       await setup(
         page,
-        `<div data-prism-theme="${theme}" style="background:var(--prism-color-bg);padding:16px"><prism-running-indicator id="r" tone="${tone}"></prism-running-indicator></div>`,
+        `<div data-prism-theme="${theme}" style="background:var(--prism-color-bg);padding:16px"><prism-running-indicator id="r" intent="${tone}"></prism-running-indicator></div>`,
       );
       const c = await page.locator('#r').evaluate((el) => {
         const ctx = document
@@ -358,8 +358,8 @@ for (const theme of ['light', 'dark']) {
 const ALL = `
   <prism-running-indicator size="sm"></prism-running-indicator>
   <prism-running-indicator show-label label="Export running"></prism-running-indicator>
-  <prism-running-indicator size="lg" tone="success" show-label></prism-running-indicator>
-  <prism-running-indicator tone="warning" label="Sync running"></prism-running-indicator>`;
+  <prism-running-indicator size="lg" intent="success" show-label></prism-running-indicator>
+  <prism-running-indicator intent="warning" label="Sync running"></prism-running-indicator>`;
 
 for (const theme of ['light', 'dark']) {
   for (const motion of ['reduce', 'no-preference'] as const) {

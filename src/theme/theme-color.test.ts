@@ -94,7 +94,7 @@ import { needsBaseSelect } from '../../test/select.js';
     expect(await read('#light', 'color-scheme')).toBe('light');
   });
 
-  test('primary button: near-white text on near-black in light, ink on near-white in dark', async ({
+  test('solid accent button: near-white text on near-black in light, ink on near-white in dark', async ({
     page,
   }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' }); // no colour transition mid-read
@@ -120,7 +120,7 @@ import { needsBaseSelect } from '../../test/select.js';
     expect(dark.bg).toBe(await literal(page, 'oklch(0.985 0.004 255)')); // near-white
   });
 
-  test('the opt-in accent layer restores the spectral accent on a primary button', async ({
+  test('the opt-in accent layer restores the spectral accent on a solid accent button', async ({
     page,
   }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
@@ -160,7 +160,8 @@ import { needsBaseSelect } from '../../test/select.js';
     },
     {
       name: 'outline button',
-      markup: '<prism-button variant="outline">Go</prism-button>',
+      markup:
+        '<prism-button variant="outline" intent="neutral">Go</prism-button>',
       path: ['prism-button', 'base'],
     },
     {
@@ -330,9 +331,9 @@ import { needsBaseSelect } from '../../test/select.js';
   };
   const MARKUP = `
     <prism-button id="solid" type="button">Save</prism-button>
-    <prism-button id="outline" variant="outline" type="button">Cancel</prism-button>
+    <prism-button id="outline" variant="outline" intent="neutral" type="button">Cancel</prism-button>
     <prism-button id="off" type="button" disabled>Off</prism-button>
-    <prism-button id="off-outline" variant="outline" type="button" disabled>Off</prism-button>
+    <prism-button id="off-outline" variant="outline" intent="neutral" type="button" disabled>Off</prism-button>
     <prism-password-input label="Password" value="pw"></prism-password-input>
     <prism-test-row id="row">Row</prism-test-row>
     <prism-test-row id="row-sel" selected>Selected row</prism-test-row>
@@ -414,7 +415,7 @@ import { needsBaseSelect } from '../../test/select.js';
     await setup(page);
     const o = page.locator('#outline');
     const border = await partStyle(o, 'base', 'border-top-color');
-    expect(border).toBe(await probe(page, 'var(--prism-color-border-strong)'));
+    expect(border).toBe(await probe(page, 'var(--prism-color-neutral)'));
     expect(await partStyle(o, 'base', 'background-color')).toBe(
       'rgba(0, 0, 0, 0)',
     );

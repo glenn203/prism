@@ -238,7 +238,7 @@ import { painted, wait } from '../../test/field.js';
         behind: bytes(behind),
         errorText: bytes(
           getComputedStyle(document.documentElement).getPropertyValue(
-            '--prism-color-error-text',
+            '--prism-color-danger-text',
           ),
         ),
       };

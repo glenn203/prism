@@ -3,7 +3,7 @@ import { css } from 'lit';
 import { shadowControlTheme } from './shadow-theme.js';
 
 export const cardListStyles = [
-  shadowControlTheme,
+  ...shadowControlTheme,
   css`
     :host {
       display: block;

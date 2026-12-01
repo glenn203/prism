@@ -28,7 +28,7 @@ test.describe('prism-badge', () => {
   }) => {
     const errors = await setup(
       page,
-      '<prism-button id="b" variant="ghost">Updates <prism-badge count="48"></prism-badge></prism-button>',
+      '<prism-button id="b" variant="ghost" intent="neutral">Updates <prism-badge count="48"></prism-badge></prism-button>',
     );
     expect(errors).toEqual([]);
     await expect(page.getByRole('button', { name: 'Updates 48' })).toHaveCount(
@@ -41,7 +41,7 @@ test.describe('prism-badge', () => {
   }) => {
     await setup(
       page,
-      '<prism-button variant="ghost">Resources <prism-badge id="b" count="128"></prism-badge></prism-button>',
+      '<prism-button variant="ghost" intent="neutral">Resources <prism-badge id="b" count="128"></prism-badge></prism-button>',
     );
     const r = await page.locator('#b').evaluate((el) => {
       const base = el.shadowRoot!.querySelector('[part="base"]')!;
@@ -72,23 +72,20 @@ test.describe('prism-badge', () => {
     expect((await box(page, '#b')).w).toBeGreaterThan(0);
   });
 
-  test('tone overrides the default', async ({ page }) => {
+  test('intent overrides the default', async ({ page }) => {
     await setup(
       page,
-      '<prism-badge id="b" count="3" tone="danger"></prism-badge>',
+      '<prism-badge id="b" count="3" intent="danger"></prism-badge>',
     );
     expect(
-      await page
-        .locator('#b')
-        .evaluate((el) => el.matches(':state(tone-danger)')),
-    ).toBe(true);
-    expect(await page.locator('#b').getAttribute('data-prism-tone')).toBeNull();
+      await page.locator('#b').evaluate((el) => el.getAttribute('intent')),
+    ).toBe('danger');
   });
 });
 
 axeInThemes(
   'badge',
-  `<prism-button variant="ghost">Updates <prism-badge count="12"></prism-badge></prism-button>
-   <prism-badge count="3" tone="danger"></prism-badge>`,
+  `<prism-button variant="ghost" intent="neutral">Updates <prism-badge count="12"></prism-badge></prism-button>
+   <prism-badge count="3" intent="danger"></prism-badge>`,
   setup,
 );

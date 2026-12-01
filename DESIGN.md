@@ -13,8 +13,10 @@ Storybook. Earlier card-family milestone labels are recorded in
   (`--_prism-state-overlay`).
 - Data attributes: `data-prism-*` (`data-prism-density`, `data-prism-pressed`).
 - Events: reuse `input` and `change` when the control behaves like a form
-  control, and `search` only on a search field. Every other event is
-  `prism-{component}-{verb}` (`prism-menu-select`, `prism-otp-complete`).
+  control. Every other event is `prism-{component}-{verb}`
+  (`prism-menu-select`, `prism-otp-input-complete`,
+  `prism-search-input-submit`). State changes use `-change`; requests the
+  app must act on use `-request`.
 - There are no aliases for old names.
 
 ## Tokens, density, grid
@@ -114,15 +116,28 @@ prism-tab::part(base) {
 - If a pair fails, **don't silently change colours**. Flag it with the
   numbers and options.
 
-## Button variants
+## Button intent and variant
 
-| Variant                 | Fill (`--_bg`)                                                 | Text (`--_on`)      | Border          |
-| ----------------------- | -------------------------------------------------------------- | ------------------- | --------------- |
-| `primary` (**default**) | `color-accent` (solid)                                         | `color-on-accent`   | transparent     |
-| `secondary`             | `color-mix(in oklch, bg, accent 8%)`, about an 8% primary tint | `color-accent-text` | transparent     |
-| `ghost`                 | transparent                                                    | `color-text`        | none            |
-| `outline`               | transparent                                                    | `color-text`        | `border-strong` |
-| `destructive`           | soft red tint, identical to the error box over `bg`            | `on-error-surface`  | transparent     |
+Colour meaning is `intent` (`neutral`, `accent`, `info`, `success`, `warning`,
+`danger`). Visual weight is `variant` (`solid`, `soft`, `outline`, `ghost`).
+Button defaults to `solid` + `accent`. Icon button defaults to `ghost` +
+`neutral`. The former `destructive` look is `soft` + `danger`. Button, Icon
+button and Tag all read one intent table of custom properties
+(`--_intent-low-bg/fg`, `--_intent-high-bg/fg` from `src/internal/tones.ts`).
+Variant only picks the weight:
+
+| Variant   | Fill (`--_bg`)             | Text (`--_on`)                      | Border              |
+| --------- | -------------------------- | ----------------------------------- | ------------------- |
+| `solid`   | `--_intent-high-bg`        | `--_intent-high-fg` (or `on-solid`) | transparent         |
+| `soft`    | `--_intent-low-bg` (light) | `--_intent-low-fg`                  | transparent         |
+| `outline` | transparent                | `--_intent-low-fg`                  | `--_intent-high-bg` |
+| `ghost`   | transparent                | `--_intent-low-fg`                  | none                |
+
+So `soft` stays a light tint for every intent, `solid` + `danger` is the solid
+danger red, and `outline` / `ghost` follow the intent colour. Icon button
+defaults (`ghost` + `neutral`) keep a muted rest colour and pick up the full
+text colour on hover. The message box keeps its own 8% danger tint
+(`danger-surface-subtle`); it is not the Tag/Button soft fill.
 
 All variants use the shared state layer, the same focus ring and the same
 inert disabled look.
@@ -147,20 +162,20 @@ inert disabled look.
 ### Restricted slots
 
 `header` and `footer` accept only approved parts (`card-slots.ts` is the one
-place that lists them). An unapproved element still renders, and one
-`console.error` says why.
+place that lists them). An unapproved element stays unassigned, and a dev
+error fires only when `PRISM_DEV === true`.
 `content` is free. Header: one CardTitle (required), one CardDescription, one
 icon or avatar, one Tag or Badge, a drag handle and a selection control when those are in use, and one CardActions with at most two ghost icon buttons or an
 overflow menu. **No text buttons in the header.** Footer: one CardMeta and one
-CardActions with at most two actions: ghost and secondary (soft), plus **one
-primary only on a `standalone` card**. Outline and destructive are never
+CardActions with at most two actions: ghost and soft, plus **one
+solid only on a `standalone` card**. Outline and danger are never
 allowed in a footer or button row. Every `prism-icon-button` and menu trigger in a
 card is size `sm` (32px at the default density, 24 compact, 40 comfortable, never
 under the 24px minimum target), and header icon buttons sit 8px apart. A "View all" link counts as one action.
 
 Content-only cards put `prism-card-actions` (no slot) last in the content:
-end side, 8px apart, medium, ghost to the left of secondary, no primary,
-outline or destructive. It wraps onto the next line on the end side and sits at
+end side, 8px apart, medium, ghost to the left of soft, no solid,
+outline or danger. It wraps onto the next line on the end side and sits at
 the bottom of cards in the same row. Never position it with absolute placement.
 
 ### Elevation, hover, borders
@@ -209,7 +224,7 @@ the bottom of cards in the same row. Never position it with absolute placement.
   card, arrows move **and** select and wrap, flipped in right-to-left, disabled
   cards skipped, `aria-posinset`/`aria-setsize` set), `selection="multi"` is
   checkboxes (Tab visits each, Space toggles, polite "N selected"). Read and set
-  `group.selected` (ids), `clear()`, listen for `prism-selection-change`. Ids of
+  `group.selected` (ids), `clear()`, listen for `prism-card-group-selection-change`. Ids of
   cards that are not on screen stay selected. `SelectionController` is the
   plain, reusable store behind it. The visible count and "Clear selection"
   button belong to the card list.
@@ -244,7 +259,7 @@ the bottom of cards in the same row. Never position it with absolute placement.
   selected count, pager and status sit outside it; cards are `listitem`s; `label` is required; titles share a
   `level` (dev error otherwise). `total` sets `aria-setsize` and `aria-posinset`
   from the data. **Paging** is server-side: `page`, `page-size` (12, 24 or 48,
-  default 24), `prism-card-list-page`. The built-in pager (Previous, "Page X of
+  default 24), `prism-card-list-page-change`. The built-in pager (Previous, "Page X of
   Y", a Per page select) is shown even for one page; a `pagination` slot
   replaces it, and `load-more` swaps it for a Load more button. A new `total`
   says "24 results" politely.
@@ -253,7 +268,7 @@ the bottom of cards in the same row. Never position it with absolute placement.
   "Clear selection" button show above the cards (`hide-selection-bar`, or fill
   the `toolbar` slot, to use your own toolbar instead). Clear moves focus to the
   count, so it is not lost. Read `list.selected`; listen for
-  `prism-selection-change`.
+  `prism-card-list-selection-change`.
 - **List states** (`state`): `loading` (skeleton cards, about eight, list busy),
   `refreshing` (cards stay, quiet busy line), `empty` (your `empty` slot),
   `no-matches` ("No matches", Clear filters), `error` (what failed, Retry). One
@@ -288,8 +303,8 @@ Move menu is the keyboard and switch way (WCAG 2.5.7), so nobody has to drag.
   Exported as `reorderMessages`.
 - **Focus.** After a menu move, focus returns to the same card's menu button. After
   a drag it goes to the handle.
-- **Events.** `prism-card-reorder` (after a move; `{ value, card, from, to,
-fromList, toList }`, positions are 1-based) and `prism-card-reorder-failed`
+- **Events.** `prism-card-list-reorder` (after a move; `{ value, card, from, to,
+fromList, toList }`, positions are 1-based) and `prism-card-list-reorder-revert`
   (`{ value, card }`). Save the new order from the first. If saving fails, call
   `list.rollback()` (undoes the latest move, announces "Couldn't save...") and show
   a Toast from the second. `reorder-group="name"` lets cards move between lists
@@ -303,16 +318,16 @@ fromList, toList }`, positions are 1-based) and `prism-card-reorder-failed`
 
 ### Primitives (card-primitives)
 
-Extracted from the card stories and recipes. **Tag** (`emphasis`, `tone`), **Badge** (count), **Description list**
+Extracted from the card stories and recipes. **Tag** (`variant`, `intent`), **Badge** (count), **Description list**
 (label/value pairs).
 
-| Element                  | Role and props                                                                                                                                                                     |
-| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `prism-tag`              | Short word with meaning. `emphasis` (high, low, ghost), `tone`, `size` (sm 20px, md 24px). Behaviors: read-only, `dismissible`, `selectable`, `trigger`.                           |
-| `prism-badge`            | A count on another control (`count`, `max` 99, `show-zero`, optional `tone`). Not clickable. The parent carries the name, the badge the number. For a status word, use Tag.        |
-| `prism-avatar`           | Person or entity. `name` (initials fallback, accessible name), `src`, `size` xs to xl (24, 32, 40, 48, 64px), `shape`, `decorative` when the name is written beside it.            |
-| `prism-progress`         | Native `<progress>` named by `<label for>`. `label` (required), `value`, `max`, `value-text` (also `aria-valuetext`), `show-value`, `hide-label`, `tone`. No value: indeterminate. |
-| `prism-description-list` | Native `<dl>` of `<dt>`/`<dd>` pairs. `label`, `orientation` (horizontal, vertical). Children `prism-description-list-item` with `label`.                                          |
+| Element                  | Role and props                                                                                                                                                                       |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `prism-tag`              | Short word with meaning. `variant` (solid, soft, ghost), `intent`, `size` (sm 20px, md 24px). Behaviors: read-only, `dismissible`, `selectable`, `trigger`.                          |
+| `prism-badge`            | A count on another control (`count`, `max` 99, `show-zero`, optional `intent`). Not clickable. The parent carries the name, the badge the number. For a status word, use Tag.        |
+| `prism-avatar`           | Person or entity. `name` (initials fallback, accessible name), `src`, `size` xs to xl (24, 32, 40, 48, 64px), `shape`, `decorative` when the name is written beside it.              |
+| `prism-progress`         | Native `<progress>` named by `<label for>`. `label` (required), `value`, `max`, `value-text` (also `aria-valuetext`), `show-value`, `hide-label`, `intent`. No value: indeterminate. |
+| `prism-description-list` | Native `<dl>` of `<dt>`/`<dd>` pairs. `label`, `orientation` (horizontal, vertical). Children `prism-description-list-item` with `label`.                                            |
 
 Rules: the word carries the meaning, never colour alone (Tag text, Progress
 value text, Description list labels). Tag selected shows a solid border.
@@ -348,7 +363,7 @@ Running indicator for an in-progress job) and **prism-icon**
 | Element                   | Role and props                                                                                                                                                                                                                                                                                   |
 | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `prism-switch`            | On/off setting that applies at once. Native `input type="checkbox" switch` (a labelled checkbox where `switch` is not supported), named only by a `<label for>`. `label` (required), `checked`, `disabled`, `name`, `value` (default "on"), `size` (sm, md, lg), `hide-label`, `label-position`. |
-| `prism-running-indicator` | Something is running now. `role="status"`. `label` (default "Running"), `show-label`, `size` (sm 16px, md 24px, lg 40px), `tone` (default accent).                                                                                                                                               |
+| `prism-running-indicator` | Something is running now. `role="status"`. `label` (default "Running"), `show-label`, `size` (sm 16px, md 24px, lg 40px), `intent` (default accent).                                                                                                                                             |
 
 **Switch.**
 
@@ -395,7 +410,7 @@ Running indicator for an in-progress job) and **prism-icon**
 
 **Running indicator.**
 
-- One solid dot and one ring, both in the tone's solid colour, drawn in a 24 unit
+- One solid dot and one ring, both in the intent's solid colour, drawn in a 24 unit
   box that scales to 16, 24 or 40px. The ring grows from radius 4 to 9 and fades
   from 60% opacity to nothing (stroke 2) while the dot swells from 4 to 4.6 and
   from 100% to 85% opacity and back, both on the same clock.
@@ -403,29 +418,29 @@ Running indicator for an in-progress job) and **prism-icon**
   in all, repeating. In the rest the ring is invisible and the dot is at rest.
   Written as CSS keyframes with linear easing; `--prism-running-cycle` sets the
   whole cycle (the pulse is the first 70.6% of it).
-- The dot is the tone's solid colour, >= 3:1 on the page in every tone and both
+- The dot is the intent's solid colour, >= 3:1 on the page in every intent and both
   themes. The label is always in the page for screen readers.
 - With `prefers-reduced-motion: reduce` nothing moves; the dot stays with a faint ring.
 - In a card header use `size="sm"` with `data-prism-card-icon`, which seats it ahead
   of the title (see the Running job recipe). Swap it for a Tag when the job ends.
 
-#### Tone palette
+#### Intent palette
 
-Six tones: neutral, info, success, warning, danger, accent. They live in
-`src/internal/tones.ts` as private `--_tone-low-bg/fg` and `--_tone-high-bg/fg`
+Six intents: neutral, info, success, warning, danger, accent. They live in
+`src/internal/tones.ts` as private `--_intent-low-bg/fg` and `--_intent-high-bg/fg`
 and read colour roles (`color-info`, `color-info-text`, `color-info-surface`
 and the same for success, warning and danger; `color-accent`,
 `color-accent-text`, `color-accent-surface`; `color-neutral`,
-`color-neutral-surface`), so every tone follows the theme. The tints sit at L 0.915 (dark L 0.30) with real chroma, and the text roles run near the Display P3 edge, so tags read as colour rather than grey-white; every pair is still 4.5:1 or more. Solid fills use
+`color-neutral-surface`), so every intent follows the theme. The tints sit at L 0.915 (dark L 0.30) with real chroma, and the text roles run near the Display P3 edge, so tags read as colour rather than grey-white; every pair is still 4.5:1 or more. Solid fills use
 `color-on-solid` for their text (white in light, ink in dark). A hex fallback
-sits in each `var()`. `test/tokens.test.mjs` checks every tone in both themes,
+sits in each `var()`. `test/tokens.test.mjs` checks every intent in both themes,
 on sRGB and on Display P3: low text 4.5:1 on its tint, page and surface, high
 text 4.5:1 on its fill, and the fill 3:1 against the page and the progress
 track.
 
-Open questions: (1) Tag `emphasis`: the Tag spec lists high, low and ghost, the
+Open questions: (1) Tag `variant`: the Tag spec lists solid, soft and ghost, the
 a second spec says ghost was dropped and outline is deferred. All
-three are built. (2) Tag `size` and Badge `tone` are not in the specs.
+three are built. (2) Tag `size` and Badge `intent` are not in the specs.
 (3) Whether Avatar gets a presence `status`.
 
 - **Dashboard rows** (recipe, `showcase/recipes/dashboard-rows.ts`): three
@@ -435,7 +450,7 @@ three are built. (2) Tag `size` and Badge `tone` are not in the specs.
   list has no `list` role). Keyboard: the card's menu adds "Move to row N" for
   every other row through `list.moveCardTo(card, target, index?)`, which says
   "{title} moved from Row 1 to Row 2, position 4 of 4.", fires
-  `prism-card-reorder` and returns focus to the card's menu button. While a
+  `prism-card-list-reorder` and returns focus to the card's menu button. While a
   pointer drag runs, the dimmed original is `inert` (a placeholder).
 
 ### Checkbox, Radio and Radio group
@@ -528,7 +543,7 @@ three are built. (2) Tag `size` and Badge `tone` are not in the specs.
 
 A short text box that tucks against a neighbor. The host is the painted box;
 there is no inner part. Put it before the neighbor (`placement="top"`) or after
-it (`placement="bottom"`, the default). `intent` is `error` (default) or
+it (`placement="bottom"`, the default). `intent` is `danger` (default) or
 `info`. Error uses the error surface and the text on that surface. Info uses
 the shared message-box tint and muted (supporting) text. Neither intent draws
 a border.
@@ -551,7 +566,7 @@ Same rules as the switch, checkbox and radio: transform and opacity only, one sp
 moves on first paint (the first frame after the first render still counts as first paint),
 a change from code moves like a user's, and reduced motion changes state at once.
 
-- **Floating label** (`floating` on `prism-text-input`, its `prism-text-field` alias and
+- **Floating label** (`floating` on `prism-text-input` and
   `prism-password-input`; search, text area and OTP ignore it). The label rests inside the
   field like a placeholder (the placeholder stays hidden) and floats onto the top edge, at
   12px from 14px, when the field has focus, a value, or a prefix. The edge is cut with a

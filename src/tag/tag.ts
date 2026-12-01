@@ -1,21 +1,20 @@
 import { LitElement, css, html, nothing } from 'lit';
 import { property, state } from 'lit/decorators.js';
 import { iconChevronDown, iconX } from '../internal/icons.js';
-import { tonePalette } from '../internal/tones.js';
+import { intentPalette } from '../internal/tones.js';
+import type { Intent, Variant } from '../internal/types.js';
+import { emit, type PrismTagRemoveSource } from '../events.js';
 import { pressDepth, pressScale } from '../internal/press-scale.js';
 import { stateLayer } from '../internal/state-layer.js';
 import { visuallyHidden } from '../internal/visually-hidden.js';
 import { toggleState } from '../internal/states.js';
 import { devError } from '../internal/dev.js';
 
-export type TagTone =
-  'neutral' | 'info' | 'success' | 'warning' | 'danger' | 'accent';
-
-export type TagRemoveSource = 'pointer' | 'keyboard';
+export type TagRemoveSource = PrismTagRemoveSource;
 
 /**
  * A short label on an item: a category, a keyword or a property, so people can
- * find and tell things apart. Colour and weight are `tone` and `emphasis`.
+ * find and tell things apart. Colour and weight are `intent` and `variant`.
  *
  * @tag prism-tag
  * @slot - The text. Required, short.
@@ -24,8 +23,8 @@ export type TagRemoveSource = 'pointer' | 'keyboard';
  * @csspart base - The tag box (a span, or a button when interactive).
  * @csspart label - The text.
  * @csspart remove - The remove button of a dismissible tag.
- * @fires prism-tag-remove - The remove button was pressed. `detail: { source }`.
- * @fires prism-tag-select - A selectable tag toggled. `detail: { selected }`.
+ * @fires {CustomEvent<import('../events.js').PrismTagRemoveRequestDetail>} prism-tag-remove-request - The remove button was pressed.
+ * @fires {CustomEvent<import('../events.js').PrismTagSelectedChangeDetail>} prism-tag-selected-change - A selectable tag toggled.
  * @fires prism-tag-trigger - A trigger tag was pressed.
  * @cssstate selected - A selectable tag that is on.
  * @cssstate interactive - A selectable or trigger tag.
@@ -37,7 +36,7 @@ export type TagRemoveSource = 'pointer' | 'keyboard';
  */
 export class PrismTag extends LitElement {
   static override styles = [
-    tonePalette('tone'),
+    intentPalette('intent'),
     visuallyHidden,
     css`
       :host {
@@ -138,10 +137,13 @@ export class PrismTag extends LitElement {
     stateLayer("[part='remove']"),
   ];
 
-  /** How loud the fill is. `low` (light tint) is the default. */
-  @property({ reflect: true }) emphasis: 'high' | 'low' | 'ghost' = 'low';
-  /** The colour family. The text carries the meaning, not the colour. */
-  @property({ reflect: true }) tone: TagTone = 'neutral';
+  /** Visual weight. `soft` is the default (a light tint). */
+  @property({ reflect: true }) variant: Extract<
+    Variant,
+    'solid' | 'soft' | 'ghost'
+  > = 'soft';
+  /** Colour meaning. The text carries the meaning, not the colour. */
+  @property({ reflect: true }) intent: Intent = 'neutral';
   /** `sm` is 20px, `md` 24px. */
   @property({ reflect: true }) size: 'sm' | 'md' = 'md';
   /** Adds a remove button. */
@@ -243,33 +245,16 @@ export class PrismTag extends LitElement {
   #onSelect = (): void => {
     if (this.disabled) return;
     this.selected = !this.selected;
-    this.dispatchEvent(
-      new CustomEvent('prism-tag-select', {
-        bubbles: true,
-        composed: true,
-        detail: { selected: this.selected },
-      }),
-    );
+    emit(this, 'prism-tag-selected-change', { selected: this.selected });
   };
 
   #onRemove = (source: TagRemoveSource): void => {
-    this.dispatchEvent(
-      new CustomEvent('prism-tag-remove', {
-        bubbles: true,
-        composed: true,
-        detail: { source },
-      }),
-    );
+    emit(this, 'prism-tag-remove-request', { source });
   };
 
   #onTrigger = (): void => {
     if (this.disabled) return;
-    this.dispatchEvent(
-      new CustomEvent('prism-tag-trigger', {
-        bubbles: true,
-        composed: true,
-      }),
-    );
+    emit(this, 'prism-tag-trigger');
   };
 
   #onRemoveKey = (event: KeyboardEvent): void => {

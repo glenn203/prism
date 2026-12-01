@@ -12,5 +12,5 @@ Breaking changes:
 - Unapproved header, footer and actions children stay unassigned (and therefore hidden). A dev error fires only when `PRISM_DEV === true`. Bare text in the default slot is still assigned.
 - Remove `prism-card-metric` from the package. A metric layout is a showcase recipe, not a library element.
 - Rename `prism-card-skeleton` `variant` to `shape` (`text` or `card`).
-- Remove Tag `job` and the `TagJob` type. Colour and weight stay `tone` and `emphasis`.
-- Badge is count-only: `count`, `max`, `show-zero` and an optional `tone`. Remove `job`, `status`, `BadgeStatus`, the icon slot and the status dot.
+- Remove Tag `job` and the `TagJob` type. Colour and weight are `intent` and `variant`.
+- Badge is count-only: `count`, `max`, `show-zero` and an optional `intent`. Remove `job`, `status`, `BadgeStatus`, the icon slot and the status dot.

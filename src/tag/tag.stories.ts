@@ -5,8 +5,8 @@ import { iconRefresh } from '../internal/icons.js';
 
 interface Args {
   text: string;
-  tone: 'neutral' | 'info' | 'success' | 'warning' | 'danger' | 'accent';
-  emphasis: 'high' | 'low' | 'ghost';
+  intent: 'neutral' | 'info' | 'success' | 'warning' | 'danger' | 'accent';
+  variant: 'solid' | 'soft' | 'ghost';
   size: 'sm' | 'md';
 }
 
@@ -15,14 +15,14 @@ const TONES = ['neutral', 'info', 'success', 'warning', 'danger', 'accent'];
 const meta: Meta<Args> = {
   title: 'Data display/Tag',
   component: 'prism-tag',
-  args: { text: 'Online', tone: 'neutral', emphasis: 'low', size: 'md' },
+  args: { text: 'Online', intent: 'neutral', variant: 'soft', size: 'md' },
   argTypes: {
-    tone: { control: 'select', options: TONES },
-    emphasis: { control: 'inline-radio', options: ['high', 'low', 'ghost'] },
+    intent: { control: 'select', options: TONES },
+    variant: { control: 'inline-radio', options: ['solid', 'soft', 'ghost'] },
     size: { control: 'inline-radio', options: ['sm', 'md'] },
   },
-  render: ({ text, tone, emphasis, size }) =>
-    html`<prism-tag tone=${tone} emphasis=${emphasis} size=${size}
+  render: ({ text, intent, variant, size }) =>
+    html`<prism-tag intent=${intent} variant=${variant} size=${size}
       >${text}</prism-tag
     >`,
 };
@@ -33,32 +33,32 @@ const reference = { parameters: { controls: { disable: true } } };
 
 export const Default: Story = { ...reference };
 
-/** Six tones, three emphases. The word carries the meaning, not the colour. */
-export const TonesAndEmphasis: Story = {
+/** Six intents, three variants. The word carries the meaning, not the colour. */
+export const IntentsAndVariants: Story = {
   ...reference,
   render: () =>
     html`<div style="display:grid;gap:12px">
-      ${['low', 'high', 'ghost'].map(
-        (e) =>
+      ${['soft', 'solid', 'ghost'].map(
+        (v) =>
           html`<div style="display:flex;gap:8px;flex-wrap:wrap">
             ${TONES.map(
-              (t) => html`<prism-tag tone=${t} emphasis=${e}>${t}</prism-tag>`,
+              (t) => html`<prism-tag intent=${t} variant=${v}>${t}</prism-tag>`,
             )}
           </div>`,
       )}
     </div>`,
 };
 
-/** Short status or keyword words: the text carries the meaning, `tone` the colour. */
+/** Short status or keyword words: the text carries the meaning, `intent` the colour. */
 export const Words: Story = {
   ...reference,
   render: () =>
     html`<div style="display:flex;gap:8px;flex-wrap:wrap">
-      <prism-tag tone="danger" emphasis="high">Spectrum</prism-tag>
+      <prism-tag intent="danger" variant="solid">Spectrum</prism-tag>
       <prism-tag>In progress</prism-tag>
-      <prism-tag tone="success">Live</prism-tag>
-      <prism-tag tone="success">Clarity</prism-tag>
-      <prism-tag tone="warning">Needs update</prism-tag>
+      <prism-tag intent="success">Live</prism-tag>
+      <prism-tag intent="success">Clarity</prism-tag>
+      <prism-tag intent="warning">Needs update</prism-tag>
       <prism-tag>Refraction-7</prism-tag>
     </div>`,
 };
@@ -76,7 +76,7 @@ export const Sizes: Story = {
 export const WithIcon: Story = {
   ...reference,
   render: () =>
-    html`<prism-tag tone="info"
+    html`<prism-tag intent="info"
       ><span slot="icon" aria-hidden="true">${iconRefresh()}</span
       >Syncing</prism-tag
     >`,
@@ -88,10 +88,10 @@ export const Dismissible: Story = {
   render: () =>
     html`<div
       style="display:flex;gap:8px"
-      @prism-tag-remove=${(e: Event) => (e.target as HTMLElement).remove()}
+      @prism-tag-remove-request=${(e: Event) => (e.target as HTMLElement).remove()}
     >
       <prism-tag dismissible>Region</prism-tag>
-      <prism-tag dismissible tone="danger">Lumen Bloom</prism-tag>
+      <prism-tag dismissible intent="danger">Lumen Bloom</prism-tag>
     </div>`,
 };
 

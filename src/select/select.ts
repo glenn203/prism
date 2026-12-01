@@ -196,7 +196,7 @@ export class PrismSelect extends FormControl(LitElement) {
   override connectedCallback(): void {
     super.connectedCallback();
     this.#defaultValue = this.getAttribute('value');
-    this.addEventListener('prism-option-change', this.#redraw);
+    this.addEventListener('prism-option-change', this.#redraw, true);
     // An option's text is its content, so watch it as well as its properties.
     this.#changes.observe(this, {
       subtree: true,
@@ -206,7 +206,7 @@ export class PrismSelect extends FormControl(LitElement) {
   }
   override disconnectedCallback(): void {
     super.disconnectedCallback();
-    this.removeEventListener('prism-option-change', this.#redraw);
+    this.removeEventListener('prism-option-change', this.#redraw, true);
     this.#changes.disconnect();
   }
 

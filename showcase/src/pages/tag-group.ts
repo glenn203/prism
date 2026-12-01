@@ -19,7 +19,7 @@ export const tagGroupPage = () => html`
       <prism-tag-group label="Lens coatings">
         <prism-tag>Anti-glare</prism-tag>
         <prism-tag>Blue-light</prism-tag>
-        <prism-tag tone="info">Polarized</prism-tag>
+        <prism-tag intent="info">Polarized</prism-tag>
       </prism-tag-group>
     </section>
 
@@ -29,7 +29,7 @@ export const tagGroupPage = () => html`
         Press a remove button, or focus one and press Delete. The group moves
         focus and announces the change.
       </p>
-      <prism-tag-group label="Topics" @prism-tag-remove=${remove}>
+      <prism-tag-group label="Topics" @prism-tag-remove-request=${remove}>
         <prism-tag dismissible>Aperture</prism-tag>
         <prism-tag dismissible>Prism</prism-tag>
         <prism-tag dismissible>Refraction-7</prism-tag>
@@ -43,7 +43,7 @@ export const tagGroupPage = () => html`
         Each tag toggles itself. The group does not own a selection model.
       </p>
       <prism-tag-group label="Spectrum band" hide-label>
-        <prism-tag selectable tone="accent" selected>Visible</prism-tag>
+        <prism-tag selectable intent="accent" selected>Visible</prism-tag>
         <prism-tag selectable>Infrared</prism-tag>
         <prism-tag selectable>Ultraviolet</prism-tag>
       </prism-tag-group>
@@ -67,7 +67,7 @@ export const tagGroupPage = () => html`
         </prism-tag-group>
       </div>
       <div class="tg-truncate">
-        <prism-tag-group label="Report" @prism-tag-remove=${remove}>
+        <prism-tag-group label="Report" @prism-tag-remove-request=${remove}>
           <prism-tag>Optical spectrum report.pdf</prism-tag>
           <prism-tag dismissible>ana@optics.example</prism-tag>
         </prism-tag-group>

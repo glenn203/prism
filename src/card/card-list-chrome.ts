@@ -24,6 +24,7 @@ export function selectionBarTemplate(
       count > 0
         ? html`<prism-button
             variant="ghost"
+            intent="neutral"
             size="sm"
             type="button"
             @click=${onClear}
@@ -52,7 +53,11 @@ export function listStateTemplate(
     return {
       state: html`<div data-prism-list-state="no-matches">
         <p>No matches</p>
-        <prism-button variant="secondary" type="button" @click=${onClearFilters}
+        <prism-button
+          variant="soft"
+          intent="accent"
+          type="button"
+          @click=${onClearFilters}
           >Clear filters</prism-button
         >
       </div>`,
@@ -62,7 +67,11 @@ export function listStateTemplate(
     return {
       state: html`<div data-prism-list-state="error">
         <p>${stateMessage || "The cards couldn't be loaded."}</p>
-        <prism-button variant="secondary" type="button" @click=${onRetry}
+        <prism-button
+          variant="soft"
+          intent="accent"
+          type="button"
+          @click=${onRetry}
           >Retry</prism-button
         >
       </div>`,
@@ -90,7 +99,11 @@ export function pagerTemplate(
 ): TemplateResult | null {
   if (loadMore)
     return html`<div data-prism-pager>
-      <prism-button variant="secondary" type="button" @click=${onLoadMore}
+      <prism-button
+        variant="soft"
+        intent="accent"
+        type="button"
+        @click=${onLoadMore}
         >Load more</prism-button
       >
     </div>`;
@@ -100,6 +113,7 @@ export function pagerTemplate(
   return html`<nav aria-label="Pagination" data-prism-pager>
     <prism-button
       variant="ghost"
+      intent="neutral"
       size="sm"
       type="button"
       ?disabled=${current <= 1}
@@ -109,6 +123,7 @@ export function pagerTemplate(
     <span data-prism-page>Page ${current} of ${pages}</span>
     <prism-button
       variant="ghost"
+      intent="neutral"
       size="sm"
       type="button"
       ?disabled=${current >= pages}

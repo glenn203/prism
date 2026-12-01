@@ -441,7 +441,8 @@ for (const theme of ['light', 'dark'])
   }) => {
     await setup(
       page,
-      SIZES + `<prism-button variant="outline">Cancel</prism-button>`,
+      SIZES +
+        `<prism-button variant="outline" intent="neutral">Cancel</prism-button>`,
       theme,
     );
     expect(await axe(page)).toEqual([]);

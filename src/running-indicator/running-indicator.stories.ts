@@ -5,7 +5,7 @@ import './define.js';
 interface Args {
   label: string;
   size: 'sm' | 'md' | 'lg';
-  tone: 'neutral' | 'info' | 'success' | 'warning' | 'danger' | 'accent';
+  intent: 'neutral' | 'info' | 'success' | 'warning' | 'danger' | 'accent';
   showLabel: boolean;
 }
 
@@ -14,16 +14,16 @@ const TONES = ['accent', 'neutral', 'info', 'success', 'warning', 'danger'];
 const meta: Meta<Args> = {
   title: 'Feedback/Running indicator',
   component: 'prism-running-indicator',
-  args: { label: 'Running', size: 'md', tone: 'accent', showLabel: true },
+  args: { label: 'Running', size: 'md', intent: 'accent', showLabel: true },
   argTypes: {
     size: { control: 'inline-radio', options: ['sm', 'md', 'lg'] },
-    tone: { control: 'select', options: TONES },
+    intent: { control: 'select', options: TONES },
   },
-  render: ({ label, size, tone, showLabel }) =>
+  render: ({ label, size, intent, showLabel }) =>
     html`<prism-running-indicator
       label=${label}
       size=${size}
-      tone=${tone}
+      intent=${intent}
       ?show-label=${showLabel}
     ></prism-running-indicator>`,
 };
@@ -62,15 +62,15 @@ export const Sizes: Story = {
     </div>`,
 };
 
-/** The tone colours the dot and the ring together. Use success for "online", accent for a running job. */
-export const Tones: Story = {
+/** The intent colours the dot and the ring together. Use success for "online", accent for a running job. */
+export const Intents: Story = {
   ...reference,
   render: () =>
     html`<div style="display:flex;gap:24px;align-items:center;flex-wrap:wrap">
       ${TONES.map(
         (t) =>
           html`<prism-running-indicator
-            tone=${t}
+            intent=${t}
             size="lg"
             label=${t}
             show-label

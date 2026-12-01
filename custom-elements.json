@@ -221,27 +221,19 @@
             },
             {
               "kind": "field",
-              "name": "tone",
+              "name": "intent",
               "type": {
-                "text": "TagTone | undefined"
+                "text": "Intent"
               },
-              "description": "Colour family. Defaults to accent.",
-              "attribute": "tone",
+              "default": "'accent'",
+              "description": "Colour meaning. Default `accent`.",
+              "attribute": "intent",
               "reflects": true
             },
             {
               "kind": "field",
               "name": "#internals",
               "privacy": "private",
-              "readonly": true
-            },
-            {
-              "kind": "field",
-              "name": "effectiveTone",
-              "type": {
-                "text": "TagTone"
-              },
-              "description": "The tone in effect.",
               "readonly": true
             }
           ],
@@ -274,22 +266,19 @@
               "fieldName": "showZero"
             },
             {
-              "name": "tone",
+              "name": "intent",
               "type": {
-                "text": "TagTone | undefined"
+                "text": "Intent"
               },
-              "description": "Colour family. Defaults to accent.",
-              "fieldName": "tone"
+              "default": "'accent'",
+              "description": "Colour meaning. Default `accent`.",
+              "fieldName": "intent"
             }
           ],
           "cssStates": [
             {
               "description": "A zero count that is hidden.",
               "name": "empty"
-            },
-            {
-              "description": "Effective tone (also tone-neutral, tone-info, tone-success, tone-warning, tone-danger).",
-              "name": "tone-accent"
             }
           ],
           "superclass": {
@@ -399,10 +388,22 @@
               "kind": "field",
               "name": "variant",
               "type": {
-                "text": "'primary' | 'secondary' | 'ghost' | 'outline' | 'destructive' | undefined"
+                "text": "Variant"
               },
-              "description": "Visual emphasis. Unset = `primary`. Headless: only the opt-in theme\npaints variants.\n- `primary` solid accent (default)\n- `secondary` accent tint with accent text\n- `ghost` transparent, no border\n- `outline` transparent with a border\n- `destructive` error-box tint with dark red text",
+              "default": "'solid'",
+              "description": "Visual weight. Headless: only the opt-in theme paints variants.\n- `solid` filled (default, with `intent=\"accent\"`)\n- `soft` tinted fill\n- `ghost` transparent, no border\n- `outline` transparent with a border",
               "attribute": "variant",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "intent",
+              "type": {
+                "text": "Intent"
+              },
+              "default": "'accent'",
+              "description": "Colour meaning. Default `accent`. Use `danger` with `variant=\"soft\"`\nfor the former `destructive` look.",
+              "attribute": "intent",
               "reflects": true
             },
             {
@@ -685,10 +686,20 @@
             {
               "name": "variant",
               "type": {
-                "text": "'primary' | 'secondary' | 'ghost' | 'outline' | 'destructive' | undefined"
+                "text": "Variant"
               },
-              "description": "Visual emphasis. Unset = `primary`. Headless: only the opt-in theme\npaints variants.\n- `primary` solid accent (default)\n- `secondary` accent tint with accent text\n- `ghost` transparent, no border\n- `outline` transparent with a border\n- `destructive` error-box tint with dark red text",
+              "default": "'solid'",
+              "description": "Visual weight. Headless: only the opt-in theme paints variants.\n- `solid` filled (default, with `intent=\"accent\"`)\n- `soft` tinted fill\n- `ghost` transparent, no border\n- `outline` transparent with a border",
               "fieldName": "variant"
+            },
+            {
+              "name": "intent",
+              "type": {
+                "text": "Intent"
+              },
+              "default": "'accent'",
+              "description": "Colour meaning. Default `accent`. Use `danger` with `variant=\"soft\"`\nfor the former `destructive` look.",
+              "fieldName": "intent"
             },
             {
               "name": "disabled",
@@ -1335,11 +1346,11 @@
           ],
           "events": [
             {
-              "name": "prism-selection-change",
               "type": {
-                "text": "CustomEvent"
+                "text": "CustomEvent<PrismSelectionChangeDetail>"
               },
-              "description": "`detail: { selected: string[], count: number }`."
+              "description": "Selection changed.",
+              "name": "prism-card-group-selection-change"
             }
           ],
           "attributes": [
@@ -2096,7 +2107,7 @@
                   }
                 }
               ],
-              "description": "Moves `card` into `target` (another list of the same `reorder-group`, or\nthis one) at `index` among the target's other cards, or to the end. Meant\nfor an app's own menu items such as \"Move to row 2\". It says what a drag\nsays (the card, both list labels and the new position), fires\n`prism-card-reorder` and flashes the card. Focus goes back to the control\nthe person used, the card's menu button, so they can press it again."
+              "description": "Moves `card` into `target` (another list of the same `reorder-group`, or\nthis one) at `index` among the target's other cards, or to the end. Meant\nfor an app's own menu items such as \"Move to row 2\". It says what a drag\nsays (the card, both list labels and the new position), fires\n`prism-card-list-reorder` and flashes the card. Focus goes back to the control\nthe person used, the card's menu button, so they can press it again."
             },
             {
               "kind": "method",
@@ -2147,7 +2158,7 @@
                   "text": "void"
                 }
               },
-              "description": "Saving the new order failed: put the card back and say so. The page\nfrom `prism-card-reorder-failed`. Undoes the latest move of this list."
+              "description": "Saving the new order failed: put the card back and say so. Fires\n`prism-card-list-reorder-revert`. Undoes the latest move of this list."
             }
           ]
         }
@@ -2189,7 +2200,7 @@
           "type": {
             "text": "array"
           },
-          "default": "[ shadowControlTheme, css` :host { display: block; container-type: inline-size; } [part='grid'] { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--prism-space-4, 1rem); align-items: stretch; } /* Columns follow the list's width (same four widths as the page). */ @container (min-width: 640px) { [part='grid'] { grid-template-columns: repeat(2, minmax(0, 1fr)); } } @container (min-width: 1024px) { [part='grid'] { grid-template-columns: repeat(3, minmax(0, 1fr)); } } @container (min-width: 1280px) { [part='grid'] { grid-template-columns: repeat(4, minmax(0, 1fr)); } } :host([columns='1']) [part='grid'] { grid-template-columns: minmax(0, 1fr); } ::slotted(prism-card), ::slotted(prism-card-skeleton) { min-inline-size: 0; } [part='toolbar'], [part='pager'], [part='state'] { display: block; } [part='toolbar']:not(:has(::slotted(*))), [part='pager']:not(:has(::slotted(*))) { display: none; } [part='toolbar'] { margin-block-end: var(--prism-space-3, 0.75rem); } [part='pager'] { margin-block-start: var(--prism-space-4, 1rem); } [part='busy'] { display: block; block-size: 2px; margin-block-end: var(--prism-space-2, 0.5rem); } [part='busy'][hidden] { display: none; } :host { position: relative; } /* Private sizes: a 2px line with an 8px dot. */ [part='drop-line'] { --_drop-line-width: 2px; --_drop-dot-size: 8px; position: absolute; pointer-events: none; z-index: 2; } [part='drop-line'][hidden] { display: none; } [part='drop-line']:not([data-prism-vertical]) { block-size: var(--_drop-line-width); margin-block-start: calc(var(--_drop-line-width) / -2); } [part='drop-line'][data-prism-vertical] { inline-size: var(--_drop-line-width); margin-inline-start: calc(var(--_drop-line-width) / -2); } [part='drop-dot'] { position: absolute; inline-size: var(--_drop-dot-size); block-size: var(--_drop-dot-size); border-radius: 50%; } [part='drop-line']:not([data-prism-vertical]) [part='drop-dot'] { inset-inline-start: 0; inset-block-start: calc( (var(--_drop-line-width) - var(--_drop-dot-size)) / 2 ); } [part='drop-line'][data-prism-vertical] [part='drop-dot'] { inset-block-start: 0; inset-inline-start: calc( (var(--_drop-line-width) - var(--_drop-dot-size)) / 2 ); } `, css` [data-prism-list-state] { display: flex; flex-direction: column; align-items: center; text-align: center; gap: var(--prism-space-2, 0.5rem); padding-block: var(--prism-space-8, 2rem); color: var(--prism-color-text, inherit); } [data-prism-list-state] p { margin: 0; } [data-prism-selection-bar] { display: flex; align-items: center; gap: var(--prism-space-3, 0.75rem); color: var(--prism-color-text, inherit); } [data-prism-count] { font-weight: var(--prism-font-weight-semibold, 600); border-radius: var(--prism-radius-3, 0.25rem); } [data-prism-count]:focus-visible { outline: 2px solid var(--prism-color-focus-ring, currentColor); outline-offset: var(--prism-focus-ring-offset, 2px); } [data-prism-pager] { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--prism-space-3, 0.75rem); color: var(--prism-color-text, inherit); } [data-prism-page-size] { display: inline-flex; align-items: center; gap: var(--prism-space-2, 0.5rem); color: var(--prism-color-text-muted, inherit); } [data-prism-page-size] select { box-sizing: border-box; min-block-size: 1.5rem; min-inline-size: 1.5rem; padding-block: var(--prism-space-1, 0.25rem); padding-inline: var(--prism-space-2, 0.5rem); color: var(--prism-color-text, inherit); background: var(--prism-color-bg, Canvas); border: var(--prism-border-width, 1px) solid var(--prism-color-border-strong, currentColor); border-radius: var(--prism-radius-5, 0.5rem); font-family: var(--prism-font-family-sans, system-ui, sans-serif); font-size: var(--prism-text-label-font-size, 0.875rem); font-weight: var(--prism-text-label-font-weight, 500); line-height: 1; } [data-prism-page-size] select:focus-visible { outline: 2px solid var(--prism-color-focus-ring, currentColor); outline-offset: var(--prism-focus-ring-offset, 2px); } `, ]"
+          "default": "[ ...shadowControlTheme, css` :host { display: block; container-type: inline-size; } [part='grid'] { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--prism-space-4, 1rem); align-items: stretch; } /* Columns follow the list's width (same four widths as the page). */ @container (min-width: 640px) { [part='grid'] { grid-template-columns: repeat(2, minmax(0, 1fr)); } } @container (min-width: 1024px) { [part='grid'] { grid-template-columns: repeat(3, minmax(0, 1fr)); } } @container (min-width: 1280px) { [part='grid'] { grid-template-columns: repeat(4, minmax(0, 1fr)); } } :host([columns='1']) [part='grid'] { grid-template-columns: minmax(0, 1fr); } ::slotted(prism-card), ::slotted(prism-card-skeleton) { min-inline-size: 0; } [part='toolbar'], [part='pager'], [part='state'] { display: block; } [part='toolbar']:not(:has(::slotted(*))), [part='pager']:not(:has(::slotted(*))) { display: none; } [part='toolbar'] { margin-block-end: var(--prism-space-3, 0.75rem); } [part='pager'] { margin-block-start: var(--prism-space-4, 1rem); } [part='busy'] { display: block; block-size: 2px; margin-block-end: var(--prism-space-2, 0.5rem); } [part='busy'][hidden] { display: none; } :host { position: relative; } /* Private sizes: a 2px line with an 8px dot. */ [part='drop-line'] { --_drop-line-width: 2px; --_drop-dot-size: 8px; position: absolute; pointer-events: none; z-index: 2; } [part='drop-line'][hidden] { display: none; } [part='drop-line']:not([data-prism-vertical]) { block-size: var(--_drop-line-width); margin-block-start: calc(var(--_drop-line-width) / -2); } [part='drop-line'][data-prism-vertical] { inline-size: var(--_drop-line-width); margin-inline-start: calc(var(--_drop-line-width) / -2); } [part='drop-dot'] { position: absolute; inline-size: var(--_drop-dot-size); block-size: var(--_drop-dot-size); border-radius: 50%; } [part='drop-line']:not([data-prism-vertical]) [part='drop-dot'] { inset-inline-start: 0; inset-block-start: calc( (var(--_drop-line-width) - var(--_drop-dot-size)) / 2 ); } [part='drop-line'][data-prism-vertical] [part='drop-dot'] { inset-block-start: 0; inset-inline-start: calc( (var(--_drop-line-width) - var(--_drop-dot-size)) / 2 ); } `, css` [data-prism-list-state] { display: flex; flex-direction: column; align-items: center; text-align: center; gap: var(--prism-space-2, 0.5rem); padding-block: var(--prism-space-8, 2rem); color: var(--prism-color-text, inherit); } [data-prism-list-state] p { margin: 0; } [data-prism-selection-bar] { display: flex; align-items: center; gap: var(--prism-space-3, 0.75rem); color: var(--prism-color-text, inherit); } [data-prism-count] { font-weight: var(--prism-font-weight-semibold, 600); border-radius: var(--prism-radius-3, 0.25rem); } [data-prism-count]:focus-visible { outline: 2px solid var(--prism-color-focus-ring, currentColor); outline-offset: var(--prism-focus-ring-offset, 2px); } [data-prism-pager] { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--prism-space-3, 0.75rem); color: var(--prism-color-text, inherit); } [data-prism-page-size] { display: inline-flex; align-items: center; gap: var(--prism-space-2, 0.5rem); color: var(--prism-color-text-muted, inherit); } [data-prism-page-size] select { box-sizing: border-box; min-block-size: 1.5rem; min-inline-size: 1.5rem; padding-block: var(--prism-space-1, 0.25rem); padding-inline: var(--prism-space-2, 0.5rem); color: var(--prism-color-text, inherit); background: var(--prism-color-bg, Canvas); border: var(--prism-border-width, 1px) solid var(--prism-color-border-strong, currentColor); border-radius: var(--prism-radius-5, 0.5rem); font-family: var(--prism-font-family-sans, system-ui, sans-serif); font-size: var(--prism-text-label-font-size, 0.875rem); font-weight: var(--prism-text-label-font-weight, 500); line-height: 1; } [data-prism-page-size] select:focus-visible { outline: 2px solid var(--prism-color-focus-ring, currentColor); outline-offset: var(--prism-focus-ring-offset, 2px); } `, ]"
         }
       ],
       "exports": [
@@ -2899,51 +2910,44 @@
           ],
           "events": [
             {
-              "name": "prism-card-list-page",
               "type": {
-                "text": "CustomEvent"
+                "text": "CustomEvent<PrismCardListPageChangeDetail>"
               },
-              "description": "Pager used. `detail: { page, pageSize }`."
+              "description": "Pager used.",
+              "name": "prism-card-list-page-change"
             },
             {
-              "name": "prism-card-list-clear-filters",
+              "description": "Load more pressed.",
+              "name": "prism-card-list-load-more-request"
+            },
+            {
+              "description": "Retry pressed in the error state.",
+              "name": "prism-card-list-retry-request"
+            },
+            {
+              "description": "Clear filters pressed in no-matches.",
+              "name": "prism-card-list-clear-filters-request"
+            },
+            {
               "type": {
-                "text": "CustomEvent"
+                "text": "CustomEvent<PrismCardListReorderDetail>"
               },
-              "description": "Clear filters pressed in no-matches."
+              "description": "A card moved (1-based positions).",
+              "name": "prism-card-list-reorder"
             },
             {
-              "name": "prism-card-list-retry",
               "type": {
-                "text": "CustomEvent"
+                "text": "CustomEvent<PrismCardListReorderRevertDetail>"
               },
-              "description": "Retry pressed in the error state."
+              "description": "`rollback()` put a card back.",
+              "name": "prism-card-list-reorder-revert"
             },
             {
-              "name": "prism-card-list-load-more",
               "type": {
-                "text": "CustomEvent"
+                "text": "CustomEvent<PrismSelectionChangeDetail>"
               },
-              "description": "Load more pressed."
-            },
-            {
-              "description": "A card moved. `detail: { value, card, from, to, fromList, toList }` (1-based positions).",
-              "name": "prism-card-reorder"
-            },
-            {
-              "description": "`rollback()` put a card back; the page can announce it.",
-              "name": "prism-card-reorder-failed"
-            },
-            {
-              "name": "prism-selection-change",
-              "type": {
-                "text": "CustomEvent"
-              },
-              "description": "`detail: { selected: string[], count: number }`.",
-              "inheritedFrom": {
-                "name": "PrismCardGroup",
-                "module": "src/card/card-group.ts"
-              }
+              "description": "Selection changed.",
+              "name": "prism-card-list-selection-change"
             }
           ],
           "attributes": [
@@ -3313,12 +3317,6 @@
               "privacy": "private"
             }
           ],
-          "events": [
-            {
-              "description": "The user changed the control. `detail: { checked }`.",
-              "name": "prism-card-toggle"
-            }
-          ],
           "attributes": [
             {
               "name": "control",
@@ -3403,7 +3401,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "A loading placeholder: grey lines where text will be. The Skeleton component\nis not built yet, so this is card-private and swappable.\n\nIt is decorative: `aria-hidden`, never focusable. The loading state is\nannounced as text by whatever owns it (a card or a card list), so the\nskeleton never carries information on its own.\n\n- `shape=\"text\"` (default): `lines` lines of text.\n- `shape=\"card\"`: a whole card the same size as a real one (title line,\n  description line, two content lines, a footer line).\n\nLine fill comes from `--prism-card-skeleton-fill`, falling back to the\nsurface-pressed token so it paints inside a card or list shadow.",
+          "description": "A loading placeholder: grey lines where text will be. The Skeleton component\nis not built yet, so this is card-private and swappable.\n\nIt is decorative: `aria-hidden`, never focusable. The loading state is\nannounced as text by whatever owns it (a card or a card list), so the\nskeleton never carries information on its own.\n\n- `shape=\"text\"` (default): `lines` lines of text.\n- `shape=\"card\"`: a whole card the same size as a real one (title line,\n  description line, two content lines, a footer line).\n\nLine fill comes from `--prism-card-skeleton-fill`, then the\nsurface-pressed token, then a CanvasText-on-Canvas mix so it stays a\nvisible grey when no tokens are loaded.",
           "name": "PrismCardSkeleton",
           "cssProperties": [
             {
@@ -3825,7 +3823,7 @@
           "type": {
             "text": "array"
           },
-          "default": "[ shadowControlTheme, css` :host { /* Not in tokens/*.json: card padding is space-4 (16px) at default density, 12px compact, 20px comfortable. Built from the existing density pad units (compact 1, default 2, comfortable 3). */ --_pad: calc( var(--prism-unit, 0.25rem) * (var(--prism-density-pad-units, 2) + 2) ); /* Icon buttons and menus without a size follow this context (32px at default density, 24px compact, 40px comfortable; WCAG 2.5.8). */ --_prism-control-size: sm; --_prism-context-control-height: var(--prism-control-height-sm, 2rem); display: block; position: relative; box-sizing: border-box; min-inline-size: 0; } :host([hidden]) { display: none; } [part='base'] { box-sizing: border-box; display: flex; flex-direction: column; block-size: 100%; min-inline-size: 0; padding: var(--_pad); } [part='header'] { /* start items | title | tag | spacer | actions. The title column is max-content so a Tag sits right after the title text. */ display: grid; grid-template-columns: auto auto auto minmax(0, max-content) auto minmax(0, 1fr) auto; align-items: start; margin-block-end: var(--prism-space-3, 0.75rem); } [part='header'][hidden], [part='footer'][hidden] { display: none; } [part='header'] ::slotted(prism-card-handle) { grid-column: 1; grid-row: 1; margin-inline-end: var(--prism-space-2, 0.5rem); } /* Centre the 32px handle on the title's first line. */ [part='header'] ::slotted(prism-card-handle) { margin-block: calc( (var(--prism-font-line-height-20, 1.25rem) - 2rem) / 2 ); } [part='header'] ::slotted(prism-card-handle[menu]) { margin-block: calc( ( var(--prism-font-line-height-20, 1.25rem) - var( --prism-control-height-sm, 2rem ) ) / 2 ); } [part='header'] ::slotted(prism-card-select) { grid-column: 2; grid-row: 1; margin-inline-end: var(--prism-space-2, 0.5rem); } /* An avatar is taller than a line: it spans the title and description. */ [part='header'] ::slotted(prism-avatar) { grid-column: 3; grid-row: 1 / span 2; align-self: start; margin-inline-end: var(--prism-space-2, 0.5rem); } [part='header'] ::slotted(prism-icon), [part='header'] ::slotted([data-prism-card-icon]) { grid-column: 3; grid-row: 1; margin-inline-end: var(--prism-space-2, 0.5rem); /* Centre a 16px icon on the title's first line. */ margin-block-start: calc( (var(--prism-font-line-height-20, 1.25rem) - 1rem) / 2 ); } [part='header'] ::slotted(prism-card-title) { grid-column: 4; grid-row: 1; } [part='header'] ::slotted(prism-card-description) { grid-column: 4 / 7; grid-row: 2; } [part='header'] ::slotted(prism-tag), [part='header'] ::slotted(prism-badge) { grid-column: 5; grid-row: 1; margin-inline-start: var(--prism-space-2, 0.5rem); } [part='header'] ::slotted(prism-card-actions) { grid-column: 7; grid-row: 1 / span 2; margin-inline-start: var(--prism-space-2, 0.5rem); /* Centre a small icon button on the title's first line (20px). The button's hover fill may extend into the card padding, not over text. */ margin-block: calc( ( var(--prism-font-line-height-20, 1.25rem) - var( --prism-control-height-sm, 2rem ) ) / 2 ); } [part='content'][hidden] { display: none; } [part='skeleton'][hidden], [part='content'] > [hidden] { display: none; } :host(:state(collapsed)) [part='header'] { margin-block-end: 0; } [part='content'] { flex: 1 1 auto; min-inline-size: 0; display: flex; flex-direction: column; } [part='footer'] { display: flex; flex-wrap: wrap; align-items: center; gap: var(--prism-space-2, 0.5rem); margin-block-start: var(--prism-space-3, 0.75rem); } [part='footer'] ::slotted(prism-card-meta) { flex: 1 1 0; min-inline-size: 0; } [part='footer'] ::slotted(prism-card-actions) { margin-inline-start: auto; } /* Narrow: everything stacks, actions stay at the end. */ :host(:state(narrow)) [part='footer'] { flex-direction: column; align-items: stretch; } :host(:state(narrow)) [part='footer'] ::slotted(prism-card-actions) { align-self: flex-end; } /* ---- Interactive cards (clickable, choice, collection) ---- */ /* Stretched link: the title's ::after covers the card (see card-title). Other controls sit above that layer and keep their own click areas. */ ::slotted( :is( a, button, input, select, textarea, prism-button, prism-icon-button, prism-menu, prism-card-actions, prism-card-select, prism-card-handle ) ) { position: relative; z-index: 1; } :host([type='clickable']) [part='base'], :host([type='selectable'][kind='choice']) [part='base'] { cursor: pointer; } :host(:state(disabled)) [part='base'] { cursor: default; } /* Only a clickable or choice card tints on hover or press. Every other card keeps the shared state layer for its selected look only. */ :host(:not([type='clickable'], [type='selectable'][kind='choice'])) [part='base'] { --_prism-ov-hover: transparent; --_prism-ov-pressed: transparent; } `, stateLayer(\"[part='base']\"), css` /* After the state layer so these beat its hover/pressed rules without !important. No card tint while the pointer is over a nested control. */ :host(:not(:state(disabled))) [part='base'][data-prism-nested], :host(:not(:state(disabled))) [part='base'][data-prism-nested]:hover, :host(:not(:state(disabled))) [part='base'][data-prism-nested]:active { --_prism-state-overlay: transparent; } :host(:state(selected):not(:state(disabled))) [part='base'][data-prism-nested], :host(:state(selected):not(:state(disabled))) [part='base'][data-prism-nested]:hover, :host(:state(selected):not(:state(disabled))) [part='base'][data-prism-nested]:active { --_prism-state-overlay: var(--_prism-ov-selected); } `, ]"
+          "default": "[ ...shadowControlTheme, css` :host { /* Not in tokens/*.json: card padding is space-4 (16px) at default density, 12px compact, 20px comfortable. Built from the existing density pad units (compact 1, default 2, comfortable 3). */ --_pad: calc( var(--prism-unit, 0.25rem) * (var(--prism-density-pad-units, 2) + 2) ); /* Icon buttons and menus without a size follow this context (32px at default density, 24px compact, 40px comfortable; WCAG 2.5.8). */ --_prism-control-size: sm; --_prism-context-control-height: var(--prism-control-height-sm, 2rem); display: block; position: relative; box-sizing: border-box; min-inline-size: 0; } :host([hidden]) { display: none; } [part='base'] { box-sizing: border-box; display: flex; flex-direction: column; block-size: 100%; min-inline-size: 0; padding: var(--_pad); } [part='header'] { /* start items | title | tag | spacer | actions. The title column is max-content so a Tag sits right after the title text. */ display: grid; grid-template-columns: auto auto auto minmax(0, max-content) auto minmax(0, 1fr) auto; align-items: start; margin-block-end: var(--prism-space-3, 0.75rem); } [part='header'][hidden], [part='footer'][hidden] { display: none; } [part='header'] ::slotted(prism-card-handle) { grid-column: 1; grid-row: 1; margin-inline-end: var(--prism-space-2, 0.5rem); } /* Centre the 32px handle on the title's first line. */ [part='header'] ::slotted(prism-card-handle) { margin-block: calc( (var(--prism-font-line-height-20, 1.25rem) - 2rem) / 2 ); } [part='header'] ::slotted(prism-card-handle[menu]) { margin-block: calc( ( var(--prism-font-line-height-20, 1.25rem) - var( --prism-control-height-sm, 2rem ) ) / 2 ); } [part='header'] ::slotted(prism-card-select) { grid-column: 2; grid-row: 1; margin-inline-end: var(--prism-space-2, 0.5rem); } /* An avatar is taller than a line: it spans the title and description. */ [part='header'] ::slotted(prism-avatar) { grid-column: 3; grid-row: 1 / span 2; align-self: start; margin-inline-end: var(--prism-space-2, 0.5rem); } [part='header'] ::slotted(prism-icon), [part='header'] ::slotted([data-prism-card-icon]) { grid-column: 3; grid-row: 1; margin-inline-end: var(--prism-space-2, 0.5rem); /* Centre a 16px icon on the title's first line. */ margin-block-start: calc( (var(--prism-font-line-height-20, 1.25rem) - 1rem) / 2 ); } [part='header'] ::slotted(prism-card-title) { grid-column: 4; grid-row: 1; } [part='header'] ::slotted(prism-card-description) { grid-column: 4 / 7; grid-row: 2; } [part='header'] ::slotted(prism-tag), [part='header'] ::slotted(prism-badge) { grid-column: 5; grid-row: 1; margin-inline-start: var(--prism-space-2, 0.5rem); } [part='header'] ::slotted(prism-card-actions) { grid-column: 7; grid-row: 1 / span 2; margin-inline-start: var(--prism-space-2, 0.5rem); /* Centre a small icon button on the title's first line (20px). The button's hover fill may extend into the card padding, not over text. */ margin-block: calc( ( var(--prism-font-line-height-20, 1.25rem) - var( --prism-control-height-sm, 2rem ) ) / 2 ); } [part='content'][hidden] { display: none; } [part='skeleton'][hidden], [part='content'] > [hidden] { display: none; } :host(:state(collapsed)) [part='header'] { margin-block-end: 0; } [part='content'] { flex: 1 1 auto; min-inline-size: 0; display: flex; flex-direction: column; } [part='footer'] { display: flex; flex-wrap: wrap; align-items: center; gap: var(--prism-space-2, 0.5rem); margin-block-start: var(--prism-space-3, 0.75rem); } [part='footer'] ::slotted(prism-card-meta) { flex: 1 1 0; min-inline-size: 0; } [part='footer'] ::slotted(prism-card-actions) { margin-inline-start: auto; } /* Narrow: everything stacks, actions stay at the end. */ :host(:state(narrow)) [part='footer'] { flex-direction: column; align-items: stretch; } :host(:state(narrow)) [part='footer'] ::slotted(prism-card-actions) { align-self: flex-end; } /* ---- Interactive cards (clickable, choice, collection) ---- */ /* Stretched link: the title's ::after covers the card (see card-title). Other controls sit above that layer and keep their own click areas. */ ::slotted( :is( a, button, input, select, textarea, prism-button, prism-icon-button, prism-menu, prism-card-actions, prism-card-select, prism-card-handle ) ) { position: relative; z-index: 1; } :host([type='clickable']) [part='base'], :host([type='selectable'][kind='choice']) [part='base'] { cursor: pointer; } :host(:state(disabled)) [part='base'] { cursor: default; } /* Only a clickable or choice card tints on hover or press. Every other card keeps the shared state layer for its selected look only. */ :host(:not([type='clickable'], [type='selectable'][kind='choice'])) [part='base'] { --_prism-ov-hover: transparent; --_prism-ov-pressed: transparent; } `, stateLayer(\"[part='base']\"), css` /* After the state layer so these beat its hover/pressed rules without !important. No card tint while the pointer is over a nested control. */ :host(:not(:state(disabled))) [part='base'][data-prism-nested], :host(:not(:state(disabled))) [part='base'][data-prism-nested]:hover, :host(:not(:state(disabled))) [part='base'][data-prism-nested]:active { --_prism-state-overlay: transparent; } :host(:state(selected):not(:state(disabled))) [part='base'][data-prism-nested], :host(:state(selected):not(:state(disabled))) [part='base'][data-prism-nested]:hover, :host(:state(selected):not(:state(disabled))) [part='base'][data-prism-nested]:active { --_prism-state-overlay: var(--_prism-ov-selected); } `, ]"
         }
       ],
       "exports": [
@@ -3939,12 +3937,6 @@
                   }
                 }
               ]
-            }
-          ],
-          "events": [
-            {
-              "description": "The toggle was pressed (collapsible cards).",
-              "name": "prism-card-expand"
             }
           ],
           "attributes": [
@@ -4167,7 +4159,7 @@
                 "text": "boolean"
               },
               "default": "false",
-              "description": "A standalone task card: its footer may hold one primary button. Without\nit the footer takes ghost and secondary only.",
+              "description": "A standalone task card: its footer may hold one solid button. Without\nit the footer takes ghost and soft only.",
               "attribute": "standalone",
               "reflects": true
             },
@@ -4290,18 +4282,22 @@
               "name": "#onClick",
               "privacy": "private",
               "description": "A choice card toggles when you click anywhere on it."
-            },
-            {
-              "kind": "field",
-              "name": "#onToggle",
-              "privacy": "private",
-              "description": "The control changed. Standalone cards flip; a group takes over."
             }
           ],
           "events": [
             {
-              "description": "A collapsible card opened or closed. `detail: { open }`.",
+              "type": {
+                "text": "CustomEvent<PrismCardOpenChangeDetail>"
+              },
+              "description": "A collapsible card opened or closed.",
               "name": "prism-card-open-change"
+            },
+            {
+              "type": {
+                "text": "CustomEvent<PrismCardSelectedChangeDetail>"
+              },
+              "description": "Selection changed.",
+              "name": "prism-card-selected-change"
             }
           ],
           "attributes": [
@@ -4390,7 +4386,7 @@
                 "text": "boolean"
               },
               "default": "false",
-              "description": "A standalone task card: its footer may hold one primary button. Without\nit the footer takes ghost and secondary only.",
+              "description": "A standalone task card: its footer may hold one solid button. Without\nit the footer takes ghost and soft only.",
               "fieldName": "standalone"
             },
             {
@@ -4515,15 +4511,6 @@
             },
             {
               "kind": "method",
-              "name": "hostDisconnected",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              }
-            },
-            {
-              "kind": "method",
               "name": "restore",
               "return": {
                 "type": {
@@ -4541,9 +4528,14 @@
               }
             },
             {
-              "kind": "field",
-              "name": "#onExpand",
-              "privacy": "private"
+              "kind": "method",
+              "name": "toggle",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Flip open on a collapsible card and tell the page."
             }
           ]
         }
@@ -4831,6 +4823,26 @@
           "declaration": {
             "name": "SelectionController",
             "module": "src/card/selection-controller.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/card/shadow-document-theme.generated.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "shadowDocumentTheme"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "shadowDocumentTheme",
+          "declaration": {
+            "name": "shadowDocumentTheme",
+            "module": "src/card/shadow-document-theme.generated.ts"
           }
         }
       ]
@@ -5862,11 +5874,33 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/events.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "PUBLIC_EVENT_OPTIONS",
+          "default": "{ 'prism-menu-select': { bubbles: true, composed: true, cancelable: false }, 'prism-otp-input-complete': { bubbles: true, composed: true, cancelable: false, }, 'prism-search-input-submit': { bubbles: true, composed: true, cancelable: true, }, 'prism-tag-remove-request': { bubbles: true, composed: true, cancelable: false, }, 'prism-tag-selected-change': { bubbles: true, composed: true, cancelable: false, }, 'prism-tag-trigger': { bubbles: true, composed: true, cancelable: false }, 'prism-card-open-change': { bubbles: true, composed: true, cancelable: false, }, 'prism-card-selected-change': { bubbles: true, composed: true, cancelable: false, }, 'prism-card-group-selection-change': { bubbles: true, composed: true, cancelable: false, }, 'prism-card-list-selection-change': { bubbles: true, composed: true, cancelable: false, }, 'prism-card-list-page-change': { bubbles: true, composed: true, cancelable: false, }, 'prism-card-list-load-more-request': { bubbles: true, composed: true, cancelable: false, }, 'prism-card-list-retry-request': { bubbles: true, composed: true, cancelable: false, }, 'prism-card-list-clear-filters-request': { bubbles: true, composed: true, cancelable: false, }, 'prism-card-list-reorder': { bubbles: true, composed: true, cancelable: false, }, 'prism-card-list-reorder-revert': { bubbles: true, composed: true, cancelable: false, }, } as const satisfies { [K in keyof PrismEventMap]: Required<EmitOptions> }",
+          "description": "Defaults for every public event. All bubble and compose; only submit is cancelable."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "PUBLIC_EVENT_OPTIONS",
+          "declaration": {
+            "name": "PUBLIC_EVENT_OPTIONS",
+            "module": "src/events.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/icon-button/icon-button.ts",
       "declarations": [
         {
           "kind": "class",
-          "description": "A square, icon-only button.",
+          "description": "A square, icon-only button. Defaults to `variant=\"ghost\"` and\n`intent=\"neutral\"`.",
           "name": "PrismIconButton",
           "cssProperties": [
             {
@@ -5893,6 +5927,28 @@
             }
           ],
           "members": [
+            {
+              "kind": "field",
+              "name": "variant",
+              "type": {
+                "text": "Variant"
+              },
+              "default": "'ghost'",
+              "description": "Visual weight. Default `ghost`.",
+              "attribute": "variant",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "intent",
+              "type": {
+                "text": "Intent"
+              },
+              "default": "'neutral'",
+              "description": "Colour meaning. Default `neutral`.",
+              "attribute": "intent",
+              "reflects": true
+            },
             {
               "kind": "field",
               "name": "label",
@@ -6198,6 +6254,24 @@
             }
           ],
           "attributes": [
+            {
+              "name": "variant",
+              "type": {
+                "text": "Variant"
+              },
+              "default": "'ghost'",
+              "description": "Visual weight. Default `ghost`.",
+              "fieldName": "variant"
+            },
+            {
+              "name": "intent",
+              "type": {
+                "text": "Intent"
+              },
+              "default": "'neutral'",
+              "description": "Colour meaning. Default `neutral`.",
+              "fieldName": "intent"
+            },
             {
               "name": "label",
               "type": {
@@ -9331,8 +9405,13 @@
       "path": "src/internal/tones.ts",
       "declarations": [
         {
+          "kind": "variable",
+          "name": "INTENT_VALUES",
+          "default": "[ 'neutral', 'accent', 'danger', 'info', 'success', 'warning', ] as const satisfies readonly Intent[]"
+        },
+        {
           "kind": "function",
-          "name": "tonePalette",
+          "name": "intentPalette",
           "return": {
             "type": {
               "text": "CSSResult"
@@ -9344,51 +9423,32 @@
               "type": {
                 "text": "string"
               }
+            },
+            {
+              "name": "fallback",
+              "default": "'neutral'",
+              "type": {
+                "text": "Intent"
+              }
             }
           ],
-          "description": "`attr` is the host attribute that carries the tone. The theme reads the four\nproperties (`--_tone-low-bg`, `--_tone-low-fg`, `--_tone-high-bg`,\n`--_tone-high-fg`) from the host."
-        },
-        {
-          "kind": "function",
-          "name": "toneStatePalette",
-          "return": {
-            "type": {
-              "text": "CSSResult"
-            }
-          },
-          "description": "Same palette, keyed by `:state(tone-*)` so a host need not write an attribute."
-        },
-        {
-          "kind": "variable",
-          "name": "TONE_VALUES",
-          "type": {
-            "text": "[\n  'neutral',\n  'accent',\n  'danger',\n  'info',\n  'success',\n  'warning',\n]"
-          },
-          "default": "[ 'neutral', 'accent', 'danger', 'info', 'success', 'warning', ]"
+          "description": "`attr` is the host attribute that carries the intent. The theme reads the\nfour properties (`--_intent-low-bg`, `--_intent-low-fg`, `--_intent-high-bg`,\n`--_intent-high-fg`) from the host. `fallback` is the look when the\nattribute is omitted."
         }
       ],
       "exports": [
         {
           "kind": "js",
-          "name": "tonePalette",
+          "name": "INTENT_VALUES",
           "declaration": {
-            "name": "tonePalette",
+            "name": "INTENT_VALUES",
             "module": "src/internal/tones.ts"
           }
         },
         {
           "kind": "js",
-          "name": "toneStatePalette",
+          "name": "intentPalette",
           "declaration": {
-            "name": "toneStatePalette",
-            "module": "src/internal/tones.ts"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "TONE_VALUES",
-          "declaration": {
-            "name": "TONE_VALUES",
+            "name": "intentPalette",
             "module": "src/internal/tones.ts"
           }
         }
@@ -9940,7 +10000,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "A short text box that tucks against a neighbor on one side. The host is the\npainted box; there is no inner part. Error uses a fill and on-fill text.",
+          "description": "A short text box that tucks against a neighbor on one side. The host is the\npainted box; there is no inner part. Danger uses a fill and on-fill text.",
           "name": "PrismMessageBox",
           "cssProperties": [
             {
@@ -9976,8 +10036,8 @@
               "type": {
                 "text": "MessageBoxIntent"
               },
-              "default": "'error'",
-              "description": "Colour family for the box: `error` (default) or `info`.",
+              "default": "'danger'",
+              "description": "Colour family for the box: `danger` (default) or `info`.",
               "attribute": "intent",
               "reflects": true
             },
@@ -10077,8 +10137,8 @@
               "type": {
                 "text": "MessageBoxIntent"
               },
-              "default": "'error'",
-              "description": "Colour family for the box: `error` (default) or `info`.",
+              "default": "'danger'",
+              "description": "Colour family for the box: `danger` (default) or `info`.",
               "fieldName": "intent"
             },
             {
@@ -10181,14 +10241,6 @@
                 "text": "string"
               },
               "readonly": true
-            }
-          ],
-          "events": [
-            {
-              "name": "prism-option-change",
-              "type": {
-                "text": "Event"
-              }
             }
           ],
           "attributes": [
@@ -11298,19 +11350,19 @@
           ],
           "events": [
             {
-              "name": "prism-otp-complete",
-              "type": {
-                "text": "CustomEvent"
-              },
-              "description": "All boxes are filled. `detail.value`."
-            },
-            {
               "description": "Value changed.",
               "name": "input"
             },
             {
               "description": "Committed value change.",
               "name": "change"
+            },
+            {
+              "type": {
+                "text": "CustomEvent<PrismOtpInputCompleteDetail>"
+              },
+              "description": "All boxes are filled. `detail.value`.",
+              "name": "prism-otp-input-complete"
             }
           ],
           "attributes": [
@@ -12718,7 +12770,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "A bar that shows how far something has got. Common props: `value`, `max`,\n`label`, `tone`.",
+          "description": "A bar that shows how far something has got. Common props: `value`, `max`,\n`label`, `intent`.",
           "name": "PrismProgress",
           "cssProperties": [
             {
@@ -12845,12 +12897,13 @@
             },
             {
               "kind": "field",
-              "name": "tone",
+              "name": "intent",
               "type": {
-                "text": "TagTone"
+                "text": "Intent"
               },
               "default": "'accent'",
-              "attribute": "tone",
+              "description": "Colour meaning. Default `accent`.",
+              "attribute": "intent",
               "reflects": true
             },
             {
@@ -12971,12 +13024,13 @@
               "fieldName": "hideLabel"
             },
             {
-              "name": "tone",
+              "name": "intent",
               "type": {
-                "text": "TagTone"
+                "text": "Intent"
               },
               "default": "'accent'",
-              "fieldName": "tone"
+              "description": "Colour meaning. Default `accent`.",
+              "fieldName": "intent"
             }
           ],
           "cssStates": [
@@ -14165,14 +14219,6 @@
               "description": "Picks this radio as if the user had pressed it."
             }
           ],
-          "events": [
-            {
-              "name": "prism-radio-change",
-              "type": {
-                "text": "Event"
-              }
-            }
-          ],
           "attributes": [
             {
               "name": "checked",
@@ -14312,13 +14358,13 @@
             },
             {
               "kind": "field",
-              "name": "tone",
+              "name": "intent",
               "type": {
-                "text": "TagTone"
+                "text": "Intent"
               },
               "default": "'accent'",
-              "description": "Colour: accent (default), neutral, info, success, warning or danger.",
-              "attribute": "tone",
+              "description": "Colour meaning. Default `accent`.",
+              "attribute": "intent",
               "reflects": true
             }
           ],
@@ -14351,13 +14397,13 @@
               "fieldName": "size"
             },
             {
-              "name": "tone",
+              "name": "intent",
               "type": {
-                "text": "TagTone"
+                "text": "Intent"
               },
               "default": "'accent'",
-              "description": "Colour: accent (default), neutral, info, success, warning or danger.",
-              "fieldName": "tone"
+              "description": "Colour meaning. Default `accent`.",
+              "fieldName": "intent"
             }
           ],
           "superclass": {
@@ -15388,8 +15434,11 @@
               "description": "Committed value change (including clear)."
             },
             {
-              "description": "Enter pressed. `detail.value`. Cancel to skip form submit.",
-              "name": "search"
+              "type": {
+                "text": "CustomEvent<PrismSearchInputSubmitDetail>"
+              },
+              "description": "Enter pressed. Cancel to skip form submit.",
+              "name": "prism-search-input-submit"
             }
           ],
           "attributes": [
@@ -15834,14 +15883,6 @@
                 }
               },
               "description": "Picks this segment as if the user had pressed it."
-            }
-          ],
-          "events": [
-            {
-              "name": "prism-segment-change",
-              "type": {
-                "text": "Event"
-              }
             }
           ],
           "attributes": [
@@ -18749,7 +18790,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "A short label on an item: a category, a keyword or a property, so people can\nfind and tell things apart. Colour and weight are `tone` and `emphasis`.",
+          "description": "A short label on an item: a category, a keyword or a property, so people can\nfind and tell things apart. Colour and weight are `intent` and `variant`.",
           "name": "PrismTag",
           "cssProperties": [
             {
@@ -18804,24 +18845,24 @@
           "members": [
             {
               "kind": "field",
-              "name": "emphasis",
+              "name": "variant",
               "type": {
-                "text": "'high' | 'low' | 'ghost'"
+                "text": "Extract<\n    Variant,\n    'solid' | 'soft' | 'ghost'\n  >"
               },
-              "default": "'low'",
-              "description": "How loud the fill is. `low` (light tint) is the default.",
-              "attribute": "emphasis",
+              "default": "'soft'",
+              "description": "Visual weight. `soft` is the default (a light tint).",
+              "attribute": "variant",
               "reflects": true
             },
             {
               "kind": "field",
-              "name": "tone",
+              "name": "intent",
               "type": {
-                "text": "TagTone"
+                "text": "Intent"
               },
               "default": "'neutral'",
-              "description": "The colour family. The text carries the meaning, not the colour.",
-              "attribute": "tone",
+              "description": "Colour meaning. The text carries the meaning, not the colour.",
+              "attribute": "intent",
               "reflects": true
             },
             {
@@ -19033,12 +19074,18 @@
           ],
           "events": [
             {
-              "description": "The remove button was pressed. `detail: { source }`.",
-              "name": "prism-tag-remove"
+              "type": {
+                "text": "CustomEvent<PrismTagRemoveRequestDetail>"
+              },
+              "description": "The remove button was pressed.",
+              "name": "prism-tag-remove-request"
             },
             {
-              "description": "A selectable tag toggled. `detail: { selected }`.",
-              "name": "prism-tag-select"
+              "type": {
+                "text": "CustomEvent<PrismTagSelectedChangeDetail>"
+              },
+              "description": "A selectable tag toggled.",
+              "name": "prism-tag-selected-change"
             },
             {
               "description": "A trigger tag was pressed.",
@@ -19047,22 +19094,22 @@
           ],
           "attributes": [
             {
-              "name": "emphasis",
+              "name": "variant",
               "type": {
-                "text": "'high' | 'low' | 'ghost'"
+                "text": "Extract<\n    Variant,\n    'solid' | 'soft' | 'ghost'\n  >"
               },
-              "default": "'low'",
-              "description": "How loud the fill is. `low` (light tint) is the default.",
-              "fieldName": "emphasis"
+              "default": "'soft'",
+              "description": "Visual weight. `soft` is the default (a light tint).",
+              "fieldName": "variant"
             },
             {
-              "name": "tone",
+              "name": "intent",
               "type": {
-                "text": "TagTone"
+                "text": "Intent"
               },
               "default": "'neutral'",
-              "description": "The colour family. The text carries the meaning, not the colour.",
-              "fieldName": "tone"
+              "description": "Colour meaning. The text carries the meaning, not the colour.",
+              "fieldName": "intent"
             },
             {
               "name": "size",
@@ -20437,1545 +20484,6 @@
           "declaration": {
             "name": "PrismTextArea",
             "module": "src/text-area/text-area.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "src/text-field/text-field.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "Deprecated alias of `<prism-text-input>` (same class behaviour, old tag).\nKept so existing markup keeps working; remove before 1.0.",
-          "name": "PrismTextField",
-          "superclass": {
-            "name": "PrismTextInput",
-            "module": "/src/text-input/text-input.js"
-          },
-          "deprecated": "Use `<prism-text-input>` / `PrismTextInput`.",
-          "tagName": "prism-text-field",
-          "customElement": true,
-          "slots": [
-            {
-              "description": "Short text or an icon before the value.",
-              "name": "prefix",
-              "inheritedFrom": {
-                "name": "PrismTextInput",
-                "module": "src/text-input/text-input.ts"
-              }
-            },
-            {
-              "description": "Short text or an icon after the value.",
-              "name": "suffix",
-              "inheritedFrom": {
-                "name": "PrismTextInput",
-                "module": "src/text-input/text-input.ts"
-              }
-            },
-            {
-              "description": "Helper text, announced with the input.",
-              "name": "description",
-              "inheritedFrom": {
-                "name": "PrismTextInput",
-                "module": "src/text-input/text-input.ts"
-              }
-            },
-            {
-              "description": "Error text, shown in the MessageBox when invalid.",
-              "name": "error",
-              "inheritedFrom": {
-                "name": "PrismTextInput",
-                "module": "src/text-input/text-input.ts"
-              }
-            }
-          ],
-          "cssParts": [
-            {
-              "description": "The label.",
-              "name": "label",
-              "inheritedFrom": {
-                "name": "PrismTextInput",
-                "module": "src/text-input/text-input.ts"
-              }
-            },
-            {
-              "description": "Wrapper around the native input.",
-              "name": "control",
-              "inheritedFrom": {
-                "name": "PrismTextInput",
-                "module": "src/text-input/text-input.ts"
-              }
-            },
-            {
-              "description": "The native input.",
-              "name": "input",
-              "inheritedFrom": {
-                "name": "PrismTextInput",
-                "module": "src/text-input/text-input.ts"
-              }
-            },
-            {
-              "description": "Wrapper around the prefix slot.",
-              "name": "prefix",
-              "inheritedFrom": {
-                "name": "PrismTextInput",
-                "module": "src/text-input/text-input.ts"
-              }
-            },
-            {
-              "description": "Wrapper around the suffix slot.",
-              "name": "suffix",
-              "inheritedFrom": {
-                "name": "PrismTextInput",
-                "module": "src/text-input/text-input.ts"
-              }
-            },
-            {
-              "description": "The clear button.",
-              "name": "clear",
-              "inheritedFrom": {
-                "name": "PrismTextInput",
-                "module": "src/text-input/text-input.ts"
-              }
-            },
-            {
-              "description": "Wrapper around the description slot.",
-              "name": "description",
-              "inheritedFrom": {
-                "name": "PrismTextInput",
-                "module": "src/text-input/text-input.ts"
-              }
-            },
-            {
-              "description": "MessageBox.",
-              "name": "message-box",
-              "inheritedFrom": {
-                "name": "PrismTextInput",
-                "module": "src/text-input/text-input.ts"
-              }
-            }
-          ],
-          "attributes": [
-            {
-              "name": "type",
-              "type": {
-                "text": "'text' | 'email' | 'url' | 'tel'"
-              },
-              "default": "'text'",
-              "description": "Native input type. Use the dedicated components for password/search/OTP.",
-              "fieldName": "type",
-              "inheritedFrom": {
-                "name": "PrismTextInput",
-                "module": "src/text-input/text-input.ts"
-              }
-            },
-            {
-              "name": "inputmode",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "description": "Virtual keyboard hint, passed through.",
-              "fieldName": "inputmode",
-              "inheritedFrom": {
-                "name": "PrismTextInput",
-                "module": "src/text-input/text-input.ts"
-              }
-            },
-            {
-              "name": "pattern",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "description": "Regular expression the value must match (native semantics).",
-              "fieldName": "pattern",
-              "inheritedFrom": {
-                "name": "PrismTextInput",
-                "module": "src/text-input/text-input.ts"
-              }
-            },
-            {
-              "name": "clearable",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Shows a clear button while there is a value.",
-              "fieldName": "clearable",
-              "inheritedFrom": {
-                "name": "PrismTextInput",
-                "module": "src/text-input/text-input.ts"
-              }
-            },
-            {
-              "name": "clear-label",
-              "type": {
-                "text": "string"
-              },
-              "default": "'Clear'",
-              "description": "Accessible name of the clear button.",
-              "fieldName": "clearLabel",
-              "inheritedFrom": {
-                "name": "PrismTextInput",
-                "module": "src/text-input/text-input.ts"
-              }
-            },
-            {
-              "name": "disabled",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Disables the control. Reflected.",
-              "fieldName": "disabled",
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "name": "name",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "description": "Name used when the owning form is submitted. Reflected when non-empty.",
-              "fieldName": "name",
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "name": "size",
-              "type": {
-                "text": "'sm' | 'md' | 'lg'"
-              },
-              "default": "'md'",
-              "description": "Control height: sm, md or lg. Follows density.",
-              "fieldName": "size",
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "name": "label",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "description": "Visible label text. Required for an accessible name.",
-              "fieldName": "label",
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "name": "value",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "description": "Current value. The `value` attribute sets the initial (and reset) value; it is never reflected back.",
-              "fieldName": "value",
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "name": "placeholder",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "fieldName": "placeholder",
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "name": "required",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "fieldName": "required",
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "name": "readonly",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "fieldName": "readonly",
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "name": "autocomplete",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "description": "Passed through to the native control (omitted when empty).",
-              "fieldName": "autocomplete",
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "name": "minlength",
-              "type": {
-                "text": "number | undefined"
-              },
-              "fieldName": "minlength",
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "name": "maxlength",
-              "type": {
-                "text": "number | undefined"
-              },
-              "fieldName": "maxlength",
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "name": "floating",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "The label rests inside the field and floats onto its top edge on focus or\nonce there is a value. Only the components that support it use it.",
-              "fieldName": "floating",
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            }
-          ],
-          "members": [
-            {
-              "kind": "field",
-              "name": "type",
-              "type": {
-                "text": "'text' | 'email' | 'url' | 'tel'"
-              },
-              "default": "'text'",
-              "description": "Native input type. Use the dedicated components for password/search/OTP.",
-              "attribute": "type",
-              "inheritedFrom": {
-                "name": "PrismTextInput",
-                "module": "src/text-input/text-input.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "inputmode",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "description": "Virtual keyboard hint, passed through.",
-              "attribute": "inputmode",
-              "inheritedFrom": {
-                "name": "PrismTextInput",
-                "module": "src/text-input/text-input.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "pattern",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "description": "Regular expression the value must match (native semantics).",
-              "attribute": "pattern",
-              "inheritedFrom": {
-                "name": "PrismTextInput",
-                "module": "src/text-input/text-input.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "clearable",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Shows a clear button while there is a value.",
-              "attribute": "clearable",
-              "reflects": true,
-              "inheritedFrom": {
-                "name": "PrismTextInput",
-                "module": "src/text-input/text-input.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "clearLabel",
-              "type": {
-                "text": "string"
-              },
-              "default": "'Clear'",
-              "description": "Accessible name of the clear button.",
-              "attribute": "clear-label",
-              "inheritedFrom": {
-                "name": "PrismTextInput",
-                "module": "src/text-input/text-input.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "hasPrefix",
-              "type": {
-                "text": "boolean"
-              },
-              "privacy": "private",
-              "default": "false",
-              "inheritedFrom": {
-                "name": "PrismTextInput",
-                "module": "src/text-input/text-input.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "hasSuffix",
-              "type": {
-                "text": "boolean"
-              },
-              "privacy": "private",
-              "default": "false",
-              "inheritedFrom": {
-                "name": "PrismTextInput",
-                "module": "src/text-input/text-input.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "supportsFloating",
-              "type": {
-                "text": "boolean"
-              },
-              "privacy": "protected",
-              "default": "true",
-              "description": "Whether this component can float its label.",
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "#clearShown",
-              "privacy": "private",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "inheritedFrom": {
-                "name": "PrismTextInput",
-                "module": "src/text-input/text-input.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "#clearPop",
-              "privacy": "private",
-              "readonly": true,
-              "default": "new SpringMotion<'s', 'button'>( ['s'], { button: { el: () => this.shadowRoot?.querySelector('[part=\"clear\"]') } }, (pose) => ({ button: popLook(pose) }), )",
-              "inheritedFrom": {
-                "name": "PrismTextInput",
-                "module": "src/text-input/text-input.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "#sizes",
-              "privacy": "private",
-              "readonly": true,
-              "default": "new ResizeObserver(() => this.#measure())",
-              "inheritedFrom": {
-                "name": "PrismTextInput",
-                "module": "src/text-input/text-input.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "#showClear",
-              "privacy": "private",
-              "type": {
-                "text": "boolean"
-              },
-              "readonly": true,
-              "inheritedFrom": {
-                "name": "PrismTextInput",
-                "module": "src/text-input/text-input.ts"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "#measure",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "description": "Width of each affix (plus the gap) becomes padding on the input.",
-              "inheritedFrom": {
-                "name": "PrismTextInput",
-                "module": "src/text-input/text-input.ts"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "#part",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "HTMLElement | null"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "name",
-                  "type": {
-                    "text": "string"
-                  }
-                }
-              ],
-              "inheritedFrom": {
-                "name": "PrismTextInput",
-                "module": "src/text-input/text-input.ts"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "#onAffix",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "side",
-                  "type": {
-                    "text": "'prefix' | 'suffix'"
-                  }
-                },
-                {
-                  "name": "event",
-                  "type": {
-                    "text": "Event"
-                  }
-                }
-              ],
-              "inheritedFrom": {
-                "name": "PrismTextInput",
-                "module": "src/text-input/text-input.ts"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "#clear",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "inheritedFrom": {
-                "name": "PrismTextInput",
-                "module": "src/text-input/text-input.ts"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "renderControl",
-              "privacy": "protected",
-              "return": {
-                "type": {
-                  "text": "TemplateResult"
-                }
-              },
-              "description": "Render the native control. It must carry id `${fieldId}-input`.",
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "#custom",
-              "privacy": "private",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "validity",
-              "type": {
-                "text": "ValidityState"
-              },
-              "readonly": true,
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "validationMessage",
-              "type": {
-                "text": "string"
-              },
-              "readonly": true,
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "willValidate",
-              "type": {
-                "text": "boolean"
-              },
-              "readonly": true,
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "labels",
-              "type": {
-                "text": "NodeList"
-              },
-              "readonly": true,
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "checkValidity",
-              "return": {
-                "type": {
-                  "text": "boolean"
-                }
-              },
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "reportValidity",
-              "return": {
-                "type": {
-                  "text": "boolean"
-                }
-              },
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "setCustomValidity",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "message",
-                  "type": {
-                    "text": "string"
-                  }
-                }
-              ],
-              "description": "Custom error, like the native setCustomValidity().",
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "formResetCallback",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "formStateRestoreCallback",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "state",
-                  "type": {
-                    "text": "string | File | FormData | null"
-                  }
-                }
-              ],
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "validityController",
-              "type": {
-                "text": "FieldValidityController | undefined"
-              },
-              "privacy": "protected",
-              "description": "Subclasses that show `:state(invalid)` after interaction return their\ncontroller here so reportValidity and form reset stay in sync.",
-              "readonly": true,
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "formValue",
-              "privacy": "protected",
-              "return": {
-                "type": {
-                  "text": "string"
-                }
-              },
-              "description": "Value submitted with the form (subclasses may normalise).",
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "customValidityMessage",
-              "type": {
-                "text": "string"
-              },
-              "privacy": "protected",
-              "description": "The message passed to the last `setCustomValidity()` call.",
-              "readonly": true,
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "resetFormValue",
-              "privacy": "protected",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "description": "Restore the default after a form reset.",
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "restoreFormValue",
-              "privacy": "protected",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "_state",
-                  "type": {
-                    "text": "string | File | FormData | null"
-                  }
-                }
-              ],
-              "description": "Restore a previously saved form state.",
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "validate",
-              "privacy": "protected",
-              "return": {
-                "type": {
-                  "text": "[ValidityStateFlags, string] | null"
-                }
-              },
-              "description": "Component-specific constraint, or `null` when this step has nothing to\nadd. Applied after a custom error and before \"valid\".",
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "syncValidity",
-              "privacy": "protected",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "anchor",
-                  "optional": true,
-                  "type": {
-                    "text": "HTMLElement"
-                  }
-                }
-              ],
-              "description": "Apply, in order: the custom message, then `validate()`, then valid.",
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "formAssociated",
-              "type": {
-                "text": "boolean"
-              },
-              "static": true,
-              "default": "true",
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "internals",
-              "type": {
-                "text": "ElementInternals"
-              },
-              "readonly": true,
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "disabled",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Disables the control. Reflected.",
-              "attribute": "disabled",
-              "reflects": true,
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "name",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "description": "Name used when the owning form is submitted. Reflected when non-empty.",
-              "attribute": "name",
-              "reflects": true,
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "#fieldsetDisabled",
-              "privacy": "private",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "form",
-              "type": {
-                "text": "HTMLFormElement | null"
-              },
-              "readonly": true,
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "isDisabled",
-              "type": {
-                "text": "boolean"
-              },
-              "readonly": true,
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "formDisabledCallback",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "disabled",
-                  "type": {
-                    "text": "boolean"
-                  }
-                }
-              ],
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "setState",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "state",
-                  "type": {
-                    "text": "string"
-                  }
-                },
-                {
-                  "name": "on",
-                  "type": {
-                    "text": "boolean"
-                  }
-                }
-              ],
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "shadowRootOptions",
-              "type": {
-                "text": "ShadowRootInit"
-              },
-              "static": true,
-              "default": "{ ...LitElement.shadowRootOptions, delegatesFocus: true, }",
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "size",
-              "type": {
-                "text": "'sm' | 'md' | 'lg'"
-              },
-              "default": "'md'",
-              "description": "Control height: sm, md or lg. Follows density.",
-              "attribute": "size",
-              "reflects": true,
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "label",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "description": "Visible label text. Required for an accessible name.",
-              "attribute": "label",
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "value",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "description": "Current value. The `value` attribute sets the initial (and reset) value; it is never reflected back.",
-              "attribute": "value",
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "placeholder",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "attribute": "placeholder",
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "required",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "attribute": "required",
-              "reflects": true,
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "readonly",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "attribute": "readonly",
-              "reflects": true,
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "autocomplete",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "description": "Passed through to the native control (omitted when empty).",
-              "attribute": "autocomplete",
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "minlength",
-              "type": {
-                "text": "number | undefined"
-              },
-              "attribute": "minlength",
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "maxlength",
-              "type": {
-                "text": "number | undefined"
-              },
-              "attribute": "maxlength",
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "floating",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "The label rests inside the field and floats onto its top edge on focus or\nonce there is a value. Only the components that support it use it.",
-              "attribute": "floating",
-              "reflects": true,
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "labelPinned",
-              "type": {
-                "text": "boolean"
-              },
-              "privacy": "protected",
-              "default": "false",
-              "description": "Keeps the label floated, e.g. when something sits where it would rest.",
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "validityCtl",
-              "privacy": "protected",
-              "readonly": true,
-              "default": "new FieldValidityController(this)",
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "fieldId",
-              "privacy": "protected",
-              "readonly": true,
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "#defaultValue",
-              "privacy": "private",
-              "type": {
-                "text": "string"
-              },
-              "default": "''",
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "#focused",
-              "privacy": "private",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "#wasInvalid",
-              "privacy": "private",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "#painted",
-              "privacy": "private",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Set a frame after the first render: until then, changes are not moves.",
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "#label",
-              "privacy": "private",
-              "readonly": true,
-              "default": "new SpringMotion<'l', 'label' | 'patch'>( ['l'], { label: { el: () => this.#labelEl }, patch: { el: () => this.#labelEl, pseudo: '::before' }, }, (pose) => { const { transform, patch } = labelLook(pose); return { label: { transform }, patch: { opacity: String(patch) } }; }, )",
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "#nudge",
-              "privacy": "private",
-              "readonly": true,
-              "default": "new SpringMotion<'n', 'field'>( ['n'], { field: { el: () => this.shadowRoot?.querySelector('[part=\"control\"]') } }, (pose) => ({ field: { transform: nudgeLook(pose) } }), )",
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "#trackFocus",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "focused",
-                  "type": {
-                    "text": "boolean"
-                  }
-                }
-              ],
-              "description": "Focus only changes what is drawn when the label floats.",
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "#labelEl",
-              "privacy": "private",
-              "type": {
-                "text": "HTMLElement | null"
-              },
-              "readonly": true,
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "#isFloating",
-              "privacy": "private",
-              "type": {
-                "text": "boolean"
-              },
-              "readonly": true,
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "#lifted",
-              "privacy": "private",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Whether the floating label sits on the edge (focus, a value, or pinned).",
-              "readonly": true,
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "requiredMessage",
-              "type": {
-                "text": "string"
-              },
-              "privacy": "protected",
-              "default": "'Please fill out this field.'",
-              "description": "Message for an empty required field.",
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "implicitSubmit",
-              "type": {
-                "text": "boolean"
-              },
-              "privacy": "protected",
-              "default": "true",
-              "description": "Single-line controls submit their form on Enter.",
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "control",
-              "type": {
-                "text": "NativeControl | null"
-              },
-              "privacy": "protected",
-              "readonly": true,
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "focus",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "options",
-                  "optional": true,
-                  "type": {
-                    "text": "FocusOptions"
-                  }
-                }
-              ],
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "select",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "#moveLabel",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "description": "Floats or rests the label: on springs, from where it is, never on first paint.",
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "onInput",
-              "privacy": "protected",
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "onChange",
-              "privacy": "protected",
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "onBlur",
-              "privacy": "protected",
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "onKeydown",
-              "privacy": "protected",
-              "description": "A shadow input can't reach the outer form: do implicit submission.",
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "field",
-              "name": "a11yAttrs",
-              "privacy": "protected",
-              "description": "Shared attributes for the native control.",
-              "readonly": true,
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "renderAfter",
-              "privacy": "protected",
-              "return": {
-                "type": {
-                  "text": "TemplateResult | typeof nothing"
-                }
-              },
-              "description": "Extra content rendered after the error box (e.g. a counter).",
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            },
-            {
-              "kind": "method",
-              "name": "#labelRest",
-              "privacy": "private",
-              "description": "The label's inline rest style: the pose it is moving to.",
-              "inheritedFrom": {
-                "name": "TextControl",
-                "module": "src/internal/text-control.ts"
-              }
-            }
-          ],
-          "events": [
-            {
-              "name": "input",
-              "type": {
-                "text": "InputEvent"
-              },
-              "description": "Native input event (composed).",
-              "inheritedFrom": {
-                "name": "PrismTextInput",
-                "module": "src/text-input/text-input.ts"
-              }
-            },
-            {
-              "name": "change",
-              "type": {
-                "text": "Event"
-              },
-              "description": "Committed value change.",
-              "inheritedFrom": {
-                "name": "PrismTextInput",
-                "module": "src/text-input/text-input.ts"
-              }
-            }
-          ],
-          "cssStates": [
-            {
-              "description": "Fails validation (after interaction or submit).",
-              "name": "invalid",
-              "inheritedFrom": {
-                "name": "PrismTextInput",
-                "module": "src/text-input/text-input.ts"
-              }
-            },
-            {
-              "description": "Disabled (own or via fieldset).",
-              "name": "disabled",
-              "inheritedFrom": {
-                "name": "PrismTextInput",
-                "module": "src/text-input/text-input.ts"
-              }
-            },
-            {
-              "description": "With `floating`: the label sits on the top edge.",
-              "name": "floated",
-              "inheritedFrom": {
-                "name": "PrismTextInput",
-                "module": "src/text-input/text-input.ts"
-              }
-            }
-          ]
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "PrismTextField",
-          "declaration": {
-            "name": "PrismTextField",
-            "module": "src/text-field/text-field.ts"
           }
         }
       ]

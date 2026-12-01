@@ -17,7 +17,7 @@ const grid = (size: string) =>
   ['compact', 'default', 'comfortable']
     .map(
       (d) =>
-        `<div data-prism-density="${d}"><prism-button data-prism-probe size="${size}">B</prism-button><prism-text-field data-prism-probe size="${size}" label="F"></prism-text-field></div>`,
+        `<div data-prism-density="${d}"><prism-button data-prism-probe size="${size}">B</prism-button><prism-text-input data-prism-probe size="${size}" label="F"></prism-text-input></div>`,
     )
     .join('');
 
@@ -60,7 +60,7 @@ test('works without tokens.css (default-density fallbacks)', async ({
 }) => {
   await mount(
     page,
-    `<prism-button data-prism-probe size="sm">A</prism-button><prism-button data-prism-probe>B</prism-button><prism-text-field data-prism-probe size="lg" label="F"></prism-text-field>`,
+    `<prism-button data-prism-probe size="sm">A</prism-button><prism-button data-prism-probe>B</prism-button><prism-text-input data-prism-probe size="lg" label="F"></prism-text-input>`,
   );
   expect(await heights(page)).toEqual([32, 36, 44]);
 });
@@ -79,12 +79,12 @@ test('theme: label and description sit outside the focus ring', async ({
 }) => {
   await mount(
     page,
-    `<prism-text-field label="Email"><span slot="description">Help</span></prism-text-field>`,
+    `<prism-text-input label="Email"><span slot="description">Help</span></prism-text-input>`,
   );
   await page.addStyleTag({ url: '/src/tokens/tokens.css' });
   await page.addStyleTag({ url: '/src/theme/theme.css' });
   const gaps = await page.evaluate(() => {
-    const root = document.querySelector('prism-text-field')!.shadowRoot!;
+    const root = document.querySelector('prism-text-input')!.shadowRoot!;
     const box = (p: string) =>
       root.querySelector(`[part="${p}"]`)!.getBoundingClientRect();
     return [

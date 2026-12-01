@@ -29,14 +29,14 @@ const ROWS: DashCard[][] = [
       label: 'Items',
       value: '1,284',
       header:
-        '<prism-tag slot="header" tone="success" size="sm">Live</prism-tag>',
+        '<prism-tag slot="header" intent="success" size="sm">Live</prism-tag>',
     },
     {
       id: 'resources',
       title: 'Active resources',
       label: 'Resources',
       value: '4,092',
-      extra: '<prism-tag tone="success" size="sm">Healthy</prism-tag>',
+      extra: '<prism-tag intent="success" size="sm">Healthy</prism-tag>',
     },
     {
       id: 'coverage',
@@ -44,7 +44,7 @@ const ROWS: DashCard[][] = [
       label: 'Coverage',
       value: '96%',
       extra:
-        '<prism-progress label="Resources set up" value="96" show-value tone="success"></prism-progress>',
+        '<prism-progress label="Resources set up" value="96" show-value intent="success"></prism-progress>',
     },
   ],
   [
@@ -54,7 +54,7 @@ const ROWS: DashCard[][] = [
       label: 'Urgent',
       value: '23',
       extra:
-        '<prism-tag tone="danger" emphasis="high" size="sm">Urgent</prism-tag>',
+        '<prism-tag intent="danger" variant="solid" size="sm">Urgent</prism-tag>',
     },
     {
       id: 'resolve',
@@ -68,7 +68,7 @@ const ROWS: DashCard[][] = [
       label: 'Workspace average',
       value: '72%',
       extra:
-        '<prism-progress label="Storage used" value="72" show-value tone="warning"></prism-progress>',
+        '<prism-progress label="Storage used" value="72" show-value intent="warning"></prism-progress>',
     },
   ],
   [
@@ -83,7 +83,7 @@ const ROWS: DashCard[][] = [
       title: 'Settings changes',
       label: 'This week',
       value: '7',
-      extra: '<prism-tag tone="info" size="sm">Reviewed</prism-tag>',
+      extra: '<prism-tag intent="info" size="sm">Reviewed</prism-tag>',
     },
     {
       id: 'reports',
@@ -172,7 +172,7 @@ export function createDashboardRows(): HTMLElement {
     <style>${STYLE}</style>
     <div class="dash-bar">
       <h2>Dashboard</h2>
-      <prism-button variant="secondary" data-prism-dash-reset>Reset layout</prism-button>
+      <prism-button variant="soft" intent="accent" data-prism-dash-reset>Reset layout</prism-button>
     </div>
     ${ROWS.map(
       (cards, i) => `
@@ -242,7 +242,7 @@ export function createDashboardRows(): HTMLElement {
       void from.moveCardTo(card, to).then(refreshRowItems);
   });
   // A drag, or a Move item, changes which row a card is in.
-  root.addEventListener('prism-card-reorder', later);
+  root.addEventListener('prism-card-list-reorder', later);
 
   root
     .querySelector('[data-prism-dash-reset]')!

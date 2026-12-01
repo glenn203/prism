@@ -14,7 +14,7 @@ const meta: Meta = {
         component: `
 A labelled list of Tags. The group adds list semantics, one tab stop with arrow keys, and a polite status message when a tag is removed. Each Tag still owns its look and events.
 
-The app removes a dismissible tag when it hears \`prism-tag-remove\`; the group then moves focus and announces. The group does not own selection: a selectable Tag toggles itself and fires \`prism-tag-select\`.
+The app removes a dismissible tag when it hears \`prism-tag-remove-request\`; the group then moves focus and announces. The group does not own selection: a selectable Tag toggles itself and fires \`prism-tag-selected-change\`.
 
 The list wraps. There is no row cap in this version. A future \`max-rows\` pattern is documented in the “Future: +N overflow” story.
         `,
@@ -31,7 +31,7 @@ export const Default: Story = {
     <prism-tag-group label="Lens coatings">
       <prism-tag>Anti-glare</prism-tag>
       <prism-tag>Blue-light</prism-tag>
-      <prism-tag tone="info">Polarized</prism-tag>
+      <prism-tag intent="info">Polarized</prism-tag>
     </prism-tag-group>
   `,
 };
@@ -43,7 +43,7 @@ export const Removable: Story = {
     <prism-tag-group
       id="topics"
       label="Topics"
-      @prism-tag-remove=${(e: Event) => (e.target as HTMLElement).remove()}
+      @prism-tag-remove-request=${(e: Event) => (e.target as HTMLElement).remove()}
     >
       <prism-tag dismissible>Aperture</prism-tag>
       <prism-tag dismissible>Prism</prism-tag>
@@ -58,7 +58,7 @@ export const Selectable: Story = {
   ...reference,
   render: () => html`
     <prism-tag-group label="Spectrum band" hide-label>
-      <prism-tag selectable tone="accent" selected>Visible</prism-tag>
+      <prism-tag selectable intent="accent" selected>Visible</prism-tag>
       <prism-tag selectable>Infrared</prism-tag>
       <prism-tag selectable>Ultraviolet</prism-tag>
     </prism-tag-group>

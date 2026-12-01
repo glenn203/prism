@@ -19,8 +19,7 @@
   prism-password-input,
   prism-search-input,
   prism-otp-input,
-  prism-text-area,
-  prism-text-field
+  prism-text-area
 )::part(input),
 prism-select::part(trigger) {
   position: relative;
@@ -39,8 +38,8 @@ prism-message-box {
   );
   box-sizing: border-box;
   border: none;
-  background: var(--prism-color-error-surface);
-  color: var(--prism-color-on-error-surface);
+  background: var(--prism-color-danger-surface-subtle);
+  color: var(--prism-color-on-danger-surface-subtle);
   box-shadow: none;
   pointer-events: none;
 }
@@ -77,8 +76,7 @@ prism-message-box[placement='top'] {
   prism-text-input,
   prism-password-input,
   prism-search-input,
-  prism-text-area,
-  prism-text-field
+  prism-text-area
 )::part(message-box),
 prism-select::part(message-box) {
   --_prism-status-overlap: min(
@@ -92,8 +90,8 @@ prism-select::part(message-box) {
   padding-inline: var(--prism-space-3);
   border: none;
   border-radius: 0 0 var(--prism-radius-5) var(--prism-radius-5);
-  background: var(--prism-color-error-surface);
-  color: var(--prism-color-on-error-surface);
+  background: var(--prism-color-danger-surface-subtle);
+  color: var(--prism-color-on-danger-surface-subtle);
   box-shadow: none;
   pointer-events: none;
 }
@@ -102,8 +100,7 @@ prism-select::part(message-box) {
     prism-text-input,
     prism-password-input,
     prism-search-input,
-    prism-text-area,
-    prism-text-field
+    prism-text-area
   ):state(invalid)::part(message-box),
 prism-select:state(invalid)::part(message-box) {
   /* Standard ease, never a spring (no bounce on the MessageBox). */

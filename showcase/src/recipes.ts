@@ -47,7 +47,7 @@ const kpi = (
     <prism-card-title slot="header" level="3">${title}</prism-card-title>
     ${
       extra.live
-        ? html`<prism-tag slot="header" tone="success" size="sm"
+        ? html`<prism-tag slot="header" intent="success" size="sm"
             >Live</prism-tag
           >`
         : extra.note
@@ -71,7 +71,7 @@ const kpi = (
     </div>
     <prism-card-meta slot="footer">Updated 2 min ago</prism-card-meta>
     <prism-card-actions slot="footer">
-      <prism-button variant="ghost">View all</prism-button>
+      <prism-button variant="ghost" intent="neutral">View all</prism-button>
     </prism-card-actions>
   </prism-card>`;
 
@@ -83,13 +83,13 @@ export const resourceOverview = () =>
         slot="header"
         data-prism-card-icon
         size="sm"
-        tone="success"
+        intent="success"
         label="lumen-board-01 is online"
       ></prism-running-indicator>
       <prism-card-title slot="header" level="3" href="#resource-lumen-board-01"
         >lumen-board-01</prism-card-title
       >
-      <prism-tag slot="header" tone="success" emphasis="ghost"
+      <prism-tag slot="header" intent="success" variant="ghost"
         >Online</prism-tag
       >
       <prism-card-description slot="header"
@@ -116,7 +116,7 @@ export const resourceOverview = () =>
         label="Storage used"
         value="72"
         show-value
-        tone="warning"
+        intent="warning"
         style="margin-block-start:12px"
       ></prism-progress>
       <prism-card-meta slot="footer">Updated 4 min ago</prism-card-meta>
@@ -186,7 +186,7 @@ export const pricingPlans = () =>
             <prism-card-title slot="header" level="3">${name}</prism-card-title>
             ${
               v === 'team'
-                ? html`<prism-tag slot="header" tone="accent"
+                ? html`<prism-tag slot="header" intent="accent"
                     >Most popular</prism-tag
                   >`
                 : ''
@@ -272,7 +272,7 @@ export const integrationCatalog = () =>
         ([name, cat, status, text, shape]) => `<prism-card type="clickable">
             ${shapeSvg(shape)}
             <prism-card-title slot="header" level="3" href="#${name.toLowerCase().replace(/ /g, '-')}">${name}</prism-card-title>
-            <prism-tag slot="header" tone="${APP_TONE[status]}">${status}</prism-tag>
+            <prism-tag slot="header" intent="${APP_TONE[status]}">${status}</prism-tag>
             <p style="margin:0">${text}</p>
             <prism-card-meta slot="footer">${cat}</prism-card-meta>
           </prism-card>`,
@@ -306,8 +306,8 @@ export const userProfile = () =>
       )}
       <prism-card-meta slot="footer">Active today</prism-card-meta>
       <prism-card-actions slot="footer">
-        <prism-button variant="ghost">Message</prism-button>
-        <prism-button variant="secondary">View profile</prism-button>
+        <prism-button variant="ghost" intent="neutral">Message</prism-button>
+        <prism-button variant="soft" intent="accent">View profile</prism-button>
       </prism-card-actions>
     </prism-card>`,
     '420px',
@@ -331,8 +331,8 @@ export const settingsGroups = () =>
           </prism-select>
         </div>
         <prism-card-actions slot="footer">
-          <prism-button variant="ghost">Reset</prism-button>
-          <prism-button variant="secondary">Save</prism-button>
+          <prism-button variant="ghost" intent="neutral">Reset</prism-button>
+          <prism-button variant="soft" intent="accent">Save</prism-button>
         </prism-card-actions>
       </prism-card>
       <prism-card type="collapsible">
@@ -399,7 +399,7 @@ export const kanbanBoard = () => {
             ([title, who, pri, due]) => `<prism-card value="${title}">
                 <prism-card-handle slot="header"></prism-card-handle>
                 <prism-card-title slot="header" level="3">${title}</prism-card-title>
-                <prism-tag slot="header" tone="${pri === 'High' ? 'danger' : 'neutral'}">${pri}</prism-tag>
+                <prism-tag slot="header" intent="${pri === 'High' ? 'danger' : 'neutral'}">${pri}</prism-tag>
                 <prism-card-description slot="header">${who}</prism-card-description>
                 <prism-card-meta slot="footer">${due}</prism-card-meta>
               </prism-card>`,
@@ -462,7 +462,7 @@ export const activityFeed = () =>
       </ol>
       <prism-card-meta slot="footer">Showing the last 5 events</prism-card-meta>
       <prism-card-actions slot="footer">
-        <prism-button variant="ghost"
+        <prism-button variant="ghost" intent="neutral"
           >Unread <prism-badge count="12"></prism-badge
         ></prism-button>
       </prism-card-actions>

@@ -146,7 +146,9 @@ export const InForm: Story = {
       </prism-radio-group>
       <div style="display:flex;gap:8px">
         <prism-button>Save</prism-button>
-        <prism-button type="reset" variant="outline">Reset</prism-button>
+        <prism-button type="reset" variant="outline" intent="neutral"
+          >Reset</prism-button
+        >
       </div>
       <output
         aria-live="polite"

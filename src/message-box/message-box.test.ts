@@ -100,10 +100,10 @@ test.describe('prism-message-box', () => {
     expect(order.bottom).toEqual(['nb', 'b']);
   });
 
-  test('intent tokens paint error and info', async ({ page }) => {
+  test('intent tokens paint danger and info', async ({ page }) => {
     await setup(
       page,
-      `<prism-message-box id="e" intent="error">Out of focus</prism-message-box>
+      `<prism-message-box id="e" intent="danger">Out of focus</prism-message-box>
        <prism-message-box id="i" intent="info">Index is 1.52</prism-message-box>`,
     );
     const paint = await page.evaluate(() => {
@@ -127,8 +127,8 @@ test.describe('prism-message-box', () => {
       return {
         e: read('e'),
         i: read('i'),
-        errorSurface: probe('--prism-color-error-surface'),
-        onError: probe('--prism-color-on-error-surface'),
+        errorSurface: probe('--prism-color-danger-surface-subtle'),
+        onError: probe('--prism-color-on-danger-surface-subtle'),
         muted: probe('--prism-color-text-muted'),
         tint: probe('--prism-color-message-box-tint'),
       };
@@ -213,16 +213,26 @@ test.describe('prism-message-box', () => {
   test('unshipped or unknown intent and placement fall back to the defaults', async ({
     page,
   }) => {
-    await setup(
+    const errors = await setup(
       page,
-      `<prism-message-box id="m" intent="warning" placement="start">Fallback</prism-message-box>`,
+      `<prism-message-box id="m" intent="warning" placement="start">Fallback</prism-message-box>
+       <prism-message-box id="d">Fallback</prism-message-box>`,
     );
     const attrs = await page.locator('#m').evaluate((el) => ({
       intent: el.getAttribute('intent'),
       placement: el.getAttribute('placement'),
     }));
-    expect(attrs.intent).toBe('error');
+    expect(attrs.intent).toBe('warning');
     expect(attrs.placement).toBe('bottom');
+    const looks = await page.evaluate(() => {
+      const color = (id: string) =>
+        getComputedStyle(document.getElementById(id)!).backgroundColor;
+      return { unknown: color('m'), fallback: color('d') };
+    });
+    expect(looks.unknown).toBe(looks.fallback);
+    expect(errors.some((e) => e.includes('Unknown intent "warning"'))).toBe(
+      true,
+    );
   });
 });
 

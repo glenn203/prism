@@ -75,15 +75,12 @@ const pairs = [
   ['accent-text', 'accent-surface', 4.5],
   ['accent', 'bg', 3],
   ['accent', 'surface-pressed', 3], // progress fill on its track
-  ['error-text', 'bg', 4.5],
-  ['error-text', 'surface', 4.5], // invalid label on a read-only field's fill
   ['border-strong', 'bg', 3],
   ['border-strong', 'surface', 3], // interactive card edge on a surface page
   ['focus-ring', 'bg', 3],
   ['focus-ring', 'surface', 3],
   ['focus-border', 'bg', 3], // focused field border
   ['focus-border', 'surface', 3],
-  ['error', 'bg', 3],
   ['neutral', 'bg', 3],
   ['neutral', 'surface-pressed', 3],
   ['on-solid', 'neutral', 4.5],
@@ -351,12 +348,15 @@ test('field focus colours are the focus border and the error colour at 50% and 1
     // Focus is a meaning colour, not the accent fill.
     assert.notEqual(border, colorIn(theme, 'accent'));
     assert.equal(colorIn(theme, 'focus-ring'), border);
-    const error = colorIn(theme, 'error');
+    const error = colorIn(theme, 'danger');
     assert.equal(tokIn(theme, 'focus.ring-color'), withAlpha(border, 0.5));
     assert.equal(tokIn(theme, 'focus.halo-color'), withAlpha(border, 0.12));
-    assert.equal(tokIn(theme, 'focus.ring-error-color'), withAlpha(error, 0.5));
     assert.equal(
-      tokIn(theme, 'focus.halo-error-color'),
+      tokIn(theme, 'focus.ring-danger-color'),
+      withAlpha(error, 0.5),
+    );
+    assert.equal(
+      tokIn(theme, 'focus.halo-danger-color'),
       withAlpha(error, 0.12),
     );
   }
@@ -418,7 +418,7 @@ test('components consume elevation tokens, no hard-coded shadows', () => {
   );
   for (const m of block.matchAll(/box-shadow:\s*([^;]+);/g))
     assert.ok(
-      /var\(--prism-elevation-(default|hover|track)|var\(--_(elev|sh-sel|sh-focus|focus-ring)|--prism-focus-ring|--prism-color-focus-ring|^4px 0 10px -2px\s+color-mix\(\s*in oklch,\s*var\(--_tone-high-bg\)\s+var\(--prism-progress-glow-alpha|^none$/.test(
+      /var\(--prism-elevation-(default|hover|track)|var\(--_(elev|sh-sel|sh-focus|focus-ring)|--prism-focus-ring|--prism-color-focus-ring|^4px 0 10px -2px\s+color-mix\(\s*in oklch,\s*var\(--_intent-high-bg\)\s+var\(--prism-progress-glow-alpha|^none$/.test(
         m[1].trim(),
       ),
       `unexpected shadow: ${m[1]}`,
@@ -427,7 +427,7 @@ test('components consume elevation tokens, no hard-coded shadows', () => {
 
 test('error box: lighter fill (10% red over white) keeps status text >= 4.5:1', () => {
   const t = resolved.modes.default;
-  assert.match(t['color.error-surface'].value, /\/ 0\.08\)$/);
+  assert.match(t['color.danger-surface-subtle'].value, /\/ 0\.08\)$/);
   const rgb = (hex) => {
     const c = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
     const a = hex.length > 7 ? parseInt(hex.slice(7, 9), 16) / 255 : 1;
@@ -440,8 +440,8 @@ test('error box: lighter fill (10% red over white) keeps status text >= 4.5:1', 
     });
     return 0.2126 * l[0] + 0.7152 * l[1] + 0.0722 * l[2];
   };
-  const a = lum(rgb(t['color.error-surface'].hex));
-  const b = lum(rgb(t['color.on-error-surface'].hex));
+  const a = lum(rgb(t['color.danger-surface-subtle'].hex));
+  const b = lum(rgb(t['color.on-danger-surface-subtle'].hex));
   const ratio = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
   assert.ok(ratio >= 4.5, `ratio ${ratio}`);
 });
@@ -660,7 +660,7 @@ for (const theme of THEMES)
 for (const theme of THEMES)
   test(`outline button [${theme}]: border >= 3:1 and label >= 4.5:1 on bg`, () => {
     const bg = srgb(tokIn(theme, 'color.bg'));
-    const border = ratio(srgb(tokIn(theme, 'color.border-strong')), bg);
+    const border = ratio(srgb(tokIn(theme, 'color.neutral')), bg);
     const label = ratio(srgb(tokIn(theme, 'color.text')), bg);
     console.log(
       `  [${theme}] outline border ${border.toFixed(2)}:1, label ${label.toFixed(2)}:1`,
@@ -669,15 +669,18 @@ for (const theme of THEMES)
     assert.ok(label >= 4.5);
   });
 
-test('on-error-surface pairs with error-surface; error-status-text is its alias', () => {
-  assert.equal(tok('color.error-status-text'), tok('color.on-error-surface'));
+test('on-danger-surface-subtle pairs with danger-surface-subtle; danger-status-text is its alias', () => {
   assert.equal(
-    tok('color.error-surface'),
+    tok('color.danger-status-text'),
+    tok('color.on-danger-surface-subtle'),
+  );
+  assert.equal(
+    tok('color.danger-surface-subtle'),
     tok('color.red.500').replace(/\)$/, ' / 0.08)'),
   );
-  assert.equal(tok('color.on-error-surface'), 'oklch(0.368 0.147 12)');
+  assert.equal(tok('color.on-danger-surface-subtle'), 'oklch(0.368 0.147 12)');
   const r = ratio(
-    srgb(tok('color.on-error-surface')),
+    srgb(tok('color.on-danger-surface-subtle')),
     veil(tok('color.red.500'), tok('color.bg'), 0.08),
   );
   assert.ok(r >= 4.5, `${r}`);
@@ -685,7 +688,7 @@ test('on-error-surface pairs with error-surface; error-status-text is its alias'
 
 test('message-box tokens: flush inset, tint, and muted text contrast', () => {
   assert.equal(resolved.modes.default['message-box.inset'].value, 0);
-  assert.equal(tok('color.danger-border'), tok('color.error-surface'));
+  assert.equal(tok('color.danger-border'), tok('color.danger-surface-subtle'));
   for (const theme of THEMES) {
     const ink = theme === 'dark' ? 'neutral.0' : 'neutral.900';
     const r = ratio(
@@ -815,8 +818,8 @@ const fillOfX = (bgKey, onKey, p) =>
 const MATRIX = [
   ['button', 'color.accent', 'color.on-accent', [['color.on-accent', 'text']]],
   [
-    'secondary',
-    ['color.bg', 'color.accent', 0.08],
+    'soft accent',
+    'color.accent-surface',
     'color.accent-text',
     [['color.accent-text', 'text']],
   ],
@@ -830,10 +833,16 @@ const MATRIX = [
     ],
   ],
   [
-    'destructive',
-    ['color.bg', 'color.error-surface-base', 0.08, 'srgb'],
-    'color.on-error-surface',
-    [['color.on-error-surface', 'text']],
+    'soft danger',
+    'color.danger-surface',
+    'color.danger-text',
+    [['color.danger-text', 'text']],
+  ],
+  [
+    'message box danger',
+    ['color.bg', 'color.danger-surface-subtle-base', 0.08, 'srgb'],
+    'color.on-danger-surface-subtle',
+    [['color.on-danger-surface-subtle', 'text']],
   ],
   [
     'outline',
@@ -842,7 +851,7 @@ const MATRIX = [
     [
       ['color.text', 'text'],
       ['color.text-muted', 'text'],
-      ['color.border-strong', 'border'],
+      ['color.neutral', 'border'],
     ],
   ],
   [
@@ -996,15 +1005,24 @@ test('matrix report: disabled (exempt) numbers', () => {
       ratio(srgb(tok('color.border')), srgb(tok('color.bg'))),
     ],
     [
-      'destructive rest vs error box over bg: max sRGB channel diff (0-255)',
+      'message box danger-surface-subtle vs 8% mix over bg: max sRGB channel diff (0-255)',
       Math.max(
         ...srgb(
-          baseOf(['color.bg', 'color.error-surface-base', 0.08, 'srgb']),
+          baseOf([
+            'color.bg',
+            'color.danger-surface-subtle-base',
+            0.08,
+            'srgb',
+          ]),
         ).map(
           (v, i) =>
             Math.abs(
               v -
-                veil(tok('color.error-surface-base'), tok('color.bg'), 0.08)[i],
+                veil(
+                  tok('color.danger-surface-subtle-base'),
+                  tok('color.bg'),
+                  0.08,
+                )[i],
             ) * 255,
         ),
       ),

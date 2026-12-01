@@ -149,13 +149,13 @@ export class PrismRadioGroup extends FormControl(LitElement) {
 
   override connectedCallback(): void {
     super.connectedCallback();
-    this.addEventListener('prism-radio-change', this.#redraw);
+    this.addEventListener('prism-radio-change', this.#redraw, true);
     for (const option of this.#options.values()) option.snap();
   }
 
   override disconnectedCallback(): void {
     super.disconnectedCallback();
-    this.removeEventListener('prism-radio-change', this.#redraw);
+    this.removeEventListener('prism-radio-change', this.#redraw, true);
     for (const option of this.#options.values()) option.stop();
   }
 

@@ -13,11 +13,11 @@ export const homePage = () => html`
   </div>
   <div class="preview-row">
     <prism-button>Save plate</prism-button>
-    <prism-button variant="secondary">Export</prism-button>
-    <prism-button variant="outline">Preview</prism-button>
-    <prism-tag tone="accent">Accent</prism-tag>
-    <prism-tag tone="success" emphasis="high">Online</prism-tag>
-    <prism-tag tone="success" size="sm">Live</prism-tag>
+    <prism-button variant="soft" intent="accent">Export</prism-button>
+    <prism-button variant="outline" intent="neutral">Preview</prism-button>
+    <prism-tag intent="accent">Accent</prism-tag>
+    <prism-tag intent="success" variant="solid">Online</prism-tag>
+    <prism-tag intent="success" size="sm">Live</prism-tag>
   </div>
   <nav class="cards" aria-label="Showcase sections">
     <prism-card type="clickable">

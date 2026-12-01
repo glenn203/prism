@@ -1,3 +1,5 @@
+import type { Size } from './types.js';
+
 /** Size a button, icon button or menu inherits from its surroundings.
  *
  * A card exposes a small context for icon buttons and menus through
@@ -9,7 +11,7 @@
  * @internal
  */
 
-export type ControlSize = 'sm' | 'md' | 'lg';
+export type ControlSize = Size;
 
 const SIZES = new Set<string>(['sm', 'md', 'lg']);
 

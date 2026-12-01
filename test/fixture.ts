@@ -5,7 +5,7 @@ export async function mount(page: Page, markup: string): Promise<void> {
   await page.goto('/test/index.html');
   await page.evaluate(async (html) => {
     await customElements.whenDefined('prism-button');
-    await customElements.whenDefined('prism-text-field');
+    await customElements.whenDefined('prism-text-input');
     document.querySelector('#root')!.innerHTML = html;
     const elements = [
       ...document.querySelectorAll('#root *'),

@@ -2,7 +2,7 @@
 '@glenn203/prism': minor
 ---
 
-Naming is consistent: every `data-` attribute and public custom property the library sets uses the `prism` prefix, and the OTP field fires `prism-otp-complete` when every box is filled. Native `input`, `change` and `search` events are unchanged. The getting-started example now uses `prism-text-input` (`prism-text-field` stays as a deprecated alias until 1.0). Lint enforces the prefixes.
+Naming is consistent: every `data-` attribute and public custom property the library sets uses the `prism` prefix, and the OTP field fires `prism-otp-input-complete` when every box is filled. Native `input` and `change` events are unchanged. The getting-started example uses `prism-text-input`. Lint enforces the prefixes.
 
 Breaking for anyone who styled or listened to the old names:
 
@@ -15,4 +15,4 @@ Breaking for anyone who styled or listened to the old names:
 - `data-i` → `data-prism-index`
 - dashboard recipe `data-dash-*` → `data-prism-dash-*`
 - polish `--x` / `--y` → `--prism-pointer-x` / `--prism-pointer-y`
-- OTP `complete` event → `prism-otp-complete`
+- OTP `complete` event → `prism-otp-input-complete`

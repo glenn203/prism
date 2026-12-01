@@ -2,6 +2,7 @@ import { LitElement, css, html } from 'lit';
 import { property } from 'lit/decorators.js';
 import { toggleState } from '../internal/states.js';
 import { devError } from '../internal/dev.js';
+import { emitInternal } from '../events.js';
 
 /**
  * One choice in a radio group: `<prism-radio value="weekly" label="Weekly">`
@@ -62,7 +63,7 @@ export class PrismRadio extends LitElement {
     if (
       ['value', 'label', 'description', 'disabled'].some((k) => changed.has(k))
     )
-      this.dispatchEvent(new Event('prism-radio-change', { bubbles: true }));
+      emitInternal(this, 'prism-radio-change');
   }
 
   override render() {

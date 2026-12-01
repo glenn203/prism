@@ -47,7 +47,7 @@ const meta: Meta<Args> = {
         <p style="margin:0">Runs when a new member joins.</p>
         <prism-card-meta slot="footer">Updated 2 min ago</prism-card-meta>
         <prism-card-actions slot="footer">
-          <prism-button variant="ghost">View all</prism-button>
+          <prism-button variant="ghost" intent="neutral">View all</prism-button>
         </prism-card-actions>
       </prism-card>`,
     ),
@@ -88,7 +88,7 @@ export const Variants: Story = {
           A standalone task may hold one primary footer button.
         </p>
         <prism-card-actions slot="footer">
-          <prism-button variant="ghost">Snooze</prism-button>
+          <prism-button variant="ghost" intent="neutral">Snooze</prism-button>
           <prism-button>Renew now</prism-button>
         </prism-card-actions>
       </prism-card>
@@ -114,7 +114,7 @@ export const HeaderParts: Story = {
         <prism-card-title slot="header" level="3"
           >resource-eu-0042</prism-card-title
         >
-        <prism-tag slot="header" tone="danger" emphasis="high"
+        <prism-tag slot="header" intent="danger" variant="solid"
           >Urgent</prism-tag
         >
         <prism-card-description slot="header"
@@ -253,7 +253,9 @@ export const BusyAndState: Story = {
         <p>1,284 items</p>
         <div slot="state">
           <p>The catalogue could not be loaded.</p>
-          <prism-button variant="secondary" type="button">Retry</prism-button>
+          <prism-button variant="soft" intent="accent" type="button"
+            >Retry</prism-button
+          >
         </div>
         <prism-card-meta slot="footer">Updated 2 min ago</prism-card-meta>
       </prism-card>
@@ -319,7 +321,7 @@ export const CardList: Story = {
     list.setAttribute('total', String(RESOURCE_PAGES * 6));
     list.setAttribute('page-size', '12');
     list.innerHTML = resourceCards(1, 12);
-    list.addEventListener('prism-card-list-page', (e) => {
+    list.addEventListener('prism-card-list-page-change', (e) => {
       const { page, pageSize } = (
         e as CustomEvent<{ page: number; pageSize: number }>
       ).detail;

@@ -6,14 +6,13 @@
 
 /* prism-theme-section: default */
 /* ---------- Text inputs (TextInput, PasswordInput, SearchInput, OtpInput,
- * TextArea; prism-text-field is the deprecated TextInput alias) ---------- */
+ * TextArea) ---------- */
 :is(
   prism-text-input,
   prism-password-input,
   prism-search-input,
   prism-otp-input,
-  prism-text-area,
-  prism-text-field
+  prism-text-area
 ) {
   color: var(--prism-color-text);
 }
@@ -23,8 +22,7 @@
   prism-password-input,
   prism-search-input,
   prism-otp-input,
-  prism-text-area,
-  prism-text-field
+  prism-text-area
 )::part(label) {
   margin-block-end: calc(
     var(--prism-space-1) / 2
@@ -35,8 +33,7 @@
   prism-password-input,
   prism-search-input,
   prism-otp-input,
-  prism-text-area,
-  prism-text-field
+  prism-text-area
 )::part(input) {
   border-color: var(--prism-color-border-strong);
   background: var(--prism-color-bg);
@@ -59,8 +56,7 @@
     prism-password-input,
     prism-search-input,
     prism-otp-input,
-    prism-text-area,
-    prism-text-field
+    prism-text-area
   )::part(input)::placeholder {
   color: var(--prism-color-text-muted);
 }
@@ -69,8 +65,7 @@
     prism-password-input,
     prism-search-input,
     prism-otp-input,
-    prism-text-area,
-    prism-text-field
+    prism-text-area
   ):hover::part(input) {
   border-color: var(--prism-color-text-muted);
 }
@@ -79,8 +74,7 @@
   prism-password-input,
   prism-search-input,
   prism-otp-input,
-  prism-text-area,
-  prism-text-field
+  prism-text-area
 )::part(description) {
   margin-block-start: var(--prism-space-1);
   color: var(--prism-color-text-muted);
@@ -91,26 +85,23 @@
     prism-password-input,
     prism-search-input,
     prism-otp-input,
-    prism-text-area,
-    prism-text-field
+    prism-text-area
   ):state(invalid)::part(input) {
-  border-color: var(--prism-color-error);
+  border-color: var(--prism-color-danger);
 }
 :is(
     prism-text-input,
     prism-password-input,
     prism-search-input,
     prism-otp-input,
-    prism-text-area,
-    prism-text-field
+    prism-text-area
   ):state(disabled)::part(label),
 :is(
     prism-text-input,
     prism-password-input,
     prism-search-input,
     prism-otp-input,
-    prism-text-area,
-    prism-text-field
+    prism-text-area
   ):state(disabled)::part(description) {
   color: var(--prism-color-text-muted);
 }
@@ -119,8 +110,7 @@
     prism-password-input,
     prism-search-input,
     prism-otp-input,
-    prism-text-area,
-    prism-text-field
+    prism-text-area
   ):state(disabled)::part(input) {
   border-color: var(--prism-color-border);
   background: var(--prism-color-surface);
@@ -134,42 +124,40 @@
  * the top edge on focus or with a value. The patch behind it is the field's
  * own fill, so the edge reads as notched. The motion is the component's
  * (springs on transform and opacity); only colours are set here. */
-:is(prism-text-input, prism-password-input, prism-text-field):state(
-    floating
-  )::part(label) {
+:is(prism-text-input, prism-password-input):state(floating)::part(label) {
   margin: 0;
   color: var(--prism-color-text-muted);
   transition: color var(--prism-duration-fast) var(--prism-ease-standard);
 }
-:is(prism-text-input, prism-password-input, prism-text-field):state(
-    floating
-  )::part(label)::before {
+:is(prism-text-input, prism-password-input):state(floating)::part(
+    label
+  )::before {
   background: var(--prism-color-bg);
 }
-:is(prism-text-input, prism-password-input, prism-text-field):state(
-    floating
-  ):state(floated):not(:state(invalid)):focus-within::part(label) {
+:is(prism-text-input, prism-password-input):state(floating):state(floated):not(
+    :state(invalid)
+  ):focus-within::part(label) {
   color: var(--prism-color-accent-text);
 }
-:is(prism-text-input, prism-password-input, prism-text-field):state(
-    floating
-  ):state(disabled)::part(label)::before,
-:is(prism-text-input, prism-password-input, prism-text-field):state(
-    floating
-  )[readonly]::part(label)::before {
+:is(prism-text-input, prism-password-input):state(floating):state(
+    disabled
+  )::part(label)::before,
+:is(prism-text-input, prism-password-input):state(floating)[readonly]::part(
+    label
+  )::before {
   background: var(--prism-color-surface);
 }
-:is(prism-text-input, prism-password-input, prism-text-field):state(
-    floating
-  )::part(input)::placeholder {
+:is(prism-text-input, prism-password-input):state(floating)::part(
+    input
+  )::placeholder {
   transition: opacity var(--prism-duration-fast) var(--prism-ease-standard);
 }
-:is(prism-text-input, prism-text-field)::part(prefix),
-:is(prism-text-input, prism-text-field)::part(suffix) {
+:is(prism-text-input)::part(prefix),
+:is(prism-text-input)::part(suffix) {
   color: var(--prism-color-text-muted);
 }
-:is(prism-text-input, prism-text-field):state(disabled)::part(prefix),
-:is(prism-text-input, prism-text-field):state(disabled)::part(suffix) {
+:is(prism-text-input):state(disabled)::part(prefix),
+:is(prism-text-input):state(disabled)::part(suffix) {
   color: var(--prism-color-text-muted);
 }
 /* Read-only: same edge, the surface fill, so it reads as not editable. It
@@ -178,8 +166,7 @@
     prism-text-input,
     prism-password-input,
     prism-search-input,
-    prism-text-area,
-    prism-text-field
+    prism-text-area
   )[readonly]:not(:state(disabled))::part(input) {
   background: var(--prism-color-surface);
 }
@@ -191,9 +178,8 @@
     prism-password-input,
     prism-search-input,
     prism-otp-input,
-    prism-text-area,
-    prism-text-field
+    prism-text-area
   ):state(invalid)::part(label),
 prism-select:state(invalid)::part(label) {
-  color: var(--prism-color-error-text);
+  color: var(--prism-color-danger-text);
 }

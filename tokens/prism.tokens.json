@@ -46,7 +46,7 @@
     },
     "control-sm-units": {
       "$value": 8,
-      "$description": "Small control height in units (6/8/10 → 24/32/40px). Set directly so compact sm stays at the 24px WCAG 2.2 target size.",
+      "$description": "Small control height in units (6/8/10 \u2192 24/32/40px). Set directly so compact sm stays at the 24px WCAG 2.2 target size.",
       "$extensions": {
         "prism.modes": {
           "compact": 6,
@@ -91,7 +91,7 @@
       "$value": "{unit} * 16"
     },
     "$type": "dimension",
-    "$description": "Page and layout spacing. space-N = N × unit (N × 4px). Fixed across density modes."
+    "$description": "Page and layout spacing. space-N = N \u00d7 unit (N \u00d7 4px). Fixed across density modes."
   },
   "radius": {
     "1": {
@@ -139,7 +139,7 @@
   },
   "control": {
     "$type": "dimension",
-    "$description": "Interactive control sizing. md = leading.body + pad × 2; lg uses one more pad unit; sm is a per-mode unit count (6/8/10) so it never drops below 24px.",
+    "$description": "Interactive control sizing. md = leading.body + pad \u00d7 2; lg uses one more pad unit; sm is a per-mode unit count (6/8/10) so it never drops below 24px.",
     "height": {
       "sm": {
         "$value": "{unit} * {density.control-sm-units}"
@@ -395,7 +395,7 @@
   },
   "color": {
     "$type": "color",
-    "$description": "Prism palette in OKLCH. One hued neutral band (--prism-neutral-*, hue 255, low chroma) and a refraction spectrum (violet, blue, cyan, green, amber, red, magenta) with roles on top. Defaults use the band for surfaces, text, borders and controls; colour is reserved for meaning (error and focus). The spectral accent lives in the opt-in accent.css layer. Vivid steps sit in Display P3; each has an sRGB fallback (tokens.css, resolved JSON). Use the role names (color-bg, color-text, color-accent …), not the ramps. --prism-color-slate-* aliases the neutral band.",
+    "$description": "Prism palette in OKLCH. One hued neutral band (--prism-neutral-*, hue 255, low chroma) and a refraction spectrum (violet, blue, cyan, green, amber, red, magenta) with roles on top. Defaults use the band for surfaces, text, borders and controls; colour is reserved for meaning (error and focus). The spectral accent lives in the opt-in accent.css layer. Vivid steps sit in Display P3; each has an sRGB fallback (tokens.css, resolved JSON). Use the role names (color-bg, color-text, color-accent \u2026), not the ramps. --prism-color-slate-* aliases the neutral band.",
     "slate": {
       "$description": "Alias of the neutral band, kept so existing --prism-color-slate-* names still resolve. Prefer --prism-neutral-* or a role.",
       "0": {
@@ -435,7 +435,6 @@
         "$value": "{neutral.950}"
       }
     },
-
     "red": {
       "50": {
         "$value": "oklch(0.975 0.015 12)"
@@ -457,12 +456,12 @@
       },
       "800": {
         "$value": "oklch(0.368 0.147 12)",
-        "$description": "Status text on the error surface (exact former error-status-text)."
+        "$description": "Status text on the danger-surface-subtle fill (exact former error-status-text)."
       },
       "900": {
         "$value": "oklch(0.28 0.08 12)"
       },
-      "$description": "Red (hue 27). Danger and errors. 50/100 tint, 600 solid and borders, 700 text, 300 text on dark. 800 is the dark text on the error box."
+      "$description": "Red (hue 27). Danger and errors. 50/100 tint, 600 solid and borders, 700 text, 300 text on dark. 800 is the dark text on the danger message box."
     },
     "violet": {
       "50": {
@@ -860,41 +859,27 @@
       }
     },
     "danger-border": {
-      "$value": "{color.error-surface}",
-      "$description": "MessageBox error border. Matches color-error-surface so the box reads as filled, with no visible outline."
+      "$value": "{color.danger-surface-subtle}",
+      "$description": "MessageBox danger border. Matches color-danger-surface-subtle so the box reads as filled, with no visible outline."
     },
-    "error": {
-      "$value": "{color.red.600}",
-      "$description": "Error borders and icons.",
-      "$extensions": {
-        "prism.dark": "{color.red.500}"
-      }
-    },
-    "error-text": {
-      "$value": "{color.red.700}",
-      "$description": "Error message text. AA on bg.",
-      "$extensions": {
-        "prism.dark": "{color.red.300}"
-      }
-    },
-    "error-surface-base": {
+    "danger-surface-subtle-base": {
       "$value": "{color.red.500}",
-      "$description": "Opaque red behind color-error-surface. Lets opaque surfaces (destructive button) mix the exact error-box tint over color-bg.."
+      "$description": "Opaque red behind color-danger-surface-subtle. Lets opaque surfaces mix the exact message-box danger tint over color-bg."
     },
-    "error-surface": {
-      "$value": "color-mix(in oklch, {color.error-surface-base} 8%, transparent)",
-      "$description": "Error box fill: red-500 at 8%."
+    "danger-surface-subtle": {
+      "$value": "color-mix(in oklch, {color.danger-surface-subtle-base} 8%, transparent)",
+      "$description": "Message box danger fill: red-500 at 8%."
     },
-    "on-error-surface": {
+    "on-danger-surface-subtle": {
       "$value": "{color.red.800}",
-      "$description": "Text/icons on color-error-surface (>= 4.5:1).",
+      "$description": "Text/icons on color-danger-surface-subtle (>= 4.5:1).",
       "$extensions": {
         "prism.dark": "{color.red.100}"
       }
     },
-    "error-status-text": {
-      "$value": "{color.on-error-surface}",
-      "$description": "DEPRECATED alias of color-on-error-surface."
+    "danger-status-text": {
+      "$value": "{color.on-danger-surface-subtle}",
+      "$description": "Status text on the danger-surface-subtle fill. Same value as color-on-danger-surface-subtle."
     },
     "message-box-tint": {
       "$value": "color-mix(in oklch, {neutral.900} 6%, transparent)",
@@ -958,15 +943,15 @@
       "$value": "color-mix(in oklch, {color.focus-border} 12%, transparent)",
       "$description": "Field focus halo band: the focus border colour at 12%."
     },
-    "ring-error-color": {
+    "ring-danger-color": {
       "$type": "color",
-      "$value": "color-mix(in oklch, {color.error} 50%, transparent)",
-      "$description": "Invalid field focus ring: the error colour at 50%."
+      "$value": "color-mix(in oklch, {color.danger} 50%, transparent)",
+      "$description": "Invalid field focus ring: the danger colour at 50%."
     },
-    "halo-error-color": {
+    "halo-danger-color": {
       "$type": "color",
-      "$value": "color-mix(in oklch, {color.error} 12%, transparent)",
-      "$description": "Invalid field focus halo band: the error colour at 12%."
+      "$value": "color-mix(in oklch, {color.danger} 12%, transparent)",
+      "$description": "Invalid field focus halo band: the danger colour at 12%."
     }
   },
   "duration": {
@@ -1007,7 +992,7 @@
     "spring": {
       "$type": "cubicBezier",
       "$value": [0.25, 1, 0.5, 1],
-      "$description": "Critically damped (ζ≈1), no overshoot. Pair with duration.default.",
+      "$description": "Critically damped (\u03b6\u22481), no overshoot. Pair with duration.default.",
       "$extensions": {
         "prism.spring": {
           "mass": 1,
@@ -1020,7 +1005,7 @@
     "spring-bouncy": {
       "$type": "cubicBezier",
       "$value": [0.3, 1.25, 0.6, 1],
-      "$description": "Underdamped (ζ≈0.72), ~4% overshoot. Pair with duration.slow. Transforms only.",
+      "$description": "Underdamped (\u03b6\u22480.72), ~4% overshoot. Pair with duration.slow. Transforms only.",
       "$extensions": {
         "prism.spring": {
           "mass": 1,

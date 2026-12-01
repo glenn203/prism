@@ -5,6 +5,7 @@ import { devError } from './card-slots.js';
 import { stateLayer } from '../internal/state-layer.js';
 import { iconChevronDown } from '../internal/icons.js';
 import { pressDepth, pressScale } from '../internal/press-scale.js';
+import type { PrismCard } from './card.js';
 
 /**
  * The card's name, and always a real heading (h2 to h6), in a list too.
@@ -15,7 +16,6 @@ import { pressDepth, pressScale } from '../internal/press-scale.js';
  * @csspart link - The real link or button (when `href` or `action` is set).
  * @csspart toggle - The toggle button (collapsible cards).
  * @csspart chevron - The chevron inside the toggle.
- * @fires prism-card-expand - The toggle was pressed (collapsible cards).
  * @csspart text - The clamped text.
  */
 export class PrismCardTitle extends LitElement {
@@ -195,9 +195,7 @@ export class PrismCardTitle extends LitElement {
   }
 
   #onToggle = (): void => {
-    this.dispatchEvent(
-      new CustomEvent('prism-card-expand', { bubbles: true, composed: true }),
-    );
+    this.closest<PrismCard>('prism-card')?.toggleOpen();
   };
 
   #wrap(text: ReturnType<typeof html>) {

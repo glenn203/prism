@@ -78,14 +78,14 @@ export class PrismTagGroup extends LitElement {
   override connectedCallback(): void {
     super.connectedCallback();
     this.addEventListener('keydown', this.#onKeydown);
-    this.addEventListener('prism-tag-remove', this.#onTagRemove);
+    this.addEventListener('prism-tag-remove-request', this.#onTagRemove);
     this.addEventListener('focusin', this.#onFocusIn);
   }
 
   override disconnectedCallback(): void {
     super.disconnectedCallback();
     this.removeEventListener('keydown', this.#onKeydown);
-    this.removeEventListener('prism-tag-remove', this.#onTagRemove);
+    this.removeEventListener('prism-tag-remove-request', this.#onTagRemove);
     this.removeEventListener('focusin', this.#onFocusIn);
   }
 

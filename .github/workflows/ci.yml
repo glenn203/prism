@@ -51,18 +51,15 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - uses: ./.github/actions/setup
       - run: pnpm build
-      # Same as local `pnpm check`: lint, Prettier, token tests, and manifest drift.
-      - run: pnpm check
       # The showcase build is well under 10s once dist/ exists.
       - run: pnpm build-showcase
       - name: Build Storybook
-        if: ${{ github.event_name == 'pull_request' }}
         run: pnpm build-storybook
-      - name: Check Storybook docs pages
-        if: ${{ github.event_name == 'pull_request' }}
-        run: |
-          pnpm exec playwright install --with-deps chromium
-          pnpm test:docs
+      - name: Playwright Chromium
+        run: pnpm exec playwright install --with-deps chromium
+      # Same as local `pnpm check`: lint, Prettier, token tests, manifest
+      # drift, and Storybook docs pages (`test:docs`).
+      - run: pnpm check
 
   test:
     needs: changes

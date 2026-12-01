@@ -15,7 +15,7 @@ export const firefoxSkips: readonly string[] = [
   // src/select/select.test.ts
   'prism-select: error text is centered in the visible 24px box and clears the ring',
   // src/select/select.test.ts
-  'prism-text-field: error text is centered in the visible 24px box and clears the ring',
+  'prism-text-input: error text is centered in the visible 24px box and clears the ring',
   // src/text-input/text-inputs.test.ts
   'OtpInput: one real input with autofill attrs, typing, paste, backspace, complete',
 ];
@@ -46,9 +46,9 @@ export const webkitSkips: readonly string[] = [
   // src/select/select.test.ts
   'prism-select: error text is centered in the visible 24px box and clears the ring',
   // src/select/select.test.ts
-  'prism-text-field: error box flares out from under the control (concave top fillets)',
+  'prism-text-input: error box flares out from under the control (concave top fillets)',
   // src/select/select.test.ts
-  'prism-text-field: error text is centered in the visible 24px box and clears the ring',
+  'prism-text-input: error text is centered in the visible 24px box and clears the ring',
   // src/select/select.test.ts
   'select error box matches the text field error box exactly',
   // src/text-input/text-input-motion.test.ts

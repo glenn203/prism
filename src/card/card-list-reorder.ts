@@ -7,6 +7,7 @@ import type { PrismCard } from './card.js';
 import type { PrismCardHandle } from './card-handle.js';
 import { reorderMessages } from './card-announcer.js';
 import { iconGrip } from '../internal/icons.js';
+import { emit } from '../events.js';
 import {
   ReorderDrag,
   REORDER_COPY_MAX_PX,
@@ -370,20 +371,14 @@ export class CardListReorderController implements ReactiveController {
             total,
           ),
     );
-    target.dispatchEvent(
-      new CustomEvent('prism-card-reorder', {
-        bubbles: true,
-        composed: true,
-        detail: {
-          value: card.value,
-          card,
-          from: fromPos,
-          to: pos,
-          fromList: source,
-          toList: target,
-        },
-      }),
-    );
+    emit(target, 'prism-card-list-reorder', {
+      value: card.value,
+      card,
+      from: fromPos,
+      to: pos,
+      fromList: source,
+      toList: target,
+    });
     targetCtl.flash(card);
     if (via === 'handle') targetCtl.focusHandle(card);
   }
@@ -393,7 +388,7 @@ export class CardListReorderController implements ReactiveController {
    * this one) at `index` among the target's other cards, or to the end. Meant
    * for an app's own menu items such as "Move to row 2". It says what a drag
    * says (the card, both list labels and the new position), fires
-   * `prism-card-reorder` and flashes the card. Focus goes back to the control
+   * `prism-card-list-reorder` and flashes the card. Focus goes back to the control
    * the person used, the card's menu button, so they can press it again.
    */
   async moveCardTo(
@@ -460,8 +455,8 @@ export class CardListReorderController implements ReactiveController {
   };
 
   /**
-   * Saving the new order failed: put the card back and say so. The page
-   * from `prism-card-reorder-failed`. Undoes the latest move of this list.
+   * Saving the new order failed: put the card back and say so. Fires
+   * `prism-card-list-reorder-revert`. Undoes the latest move of this list.
    */
   rollback(): void {
     const h = this.#history;
@@ -481,13 +476,10 @@ export class CardListReorderController implements ReactiveController {
       source.announce(
         reorderMessages.saveFailed(card.titleText, pos, sourceCtl.count),
       );
-      source.dispatchEvent(
-        new CustomEvent('prism-card-reorder-failed', {
-          bubbles: true,
-          composed: true,
-          detail: { value: card.value, card },
-        }),
-      );
+      emit(source, 'prism-card-list-reorder-revert', {
+        value: card.value,
+        card,
+      });
     });
   }
 }

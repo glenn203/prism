@@ -1,13 +1,13 @@
 import { html } from 'lit';
 
 type Placement = 'top' | 'bottom';
-type Intent = 'error' | 'info';
+type Intent = 'danger' | 'info';
 
 const PLACEMENTS: Placement[] = ['top', 'bottom'];
-const INTENTS: Intent[] = ['error', 'info'];
+const INTENTS: Intent[] = ['danger', 'info'];
 
 const COPY: Record<Intent, string> = {
-  error: 'This beam is out of focus.',
+  danger: 'This beam is out of focus.',
   info: 'The refractive index is 1.52.',
 };
 

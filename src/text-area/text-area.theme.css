@@ -9,5 +9,5 @@ prism-text-area::part(counter) {
   color: var(--prism-color-text-muted);
 }
 prism-text-area:state(at-limit)::part(counter) {
-  color: var(--prism-color-error-text);
+  color: var(--prism-color-danger-text);
 }

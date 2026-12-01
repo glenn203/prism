@@ -12,6 +12,7 @@ import '../icon-button/define.js';
 import { PrismMenuItem } from './menu-item.js';
 import { toggleState } from '../internal/states.js';
 import { devError } from '../internal/dev.js';
+import { emit } from '../events.js';
 
 const isItem = (el: Element): el is PrismMenuItem =>
   el instanceof PrismMenuItem;
@@ -245,13 +246,11 @@ export class PrismMenu extends LitElement {
     // Close first so a listener can move the host without leaving an auto
     // popover on the light-dismiss stack.
     if (!item.checkable) this.hide();
-    this.dispatchEvent(
-      new CustomEvent('prism-menu-select', {
-        bubbles: true,
-        composed: true,
-        detail: { item, value: item.resolvedValue, checked: item.checked },
-      }),
-    );
+    emit(this, 'prism-menu-select', {
+      item,
+      value: item.resolvedValue,
+      checked: item.checked,
+    });
   };
 
   #onFocusout = (event: FocusEvent): void => {

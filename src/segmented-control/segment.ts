@@ -3,6 +3,7 @@ import { property, state } from 'lit/decorators.js';
 import { visuallyHidden } from '../internal/visually-hidden.js';
 import { toggleState } from '../internal/states.js';
 import { devError } from '../internal/dev.js';
+import { emitInternal } from '../events.js';
 
 /**
  * One choice in a `prism-segmented-control`: `<prism-segment
@@ -90,7 +91,7 @@ export class PrismSegment extends LitElement {
   override updated(changed: Map<PropertyKey, unknown>): void {
     // The control draws this segment, so tell it when it moved.
     if (['value', 'label', 'disabled'].some((k) => changed.has(k)))
-      this.dispatchEvent(new Event('prism-segment-change', { bubbles: true }));
+      emitInternal(this, 'prism-segment-change');
   }
 
   override render() {

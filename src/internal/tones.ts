@@ -1,28 +1,27 @@
 import { css, unsafeCSS, type CSSResult } from 'lit';
+import type { Intent } from './types.js';
 
 /**
- * Tone palette for Tag, Badge and Progress. Component-private `--_tone-*`
- * properties that read the colour roles in tokens (neutral, accent, info,
- * success, warning, danger), so every tone follows the active theme, light or
- * dark. The hex after each role is its light sRGB value, used when the token
- * stylesheet is not loaded. test/tokens.test.mjs reads this file and checks
- * the fallbacks and every pair, in both themes, on sRGB and Display P3:
- * low text >= 4.5:1 on its tint and on the page, high text >= 4.5:1 on its
- * fill, fills >= 3:1 on the page and on the progress track.
+ * Intent palette for Tag, Badge, Progress and Running indicator.
+ * Component-private `--_intent-*` properties that read the colour roles in
+ * tokens (neutral, accent, info, success, warning, danger), so every intent
+ * follows the active theme, light or dark. The hex after each role is its
+ * light sRGB value, used when the token stylesheet is not loaded.
+ * test/tokens.test.mjs reads this file and checks the fallbacks and every
+ * pair, in both themes, on sRGB and Display P3: low text >= 4.5:1 on its tint
+ * and on the page, high text >= 4.5:1 on its fill, fills >= 3:1 on the page
+ * and on the progress track.
  *
- *   low  = tint fill with coloured text (the default emphasis)
+ *   low  = tint fill with coloured text (the default weight)
  *   high = solid fill with its on-colour text
- *
- * The same table feeds `tonePalette` (attribute selectors) and
- * `toneStatePalette` (`:state(tone-*)`), so the two cannot drift.
  */
 
-type ToneVar = readonly [role: string, hex: string];
-type ToneVars = {
-  'low-bg': ToneVar;
-  'low-fg': ToneVar;
-  'high-bg': ToneVar;
-  'high-fg'?: ToneVar;
+type IntentVar = readonly [role: string, hex: string];
+type IntentVars = {
+  'low-bg': IntentVar;
+  'low-fg': IntentVar;
+  'high-bg': IntentVar;
+  'high-fg'?: IntentVar;
 };
 
 /* TONES-START */
@@ -59,51 +58,48 @@ const TONE_VARS = {
     'low-fg': ['warning-text', '#733e00'],
     'high-bg': ['warning', '#8d5400'],
   },
-} as const satisfies Record<string, ToneVars>;
+} as const satisfies Record<string, IntentVars>;
 /* TONES-END */
 
-function toneRule(selector: string, tone: keyof typeof TONE_VARS): string {
-  const vars = TONE_VARS[tone];
+function intentRule(selector: string, intent: keyof typeof TONE_VARS): string {
+  const vars = TONE_VARS[intent];
   const lines = Object.entries(vars).map(
     ([prop, [role, hex]]) =>
-      `      --_tone-${prop}: var(--prism-color-${role}, ${hex});`,
+      `      --_intent-${prop}: var(--prism-color-${role}, ${hex});`,
   );
   return `    ${selector} {\n${lines.join('\n')}\n    }`;
 }
 
-function toneSheet(select: (tone: string) => string): CSSResult {
-  const chunks = [toneRule(':host', 'neutral')];
-  for (const tone of [
-    'accent',
-    'danger',
-    'info',
-    'success',
-    'warning',
-  ] as const) {
-    chunks.push(toneRule(select(tone), tone));
-  }
-  return css`
-    ${unsafeCSS(chunks.join('\n'))}
-  `;
-}
-
-/** `attr` is the host attribute that carries the tone. The theme reads the four
- * properties (`--_tone-low-bg`, `--_tone-low-fg`, `--_tone-high-bg`,
- * `--_tone-high-fg`) from the host. */
-export function tonePalette(attr: string): CSSResult {
-  return toneSheet((tone) => `:host([${attr}='${tone}'])`);
-}
-
-/** Same palette, keyed by `:state(tone-*)` so a host need not write an attribute. */
-export function toneStatePalette(): CSSResult {
-  return toneSheet((tone) => `:host(:state(tone-${tone}))`);
-}
-
-export const TONE_VALUES = [
+export const INTENT_VALUES = [
   'neutral',
   'accent',
   'danger',
   'info',
   'success',
   'warning',
-] as const;
+] as const satisfies readonly Intent[];
+
+function intentSheet(select: (intent: string) => string): CSSResult {
+  const chunks: string[] = [];
+  for (const intent of INTENT_VALUES) {
+    chunks.push(intentRule(select(intent), intent));
+  }
+  return css`
+    ${unsafeCSS(chunks.join('\n'))}
+  `;
+}
+
+/** `attr` is the host attribute that carries the intent. The theme reads the
+ * four properties (`--_intent-low-bg`, `--_intent-low-fg`, `--_intent-high-bg`,
+ * `--_intent-high-fg`) from the host. `fallback` is the look when the
+ * attribute is omitted. */
+export function intentPalette(
+  attr: string,
+  fallback: Intent = 'neutral',
+): CSSResult {
+  return intentSheet((intent) =>
+    intent === fallback
+      ? `:host, :host([${attr}='${intent}'])`
+      : `:host([${attr}='${intent}'])`,
+  );
+}

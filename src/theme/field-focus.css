@@ -9,14 +9,13 @@
  * so it reads 2px without moving the content. The ring keeps its 1px gap, 2px
  * band and 1px halo (4px reach) in that colour at 50% and 12%. The border
  * carries the contrast, so the ring can be translucent. Invalid fields do the
- * same from the error colour. */
+ * same from the danger colour. */
 :is(
   prism-text-input,
   prism-password-input,
   prism-search-input,
   prism-otp-input,
-  prism-text-area,
-  prism-text-field
+  prism-text-area
 )::part(input),
 prism-select::part(trigger) {
   --_focus-border: var(--prism-color-focus-border);
@@ -28,21 +27,19 @@ prism-select::part(trigger) {
     prism-password-input,
     prism-search-input,
     prism-otp-input,
-    prism-text-area,
-    prism-text-field
+    prism-text-area
   ):state(invalid)::part(input),
 prism-select:state(invalid)::part(trigger) {
-  --_focus-border: var(--prism-color-error);
-  --_focus-ring: var(--prism-focus-ring-error-color);
-  --_focus-halo: var(--prism-focus-halo-error-color);
+  --_focus-border: var(--prism-color-danger);
+  --_focus-ring: var(--prism-focus-ring-danger-color);
+  --_focus-halo: var(--prism-focus-halo-danger-color);
 }
 :is(
     prism-text-input,
     prism-password-input,
     prism-search-input,
     prism-otp-input,
-    prism-text-area,
-    prism-text-field
+    prism-text-area
   )::part(input):focus,
 prism-select::part(trigger):focus {
   border-color: var(--_focus-border);

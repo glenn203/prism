@@ -11,7 +11,7 @@ export { devError };
 
 /** What the card currently allows. Selectable and draggable cards turn more of these on. */
 export interface CardCapabilities {
-  /** A standalone task card may hold one primary footer button. */
+  /** A standalone task card may hold one solid footer button. */
   standalone: boolean;
   /** Selectable cards show a Checkbox or Radio at the start. */
   selectable: boolean;
@@ -198,25 +198,26 @@ export function validateActions(
   }
 
   let n = 0;
-  let primary = 0;
+  let solid = 0;
   const variants: string[] = [];
   for (const el of children) {
     const t = tag(el);
     if (t === 'prism-button') {
-      const v = el.getAttribute('variant') ?? 'primary';
-      if (v === 'outline' || v === 'destructive') {
+      const v = el.getAttribute('variant') ?? 'solid';
+      const intent = el.getAttribute('intent') ?? 'accent';
+      if (v === 'outline' || intent === 'danger') {
         out.push({
           element: el,
-          message: `A ${v} button is not allowed in a card ${placement === 'footer' ? 'footer' : 'button row'}. Use ghost or secondary.`,
+          message: `A ${v === 'outline' ? 'outline' : 'danger'} button is not allowed in a card ${placement === 'footer' ? 'footer' : 'button row'}. Use ghost or soft.`,
         });
         continue;
       }
-      if (v === 'primary') {
+      if (v === 'solid') {
         if (placement === 'content') {
           out.push({
             element: el,
             message:
-              'A content-only card takes ghost and secondary buttons only, no primary.',
+              'A content-only card takes ghost and soft buttons only, no solid.',
           });
           continue;
         }
@@ -224,14 +225,14 @@ export function validateActions(
           out.push({
             element: el,
             message:
-              'A footer takes a primary button only on a standalone task card (set `standalone` on the card).',
+              'A footer takes a solid button only on a standalone task card (set `standalone` on the card).',
           });
           continue;
         }
-        if (++primary > 1) {
+        if (++solid > 1) {
           out.push({
             element: el,
-            message: 'A footer takes one primary button at most.',
+            message: 'A footer takes one solid button at most.',
           });
           continue;
         }
@@ -260,12 +261,12 @@ export function validateActions(
         hide: false,
       });
     const gi = variants.indexOf('ghost');
-    const si = variants.indexOf('secondary');
+    const si = variants.indexOf('soft');
     if (gi > -1 && si > -1 && gi > si)
       out.push({
         element: children[0] as Element,
         message:
-          'Put the ghost button before the secondary one: soft goes on the right, ghost to its left.',
+          'Put the ghost button before the soft one: soft goes on the right, ghost to its left.',
         hide: false,
       });
   }

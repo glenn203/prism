@@ -4,7 +4,7 @@ import { stateLayer } from '../internal/state-layer.js';
 import { shadowControlTheme } from './shadow-theme.js';
 
 export const cardStyles = [
-  shadowControlTheme,
+  ...shadowControlTheme,
   css`
     :host {
       /* Not in tokens/*.json: card padding is space-4 (16px) at

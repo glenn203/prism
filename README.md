@@ -116,9 +116,7 @@ them. Class files have no side effects.
 | Text area         | `prism-text-area`         | A labelled multi-line text field.                                       | `@glenn203/prism/text-area`         |
 | Text input        | `prism-text-input`        | A labelled single-line text field (text, email, url or tel).            | `@glenn203/prism/text-input`        |
 
-The full API is in `custom-elements.json`. The deprecated `prism-text-field` is
-an alias of Text input (same behaviour, old tag) and will be removed before
-1.0; its import is `@glenn203/prism/text-field`.
+The full API is in `custom-elements.json`.
 
 ## Contributing
 

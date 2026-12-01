@@ -49,7 +49,7 @@ import { polishMotion } from '../../test/polish-motion.js';
     }) => {
       const errors = await setup(
         page,
-        '<prism-tag id="t" tone="danger">Urgent</prism-tag>',
+        '<prism-tag id="t" intent="danger">Urgent</prism-tag>',
       );
       expect(errors).toEqual([]);
       const r = await page.locator('#t').evaluate((el) => ({
@@ -60,20 +60,20 @@ import { polishMotion } from '../../test/polish-motion.js';
       await expect(page.getByText('Urgent')).toBeVisible();
     });
 
-    test('defaults: low emphasis, neutral tone, 24px; sm is 20px', async ({
+    test('defaults: soft variant, neutral intent, 24px; sm is 20px', async ({
       page,
     }) => {
       await setup(
         page,
         '<prism-tag id="a">One</prism-tag><prism-tag id="b" size="sm">Two</prism-tag>',
       );
-      await expect(page.locator('#a')).toHaveAttribute('emphasis', 'low');
-      await expect(page.locator('#a')).toHaveAttribute('tone', 'neutral');
+      await expect(page.locator('#a')).toHaveAttribute('variant', 'soft');
+      await expect(page.locator('#a')).toHaveAttribute('intent', 'neutral');
       expect((await paint(page, '#a')).h).toBe(24);
       expect((await paint(page, '#b')).h).toBe(20);
     });
 
-    test('every tone and emphasis is painted: a fill (low, high) or none (ghost), always with text', async ({
+    test('every intent and variant is painted: a fill (soft, solid) or none (ghost), always with text', async ({
       page,
     }) => {
       const tones = [
@@ -88,17 +88,17 @@ import { polishMotion } from '../../test/polish-motion.js';
         page,
         tones
           .flatMap((t) =>
-            ['low', 'high', 'ghost'].map(
+            ['soft', 'solid', 'ghost'].map(
               (e) =>
-                `<prism-tag id="${t}-${e}" tone="${t}" emphasis="${e}">${t}</prism-tag>`,
+                `<prism-tag id="${t}-${e}" intent="${t}" variant="${e}">${t}</prism-tag>`,
             ),
           )
           .join(''),
       );
       const fills = new Set<string>();
       for (const t of tones) {
-        const low = await paint(page, `#${t}-low`);
-        const high = await paint(page, `#${t}-high`);
+        const low = await paint(page, `#${t}-soft`);
+        const high = await paint(page, `#${t}-solid`);
         const ghost = await paint(page, `#${t}-ghost`);
         expect(low.bg).not.toBe('rgba(0, 0, 0, 0)');
         expect(high.bg).not.toBe(low.bg);
@@ -109,8 +109,8 @@ import { polishMotion } from '../../test/polish-motion.js';
       // Status tones each have their own tint. Accent defaults to the same
       // band as neutral; the opt-in accent layer is what separates them.
       expect(fills.size).toBe(5);
-      expect((await paint(page, '#accent-low')).bg).toBe(
-        (await paint(page, '#neutral-low')).bg,
+      expect((await paint(page, '#accent-soft')).bg).toBe(
+        (await paint(page, '#neutral-soft')).bg,
       );
     });
 
@@ -119,7 +119,7 @@ import { polishMotion } from '../../test/polish-motion.js';
     }) => {
       await setup(
         page,
-        '<prism-tag id="n" tone="neutral">Band</prism-tag><prism-tag id="a" tone="accent">Accent</prism-tag>',
+        '<prism-tag id="n" intent="neutral">Band</prism-tag><prism-tag id="a" intent="accent">Accent</prism-tag>',
       );
       await page.addStyleTag({ path: 'src/theme/theme-accent.css' });
       expect((await paint(page, '#a')).bg).not.toBe(
@@ -127,17 +127,17 @@ import { polishMotion } from '../../test/polish-motion.js';
       );
     });
 
-    test('high emphasis text is white on the fill', async ({ page }) => {
+    test('solid variant text is white on the fill', async ({ page }) => {
       await setup(
         page,
-        '<prism-tag id="h" tone="danger" emphasis="high">Urgent</prism-tag>',
+        '<prism-tag id="h" intent="danger" variant="solid">Urgent</prism-tag>',
       );
       expect((await paint(page, '#h')).color).toMatch(
         /^(rgb\(255, 255, 255\)|oklch\(1 0 |oklch\(0\.995 )/,
       );
     });
 
-    test('dismissible: "Remove tag: {text}" button fires prism-tag-remove and does not remove itself', async ({
+    test('dismissible: "Remove tag: {text}" button fires prism-tag-remove-request and does not remove itself', async ({
       page,
     }) => {
       await setup(
@@ -146,7 +146,7 @@ import { polishMotion } from '../../test/polish-motion.js';
       );
       await page.evaluate(() => {
         (window as unknown as { n: number }).n = 0;
-        document.addEventListener('prism-tag-remove', () => {
+        document.addEventListener('prism-tag-remove-request', () => {
           (window as unknown as { n: number }).n++;
         });
       });
@@ -171,7 +171,7 @@ import { polishMotion } from '../../test/polish-motion.js';
       );
       await page.evaluate(() => {
         (window as unknown as { n: number }).n = 0;
-        document.addEventListener('prism-tag-remove', () => {
+        document.addEventListener('prism-tag-remove-request', () => {
           (window as unknown as { n: number }).n++;
         });
       });
@@ -188,7 +188,7 @@ import { polishMotion } from '../../test/polish-motion.js';
       await setup(page, '<prism-tag id="t" selectable>Lumen OS</prism-tag>');
       await page.evaluate(() => {
         (window as unknown as { seen: unknown[] }).seen = [];
-        document.addEventListener('prism-tag-select', (e) =>
+        document.addEventListener('prism-tag-selected-change', (e) =>
           (window as unknown as { seen: unknown[] }).seen.push(
             (e as CustomEvent).detail,
           ),
@@ -280,7 +280,7 @@ import { polishMotion } from '../../test/polish-motion.js';
       await setup(page, '<prism-tag id="t" dismissible>Aperture</prism-tag>');
       await page.evaluate(() => {
         (window as unknown as { src: string[] }).src = [];
-        document.addEventListener('prism-tag-remove', (e) => {
+        document.addEventListener('prism-tag-remove-request', (e) => {
           (window as unknown as { src: string[] }).src.push(
             (e as CustomEvent<{ source: string }>).detail.source,
           );
@@ -298,7 +298,7 @@ import { polishMotion } from '../../test/polish-motion.js';
       await setup(page, '<prism-tag id="t" dismissible>Aperture</prism-tag>');
       await page.evaluate(() => {
         (window as unknown as { src: string[] }).src = [];
-        document.addEventListener('prism-tag-remove', (e) => {
+        document.addEventListener('prism-tag-remove-request', (e) => {
           (window as unknown as { src: string[] }).src.push(
             (e as CustomEvent<{ source: string }>).detail.source,
           );
@@ -402,7 +402,7 @@ import { polishMotion } from '../../test/polish-motion.js';
   axeInThemes(
     'tag',
     `<prism-tag>Aperture</prism-tag>
-     <prism-tag tone="success">Live</prism-tag>
+     <prism-tag intent="success">Live</prism-tag>
      <prism-tag dismissible>Prism</prism-tag>`,
     setup,
   );

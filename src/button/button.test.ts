@@ -19,7 +19,7 @@ import { expected, near, painted, PCT } from '../../test/paint.js';
   test('does not submit a form when the form is invalid', async ({ page }) => {
     await mount(
       page,
-      `<form><prism-text-field label="Name" name="n" required></prism-text-field><prism-button>Go</prism-button></form>`,
+      `<form><prism-text-input label="Name" name="n" required></prism-text-input><prism-button>Go</prism-button></form>`,
     );
     await captureSubmit(page);
     await page.getByRole('button', { name: 'Go' }).click();
@@ -31,7 +31,7 @@ import { expected, near, painted, PCT } from '../../test/paint.js';
   }) => {
     await mount(
       page,
-      `<form><prism-text-field label="Name" name="n" value="a"></prism-text-field><prism-button type="button">Noop</prism-button><prism-button type="reset">Reset</prism-button></form>`,
+      `<form><prism-text-input label="Name" name="n" value="a"></prism-text-input><prism-button type="button">Noop</prism-button><prism-button type="reset">Reset</prism-button></form>`,
     );
     await captureSubmit(page);
     await page.getByLabel('Name').fill('changed');
@@ -108,24 +108,25 @@ import { expected, near, painted, PCT } from '../../test/paint.js';
 
 // --- button-variants.test.ts ---
 {
-  const V = [
-    'primary',
-    'secondary',
-    'ghost',
-    'outline',
-    'destructive',
-  ] as const;
+  const V = ['solid', 'soft', 'ghost', 'outline', 'danger'] as const;
+  const ATTR: Record<(typeof V)[number], string> = {
+    solid: 'variant="solid" intent="accent"',
+    soft: 'variant="soft" intent="accent"',
+    ghost: 'variant="ghost" intent="neutral"',
+    outline: 'variant="outline" intent="neutral"',
+    danger: 'variant="soft" intent="danger"',
+  };
   const BG: Record<(typeof V)[number], [string, string]> = {
-    primary: ['var(--prism-color-accent)', 'var(--prism-color-on-accent)'],
-    secondary: [
-      'color-mix(in oklch, var(--prism-color-bg), var(--prism-color-accent) 8%)',
+    solid: ['var(--prism-color-accent)', 'var(--prism-color-on-accent)'],
+    soft: [
+      'var(--prism-color-accent-surface)',
       'var(--prism-color-accent-text)',
     ],
     ghost: ['transparent', 'var(--prism-color-text)'],
     outline: ['transparent', 'var(--prism-color-text)'],
-    destructive: [
-      'color-mix(in srgb, var(--prism-color-bg), var(--prism-color-error-surface-base) 8%)',
-      'var(--prism-color-on-error-surface)',
+    danger: [
+      'var(--prism-color-danger-surface)',
+      'var(--prism-color-danger-text)',
     ],
   };
 
@@ -136,12 +137,12 @@ import { expected, near, painted, PCT } from '../../test/paint.js';
       V.map(
         (
           v,
-        ) => `<prism-button id="${v}" variant="${v}" type="button">${v}</prism-button>
-        <prism-button id="${v}-off" variant="${v}" type="button" disabled>off</prism-button>`,
+        ) => `<prism-button id="${v}" ${ATTR[v]} type="button">${v}</prism-button>
+        <prism-button id="${v}-off" ${ATTR[v]} type="button" disabled>off</prism-button>`,
       ).join('') +
         V.map(
           (v) =>
-            `<prism-button id="${v}-on" variant="${v}" type="button" pressed>on</prism-button>`,
+            `<prism-button id="${v}-on" ${ATTR[v]} type="button" pressed>on</prism-button>`,
         ).join('') +
         `<prism-button id="unset" type="button">x</prism-button><p id="away" style="margin-top:40px">away</p>`,
     );
@@ -169,10 +170,10 @@ import { expected, near, painted, PCT } from '../../test/paint.js';
       [expr, prop] as [string, string],
     );
 
-  test('unset variant renders identically to primary', async ({ page }) => {
+  test('default variant matches solid accent', async ({ page }) => {
     await setup(page);
     expect(await css(page.locator('#unset'), 'background-color')).toBe(
-      await css(page.locator('#primary'), 'background-color'),
+      await css(page.locator('#solid'), 'background-color'),
     );
   });
 
@@ -246,10 +247,10 @@ import { expected, near, painted, PCT } from '../../test/paint.js';
         await page.keyboard.press('Tab');
         await page.keyboard.press('Shift+Tab');
         const ring = await css(b, 'box-shadow');
-        await page.locator('#primary').focus();
+        await page.locator('#solid').focus();
         await page.keyboard.press('Tab');
         await page.keyboard.press('Shift+Tab');
-        expect(ring).toBe(await css(page.locator('#primary'), 'box-shadow'));
+        expect(ring).toBe(await css(page.locator('#solid'), 'box-shadow'));
         expect(ring).not.toContain('0px 0px 0px 0px');
       });
 
@@ -280,7 +281,7 @@ import { expected, near, painted, PCT } from '../../test/paint.js';
     });
   }
 
-  test('ghost has no visible border; outline keeps a border-strong border', async ({
+  test('ghost has no visible border; outline uses the intent solid as its border', async ({
     page,
   }) => {
     await setup(page);
@@ -288,40 +289,22 @@ import { expected, near, painted, PCT } from '../../test/paint.js';
       await probe(page, 'transparent', 'border-top-color'),
     );
     expect(await css(page.locator('#outline'), 'border-top-color')).toBe(
-      await probe(page, 'var(--prism-color-border-strong)', 'border-top-color'),
+      await probe(page, 'var(--prism-color-neutral)', 'border-top-color'),
     );
   });
 
-  test('destructive rest fill equals the error box (error-surface) over bg', async ({
+  test('soft danger rest fill is the light danger-surface tint', async ({
     page,
   }) => {
     await setup(page);
-    const box = await page.evaluate(() => {
-      const c = document.createElement('canvas');
-      c.width = c.height = 1;
-      const x = c.getContext('2d')!;
-      const cs = getComputedStyle(document.documentElement);
-      x.fillStyle = cs.getPropertyValue('--prism-color-bg');
-      x.fillRect(0, 0, 1, 1);
-      const p = document.createElement('div');
-      p.style.color = 'var(--prism-color-error-surface)';
-      document.body.append(p);
-      x.fillStyle = getComputedStyle(p).color;
-      p.remove();
-      x.fillRect(0, 0, 1, 1);
-      return [...x.getImageData(0, 0, 1, 1).data.slice(0, 3)];
-    });
-    const btn = await page.locator('#destructive').evaluate((el) => {
-      const c = document.createElement('canvas');
-      c.width = c.height = 1;
-      const x = c.getContext('2d')!;
-      x.fillStyle = getComputedStyle(
-        el.shadowRoot!.querySelector('[part=base]')!,
-      ).backgroundColor;
-      x.fillRect(0, 0, 1, 1);
-      return [...x.getImageData(0, 0, 1, 1).data.slice(0, 3)];
-    });
-    console.log('error box', box, 'button', btn);
-    btn.forEach((v, i) => expect(Math.abs(v - box[i]!)).toBeLessThanOrEqual(1));
+    expect(await css(page.locator('#danger'), 'background-color')).toBe(
+      await probe(page, 'var(--prism-color-danger-surface)'),
+    );
+    expect(await css(page.locator('#danger'), 'background-color')).not.toBe(
+      await probe(page, 'var(--prism-color-danger)'),
+    );
+    expect(await css(page.locator('#danger'), 'color')).toBe(
+      await probe(page, 'var(--prism-color-danger-text)', 'color'),
+    );
   });
 }
