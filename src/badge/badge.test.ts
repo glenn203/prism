@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { mount } from '../../test/fixture.js';
+import { axeInThemes } from '../../test/axe.js';
 
 async function setup(page: Page, markup: string) {
   const errors: string[] = [];
@@ -165,3 +166,11 @@ test.describe('prism-badge', () => {
     expect(await page.locator('#b').getAttribute('data-prism-tone')).toBeNull();
   });
 });
+
+axeInThemes(
+  'badge',
+  `<prism-button variant="ghost">Updates <prism-badge count="12"></prism-badge></prism-button>
+   <prism-badge job="status" status="live"></prism-badge>
+   <prism-badge job="status" status="stopped"></prism-badge>`,
+  setup,
+);

@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { captureSubmit, mount, submitted } from '../../test/fixture.js';
+import { axeInThemes } from '../../test/axe.js';
 import { formContract } from '../../test/form.js';
 import { needsBaseSelect } from '../../test/select.js';
 
@@ -13,6 +14,11 @@ const withTheme = async (page: Page) => {
   await page.addStyleTag({ path: 'src/tokens/tokens.css' });
   await page.addStyleTag({ path: 'src/theme/theme.css' });
 };
+
+async function setup(page: Page, markup: string) {
+  await mount(page, markup);
+  await withTheme(page);
+}
 
 const valueOf = (page: Page) =>
   page
@@ -879,6 +885,16 @@ for (const tag of ['prism-text-field', 'prism-select']) {
     expect(geo.pseudo[1] === 'none' || geo.pseudo[3] === '0px').toBe(true);
   });
 }
+
+axeInThemes(
+  'select',
+  `<prism-select label="Focal length">
+    <prism-option value="50">50mm</prism-option>
+    <prism-option value="85">85mm</prism-option>
+    <prism-option value="135" disabled>135mm</prism-option>
+  </prism-select>`,
+  setup,
+);
 
 formContract({
   tag: 'prism-select',

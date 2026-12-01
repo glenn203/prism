@@ -2,6 +2,7 @@
 
 import { expect, test, type Page } from '@playwright/test';
 import { mount } from '../../test/fixture.js';
+import { axeInThemes } from '../../test/axe.js';
 import { wait } from '../../test/field.js';
 import {
   mouseDown,
@@ -428,6 +429,13 @@ import { polishMotion } from '../../test/polish-motion.js';
       expect(r.narrowH).toBe(24);
     });
   });
+  axeInThemes(
+    'tag',
+    `<prism-tag>Aperture</prism-tag>
+     <prism-tag tone="success">Live</prism-tag>
+     <prism-tag dismissible>Prism</prism-tag>`,
+    setup,
+  );
 }
 
 // --- tag-press.test.ts ---

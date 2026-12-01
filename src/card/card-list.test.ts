@@ -2,6 +2,7 @@
 
 import { expect, test, type Page } from '@playwright/test';
 import { mount } from '../../test/fixture.js';
+import { axeInThemes } from '../../test/axe.js';
 import { axBusy, axRole, cardListPosition, menuItem } from '../../test/ax.js';
 
 // --- card-list.test.ts ---
@@ -633,6 +634,27 @@ import { axBusy, axRole, cardListPosition, menuItem } from '../../test/ax.js';
       expect(await lineFill('#sk')).toBe('rgb(255, 0, 0)');
     });
   });
+  // axe-core computes roles from content attributes, so it misses
+  // ElementInternals listitem on the cards (Chrome's accessibility tree does not).
+  axeInThemes(
+    'card list',
+    `<prism-card-list id="l" label="Resources" style="width:640px">
+      <prism-card type="selectable" kind="collection" value="h-1">
+        <prism-card-select slot="header"></prism-card-select>
+        <prism-card-title slot="header" level="3">Resource h-1</prism-card-title>
+        <prism-card-description slot="header">Lumen Server</prism-card-description>
+        <p>Updated 4 min ago</p>
+      </prism-card>
+      <prism-card type="selectable" kind="collection" value="h-2">
+        <prism-card-select slot="header"></prism-card-select>
+        <prism-card-title slot="header" level="3">Resource h-2</prism-card-title>
+        <prism-card-description slot="header">Lumen Server</prism-card-description>
+        <p>Updated 4 min ago</p>
+      </prism-card>
+    </prism-card-list>`,
+    setup,
+    { 'aria-required-children': { enabled: false } },
+  );
 }
 
 // --- card-reorder.test.ts ---

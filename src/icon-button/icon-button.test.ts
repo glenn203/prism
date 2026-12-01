@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { captureSubmit, mount, submitted } from '../../test/fixture.js';
+import { axeInThemes } from '../../test/axe.js';
 import { expected, near, painted, PCT } from '../../test/paint.js';
 
 interface Win {
@@ -152,3 +153,10 @@ test('type="submit" joins the form with name and value', async ({ page }) => {
   await page.getByRole('button', { name: 'Save' }).click();
   expect(await submitted(page)).toEqual({ q: 'hi', action: 'save' });
 });
+
+axeInThemes(
+  'icon button',
+  `<prism-icon-button label="Refresh the Lumen Board">r</prism-icon-button>
+   <prism-icon-button label="Export" disabled>x</prism-icon-button>`,
+  setup,
+);

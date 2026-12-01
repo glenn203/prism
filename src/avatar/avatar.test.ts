@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { mount } from '../../test/fixture.js';
+import { axeInThemes } from '../../test/axe.js';
 
 async function setup(page: Page, markup: string) {
   const errors: string[] = [];
@@ -137,3 +138,10 @@ test.describe('prism-avatar', () => {
     expect(errors.some((e) => e.includes('`name` is required'))).toBe(true);
   });
 });
+
+axeInThemes(
+  'avatar',
+  `<prism-avatar name="Iris Vale"></prism-avatar>
+   <prism-avatar name="Rowan Thorne" size="sm"></prism-avatar>`,
+  setup,
+);
