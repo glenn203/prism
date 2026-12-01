@@ -244,13 +244,18 @@ test('the seven bases are ink, bg, accent, danger, success, warning and info', (
 });
 
 test('status text is the solid base when it meets 4.5:1, otherwise mixed toward ink', () => {
-  for (const t of ['warning', 'info'])
-    for (const theme of THEMES)
-      assert.equal(
-        colorIn(theme, `${t}-text`),
-        colorIn(theme, t),
-        `${theme} ${t}-text`,
-      );
+  for (const theme of THEMES)
+    assert.equal(
+      colorIn(theme, 'warning-text'),
+      colorIn(theme, 'warning'),
+      `${theme} warning-text`,
+    );
+  assert.notEqual(
+    colorIn('light', 'info-text'),
+    colorIn('light', 'info'),
+    'light info-text mixes toward ink',
+  );
+  assert.equal(colorIn('dark', 'info-text'), colorIn('dark', 'info'));
   for (const theme of THEMES)
     assert.notEqual(
       colorIn(theme, 'danger-text'),

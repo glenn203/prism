@@ -602,8 +602,8 @@
       "color.success-text": {
         "cssVar": "--prism-color-success-text",
         "type": "color",
-        "value": "oklch(0.4954 0.1227 154.7514)",
-        "hex": "#017541"
+        "value": "oklch(0.4834 0.1187 155.0657)",
+        "hex": "#02713f"
       },
       "color.warning-text": {
         "cssVar": "--prism-color-warning-text",
@@ -615,9 +615,8 @@
       "color.info-text": {
         "cssVar": "--prism-color-info-text",
         "type": "color",
-        "value": "oklch(0.5 0.135 235)",
-        "hex": "#006c97",
-        "gamut": "p3"
+        "value": "oklch(0.4806 0.1117 241.2067)",
+        "hex": "#026496"
       },
       "color.danger-surface": {
         "cssVar": "--prism-color-danger-surface",
@@ -1578,8 +1577,8 @@
       "color.success-text": {
         "cssVar": "--prism-color-success-text",
         "type": "color",
-        "value": "oklch(0.4954 0.1227 154.7514)",
-        "hex": "#017541"
+        "value": "oklch(0.4834 0.1187 155.0657)",
+        "hex": "#02713f"
       },
       "color.warning-text": {
         "cssVar": "--prism-color-warning-text",
@@ -1591,9 +1590,8 @@
       "color.info-text": {
         "cssVar": "--prism-color-info-text",
         "type": "color",
-        "value": "oklch(0.5 0.135 235)",
-        "hex": "#006c97",
-        "gamut": "p3"
+        "value": "oklch(0.4806 0.1117 241.2067)",
+        "hex": "#026496"
       },
       "color.danger-surface": {
         "cssVar": "--prism-color-danger-surface",
@@ -2554,8 +2552,8 @@
       "color.success-text": {
         "cssVar": "--prism-color-success-text",
         "type": "color",
-        "value": "oklch(0.4954 0.1227 154.7514)",
-        "hex": "#017541"
+        "value": "oklch(0.4834 0.1187 155.0657)",
+        "hex": "#02713f"
       },
       "color.warning-text": {
         "cssVar": "--prism-color-warning-text",
@@ -2567,9 +2565,8 @@
       "color.info-text": {
         "cssVar": "--prism-color-info-text",
         "type": "color",
-        "value": "oklch(0.5 0.135 235)",
-        "hex": "#006c97",
-        "gamut": "p3"
+        "value": "oklch(0.4806 0.1117 241.2067)",
+        "hex": "#026496"
       },
       "color.danger-surface": {
         "cssVar": "--prism-color-danger-surface",

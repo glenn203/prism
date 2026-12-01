@@ -118,9 +118,9 @@
   --prism-color-neutral: color-mix(in srgb, var(--prism-color-ink) 81%, var(--prism-color-bg));
   --prism-color-accent-text: var(--prism-color-accent);
   --prism-color-danger-text: color-mix(in srgb, var(--prism-color-danger) 83%, var(--prism-color-ink));
-  --prism-color-success-text: color-mix(in srgb, var(--prism-color-success) 94%, var(--prism-color-ink));
+  --prism-color-success-text: color-mix(in srgb, var(--prism-color-success) 90%, var(--prism-color-ink));
   --prism-color-warning-text: var(--prism-color-warning);
-  --prism-color-info-text: var(--prism-color-info);
+  --prism-color-info-text: color-mix(in srgb, var(--prism-color-info) 90%, var(--prism-color-ink));
   --prism-color-danger-surface: color-mix(in srgb, var(--prism-color-danger) 16%, var(--prism-color-bg));
   --prism-color-success-surface: color-mix(in srgb, var(--prism-color-success) 16%, var(--prism-color-bg));
   --prism-color-warning-surface: color-mix(in srgb, var(--prism-color-warning) 16%, var(--prism-color-bg));
@@ -342,9 +342,9 @@
   --prism-color-neutral: color-mix(in srgb, var(--prism-color-ink) 81%, var(--prism-color-bg));
   --prism-color-accent-text: var(--prism-color-accent);
   --prism-color-danger-text: color-mix(in srgb, var(--prism-color-danger) 83%, var(--prism-color-ink));
-  --prism-color-success-text: color-mix(in srgb, var(--prism-color-success) 94%, var(--prism-color-ink));
+  --prism-color-success-text: color-mix(in srgb, var(--prism-color-success) 90%, var(--prism-color-ink));
   --prism-color-warning-text: var(--prism-color-warning);
-  --prism-color-info-text: var(--prism-color-info);
+  --prism-color-info-text: color-mix(in srgb, var(--prism-color-info) 90%, var(--prism-color-ink));
   --prism-color-danger-surface: color-mix(in srgb, var(--prism-color-danger) 16%, var(--prism-color-bg));
   --prism-color-success-surface: color-mix(in srgb, var(--prism-color-success) 16%, var(--prism-color-bg));
   --prism-color-warning-surface: color-mix(in srgb, var(--prism-color-warning) 16%, var(--prism-color-bg));

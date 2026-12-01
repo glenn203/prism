@@ -501,7 +501,7 @@
       }
     },
     "success-text": {
-      "$value": "color-mix(in srgb, {color.success} 94%, {color.ink})",
+      "$value": "color-mix(in srgb, {color.success} 90%, {color.ink})",
       "$description": "Success text on the page or on success-surface. Mixed toward ink just enough to keep 4.5:1 on the success tint in light. The solid base is enough in dark.",
       "$extensions": {
         "prism.dark": "{color.success}"
@@ -512,8 +512,11 @@
       "$description": "Warning text on the page or on warning-surface. The warning base, which meets 4.5:1 on bg and surface."
     },
     "info-text": {
-      "$value": "{color.info}",
-      "$description": "Info text on the page or on info-surface. The info base, which meets 4.5:1 on bg and surface."
+      "$value": "color-mix(in srgb, {color.info} 90%, {color.ink})",
+      "$description": "Info text on the page or on info-surface. Mixed toward ink just enough to keep 4.5:1 on the info tint in light (browser paint). The solid base is enough in dark.",
+      "$extensions": {
+        "prism.dark": "{color.info}"
+      }
     },
     "danger-surface": {
       "$value": "color-mix(in srgb, {color.danger} 16%, {color.bg})",
