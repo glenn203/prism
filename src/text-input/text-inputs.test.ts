@@ -171,6 +171,24 @@ test('required / readonly / disabled behave natively', async ({ page }) => {
   );
 });
 
+test('inside a disabled card, a disabled text-input stays at 0.5 overall', async ({
+  page,
+}) => {
+  await mount(
+    page,
+    `<prism-text-input id="alone" label="Alone" disabled value="x"></prism-text-input>
+     <prism-card id="card" disabled>
+       <prism-text-input id="boxed" label="Boxed" disabled value="x"></prism-text-input>
+     </prism-card>`,
+  );
+  await withTheme(page);
+  const opacity = (id: string) =>
+    page.locator(id).evaluate((el) => Number(getComputedStyle(el).opacity));
+  expect(await opacity('#alone')).toBe(0.5);
+  expect(await opacity('#card')).toBe(0.5);
+  expect(await opacity('#boxed')).toBe(1);
+});
+
 test('TextInput: type, inputmode, pattern, min/maxlength, autocomplete passthrough', async ({
   page,
 }) => {

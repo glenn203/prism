@@ -255,12 +255,12 @@ prism-button[variant='solid'][intent='warning']::part(base) {
   border-color: var(--prism-color-danger);
 }
 :is(
-  prism-text-input,
-  prism-password-input,
-  prism-search-input,
-  prism-otp-input,
-  prism-text-area
-):state(disabled) {
+    prism-text-input,
+    prism-password-input,
+    prism-search-input,
+    prism-otp-input,
+    prism-text-area
+  ):state(disabled):not(:is(prism-card:state(disabled) *)) {
   opacity: var(--prism-opacity-disabled);
   cursor: not-allowed;
 }
@@ -485,7 +485,7 @@ prism-select:state(invalid)::part(message-box) {
   animation: prism-error-in var(--prism-duration-default)
     var(--prism-ease-standard) backwards;
 }
-prism-select:state(disabled) {
+prism-select:state(disabled):not(:is(prism-card:state(disabled) *)) {
   opacity: var(--prism-opacity-disabled);
   cursor: not-allowed;
 }
@@ -658,7 +658,7 @@ prism-otp-input:state(invalid)::part(cell-active) {
       )
       var(--prism-focus-halo);
 }
-prism-otp-input:state(disabled) {
+prism-otp-input:state(disabled):not(:is(prism-card:state(disabled) *)) {
   opacity: var(--prism-opacity-disabled);
   cursor: not-allowed;
 }
@@ -1488,8 +1488,10 @@ prism-switch::part(base):has(:focus-visible) {
       )
       var(--prism-focus-halo);
 }
-/* Disabled: opacity once on the host. The thumb position still says on or off. */
-prism-switch:state(disabled) {
+/* Disabled: opacity once on the host. Skip when a disabled card already
+   applied the token, so the result stays 0.5. The thumb position still says
+   on or off. */
+prism-switch:state(disabled):not(:is(prism-card:state(disabled) *)) {
   opacity: var(--prism-opacity-disabled);
 }
 @media (prefers-reduced-motion: reduce) {

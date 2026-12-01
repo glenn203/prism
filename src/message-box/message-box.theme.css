@@ -106,7 +106,7 @@ prism-select:state(invalid)::part(message-box) {
   animation: prism-error-in var(--prism-duration-default)
     var(--prism-ease-standard) backwards;
 }
-prism-select:state(disabled) {
+prism-select:state(disabled):not(:is(prism-card:state(disabled) *)) {
   opacity: var(--prism-opacity-disabled);
   cursor: not-allowed;
 }
