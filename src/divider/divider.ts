@@ -11,9 +11,10 @@ export type DividerLabelPosition = 'start' | 'center' | 'end';
  * assistive tech). Set `semantic` to expose it as a separator. The default
  * slot is an optional label; when it is empty the divider is a single line.
  *
- * The host is the rule. A shadow `<hr>` would always be a separator, needs
- * user-agent style resets, and cannot express vertical orientation on its
- * own, so ElementInternals on the host is the simpler correct API.
+ * The host is a box across the line's axis, with the line centered in it. A
+ * shadow `<hr>` would always be a separator, needs user-agent style resets,
+ * and cannot express vertical orientation on its own, so ElementInternals
+ * on the host is the simpler correct API.
  *
  * Labels are horizontal only. When `orientation` is `vertical`, the slot is
  * ignored and the divider stays a single vertical line.
@@ -22,39 +23,45 @@ export type DividerLabelPosition = 'start' | 'center' | 'end';
  * @slot - Optional label. Ignored when `orientation` is `vertical`.
  * @csspart line - A line segment on either side of the label.
  * @cssstate labelled - The default slot has content and the divider is horizontal.
+ * @cssprop [--prism-divider-size] - Size of the host box across the line.
+ *   Defaults to `--prism-space-2` (8px), or `--prism-space-6` (24px) when
+ *   labelled. Overridable in both cases. No effect on line thickness.
  */
 export class PrismDivider extends LitElement {
   static override styles = css`
     :host {
-      display: block;
+      display: flex;
+      align-items: center;
       box-sizing: border-box;
       inline-size: 100%;
-      block-size: var(--prism-border-width);
+      block-size: var(--prism-divider-size, var(--prism-space-2));
     }
     :host([hidden]) {
       display: none;
     }
     :host([orientation='vertical']) {
+      flex-direction: column;
       align-self: stretch;
       flex: none;
-      inline-size: var(--prism-border-width);
+      inline-size: var(--prism-divider-size, var(--prism-space-2));
       block-size: auto;
     }
     :host(:state(labelled)) {
-      display: flex;
-      align-items: center;
-      block-size: auto;
+      block-size: var(--prism-divider-size, var(--prism-space-6));
       gap: var(--prism-space-3);
     }
-    .line,
-    slot {
-      display: none;
-    }
-    :host(:state(labelled)) .line {
-      display: block;
+    .line {
       flex: 1 1 0;
       min-inline-size: 0;
+      min-block-size: 0;
       block-size: var(--prism-border-width);
+    }
+    :host([orientation='vertical']) .line {
+      inline-size: var(--prism-border-width);
+      block-size: auto;
+    }
+    slot {
+      display: none;
     }
     :host(:state(labelled)) slot {
       display: block;

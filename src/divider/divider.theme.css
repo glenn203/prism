@@ -5,19 +5,11 @@
 
 /* prism-theme-section: default */
 /* ---------- Divider ---------- */
-prism-divider:not(:state(labelled)) {
-  background-color: var(--prism-color-border);
-}
-
 prism-divider::part(line) {
   background-color: var(--prism-color-border);
 }
 
 @media (forced-colors: active) {
-  prism-divider:not(:state(labelled)) {
-    background-color: CanvasText;
-  }
-
   prism-divider::part(line) {
     background-color: CanvasText;
   }

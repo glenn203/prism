@@ -16,6 +16,11 @@ single line. When it has content, the line runs on both sides of the label.
 keep a short line on the near side. Labels are horizontal only; the slot is
 ignored when `orientation` is `vertical`.
 
+The host is a box across the line, with the line centered in it. Its size is
+`--prism-divider-size`, which defaults to `--prism-space-2` (8px), or
+`--prism-space-6` (24px) when labelled. The line thickness stays
+`--prism-border-width`.
+
 Style the look with the host and the opt-in theme. Global color, typography,
 space and motion tokens are documented under Foundations.
 
@@ -26,3 +31,4 @@ space and motion tokens are documented under Foundations.
 <Canvas of={Stories.Semantic} />
 <Canvas of={Stories.Labelled} />
 <Canvas of={Stories.LabelStartEnd} />
+<Canvas of={Stories.Sizes} />

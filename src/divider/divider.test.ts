@@ -16,19 +16,45 @@ async function setup(page: Page, markup: string) {
   return errors;
 }
 
+async function tokenPx(page: Page, name: string) {
+  return page.evaluate((token) => {
+    const probe = document.createElement('div');
+    probe.style.inlineSize = `var(${token})`;
+    document.body.append(probe);
+    const w = probe.getBoundingClientRect().width;
+    probe.remove();
+    return w;
+  }, name);
+}
+
 async function lineMetrics(page: Page, sel: string) {
   return page.locator(sel).evaluate((el) => {
+    const hostBox = el.getBoundingClientRect();
     const lines = [...el.shadowRoot!.querySelectorAll('.line')];
     const cs = getComputedStyle(el);
     return {
       labelled: el.matches(':state(labelled)'),
       hostBlock: cs.blockSize,
+      hostInline: cs.inlineSize,
       hostDisplay: cs.display,
       bg: cs.backgroundColor,
+      host: {
+        top: hostBox.top,
+        left: hostBox.left,
+        w: hostBox.width,
+        h: hostBox.height,
+      },
       lines: lines.map((line) => {
         const box = line.getBoundingClientRect();
-        const display = getComputedStyle(line).display;
-        return { w: box.width, h: box.height, display };
+        const ls = getComputedStyle(line);
+        return {
+          w: box.width,
+          h: box.height,
+          top: box.top,
+          left: box.left,
+          display: ls.display,
+          bg: ls.backgroundColor,
+        };
       }),
     };
   });
@@ -78,40 +104,27 @@ test.describe('prism-divider', () => {
          <prism-divider id="v" orientation="vertical"></prism-divider>
        </div>`,
     );
-    const { h, v, border } = await page.evaluate(() => {
-      const host = document.querySelector('#h')!;
-      const vert = document.querySelector('#v')!;
-      const cs = getComputedStyle(host);
-      const vs = getComputedStyle(vert);
-      return {
-        border: getComputedStyle(document.documentElement).getPropertyValue(
-          '--prism-border-width',
-        ),
-        h: {
-          w: host.getBoundingClientRect().width,
-          h: cs.blockSize,
-          bg: cs.backgroundColor,
-        },
-        v: {
-          w: vs.inlineSize,
-          h: vert.getBoundingClientRect().height,
-          bg: vs.backgroundColor,
-        },
-      };
-    });
-    expect(h.h).toBe(border.trim());
-    expect(v.w).toBe(border.trim());
-    expect(v.h).toBeGreaterThanOrEqual(64);
-    expect(h.bg).not.toBe('rgba(0, 0, 0, 0)');
-    expect(v.bg).toBe(h.bg);
+    const borderPx = await tokenPx(page, '--prism-border-width');
+    const h = await lineMetrics(page, '#h');
+    const v = await lineMetrics(page, '#v');
+    expect(h.lines.every((line) => Math.abs(line.h - borderPx) < 0.5)).toBe(
+      true,
+    );
+    expect(v.lines.every((line) => Math.abs(line.w - borderPx) < 0.5)).toBe(
+      true,
+    );
+    expect(v.host.h).toBeGreaterThanOrEqual(64);
+    expect(h.lines[0]!.bg).not.toBe('rgba(0, 0, 0, 0)');
+    expect(v.lines[0]!.bg).toBe(h.lines[0]!.bg);
   });
 
   test('forced-colors uses CanvasText', async ({ page }) => {
     await page.emulateMedia({ forcedColors: 'active' });
     await setup(page, '<prism-divider id="d"></prism-divider>');
-    const bg = await page
-      .locator('#d')
-      .evaluate((el) => getComputedStyle(el).backgroundColor);
+    const bg = await page.locator('#d').evaluate((el) => {
+      const line = el.shadowRoot!.querySelector('.line')!;
+      return getComputedStyle(line).backgroundColor;
+    });
     expect(bg).not.toBe('rgba(0, 0, 0, 0)');
     expect(bg === 'canvastext' || /rgb/i.test(bg)).toBe(true);
   });
@@ -123,19 +136,17 @@ test.describe('prism-divider', () => {
       page,
       '<prism-divider id="d"></prism-divider><prism-divider id="ws">   </prism-divider>',
     );
-    const border = await page.evaluate(() =>
-      getComputedStyle(document.documentElement)
-        .getPropertyValue('--prism-border-width')
-        .trim(),
-    );
     const empty = await lineMetrics(page, '#d');
     const whitespace = await lineMetrics(page, '#ws');
     expect(empty.labelled).toBe(false);
     expect(whitespace.labelled).toBe(false);
-    expect(empty.hostBlock).toBe(border);
-    expect(empty.hostDisplay).toBe('block');
-    expect(empty.lines.every((line) => line.display === 'none')).toBe(true);
-    expect(empty.bg).not.toBe('rgba(0, 0, 0, 0)');
+    expect(empty.hostDisplay).toBe('flex');
+    expect(empty.lines).toHaveLength(2);
+    expect(empty.lines.every((line) => line.w > 0)).toBe(true);
+    expect(empty.lines[0]!.w + empty.lines[1]!.w).toBeCloseTo(empty.host.w, 0);
+    expect(empty.bg === 'rgba(0, 0, 0, 0)' || empty.bg === 'transparent').toBe(
+      true,
+    );
 
     await page.locator('#d').evaluate((el) => {
       el.textContent = 'Or';
@@ -147,8 +158,10 @@ test.describe('prism-divider', () => {
     expect(filled.labelled).toBe(true);
     expect(filled.hostDisplay).toBe('flex');
     expect(filled.lines).toHaveLength(2);
-    expect(filled.lines.every((line) => line.display === 'block')).toBe(true);
     expect(filled.lines.every((line) => line.w > 0)).toBe(true);
+    expect(filled.lines[0]!.w + filled.lines[1]!.w).toBeLessThan(
+      filled.host.w - 8,
+    );
     expect(
       filled.bg === 'rgba(0, 0, 0, 0)' || filled.bg === 'transparent',
     ).toBe(true);
@@ -161,8 +174,10 @@ test.describe('prism-divider', () => {
     );
     const cleared = await lineMetrics(page, '#d');
     expect(cleared.labelled).toBe(false);
-    expect(cleared.hostBlock).toBe(border);
-    expect(cleared.hostDisplay).toBe('block');
+    expect(cleared.lines[0]!.w + cleared.lines[1]!.w).toBeCloseTo(
+      cleared.host.w,
+      0,
+    );
   });
 
   test('label-position start, center, and end size the side lines', async ({
@@ -176,20 +191,7 @@ test.describe('prism-divider', () => {
          <prism-divider id="e" label-position="end">Far</prism-divider>
        </div>`,
     );
-    const stub = await page.evaluate(() =>
-      getComputedStyle(document.documentElement)
-        .getPropertyValue('--prism-space-8')
-        .trim(),
-    );
-    const stubPx = await page.evaluate((value) => {
-      const probe = document.createElement('div');
-      probe.style.inlineSize = value;
-      document.body.append(probe);
-      const w = probe.getBoundingClientRect().width;
-      probe.remove();
-      return w;
-    }, stub);
-
+    const stubPx = await tokenPx(page, '--prism-space-8');
     const center = await lineMetrics(page, '#c');
     const start = await lineMetrics(page, '#s');
     const end = await lineMetrics(page, '#e');
@@ -253,13 +255,45 @@ test.describe('prism-divider', () => {
     ).toBe(true);
     const metrics = await lineMetrics(page, '#d');
     expect(metrics.labelled).toBe(false);
-    expect(metrics.lines.every((line) => line.display === 'none')).toBe(true);
     const slotDisplay = await page
       .locator('#d')
       .evaluate(
         (el) => getComputedStyle(el.shadowRoot!.querySelector('slot')!).display,
       );
     expect(slotDisplay).toBe('none');
+  });
+
+  test('host size is 8px, 24px when labelled, 8px vertical, and overridable', async ({
+    page,
+  }) => {
+    await setup(
+      page,
+      `<div id="row" style="display:flex;align-items:stretch;min-block-size:64px">
+         <prism-divider id="h"></prism-divider>
+         <prism-divider id="l">Or</prism-divider>
+         <prism-divider id="v" orientation="vertical"></prism-divider>
+         <prism-divider id="o" style="--prism-divider-size:40px"></prism-divider>
+       </div>`,
+    );
+    const space2 = await tokenPx(page, '--prism-space-2');
+    const space6 = await tokenPx(page, '--prism-space-6');
+    expect(space2).toBe(8);
+    expect(space6).toBe(24);
+    const h = await lineMetrics(page, '#h');
+    const l = await lineMetrics(page, '#l');
+    const v = await lineMetrics(page, '#v');
+    const o = await lineMetrics(page, '#o');
+    expect(h.host.h).toBe(8);
+    expect(l.host.h).toBe(24);
+    expect(v.host.w).toBe(8);
+    expect(o.host.h).toBe(40);
+    const mid = (
+      box: { top: number; left: number; w: number; h: number },
+      axis: 'h' | 'v',
+    ) => (axis === 'h' ? box.top + box.h / 2 : box.left + box.w / 2);
+    expect(Math.abs(mid(h.lines[0]!, 'h') - mid(h.host, 'h'))).toBeLessThan(1);
+    expect(Math.abs(mid(l.lines[0]!, 'h') - mid(l.host, 'h'))).toBeLessThan(1);
+    expect(Math.abs(mid(v.lines[0]!, 'v') - mid(v.host, 'v'))).toBeLessThan(1);
   });
 });
 

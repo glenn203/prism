@@ -63,3 +63,14 @@ export const LabelStartEnd: Story = {
       <prism-divider label-position="end">Far</prism-divider>
     </div>`,
 };
+
+/** Default host sizes (8px, 24px labelled) and a `--prism-divider-size` override. */
+export const Sizes: Story = {
+  ...reference,
+  render: () =>
+    html`<div style="display:grid;gap:var(--prism-space-6)">
+      <prism-divider></prism-divider>
+      <prism-divider>Or</prism-divider>
+      <prism-divider style="--prism-divider-size:40px"></prism-divider>
+    </div>`,
+};

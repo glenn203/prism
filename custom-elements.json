@@ -5878,8 +5878,14 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "A thin rule that separates content. Decorative by default (hidden from\nassistive tech). Set `semantic` to expose it as a separator. The default\nslot is an optional label; when it is empty the divider is a single line.\n\nThe host is the rule. A shadow `<hr>` would always be a separator, needs\nuser-agent style resets, and cannot express vertical orientation on its\nown, so ElementInternals on the host is the simpler correct API.\n\nLabels are horizontal only. When `orientation` is `vertical`, the slot is\nignored and the divider stays a single vertical line.",
+          "description": "A thin rule that separates content. Decorative by default (hidden from\nassistive tech). Set `semantic` to expose it as a separator. The default\nslot is an optional label; when it is empty the divider is a single line.\n\nThe host is a box across the line's axis, with the line centered in it. A\nshadow `<hr>` would always be a separator, needs user-agent style resets,\nand cannot express vertical orientation on its own, so ElementInternals\non the host is the simpler correct API.\n\nLabels are horizontal only. When `orientation` is `vertical`, the slot is\nignored and the divider stays a single vertical line.",
           "name": "PrismDivider",
+          "cssProperties": [
+            {
+              "description": "Size of the host box across the line. Defaults to `--prism-space-2` (8px), or `--prism-space-6` (24px) when labelled. Overridable in both cases. No effect on line thickness.",
+              "name": "--prism-divider-size"
+            }
+          ],
           "cssParts": [
             {
               "description": "A line segment on either side of the label.",
