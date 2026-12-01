@@ -35,8 +35,8 @@ const ratio = (a: string, b: string) => {
   const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p) as [number, number];
   return (x + 0.05) / (y + 0.05);
 };
-const WHITE = LIGHT['neutral.0']!.hex;
-const INK = LIGHT['neutral.950']!.hex;
+const WHITE = LIGHT['color.bg']!.hex;
+const INK = LIGHT['color.ink']!.hex;
 
 const styles = html`<style>
   .c-page {
@@ -62,21 +62,6 @@ const styles = html`<style>
     max-inline-size: 68ch;
   }
   .c-muted {
-    color: var(--prism-color-text-muted);
-  }
-  .c-bar {
-    block-size: 56px;
-    border-radius: var(--prism-radius-9);
-  }
-  .c-bars {
-    display: grid;
-    gap: var(--prism-space-3);
-    margin-block-start: var(--prism-space-4);
-  }
-  .c-bars span {
-    font: var(--prism-text-supporting-font-weight)
-      var(--prism-text-supporting-font-size) /
-      var(--prism-text-supporting-line-height) var(--prism-font-family-mono);
     color: var(--prism-color-text-muted);
   }
   .c-ramp {
@@ -174,30 +159,44 @@ const styles = html`<style>
   }
 </style>`;
 
-const HUES = [
-  'violet',
-  'blue',
-  'cyan',
-  'green',
-  'amber',
-  'red',
-  'magenta',
+const BASES = [
+  'ink',
+  'bg',
+  'accent',
+  'danger',
+  'success',
+  'warning',
+  'info',
 ] as const;
-const STEPS = ['50', '100', '300', '500', '600', '700', '900'] as const;
-const SLATE = [
-  '0',
-  '50',
-  '100',
-  '200',
-  '300',
-  '400',
-  '500',
-  '600',
-  '700',
-  '800',
-  '900',
-  '950',
-];
+const DERIVED = [
+  'text',
+  'text-muted',
+  'on-accent',
+  'on-solid',
+  'surface',
+  'surface-hover',
+  'surface-pressed',
+  'border',
+  'border-strong',
+  'border-popup',
+  'accent-text',
+  'accent-surface',
+  'neutral',
+  'neutral-surface',
+  'danger-text',
+  'danger-surface',
+  'success-text',
+  'success-surface',
+  'warning-text',
+  'warning-surface',
+  'info-text',
+  'info-surface',
+  'focus-border',
+  'focus-ring',
+  'focus-halo',
+  'shadow',
+  'shadow-urgent',
+] as const;
 
 const chip = (cssVar: string, label: string, e: Entry | undefined) => {
   if (!e) return html``;
@@ -217,17 +216,10 @@ const chip = (cssVar: string, label: string, e: Entry | undefined) => {
   </div>`;
 };
 
-const swatch = (ramp: string, step: string) =>
-  chip(
-    `--prism-color-${ramp}-${step}`,
-    `${ramp}-${step}`,
-    LIGHT[`color.${ramp}.${step}`],
-  );
+const roleSwatch = (role: string) =>
+  chip(`--prism-color-${role}`, role, LIGHT[`color.${role}`]);
 
-const bandSwatch = (step: string) =>
-  chip(`--prism-neutral-${step}`, `neutral-${step}`, LIGHT[`neutral.${step}`]);
-
-/** Every ramp: the neutral and the refraction spectrum. */
+/** Seven bases and the roles derived from them. */
 export const Palette: StoryObj = {
   render: () =>
     html`${styles}
@@ -235,69 +227,33 @@ export const Palette: StoryObj = {
         <section>
           <h2>Prism color</h2>
           <p>
-            White light enters, the spectrum leaves. Prism is one hued neutral
-            band (near black and white, with a slight hint of blue) and seven
-            spectral hues. Defaults use the band; colour is for meaning (error
-            and focus). Each spectral hue has seven steps, and the vivid ones
-            are written for Display P3 in OKLCH. Screens that cannot show P3 get
-            the same color pulled back into sRGB at the same lightness and hue.
-          </p>
-          <div class="c-bars">
-            <div
-              class="c-bar"
-              style="background: var(--prism-gradient-spectrum)"
-              role="img"
-              aria-label="The spectrum gradient, violet through magenta"
-            ></div>
-            <span>--prism-gradient-spectrum</span>
-            <div
-              class="c-bar"
-              style="background: var(--prism-gradient-refract)"
-              role="img"
-              aria-label="The refract gradient, violet into cyan"
-            ></div>
-            <span>--prism-gradient-refract</span>
-            <div
-              class="c-bar"
-              style="background: var(--prism-gradient-mist); border: 1px solid var(--prism-color-border)"
-              role="img"
-              aria-label="The mist gradient, pale tints"
-            ></div>
-            <span>--prism-gradient-mist</span>
-          </div>
-        </section>
-        <section>
-          <h2>Spectrum</h2>
-          <p class="c-muted">
-            Steps 50 and 100 are airy tints. 300 is text on dark. 500 is the
-            vivid signature. 600 carries white text. 700 is text on light. 900
-            is a deep tint for dark surfaces. The number on each chip is the
-            best contrast of white or ink on that color.
+            Seven bases per theme: ink, bg, accent, danger, success, warning and
+            info. Every other colour role is a color-mix of those bases.
+            Override a base to retheme; derived roles follow. Accent defaults to
+            ink. Load
+            <code>prism/accent.css</code> to set the spectral accent. Colour is
+            for meaning (error, success, warning, info, and focus). Status bases
+            that leave sRGB are written for Display P3; other screens get the
+            same color pulled back into sRGB at the same lightness and hue.
           </p>
         </section>
-        ${HUES.map(
-          (h) =>
-            html`<section>
-              <h3>${h}</h3>
-              <div class="c-ramp">
-                ${STEPS.map((s) => swatch(h, s))}
-                ${h === 'red' ? swatch('red', '800') : ''}
-              </div>
-            </section>`,
-        )}
         <section>
-          <h3>neutral</h3>
+          <h3>Bases</h3>
           <p class="c-muted">
-            The default band. Hue 255, low chroma, near-white to near-black, so
-            surfaces read as almost black and white with a slight hint of blue.
-            <code>--prism-color-slate-*</code> is an alias of the same steps.
+            The number on each chip is the best contrast of white or ink on that
+            color.
           </p>
-          <div class="c-ramp">${SLATE.map((s) => bandSwatch(s))}</div>
+          <div class="c-ramp">${BASES.map((r) => roleSwatch(r))}</div>
+        </section>
+        <section>
+          <h3>Derived roles</h3>
+          <div class="c-ramp">${DERIVED.map((r) => roleSwatch(r))}</div>
         </section>
       </div>`,
 };
 
 const ROLE_SAMPLES = [
+  'ink',
   'bg',
   'surface',
   'text',

@@ -71,7 +71,7 @@ import { needsBaseSelect } from '../../test/select.js';
     );
   });
 
-  test('everything built from a themed role follows it: halo, elevation, mist, color-scheme', async ({
+  test('everything built from a themed role follows it: halo, elevation, surface, color-scheme', async ({
     page,
   }) => {
     await setup(page);
@@ -84,7 +84,7 @@ import { needsBaseSelect } from '../../test/select.js';
     for (const name of [
       '--prism-focus-halo',
       '--prism-elevation-default',
-      '--prism-gradient-mist',
+      '--prism-color-surface',
       '--prism-color-accent',
     ])
       expect(await read('#dark', name), name).not.toBe(

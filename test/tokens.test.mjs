@@ -68,8 +68,6 @@ const pairs = [
   ['text-muted', 'surface', 4.5],
   ['text', 'surface-pressed', 4.5], // avatar initials
   ['on-accent', 'accent', 4.5],
-  ['on-accent', 'accent-hover', 4.5],
-  ['on-accent', 'accent-active', 4.5],
   ['accent-text', 'bg', 4.5],
   ['accent-text', 'surface', 4.5],
   ['accent-text', 'accent-surface', 4.5],
@@ -136,11 +134,16 @@ test('every color is inside Display P3 and has an sRGB hex fallback; colours out
   }
 });
 
-test('the palette has a real Display P3 range: at least 12 colours sit outside sRGB', () => {
-  const vivid = Object.values(resolved.modes.default).filter(
-    (t) => t.gamut === 'p3',
-  );
-  assert.ok(vivid.length >= 12, `${vivid.length} P3 colours`);
+test('status bases sit outside sRGB in both themes', () => {
+  for (const theme of THEMES)
+    for (const k of ['danger', 'success', 'warning', 'info']) {
+      const t =
+        theme === 'dark' && resolved.themes.dark[`color.${k}`]
+          ? resolved.themes.dark[`color.${k}`]
+          : resolved.modes.default[`color.${k}`];
+      assert.equal(t.gamut, 'p3', `${theme} ${k}`);
+      assert.ok(!inSrgb(t.value), `${theme} ${k} ${t.value}`);
+    }
 });
 
 test('tokens.css: P3 colours are gated by color-gamut, with a mapped sRGB base', () => {
@@ -152,11 +155,12 @@ test('tokens.css: P3 colours are gated by color-gamut, with a mapped sRGB base',
   assert.ok(at > 0, 'p3 media block exists');
   const p3 = css.slice(at, css.indexOf('\n}\n', at));
   const base = css.slice(0, at);
-  const vivid = Object.entries(resolved.modes.default).filter(
-    ([key, t]) => t.gamut === 'p3' && /^color\.[a-z]+\.\d+$/.test(key),
-  );
-  assert.ok(vivid.length >= 12);
+  const vivid = ['danger', 'success', 'warning', 'info'].map((k) => [
+    `color.${k}`,
+    resolved.modes.default[`color.${k}`],
+  ]);
   for (const [key, t] of vivid) {
+    assert.equal(t.gamut, 'p3', key);
     const name = t.cssVar;
     assert.ok(p3.includes(`${name}: ${t.value};`), `${name} full chroma in p3`);
     const m = new RegExp(`${name}: (oklch\\([^)]*\\));`).exec(base);
@@ -185,7 +189,8 @@ test('dark theme: scopes exist and re-declare roles, elevation and halo', () => 
     'focus-halo',
     'elevation-default',
     'elevation-hover',
-    'gradient-mist',
+    'color-ink',
+    'color-surface',
   ])
     assert.match(scope, new RegExp(`--prism-${k}:`), `${k} in dark scope`);
   assert.doesNotMatch(
@@ -193,43 +198,6 @@ test('dark theme: scopes exist and re-declare roles, elevation and halo', () => 
     /prefers-color-scheme/,
     'dark never applies unless a scope opts in',
   );
-});
-
-test('gradients: spectrum, refract and mist interpolate in oklch', () => {
-  const css = readFileSync(
-    new URL('../src/tokens/tokens.css', import.meta.url),
-    'utf8',
-  );
-  for (const g of ['spectrum', 'refract', 'mist']) {
-    assert.match(
-      css,
-      new RegExp(`--prism-gradient-${g}: linear-gradient\\(in oklch \\d+deg,`),
-    );
-    assert.doesNotMatch(
-      css,
-      new RegExp(`--prism-gradient-${g}: linear-gradient\\(\\d+deg,`),
-    );
-  }
-  assert.doesNotMatch(
-    css,
-    /@supports \(background-image: linear-gradient\(in oklch/,
-  );
-});
-
-test('mist gradient: text on every stop >= 4.5:1 in both themes', () => {
-  for (const theme of THEMES) {
-    const stops = resolved[theme === 'dark' ? 'themes' : 'modes'];
-    const g = (theme === 'dark' ? stops.dark : stops.default)['gradient.mist'];
-    const found = [...g.value.matchAll(/oklch\([^)]*\)/g)].map((m) => m[0]);
-    assert.equal(found.length, 4);
-    for (const stop of found)
-      for (const fg of ['text', 'text-muted'])
-        assert.ok(
-          contrast(colorIn(theme, fg), stop) >= 4.5 &&
-            contrastP3(colorIn(theme, fg), stop) >= 4.5,
-          `${theme} ${fg} on ${stop}`,
-        );
-  }
 });
 
 test('radius ramp is odd px (plus none and full)', () => {
@@ -245,88 +213,71 @@ test('radius ramp is odd px (plus none and full)', () => {
   }
 });
 
-test('the default primitives are a twelve-step hued neutral band', () => {
-  const steps = [
-    '0',
-    '50',
-    '100',
-    '200',
-    '300',
-    '400',
-    '500',
-    '600',
-    '700',
-    '800',
-    '900',
-    '950',
-  ];
+test('the seven bases are ink, bg, accent, danger, success, warning and info', () => {
   const d = resolved.modes.default;
-  const hues = new Set();
-  let lastL = 2;
-  for (const s of steps) {
-    const t = d[`neutral.${s}`];
-    assert.ok(t, `neutral.${s}`);
-    assert.equal(t.cssVar, `--prism-neutral-${s}`);
-    assert.equal(t.type, 'color');
-    const parts = /^oklch\(([\d.]+) ([\d.]+) ([\d.]+)\)$/.exec(t.value);
-    assert.ok(parts, `${s} is oklch`);
-    const lightness = Number(parts[1]);
-    const chroma = Number(parts[2]);
-    const hue = Number(parts[3]);
-    assert.equal(hue, 255, `${s} hue`);
-    assert.ok(
-      lightness < lastL,
-      `${s} should be darker than the previous step`,
-    );
-    assert.ok(
-      chroma <= 0.02,
-      `${s} chroma ${chroma} should stay a slight hint`,
-    );
-    lastL = lightness;
-    hues.add(hue);
-    assert.equal(
-      d[`color.slate.${s}`].value,
-      t.value,
-      `slate-${s} aliases the band`,
-    );
-  }
-  assert.equal(hues.size, 1);
-  // Near-white to near-black, not pure 1 / 0.
-  assert.ok(Number(/^oklch\(([\d.]+)/.exec(d['neutral.0'].value)[1]) >= 0.99);
-  assert.ok(Number(/^oklch\(([\d.]+)/.exec(d['neutral.0'].value)[1]) < 1);
-  assert.ok(Number(/^oklch\(([\d.]+)/.exec(d['neutral.950'].value)[1]) <= 0.2);
-  assert.ok(Number(/^oklch\(([\d.]+)/.exec(d['neutral.950'].value)[1]) > 0);
-  // Default roles read from the band.
-  assert.equal(d['color.bg'].value, d['neutral.0'].value);
-  assert.equal(d['color.surface'].value, d['neutral.50'].value);
-  assert.equal(d['color.text'].value, d['neutral.900'].value);
-  assert.equal(d['color.text-muted'].value, d['neutral.600'].value);
-  assert.equal(d['color.border'].value, d['neutral.300'].value);
-  assert.equal(d['color.border-strong'].value, d['neutral.500'].value);
-  assert.equal(d['color.accent'].value, d['neutral.900'].value);
-  assert.equal(resolved.themes.dark['color.bg'].value, d['neutral.950'].value);
-  assert.equal(
-    resolved.themes.dark['color.accent'].value,
-    d['neutral.50'].value,
+  const dark = resolved.themes.dark;
+  assert.equal(d['color.ink'].value, 'oklch(0.2 0.011 255)');
+  assert.equal(dark['color.ink'].value, 'oklch(0.985 0.004 255)');
+  assert.equal(d['color.bg'].value, 'oklch(0.995 0.002 255)');
+  assert.equal(dark['color.bg'].value, 'oklch(0.155 0.01 255)');
+  assert.equal(d['color.accent'].value, d['color.ink'].value);
+  assert.equal(dark['color.accent'].value, dark['color.ink'].value);
+  assert.equal(d['color.text'].value, d['color.ink'].value);
+  assert.equal(d['color.on-accent'].value, d['color.bg'].value);
+  assert.equal(d['color.danger'].value, 'oklch(0.5 0.218 12)');
+  assert.equal(dark['color.danger'].value, 'oklch(0.7 0.24 12)');
+  assert.equal(d['color.success'].value, 'oklch(0.5 0.151 160)');
+  assert.equal(dark['color.success'].value, 'oklch(0.7 0.211 160)');
+  assert.equal(d['color.warning'].value, 'oklch(0.5 0.123 66)');
+  assert.equal(dark['color.warning'].value, 'oklch(0.8 0.186 78)');
+  assert.equal(d['color.info'].value, 'oklch(0.5 0.135 235)');
+  assert.equal(dark['color.info'].value, 'oklch(0.7 0.189 235)');
+  const leftover = Object.keys(d).filter(
+    (k) =>
+      k.startsWith('neutral.') ||
+      k.startsWith('gradient.') ||
+      /^color\.[a-z]+\.\d+$/.test(k),
   );
+  assert.deepEqual(leftover, []);
+  assert.ok(!('color.accent-hover' in d) && !('color.accent-active' in d));
+  assert.ok(!('color.danger-surface-subtle-base' in d));
 });
 
-test('the ramps are the neutral, the spectrum and red', () => {
-  const ramps = new Set(
-    Object.keys(resolved.modes.default)
-      .filter((k) => /^color\.[a-z]+\.\d+$/.test(k))
-      .map((k) => k.split('.')[1]),
+test('status text is the solid base when it meets 4.5:1, otherwise mixed toward ink', () => {
+  for (const theme of THEMES)
+    assert.equal(
+      colorIn(theme, 'warning-text'),
+      colorIn(theme, 'warning'),
+      `${theme} warning-text`,
+    );
+  assert.notEqual(
+    colorIn('light', 'info-text'),
+    colorIn('light', 'info'),
+    'light info-text mixes toward ink',
   );
-  assert.deepEqual([...ramps].sort(), [
-    'amber',
-    'blue',
-    'cyan',
-    'green',
-    'magenta',
-    'red',
-    'slate',
-    'violet',
-  ]);
+  assert.equal(colorIn('dark', 'info-text'), colorIn('dark', 'info'));
+  for (const theme of THEMES)
+    assert.notEqual(
+      colorIn(theme, 'danger-text'),
+      colorIn(theme, 'danger'),
+      `${theme} danger-text mixes toward ink`,
+    );
+  assert.notEqual(
+    colorIn('light', 'success-text'),
+    colorIn('light', 'success'),
+    'light success-text mixes toward ink',
+  );
+  assert.equal(colorIn('dark', 'success-text'), colorIn('dark', 'success'));
+  assert.ok(
+    contrast(
+      colorIn('light', 'success-text'),
+      colorIn('light', 'success-surface'),
+    ) >= 4.5 &&
+      contrastP3(
+        colorIn('light', 'success-text'),
+        colorIn('light', 'success-surface'),
+      ) >= 4.5,
+  );
 });
 
 test('focus ring: 1px gap + 2px ring + 1px halo; reach fits the space-1 label gap', () => {
@@ -677,12 +628,12 @@ test('on-danger-surface-subtle pairs with danger-surface-subtle; danger-status-t
   );
   assert.equal(
     tok('color.danger-surface-subtle'),
-    tok('color.red.500').replace(/\)$/, ' / 0.08)'),
+    tok('color.danger').replace(/\)$/, ' / 0.08)'),
   );
-  assert.equal(tok('color.on-danger-surface-subtle'), 'oklch(0.368 0.147 12)');
+  assert.equal(tok('color.on-danger-surface-subtle'), tok('color.danger-text'));
   const r = ratio(
     srgb(tok('color.on-danger-surface-subtle')),
-    veil(tok('color.red.500'), tok('color.bg'), 0.08),
+    veil(tok('color.danger'), tok('color.bg'), 0.08),
   );
   assert.ok(r >= 4.5, `${r}`);
 });
@@ -691,7 +642,7 @@ test('message-box tokens: flush inset, tint, and muted text contrast', () => {
   assert.equal(resolved.modes.default['message-box.inset'].value, 0);
   assert.equal(tok('color.danger-border'), tok('color.danger-surface-subtle'));
   for (const theme of THEMES) {
-    const ink = theme === 'dark' ? 'neutral.0' : 'neutral.900';
+    const ink = 'color.ink';
     const r = ratio(
       srgb(tokIn(theme, 'color.text-muted')),
       veil(tokIn(theme, ink), tokIn(theme, 'color.bg'), 0.06),
@@ -710,9 +661,9 @@ test('tag and tag-group layout tokens', () => {
 });
 
 test('elevation and focus halo are built from roles with exact former values', () => {
-  assert.equal(tok('color.shadow'), tok('neutral.950'));
-  assert.equal(tok('color.slate.950'), tok('neutral.950'));
-  assert.equal(tok('color.shadow-urgent'), tok('color.red.600'));
+  assert.equal(tok('color.shadow'), tok('color.ink'));
+  assert.equal(tokIn('dark', 'color.shadow'), 'oklch(0 0 0)');
+  assert.equal(tok('color.shadow-urgent'), tok('color.danger'));
   assert.equal(
     tok('focus.halo'),
     tok('color.focus-ring').replace(/\)$/, ' / 0.12)'),
@@ -720,7 +671,7 @@ test('elevation and focus halo are built from roles with exact former values', (
   );
   assert.equal(
     tok('elevation.default'),
-    '0 1px 2px oklch(0.155 0.01 255 / 0.06), 0 4px 12px -2px oklch(0.155 0.01 255 / 0.12)',
+    '0 1px 2px oklch(0.2 0.011 255 / 0.06), 0 4px 12px -2px oklch(0.2 0.011 255 / 0.12)',
   );
   const css = rf(new URL('../src/tokens/tokens.css', import.meta.url), 'utf8');
   assert.match(
@@ -841,7 +792,7 @@ const MATRIX = [
   ],
   [
     'message box danger',
-    ['color.bg', 'color.danger-surface-subtle-base', 0.08, 'srgb'],
+    ['color.bg', 'color.danger', 0.08, 'srgb'],
     'color.on-danger-surface-subtle',
     [['color.on-danger-surface-subtle', 'text']],
   ],
@@ -1008,23 +959,10 @@ test('matrix report: disabled (exempt) numbers', () => {
     [
       'message box danger-surface-subtle vs 8% mix over bg: max sRGB channel diff (0-255)',
       Math.max(
-        ...srgb(
-          baseOf([
-            'color.bg',
-            'color.danger-surface-subtle-base',
-            0.08,
-            'srgb',
-          ]),
-        ).map(
+        ...srgb(baseOf(['color.bg', 'color.danger', 0.08, 'srgb'])).map(
           (v, i) =>
-            Math.abs(
-              v -
-                veil(
-                  tok('color.danger-surface-subtle-base'),
-                  tok('color.bg'),
-                  0.08,
-                )[i],
-            ) * 255,
+            Math.abs(v - veil(tok('color.danger'), tok('color.bg'), 0.08)[i]) *
+            255,
         ),
       ),
     ],
@@ -1054,8 +992,7 @@ test('resting focus ring has no blur (no sub-pixel fringe)', () => {
 });
 
 // ---------- Tone palette (Tag, Badge, Progress) ----------
-// Every tone reads colour roles (so it follows the theme). The light hex
-// fallback inside each var() must equal the role's light value. All pairs are
+// Every tone reads colour roles (so it follows the theme). All pairs are
 // measured in both themes, on sRGB and P3 screens.
 {
   const src = readFileSync(
@@ -1067,20 +1004,13 @@ test('resting focus ring has no blur (no sub-pixel fringe)', () => {
     src.indexOf('/* TONES-END */'),
   );
   const refs = {}; // tone -> prop -> role name
-  const fallbacks = {}; // tone -> prop -> hex
   const read = (tone, chunk) => {
     refs[tone] = { ...refs.neutral };
-    fallbacks[tone] = { ...fallbacks.neutral };
-    for (const m of chunk.matchAll(
-      /'([a-z-]+)':\s*\['([a-z-]+)',\s*'(#[0-9a-f]{6})'\]/g,
-    )) {
+    for (const m of chunk.matchAll(/'([a-z-]+)':\s*'([a-z-]+)'/g))
       refs[tone][m[1]] = m[2];
-      fallbacks[tone][m[1]] = m[3];
-    }
   };
   const idx = (t) => block.indexOf(`  ${t}: {`);
   refs.neutral = {};
-  fallbacks.neutral = {};
   read('neutral', block.slice(0, idx('accent')));
   for (const t of ['accent', 'danger', 'info', 'success', 'warning'])
     read(t, block.slice(idx(t)).split(/\n\s*\}/)[0]);
@@ -1116,14 +1046,6 @@ test('resting focus ring has no blur (no sub-pixel fringe)', () => {
       });
     }
   }
-  test('tone fallbacks are the light role values (sRGB hex)', () => {
-    for (const [tone, f] of Object.entries(fallbacks))
-      for (const [k, hex] of Object.entries(f)) {
-        const role = refs[tone][k];
-        const want = resolved.modes.default[`color.${role}`].hex;
-        assert.equal(hex, want, `${tone} ${k} (${role})`);
-      }
-  });
   test('the Tag page lists exactly six tones', () => {
     assert.deepEqual(Object.keys(refs).sort(), [
       'accent',
@@ -1134,71 +1056,15 @@ test('resting focus ring has no blur (no sub-pixel fringe)', () => {
       'warning',
     ]);
   });
-  // Status badges are the low emphasis: a richer tint (L 0.915, more chroma)
-  // with vivid text. Accent defaults to the neutral band; its spectral look
-  // lives in the opt-in accent layer. Pin the remaining tones so they are
-  // not quietly flattened.
-  test('tone tints are rich and the tone text is vivid, all inside P3', () => {
-    const chroma = (c) => parseFloat(c.split(/\s+/)[1]);
-    const light = (c) => parseFloat(c.replace('oklch(', ''));
-    const MIN_TINT = {
-      info: 0.043,
-      success: 0.07,
-      warning: 0.07,
-      danger: 0.047,
-    };
-    const MIN_TEXT = {
-      info: 0.11,
-      success: 0.12,
-      warning: 0.1,
-      danger: 0.18,
-    };
-    for (const theme of THEMES)
-      for (const t of Object.keys(MIN_TINT)) {
-        const tint = colorIn(theme, `${t}-surface`);
-        const text = colorIn(theme, `${t}-text`);
-        assert.ok(inP3(tint) && inP3(text), `${theme} ${t} inside P3`);
-        if (theme === 'light') {
-          assert.ok(light(tint) <= 0.92, `${t} tint is no paler than L 0.92`);
-          assert.ok(chroma(tint) >= MIN_TINT[t], `${t} tint chroma ${tint}`);
-          assert.ok(chroma(text) >= MIN_TEXT[t], `${t} text chroma ${text}`);
-        }
-      }
-  });
-  test('palette hues: pinker violet, teal blue and cyan, mint green, rose red', () => {
-    const hue = (k) => parseFloat(tokIn('light', k).split(/\s+/)[2]);
-    const want = {
-      violet: [300],
-      blue: [235],
-      cyan: [192],
-      green: [160],
-      red: [12],
-      magenta: [345],
-    };
-    for (const [name, [h]] of Object.entries(want))
-      for (const step of ['50', '100', '300', '500', '600', '700', '900'])
-        assert.equal(hue(`color.${name}.${step}`), h, `${name}.${step}`);
-    // Amber walks from a golden 78 toward a warmer 60 as it darkens.
-    assert.deepEqual(
-      ['50', '500', '600', '700', '900'].map((s) => hue(`color.amber.${s}`)),
-      [78, 78, 66, 60, 60],
-    );
-  });
-  test('every ramp step stays inside Display P3 and has an sRGB fallback', () => {
-    for (const name of [
-      'violet',
-      'blue',
-      'cyan',
-      'green',
-      'amber',
-      'red',
-      'magenta',
-    ])
-      for (const step of ['50', '100', '300', '500', '600', '700', '900']) {
-        const k = `color.${name}.${step}`;
-        assert.ok(inP3(tokIn('light', k)), `${k} inside P3`);
-        assert.match(resolved.modes.default[k].hex, /^#[0-9a-f]{6}$/);
-      }
+  test('status bases keep their hues', () => {
+    const hue = (theme, k) => parseFloat(colorIn(theme, k).split(/\s+/)[2]);
+    assert.equal(hue('light', 'danger'), 12);
+    assert.equal(hue('light', 'success'), 160);
+    assert.equal(hue('light', 'info'), 235);
+    assert.equal(hue('light', 'warning'), 66);
+    assert.equal(hue('dark', 'warning'), 78);
+    assert.equal(hue('light', 'ink'), 255);
+    assert.equal(hue('light', 'bg'), 255);
   });
   test('low-emphasis tags: lowest text contrast (report)', () => {
     let low = { r: 99 };

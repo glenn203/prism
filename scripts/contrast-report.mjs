@@ -28,8 +28,6 @@ const pairs = [
   ['text-muted', 'surface', 4.5],
   ['text', 'surface-pressed', 4.5],
   ['on-accent', 'accent', 4.5],
-  ['on-accent', 'accent-hover', 4.5],
-  ['on-accent', 'accent-active', 4.5],
   ['accent-text', 'bg', 4.5],
   ['accent-text', 'surface', 4.5],
   ['accent-text', 'accent-surface', 4.5],
@@ -113,7 +111,7 @@ const neu = (theme, k) =>
 let veilCount = 0;
 for (const theme of ['light', 'dark']) {
   veilCount += 1;
-  const ink = theme === 'dark' ? 'neutral.0' : 'neutral.900';
+  const ink = 'color.ink';
   const r = rgbRatio(
     srgbOf(colorIn(theme, 'text-muted')),
     veil(neu(theme, ink), colorIn(theme, 'bg'), 0.06),

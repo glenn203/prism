@@ -6,7 +6,7 @@
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { oklchToHex, inSrgb, mapToGamut } from './oklch.mjs';
+import { oklchToHex, inSrgb, mapToGamut, mixInSrgb } from './oklch.mjs';
 import { springToLinear } from './spring.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -139,6 +139,15 @@ function resolveMix(v, mode, seen, theme) {
       if (!m) throw new Error(`color-mix base must be opaque oklch(): ${ref}`);
       return `oklch(${m[1].trim()} / ${Number(pct) / 100})`;
     },
+  );
+  out = out.replace(
+    /color-mix\(in srgb, \{([^}]+)\} ([\d.]+)%, \{([^}]+)\}\)/g,
+    (_, a, pct, b) =>
+      mixInSrgb(
+        resolveValue(a, mode, new Set(seen), theme),
+        resolveValue(b, mode, new Set(seen), theme),
+        Number(pct),
+      ),
   );
   // A shadow may also hold a bare colour token: {color.x} → its resolved value.
   out = out.replace(/\{([^}]+)\}/g, (_, ref) =>
