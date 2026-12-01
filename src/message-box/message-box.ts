@@ -3,19 +3,20 @@ import { property, state } from 'lit/decorators.js';
 import { textRole } from '../internal/control-styles.js';
 import { visuallyHidden } from '../internal/visually-hidden.js';
 import { toggleState } from '../internal/states.js';
+import type { Intent } from '../internal/types.js';
 
 export type MessageBoxPlacement = 'top' | 'bottom';
-/** Intent of the message: `error` (default) or `info`. */
-export type MessageBoxIntent = 'error' | 'info';
+/** Intent of the message: `danger` (default) or `info`. */
+export type MessageBoxIntent = Extract<Intent, 'danger' | 'info'>;
 export type MessageBoxAnnounce = 'polite' | 'assertive' | 'off';
 
-const SHIPPED_INTENTS = new Set<MessageBoxIntent>(['error', 'info']);
+const SHIPPED_INTENTS = new Set<MessageBoxIntent>(['danger', 'info']);
 const PLACEMENTS = new Set<MessageBoxPlacement>(['top', 'bottom']);
 const ANNOUNCES = new Set<MessageBoxAnnounce>(['polite', 'assertive', 'off']);
 
 /**
  * A short text box that tucks against a neighbor on one side. The host is the
- * painted box; there is no inner part. Error uses a fill and on-fill text.
+ * painted box; there is no inner part. Danger uses a fill and on-fill text.
  *
  * @tag prism-message-box
  * @slot - The message text only. Required to show the box.
@@ -59,8 +60,8 @@ export class PrismMessageBox extends LitElement {
    */
   @property({ reflect: true }) placement: MessageBoxPlacement = 'bottom';
 
-  /** Colour family for the box: `error` (default) or `info`. */
-  @property({ reflect: true }) intent: MessageBoxIntent = 'error';
+  /** Colour family for the box: `danger` (default) or `info`. */
+  @property({ reflect: true }) intent: MessageBoxIntent = 'danger';
 
   /** How (or whether) a live region announces the text. */
   @property({ reflect: true }) announce: MessageBoxAnnounce = 'polite';
@@ -71,7 +72,7 @@ export class PrismMessageBox extends LitElement {
 
   override willUpdate(): void {
     if (!PLACEMENTS.has(this.placement)) this.placement = 'bottom';
-    if (!SHIPPED_INTENTS.has(this.intent)) this.intent = 'error';
+    if (!SHIPPED_INTENTS.has(this.intent)) this.intent = 'danger';
     if (!ANNOUNCES.has(this.announce)) this.announce = 'polite';
     this.#syncEmpty(this.message);
   }

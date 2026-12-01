@@ -13,7 +13,6 @@ import type { PrismCard } from './card.js';
  * @csspart base - The 24px label that holds the input.
  * @csspart input - The native checkbox or radio.
  * @csspart check - The tick of a checkbox (draws in and out on springs).
- * @fires prism-card-toggle - The user changed the control. `detail: { checked }`.
  */
 export class PrismCardSelect extends LitElement {
   static override shadowRootOptions: ShadowRootInit = {
@@ -144,13 +143,7 @@ export class PrismCardSelect extends LitElement {
     const checked = this.input.checked;
     // The card (or group) owns the truth; snap back, then let it re-render.
     this.input.checked = this.checked;
-    this.dispatchEvent(
-      new CustomEvent('prism-card-toggle', {
-        bubbles: true,
-        composed: true,
-        detail: { checked },
-      }),
-    );
+    this.#card?.toggleFromControl(checked);
   };
 
   override willUpdate(): void {

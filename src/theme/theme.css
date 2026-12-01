@@ -52,9 +52,9 @@ prism-button:state(pressed)::part(base) {
 }
 /* Variants. Each only names its
  * colours; hover/pressed/selected/disabled come from the shared state layer. */
-/* Secondary: opaque 8% accent tint over the page bg, accent text (the
+/* Soft accent: opaque 8% accent tint over the page bg, accent text (the
  * accent-text role, which is AA on the tint in both themes). */
-prism-button[variant='secondary']::part(base) {
+prism-button[variant='soft'][intent='accent']::part(base) {
   --_bg: color-mix(
     in oklch,
     var(--prism-color-bg),
@@ -66,10 +66,10 @@ prism-button[variant='secondary']::part(base) {
   --_bg-selected: var(--prism-color-surface-pressed);
 }
 @supports not (color: color-mix(in oklch, red, blue)) {
-  prism-button[variant='secondary']::part(base) {
+  prism-button[variant='soft'][intent='accent']::part(base) {
     --_bg: var(--prism-color-surface-hover);
   }
-  prism-button[variant='destructive']::part(base) {
+  prism-button[variant='soft'][intent='danger']::part(base) {
     --_bg: var(--prism-color-error-surface);
   }
 }
@@ -82,10 +82,10 @@ prism-button[variant='ghost']::part(base) {
   --_bg-selected: var(--prism-color-surface-pressed);
   --_border: transparent;
 }
-/* Destructive: the error box's soft tint, made opaque. An srgb mix of the
+/* Soft danger: the error box's soft tint, made opaque. An srgb mix of the
  * error-surface base over color-bg is exactly what the 8% translucent
  * error-surface composites to, so the button matches the error box. */
-prism-button[variant='destructive']::part(base) {
+prism-button[variant='soft'][intent='danger']::part(base) {
   --_bg: color-mix(
     in srgb,
     var(--prism-color-bg),
@@ -120,26 +120,26 @@ prism-button::part(base):focus-visible {
       var(--prism-focus-halo);
 }
 /* Disabled: shared inert look, no state-layer change. Ghost stays
- * transparent and borderless. */
-prism-button:state(disabled)::part(base) {
+ * transparent and borderless. Selectors include [variant][intent] so they
+ * beat the two-attribute variant rules. */
+prism-button[variant][intent]:state(disabled)::part(base) {
   --_bg: var(--prism-color-surface);
   --_on: var(--prism-color-text-muted);
   --_border: var(--prism-color-border);
 }
-prism-button[variant='ghost']:state(disabled)::part(base) {
+prism-button[variant='ghost'][intent]:state(disabled)::part(base) {
   --_bg: transparent;
   --_border: transparent;
 }
 
 /* ---------- Text inputs (TextInput, PasswordInput, SearchInput, OtpInput,
- * TextArea; prism-text-field is the deprecated TextInput alias) ---------- */
+ * TextArea) ---------- */
 :is(
   prism-text-input,
   prism-password-input,
   prism-search-input,
   prism-otp-input,
-  prism-text-area,
-  prism-text-field
+  prism-text-area
 ) {
   color: var(--prism-color-text);
 }
@@ -149,8 +149,7 @@ prism-button[variant='ghost']:state(disabled)::part(base) {
   prism-password-input,
   prism-search-input,
   prism-otp-input,
-  prism-text-area,
-  prism-text-field
+  prism-text-area
 )::part(label) {
   margin-block-end: calc(
     var(--prism-space-1) / 2
@@ -161,8 +160,7 @@ prism-button[variant='ghost']:state(disabled)::part(base) {
   prism-password-input,
   prism-search-input,
   prism-otp-input,
-  prism-text-area,
-  prism-text-field
+  prism-text-area
 )::part(input) {
   border-color: var(--prism-color-border-strong);
   background: var(--prism-color-bg);
@@ -185,8 +183,7 @@ prism-button[variant='ghost']:state(disabled)::part(base) {
     prism-password-input,
     prism-search-input,
     prism-otp-input,
-    prism-text-area,
-    prism-text-field
+    prism-text-area
   )::part(input)::placeholder {
   color: var(--prism-color-text-muted);
 }
@@ -195,8 +192,7 @@ prism-button[variant='ghost']:state(disabled)::part(base) {
     prism-password-input,
     prism-search-input,
     prism-otp-input,
-    prism-text-area,
-    prism-text-field
+    prism-text-area
   ):hover::part(input) {
   border-color: var(--prism-color-text-muted);
 }
@@ -205,8 +201,7 @@ prism-button[variant='ghost']:state(disabled)::part(base) {
   prism-password-input,
   prism-search-input,
   prism-otp-input,
-  prism-text-area,
-  prism-text-field
+  prism-text-area
 )::part(description) {
   margin-block-start: var(--prism-space-1);
   color: var(--prism-color-text-muted);
@@ -217,8 +212,7 @@ prism-button[variant='ghost']:state(disabled)::part(base) {
     prism-password-input,
     prism-search-input,
     prism-otp-input,
-    prism-text-area,
-    prism-text-field
+    prism-text-area
   ):state(invalid)::part(input) {
   border-color: var(--prism-color-error);
 }
@@ -227,16 +221,14 @@ prism-button[variant='ghost']:state(disabled)::part(base) {
     prism-password-input,
     prism-search-input,
     prism-otp-input,
-    prism-text-area,
-    prism-text-field
+    prism-text-area
   ):state(disabled)::part(label),
 :is(
     prism-text-input,
     prism-password-input,
     prism-search-input,
     prism-otp-input,
-    prism-text-area,
-    prism-text-field
+    prism-text-area
   ):state(disabled)::part(description) {
   color: var(--prism-color-text-muted);
 }
@@ -245,8 +237,7 @@ prism-button[variant='ghost']:state(disabled)::part(base) {
     prism-password-input,
     prism-search-input,
     prism-otp-input,
-    prism-text-area,
-    prism-text-field
+    prism-text-area
   ):state(disabled)::part(input) {
   border-color: var(--prism-color-border);
   background: var(--prism-color-surface);
@@ -332,8 +323,7 @@ prism-select:state(invalid)::part(trigger) {
   prism-password-input,
   prism-search-input,
   prism-otp-input,
-  prism-text-area,
-  prism-text-field
+  prism-text-area
 )::part(input),
 prism-select::part(trigger) {
   --_focus-border: var(--prism-color-focus-border);
@@ -345,8 +335,7 @@ prism-select::part(trigger) {
     prism-password-input,
     prism-search-input,
     prism-otp-input,
-    prism-text-area,
-    prism-text-field
+    prism-text-area
   ):state(invalid)::part(input),
 prism-select:state(invalid)::part(trigger) {
   --_focus-border: var(--prism-color-error);
@@ -358,8 +347,7 @@ prism-select:state(invalid)::part(trigger) {
     prism-password-input,
     prism-search-input,
     prism-otp-input,
-    prism-text-area,
-    prism-text-field
+    prism-text-area
   )::part(input):focus,
 prism-select::part(trigger):focus {
   border-color: var(--_focus-border);
@@ -390,8 +378,7 @@ prism-select::part(trigger):focus {
   prism-password-input,
   prism-search-input,
   prism-otp-input,
-  prism-text-area,
-  prism-text-field
+  prism-text-area
 )::part(input),
 prism-select::part(trigger) {
   position: relative;
@@ -448,8 +435,7 @@ prism-message-box[placement='top'] {
   prism-text-input,
   prism-password-input,
   prism-search-input,
-  prism-text-area,
-  prism-text-field
+  prism-text-area
 )::part(message-box),
 prism-select::part(message-box) {
   --_prism-status-overlap: min(
@@ -473,8 +459,7 @@ prism-select::part(message-box) {
     prism-text-input,
     prism-password-input,
     prism-search-input,
-    prism-text-area,
-    prism-text-field
+    prism-text-area
   ):state(invalid)::part(message-box),
 prism-select:state(invalid)::part(message-box) {
   /* Standard ease, never a spring (no bounce on the MessageBox). */
@@ -496,42 +481,40 @@ prism-select:state(disabled)::part(trigger) {
  * the top edge on focus or with a value. The patch behind it is the field's
  * own fill, so the edge reads as notched. The motion is the component's
  * (springs on transform and opacity); only colours are set here. */
-:is(prism-text-input, prism-password-input, prism-text-field):state(
-    floating
-  )::part(label) {
+:is(prism-text-input, prism-password-input):state(floating)::part(label) {
   margin: 0;
   color: var(--prism-color-text-muted);
   transition: color var(--prism-duration-fast) var(--prism-ease-standard);
 }
-:is(prism-text-input, prism-password-input, prism-text-field):state(
-    floating
-  )::part(label)::before {
+:is(prism-text-input, prism-password-input):state(floating)::part(
+    label
+  )::before {
   background: var(--prism-color-bg);
 }
-:is(prism-text-input, prism-password-input, prism-text-field):state(
-    floating
-  ):state(floated):not(:state(invalid)):focus-within::part(label) {
+:is(prism-text-input, prism-password-input):state(floating):state(floated):not(
+    :state(invalid)
+  ):focus-within::part(label) {
   color: var(--prism-color-accent-text);
 }
-:is(prism-text-input, prism-password-input, prism-text-field):state(
-    floating
-  ):state(disabled)::part(label)::before,
-:is(prism-text-input, prism-password-input, prism-text-field):state(
-    floating
-  )[readonly]::part(label)::before {
+:is(prism-text-input, prism-password-input):state(floating):state(
+    disabled
+  )::part(label)::before,
+:is(prism-text-input, prism-password-input):state(floating)[readonly]::part(
+    label
+  )::before {
   background: var(--prism-color-surface);
 }
-:is(prism-text-input, prism-password-input, prism-text-field):state(
-    floating
-  )::part(input)::placeholder {
+:is(prism-text-input, prism-password-input):state(floating)::part(
+    input
+  )::placeholder {
   transition: opacity var(--prism-duration-fast) var(--prism-ease-standard);
 }
-:is(prism-text-input, prism-text-field)::part(prefix),
-:is(prism-text-input, prism-text-field)::part(suffix) {
+:is(prism-text-input)::part(prefix),
+:is(prism-text-input)::part(suffix) {
   color: var(--prism-color-text-muted);
 }
-:is(prism-text-input, prism-text-field):state(disabled)::part(prefix),
-:is(prism-text-input, prism-text-field):state(disabled)::part(suffix) {
+:is(prism-text-input):state(disabled)::part(prefix),
+:is(prism-text-input):state(disabled)::part(suffix) {
   color: var(--prism-color-text-muted);
 }
 /* Read-only: same edge, the surface fill, so it reads as not editable. It
@@ -540,8 +523,7 @@ prism-select:state(disabled)::part(trigger) {
     prism-text-input,
     prism-password-input,
     prism-search-input,
-    prism-text-area,
-    prism-text-field
+    prism-text-area
   )[readonly]:not(:state(disabled))::part(input) {
   background: var(--prism-color-surface);
 }
@@ -553,8 +535,7 @@ prism-select:state(disabled)::part(trigger) {
     prism-password-input,
     prism-search-input,
     prism-otp-input,
-    prism-text-area,
-    prism-text-field
+    prism-text-area
   ):state(invalid)::part(label),
 prism-select:state(invalid)::part(label) {
   color: var(--prism-color-error-text);
@@ -562,12 +543,7 @@ prism-select:state(invalid)::part(label) {
 /* ---------- Text input adornments (password toggle, search clear) ----------
  * Transparent icon buttons on the shared state layer (on-colour veil). */
 :is(prism-password-input, prism-search-input)::part(toggle),
-:is(
-  prism-password-input,
-  prism-search-input,
-  prism-text-input,
-  prism-text-field
-)::part(clear) {
+:is(prism-password-input, prism-search-input, prism-text-input)::part(clear) {
   --_bg: transparent;
   --_on: var(--prism-color-text);
   --_bg-hover: var(--prism-color-surface-hover);
@@ -581,22 +557,16 @@ prism-select:state(invalid)::part(label) {
 }
 @media (hover: hover) {
   :is(prism-password-input, prism-search-input)::part(toggle):hover,
-  :is(
-      prism-password-input,
-      prism-search-input,
-      prism-text-input,
-      prism-text-field
-    )::part(clear):hover {
+  :is(prism-password-input, prism-search-input, prism-text-input)::part(
+      clear
+    ):hover {
     color: var(--_on);
   }
 }
 :is(prism-password-input, prism-search-input)::part(toggle):focus-visible,
-:is(
-    prism-password-input,
-    prism-search-input,
-    prism-text-input,
-    prism-text-field
-  )::part(clear):focus-visible {
+:is(prism-password-input, prism-search-input, prism-text-input)::part(
+    clear
+  ):focus-visible {
   outline: var(--prism-focus-ring-width) solid var(--prism-color-focus-ring);
   outline-offset: 0;
 }
@@ -722,8 +692,7 @@ prism-otp-input:state(disabled)::part(cell) {
     prism-password-input,
     prism-search-input,
     prism-otp-input,
-    prism-text-area,
-    prism-text-field
+    prism-text-area
   )::part(input),
   prism-select::part(trigger),
   prism-otp-input::part(cell),
@@ -735,8 +704,7 @@ prism-otp-input:state(disabled)::part(cell) {
     prism-text-input,
     prism-password-input,
     prism-search-input,
-    prism-text-area,
-    prism-text-field
+    prism-text-area
   )::part(message-box),
   prism-select::part(message-box),
   prism-otp-input::part(message-box) {
@@ -1194,25 +1162,25 @@ prism-card[type='clickable']
   position: relative;
   z-index: 1;
 }
-/* Tag, Badge and Progress read --_tone-low-bg, --_tone-low-fg, --_tone-high-bg
- * and --_tone-high-fg from their host. src/internal/tones.ts sets them from the
- * tone colour roles in the tokens, so they follow the theme. */
-/* ---------- Tag (emphasis, tone) ---------- */
+/* Tag, Badge and Progress read --_intent-low-bg, --_intent-low-fg, --_intent-high-bg
+ * and --_intent-high-fg from their host. src/internal/tones.ts sets them from the
+ * intent colour roles in the tokens, so they follow the theme. */
+/* ---------- Tag (variant, intent) ---------- */
 prism-tag::part(base) {
-  --_bg: var(--_tone-low-bg);
-  --_on: var(--_tone-low-fg);
+  --_bg: var(--_intent-low-bg);
+  --_on: var(--_intent-low-fg);
   background-color: var(--_bg);
   color: var(--_on);
   outline: 2px solid transparent; /* forced-colors fallback */
   outline-offset: var(--prism-focus-ring-offset);
 }
-prism-tag[emphasis='high']::part(base) {
-  --_bg: var(--_tone-high-bg);
-  --_on: var(--_tone-high-fg);
+prism-tag[variant='solid']::part(base) {
+  --_bg: var(--_intent-high-bg);
+  --_on: var(--_intent-high-fg);
 }
-prism-tag[emphasis='ghost']::part(base) {
+prism-tag[variant='ghost']::part(base) {
   --_bg: transparent;
-  --_on: var(--_tone-low-fg);
+  --_on: var(--_intent-low-fg);
 }
 /* Selected: a solid border in the text colour as well as the fill, so it is
    never colour alone. */
@@ -1252,8 +1220,8 @@ prism-tag-group::part(empty) {
 }
 /* ---------- Badge ---------- */
 prism-badge::part(base) {
-  background-color: var(--_tone-high-bg);
-  color: var(--_tone-high-fg);
+  background-color: var(--_intent-high-bg);
+  color: var(--_intent-high-fg);
 }
 /* ---------- Avatar ---------- */
 prism-avatar::part(base) {
@@ -1279,23 +1247,23 @@ prism-progress::part(track)::after {
   pointer-events: none;
 }
 prism-progress::part(fill) {
-  background-color: var(--_tone-high-bg);
+  background-color: var(--_intent-high-bg);
 }
 /* The fill is a comet. Three background layers, top to bottom:
    1. head: a small bright ellipse on the leading (right) edge;
-   2. tail: the tone colour, strongest at the edge, fading toward the left;
+   2. tail: the intent colour, strongest at the edge, fading toward the left;
    3. base: linear, lifted toward white at the left, the full tone at the right.
-   A soft glow follows the leading edge. Plain tone colour where color-mix() is
+   A soft glow follows the leading edge. Plain intent colour where color-mix() is
    missing. Light mixes little white in the head so the last 14px hold 3:1 on
    the track; dark mixes a lot (see the progress tokens). */
 @supports (color: color-mix(in oklch, red, blue)) {
   prism-progress::part(fill) {
     --_tail-layer: radial-gradient(
       ellipse 100% 55% at 100% 50%,
-      var(--_tone-high-bg) 0%,
+      var(--_intent-high-bg) 0%,
       color-mix(
           in oklch,
-          var(--_tone-high-bg) var(--prism-progress-tail-alpha, 70%),
+          var(--_intent-high-bg) var(--prism-progress-tail-alpha, 70%),
           transparent
         )
         60%,
@@ -1308,7 +1276,7 @@ prism-progress::part(fill) {
         color-mix(
             in oklch,
             var(--prism-color-lift) var(--prism-progress-head-mix, 16%),
-            var(--_tone-high-bg)
+            var(--_intent-high-bg)
           )
           0%,
         color-mix(
@@ -1325,9 +1293,9 @@ prism-progress::part(fill) {
         color-mix(
           in oklch,
           var(--prism-color-lift) var(--prism-progress-fill-lift, 30%),
-          var(--_tone-high-bg)
+          var(--_intent-high-bg)
         ),
-        var(--_tone-high-bg)
+        var(--_intent-high-bg)
       );
     /* Head and base fill the box; the tail is as long as the fill, up to 280px,
        pinned to the leading edge. */
@@ -1343,7 +1311,7 @@ prism-progress::part(fill) {
     box-shadow: 4px 0 10px -2px
       color-mix(
         in oklch,
-        var(--_tone-high-bg) var(--prism-progress-glow-alpha, 45%),
+        var(--_intent-high-bg) var(--prism-progress-glow-alpha, 45%),
         transparent
       );
   }
@@ -1754,8 +1722,7 @@ prism-segmented-control::part(base):focus-visible {
     prism-text-input,
     prism-password-input,
     prism-search-input,
-    prism-text-area,
-    prism-text-field
+    prism-text-area
   )::part(input),
   prism-select::part(trigger) {
     outline-style: none;
@@ -1764,8 +1731,7 @@ prism-segmented-control::part(base):focus-visible {
       prism-text-input,
       prism-password-input,
       prism-search-input,
-      prism-text-area,
-      prism-text-field
+      prism-text-area
     )::part(input):focus,
   prism-select::part(trigger):focus {
     outline: 2px solid Highlight;

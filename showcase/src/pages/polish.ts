@@ -12,13 +12,13 @@ const sample = () => html`
       slot="header"
       data-prism-card-icon
       size="sm"
-      tone="success"
+      intent="success"
       label="lumen-board-01 is online"
     ></prism-running-indicator>
     <prism-card-title slot="header" level="3" href="#lumen-board-01"
       >lumen-board-01</prism-card-title
     >
-    <prism-tag slot="header" tone="success" emphasis="ghost">Online</prism-tag>
+    <prism-tag slot="header" intent="success" variant="ghost">Online</prism-tag>
     <prism-card-description slot="header"
       >Lumen Board 9, Aurora Bay</prism-card-description
     >
@@ -26,7 +26,7 @@ const sample = () => html`
       label="Storage used"
       value="72"
       show-value
-      tone="warning"
+      intent="warning"
     ></prism-progress>
     <prism-card-meta slot="footer">Updated 4 min ago</prism-card-meta>
   </prism-card>
@@ -43,15 +43,15 @@ const sample = () => html`
   </prism-card>
   <div class="preview-row">
     <prism-button>Primary</prism-button>
-    <prism-button variant="secondary">Secondary</prism-button>
+    <prism-button variant="soft" intent="accent">Secondary</prism-button>
     <prism-button variant="outline">Outline</prism-button>
     <prism-button variant="ghost">Ghost</prism-button>
     <prism-button disabled>Disabled</prism-button>
   </div>
   <div class="preview-row">
-    <prism-tag tone="info">Info</prism-tag>
-    <prism-tag tone="success" emphasis="high">Ready</prism-tag>
-    <prism-tag tone="warning" emphasis="ghost">Dimming</prism-tag>
+    <prism-tag intent="info">Info</prism-tag>
+    <prism-tag intent="success" variant="solid">Ready</prism-tag>
+    <prism-tag intent="warning" variant="ghost">Dimming</prism-tag>
   </div>
   <prism-text-input label="Panel name" value="Aurora 9"></prism-text-input>
   <prism-switch label="Auto-refresh" checked></prism-switch>
@@ -94,7 +94,7 @@ export const polishPage = () => html`
         <prism-card-title slot="header" level="3"
           >Lumen Bloom export</prism-card-title
         >
-        <prism-tag slot="header" tone="accent">In progress</prism-tag>
+        <prism-tag slot="header" intent="accent">In progress</prism-tag>
         <prism-card-description slot="header"
           >Preview render for 12 panels</prism-card-description
         >
@@ -113,7 +113,7 @@ export const polishPage = () => html`
         ></prism-switch>
         <prism-card-meta slot="footer">Started 2 min ago</prism-card-meta>
         <prism-card-actions slot="footer">
-          <prism-button variant="secondary">Stop</prism-button>
+          <prism-button variant="soft" intent="accent">Stop</prism-button>
         </prism-card-actions>
       </prism-card>`,
     )}

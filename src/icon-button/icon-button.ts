@@ -6,9 +6,11 @@ import { contextControlSize, controlSize } from '../internal/control-styles.js';
 import { devError } from '../internal/dev.js';
 import { pressDepth } from '../internal/press-scale.js';
 import { stateLayer } from '../internal/state-layer.js';
+import type { Intent, Variant } from '../internal/types.js';
 
 /**
- * A square, icon-only button.
+ * A square, icon-only button. Defaults to `variant="ghost"` and
+ * `intent="neutral"`.
  *
  * @tag prism-icon-button
  * @slot - The icon (decorative; hidden from assistive tech by the component).
@@ -56,6 +58,12 @@ export class PrismIconButton extends ButtonBase {
     `,
     stateLayer("[part='base']"),
   ];
+
+  /** Visual weight. Default `ghost`. */
+  @property({ reflect: true }) variant: Variant = 'ghost';
+
+  /** Colour meaning. Default `neutral`. */
+  @property({ reflect: true }) intent: Intent = 'neutral';
 
   /** Required accessible name. Say what it does and for which item. */
   @property() label = '';

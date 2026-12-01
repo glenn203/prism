@@ -2,7 +2,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { mount } from '../../test/fixture.js';
 import { needsBaseSelect } from '../../test/select.js';
 
-const FIXTURE = `<prism-text-field label="Email" required><span slot="error">Enter an email.</span></prism-text-field>
+const FIXTURE = `<prism-text-input label="Email" required><span slot="error">Enter an email.</span></prism-text-input>
 <prism-select label="Fruit" required><prism-option value="a">A</prism-option><prism-option value="b">B</prism-option><span slot="error">Choose.</span></prism-select>`;
 
 async function setup(page: Page) {
@@ -26,7 +26,7 @@ test('focus ring grows in on the spring; colour/border stay on standard ease', a
 }) => {
   await setup(page);
   for (const [host, p] of <[string, string][]>[
-    ['prism-text-field', 'input'],
+    ['prism-text-input', 'input'],
     ['prism-select', 'trigger'],
   ]) {
     const props = (await part(page, host, p, 'transition-property')).split(
@@ -58,17 +58,17 @@ test('focus ring grows in on the spring; colour/border stay on standard ease', a
 test('error box keeps the standard ease (no spring)', async ({ page }) => {
   await setup(page);
   await page
-    .locator('prism-text-field')
+    .locator('prism-text-input')
     .evaluate((e) =>
       (e as HTMLElement & { reportValidity(): boolean }).reportValidity(),
     );
   expect(
-    await part(page, 'prism-text-field', 'message-box', 'animation-name'),
+    await part(page, 'prism-text-input', 'message-box', 'animation-name'),
   ).toBe('prism-error-in');
   expect(
     await part(
       page,
-      'prism-text-field',
+      'prism-text-input',
       'message-box',
       'animation-timing-function',
     ),
@@ -109,11 +109,11 @@ test('reduced motion: popup does not travel, error and ring are instant, tokens 
   ).toBe('none');
   await page.keyboard.press('Escape');
   await page
-    .locator('prism-text-field')
+    .locator('prism-text-input')
     .evaluate((e) =>
       (e as HTMLElement & { reportValidity(): boolean }).reportValidity(),
     );
   expect(
-    await part(page, 'prism-text-field', 'message-box', 'animation-name'),
+    await part(page, 'prism-text-input', 'message-box', 'animation-name'),
   ).toBe('none');
 });

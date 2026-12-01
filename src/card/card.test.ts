@@ -61,7 +61,7 @@ const isHidden = (page: Page, sel: string) =>
       <prism-card-meta slot="footer">Updated 2 min ago</prism-card-meta>
       <prism-card-actions slot="footer">
         <prism-button variant="ghost">Dismiss</prism-button>
-        <prism-button variant="secondary">View all</prism-button>
+        <prism-button variant="soft" intent="accent">View all</prism-button>
       </prism-card-actions>
     </prism-card>`;
   const box = (page: Page, sel: string) =>
@@ -341,7 +341,7 @@ const isHidden = (page: Page, sel: string) =>
       ).toBeVisible();
     });
 
-    test('footer: only meta and actions; a second primary, outline and destructive are hidden', async ({
+    test('footer: only meta and actions; outline and danger are hidden', async ({
       page,
     }) => {
       const errors = await setup(
@@ -350,7 +350,7 @@ const isHidden = (page: Page, sel: string) =>
           <div slot="footer" id="junk">junk</div>
           <prism-card-actions slot="footer">
             <prism-button variant="outline" id="o">Outline</prism-button>
-            <prism-button variant="destructive" id="d">Delete</prism-button>
+            <prism-button variant="soft" intent="danger" id="d">Delete</prism-button>
             <prism-button variant="ghost" id="g">Ghost</prism-button>
           </prism-card-actions></prism-card>`,
       );
@@ -361,7 +361,7 @@ const isHidden = (page: Page, sel: string) =>
       expect(errors.length).toBeGreaterThanOrEqual(3);
     });
 
-    test('footer: a primary button needs `standalone`, and only one is allowed', async ({
+    test('footer: a solid button needs `standalone`, and only one is allowed', async ({
       page,
     }) => {
       await setup(
@@ -369,7 +369,7 @@ const isHidden = (page: Page, sel: string) =>
         `<prism-card id="plain"><prism-card-title slot="header" level="3">A</prism-card-title>
           <prism-card-actions slot="footer"><prism-button id="p0">Go</prism-button></prism-card-actions></prism-card>
          <prism-card id="task" standalone><prism-card-title slot="header" level="3">B</prism-card-title>
-          <prism-card-actions slot="footer"><prism-button id="p1">Go</prism-button><prism-button id="p2" variant="primary">Also</prism-button></prism-card-actions></prism-card>`,
+          <prism-card-actions slot="footer"><prism-button id="p1">Go</prism-button><prism-button id="p2" variant="solid">Also</prism-button></prism-card-actions></prism-card>`,
       );
       expect(await isHidden(page, '#p0')).toBe(true);
       expect(await isHidden(page, '#p1')).toBe(false);
@@ -388,7 +388,7 @@ const isHidden = (page: Page, sel: string) =>
       await setup(
         page,
         `<prism-card><prism-card-title slot="header" level="3">T</prism-card-title>
-          <prism-card-actions slot="footer"><prism-button variant="ghost" id="a1">One</prism-button><a href="/all" id="a2">View all</a><prism-button variant="secondary" id="a3">Three</prism-button></prism-card-actions></prism-card>`,
+          <prism-card-actions slot="footer"><prism-button variant="ghost" id="a1">One</prism-button><a href="/all" id="a2">View all</a><prism-button variant="soft" intent="accent" id="a3">Three</prism-button></prism-card-actions></prism-card>`,
       );
       expect(await isHidden(page, '#a2')).toBe(false);
       expect(await isHidden(page, '#a3')).toBe(true);
@@ -430,7 +430,7 @@ const isHidden = (page: Page, sel: string) =>
       <prism-card id="c" style="width:360px"><p>A short promo message.</p>
         <prism-card-actions id="row">
           <prism-button variant="ghost" id="g">Dismiss</prism-button>
-          <prism-button variant="secondary" id="s">Learn more</prism-button>
+          <prism-button variant="soft" intent="accent" id="s">Learn more</prism-button>
         </prism-card-actions></prism-card>`;
 
     test('buttons sit on the right, 8px apart, medium, soft rightmost', async ({
@@ -448,7 +448,7 @@ const isHidden = (page: Page, sel: string) =>
       expect(await page.locator('#g').getAttribute('size')).toBeNull();
     });
 
-    test('primary, outline and destructive are not allowed in the row', async ({
+    test('solid, outline and danger are not allowed in the row', async ({
       page,
     }) => {
       const errors = await setup(
@@ -456,7 +456,7 @@ const isHidden = (page: Page, sel: string) =>
         `<prism-card><p>Promo</p><prism-card-actions>
           <prism-button id="p">Primary</prism-button>
           <prism-button variant="outline" id="o">Outline</prism-button>
-          <prism-button variant="destructive" id="d">Destroy</prism-button>
+          <prism-button variant="soft" intent="danger" id="d">Destroy</prism-button>
           <prism-button variant="ghost" id="g">Ghost</prism-button></prism-card-actions></prism-card>`,
       );
       for (const id of ['#p', '#o', '#d'])
@@ -471,7 +471,7 @@ const isHidden = (page: Page, sel: string) =>
       const errors = await setup(
         page,
         `<prism-card style="width:360px"><p>Promo</p><prism-card-actions>
-          <prism-button variant="secondary" id="s">Soft</prism-button>
+          <prism-button variant="soft" intent="accent" id="s">Soft</prism-button>
           <prism-button variant="ghost" id="g">Ghost</prism-button></prism-card-actions></prism-card>`,
       );
       expect(errors.some((e) => e.includes('ghost button before'))).toBe(true);
@@ -487,7 +487,7 @@ const isHidden = (page: Page, sel: string) =>
         page,
         `<prism-card style="width:200px"><p>Promo</p><prism-card-actions>
           <prism-button variant="ghost" id="g">Remind me later</prism-button>
-          <prism-button variant="secondary" id="s">Learn more</prism-button></prism-card-actions></prism-card>`,
+          <prism-button variant="soft" intent="accent" id="s">Learn more</prism-button></prism-card-actions></prism-card>`,
       );
       const g = await box(page, '#g');
       const s = await box(page, '#s');
@@ -821,7 +821,7 @@ const isHidden = (page: Page, sel: string) =>
     </prism-card>`;
 
   test.describe('error Retry in the state slot', () => {
-    test('is a soft (secondary) button, small', async ({ page }) => {
+    test('is a soft button, small', async ({ page }) => {
       await setup(
         page,
         `<prism-card id="w" style="width:360px">
@@ -829,14 +829,14 @@ const isHidden = (page: Page, sel: string) =>
           <p>1 item</p>
           <div slot="state">
             <p>Timed out.</p>
-            <prism-button variant="secondary" size="sm" type="button">Retry</prism-button>
+            <prism-button variant="soft" intent="accent" size="sm" type="button">Retry</prism-button>
           </div>
         </prism-card>`,
       );
       const retry = page.getByRole('button', { name: 'Retry' });
       await expect(retry).toHaveCount(1);
       const btn = page.locator('#w prism-button');
-      await expect(btn).toHaveAttribute('variant', 'secondary');
+      await expect(btn).toHaveAttribute('variant', 'soft');
       await expect(btn).toHaveAttribute('size', 'sm');
       // Painted as the soft variant: a tinted fill, no border.
       const paint = await btn.evaluate((el) => {
@@ -1430,7 +1430,7 @@ const isHidden = (page: Page, sel: string) =>
         page,
         CARD(
           '',
-          `<div slot="state"><p>Items service timed out.</p><prism-button id="retry" variant="secondary" type="button">Retry</prism-button></div>`,
+          `<div slot="state"><p>Items service timed out.</p><prism-button id="retry" variant="soft" intent="accent" type="button">Retry</prism-button></div>`,
         ),
       );
       await page.locator('#retry').evaluate((el) => {

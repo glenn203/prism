@@ -1,5 +1,6 @@
 import { LitElement, css } from 'lit';
 import { property } from 'lit/decorators.js';
+import { emitInternal } from '../events.js';
 
 /**
  * One choice inside `prism-select`. It draws nothing: the select reads its
@@ -32,6 +33,6 @@ export class PrismOption extends LitElement {
 
   override updated(): void {
     // The select draws this option, so tell it when a property moved.
-    this.dispatchEvent(new Event('prism-option-change', { bubbles: true }));
+    emitInternal(this, 'prism-option-change');
   }
 }

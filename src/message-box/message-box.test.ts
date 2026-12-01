@@ -100,10 +100,10 @@ test.describe('prism-message-box', () => {
     expect(order.bottom).toEqual(['nb', 'b']);
   });
 
-  test('intent tokens paint error and info', async ({ page }) => {
+  test('intent tokens paint danger and info', async ({ page }) => {
     await setup(
       page,
-      `<prism-message-box id="e" intent="error">Out of focus</prism-message-box>
+      `<prism-message-box id="e" intent="danger">Out of focus</prism-message-box>
        <prism-message-box id="i" intent="info">Index is 1.52</prism-message-box>`,
     );
     const paint = await page.evaluate(() => {
@@ -221,7 +221,7 @@ test.describe('prism-message-box', () => {
       intent: el.getAttribute('intent'),
       placement: el.getAttribute('placement'),
     }));
-    expect(attrs.intent).toBe('error');
+    expect(attrs.intent).toBe('danger');
     expect(attrs.placement).toBe('bottom');
   });
 });

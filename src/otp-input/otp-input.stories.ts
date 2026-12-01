@@ -20,7 +20,7 @@ const meta: Meta<Args> = {
     html`<prism-otp-input
       length=${length}
       ?disabled=${disabled}
-      @prism-otp-complete=${(e: CustomEvent<{ value: string }>) =>
+      @prism-otp-input-complete=${(e: CustomEvent<{ value: string }>) =>
         console.log('complete', e.detail.value)}
     ></prism-otp-input>`,
 };

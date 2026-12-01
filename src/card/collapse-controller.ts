@@ -1,5 +1,6 @@
 /** @internal */
 import type { ReactiveController, ReactiveControllerHost } from 'lit';
+import { emit } from '../events.js';
 
 export interface CollapseHost extends ReactiveControllerHost, HTMLElement {
   type: string;
@@ -23,11 +24,6 @@ export class CollapseController implements ReactiveController {
 
   hostConnected(): void {
     this.restore();
-    this.#host.addEventListener('prism-card-expand', this.#onExpand);
-  }
-
-  hostDisconnected(): void {
-    this.#host.removeEventListener('prism-card-expand', this.#onExpand);
   }
 
   restore(): void {
@@ -57,26 +53,10 @@ export class CollapseController implements ReactiveController {
       this.persist();
   }
 
-  #onExpand = (event: Event): void => {
+  /** Flip open on a collapsible card and tell the page. */
+  toggle(): void {
     if (this.#host.type !== 'collapsible') return;
-    const title = this.#host.querySelector(
-      ':scope > prism-card-title[slot="header"]',
-    );
-    // Only this card's own title; a nested collapsible handles itself.
-    if (
-      event.composedPath()[0] instanceof Element &&
-      title &&
-      !event.composedPath().includes(title)
-    )
-      return;
-    event.stopPropagation();
     this.#host.open = !this.#host.open;
-    this.#host.dispatchEvent(
-      new CustomEvent('prism-card-open-change', {
-        bubbles: true,
-        composed: true,
-        detail: { open: this.#host.open },
-      }),
-    );
-  };
+    emit(this.#host, 'prism-card-open-change', { open: this.#host.open });
+  }
 }

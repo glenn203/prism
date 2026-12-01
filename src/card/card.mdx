@@ -64,7 +64,7 @@ those states a default look and fires events so a page can take over.
   the same `level`, one below the list or page heading. With `total` set, each
   card gets its position and set size from the data, not from what
   is on the page, through ElementInternals.
-- **Paging.** Server-side: you swap the children when `prism-card-list-page`
+- **Paging.** Server-side: you swap the children when `prism-card-list-page-change`
   fires. `page-size` is 12, 24 or 48 (default 24). The pager shows even when
   there is one page. A `pagination` slot replaces it with a real Pagination
   component; `load-more` shows a "Load more" button instead.
@@ -91,7 +91,7 @@ Groups selectable cards and owns their selection.
 
 Selection is by item id (`value` on each card), so it survives paging: ids
 of cards that are not on screen stay selected. Read and set it with
-`selected` (an array of ids), `clear()` and the `prism-selection-change`
+`selected` (an array of ids), `clear()` and the `prism-card-group-selection-change`
 event. Initial `selected` attributes on the cards are read once.
 
 ## Card actions
@@ -103,11 +103,11 @@ Where it sits decides its rules (from its `slot`):
 - `slot="header"`: up to two ghost `prism-icon-button`s, or one overflow
   `prism-menu`. No text buttons. On a narrow card the icon buttons fold into
   one overflow menu (about 280px or less).
-- `slot="footer"`: up to two `prism-button`s, ghost or secondary (soft),
-  plus one primary only on a `standalone` card. A "View all" link counts as
+- `slot="footer"`: up to two `prism-button`s, ghost or soft,
+  plus one solid only on a `standalone` card. A "View all" link counts as
   one. Medium size, 8px apart, at the end (mirrors in right-to-left).
 - no slot (content-only card): the last row of the content, at the end,
-  medium size, 8px apart, ghost and secondary only. Soft goes on the right,
+  medium size, 8px apart, ghost and soft only. Soft goes on the right,
   ghost to its left (put the ghost button first in the DOM). The row wraps
   to the next line on the end side and sits at the bottom of the card.
 

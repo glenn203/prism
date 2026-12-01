@@ -552,7 +552,7 @@ const errorBox = (page: Page, tag: string) =>
     };
   });
 
-for (const tag of ['prism-select', 'prism-text-field']) {
+for (const tag of ['prism-select', 'prism-text-input']) {
   test(`${tag}: flat MessageBox (no shadow, flush, tucked, replaces helper)`, async ({
     page,
   }) => {
@@ -587,7 +587,7 @@ test('select focus matches text field focus (outer ring), incl. invalid', async 
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await mount(
     page,
-    `<prism-text-field label="Name" required></prism-text-field><prism-select label="Fruit" required>${OPTIONS}</prism-select>`,
+    `<prism-text-input label="Name" required></prism-text-input><prism-select label="Fruit" required>${OPTIONS}</prism-select>`,
   );
   await withTheme(page);
   const shadow = async (focus: () => Promise<void>, sel: string) => {
@@ -604,7 +604,7 @@ test('select focus matches text field focus (outer ring), incl. invalid', async 
   };
   const tf = await shadow(
     () => page.getByRole('textbox', { name: 'Name' }).focus(),
-    'prism-text-field|[part="input"]',
+    'prism-text-input|[part="input"]',
   );
   const se = await shadow(
     () => page.getByRole('combobox', { name: 'Fruit' }).focus(),
@@ -615,14 +615,14 @@ test('select focus matches text field focus (outer ring), incl. invalid', async 
   expect(se).toBe(tf);
   await page.evaluate(() =>
     document
-      .querySelectorAll('prism-text-field, prism-select')
+      .querySelectorAll('prism-text-input, prism-select')
       .forEach((e) =>
         (e as HTMLElement & { reportValidity(): boolean }).reportValidity(),
       ),
   );
   const tfi = await shadow(
     () => page.getByRole('textbox', { name: 'Name' }).focus(),
-    'prism-text-field|[part="input"]',
+    'prism-text-input|[part="input"]',
   );
   const sei = await shadow(
     () => page.getByRole('combobox', { name: 'Fruit' }).focus(),
@@ -632,7 +632,7 @@ test('select focus matches text field focus (outer ring), incl. invalid', async 
   expect(sei).not.toBe(se);
 });
 
-for (const tag of ['prism-select', 'prism-text-field']) {
+for (const tag of ['prism-select', 'prism-text-input']) {
   test(`${tag}: 2px label gap, 4px description gap, focus reach clears error text`, async ({
     page,
   }) => {
@@ -694,7 +694,7 @@ for (const tag of ['prism-select', 'prism-text-field']) {
   });
 }
 
-for (const tag of ['prism-select', 'prism-text-field']) {
+for (const tag of ['prism-select', 'prism-text-input']) {
   test(`${tag}: error text is centered in the visible box and clears the ring`, async ({
     page,
   }) => {
@@ -745,7 +745,7 @@ test('select MessageBox matches the text field MessageBox exactly', async ({
   await mount(
     page,
     `<div style="display:grid;grid-template-columns:240px 240px;gap:40px">
-      <prism-text-field label="Fruit" required><span slot="description">Help</span><span slot="error">Pick one</span></prism-text-field>
+      <prism-text-input label="Fruit" required><span slot="description">Help</span><span slot="error">Pick one</span></prism-text-input>
       <prism-select label="Fruit" required>${OPTIONS}<span slot="description">Help</span><span slot="error">Pick one</span></prism-select>
     </div>`,
   );
@@ -801,7 +801,7 @@ test('select MessageBox matches the text field MessageBox exactly', async ({
         ),
       };
     });
-  const tf = await measure('prism-text-field');
+  const tf = await measure('prism-text-input');
   const se = await measure('prism-select');
   expect(se).toEqual(tf);
   // reportValidity() focuses the control; compare unfocused boxes.
@@ -840,13 +840,13 @@ test('select MessageBox matches the text field MessageBox exactly', async ({
       }
       return { size: true, over, max };
     },
-    [await shot('prism-select'), await shot('prism-text-field')],
+    [await shot('prism-select'), await shot('prism-text-input')],
   );
   expect(diff.size).toBe(true);
   expect(diff.over).toBe(0);
 });
 
-for (const tag of ['prism-text-field', 'prism-select']) {
+for (const tag of ['prism-text-input', 'prism-select']) {
   test(`${tag}: MessageBox tucks by the field radius and has no fillet flares`, async ({
     page,
   }) => {

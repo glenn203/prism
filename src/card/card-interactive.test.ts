@@ -393,7 +393,7 @@ import { axDisabled, axName, axRole } from '../../test/ax.js';
         page,
         `<prism-card type="clickable" style="width:420px"><prism-card-title slot="header" level="3" href="#x">Many</prism-card-title>
           <prism-card-actions slot="header"><prism-icon-button label="Pin Many">p</prism-icon-button><prism-icon-button label="Share Many">s</prism-icon-button></prism-card-actions>
-          <prism-card-actions slot="footer"><prism-button variant="ghost">One</prism-button><prism-button variant="secondary">Two</prism-button></prism-card-actions></prism-card>`,
+          <prism-card-actions slot="footer"><prism-button variant="ghost">One</prism-button><prism-button variant="soft" intent="accent">Two</prism-button></prism-card-actions></prism-card>`,
       );
       expect(errors).toEqual([]);
     });
@@ -834,7 +834,7 @@ import { axDisabled, axName, axRole } from '../../test/ax.js';
     await page.evaluate(() => {
       const w = window as unknown as Win;
       w.events = [];
-      document.addEventListener('prism-selection-change', (e) =>
+      document.addEventListener('prism-card-group-selection-change', (e) =>
         w.events!.push(
           (e as CustomEvent<{ selected: string[]; count: number }>).detail,
         ),

@@ -15,8 +15,7 @@
   prism-password-input,
   prism-search-input,
   prism-otp-input,
-  prism-text-area,
-  prism-text-field
+  prism-text-area
 )::part(input),
 prism-select::part(trigger) {
   --_focus-border: var(--prism-color-focus-border);
@@ -28,8 +27,7 @@ prism-select::part(trigger) {
     prism-password-input,
     prism-search-input,
     prism-otp-input,
-    prism-text-area,
-    prism-text-field
+    prism-text-area
   ):state(invalid)::part(input),
 prism-select:state(invalid)::part(trigger) {
   --_focus-border: var(--prism-color-error);
@@ -41,8 +39,7 @@ prism-select:state(invalid)::part(trigger) {
     prism-password-input,
     prism-search-input,
     prism-otp-input,
-    prism-text-area,
-    prism-text-field
+    prism-text-area
   )::part(input):focus,
 prism-select::part(trigger):focus {
   border-color: var(--_focus-border);

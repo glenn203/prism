@@ -55,7 +55,7 @@ export const renderError = (id: string): TemplateResult =>
   html`<prism-message-box
     part="message-box"
     id="${id}-message-box"
-    intent="error"
+    intent="danger"
     placement="bottom"
     announce="off"
     hidden

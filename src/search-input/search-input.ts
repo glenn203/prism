@@ -3,6 +3,7 @@ import { live } from 'lit/directives/live.js';
 import { property } from 'lit/decorators.js';
 import { TextControl } from '../internal/text-control.js';
 import { iconSearch, iconX } from '../internal/icons.js';
+import { emit } from '../events.js';
 
 /**
  * A search input (`type=search`, so its role is searchbox) with a clear
@@ -24,7 +25,7 @@ import { iconSearch, iconX } from '../internal/icons.js';
  * @cssstate disabled - Disabled.
  * @fires input - On typing and on clear.
  * @fires change - Committed value change (including clear).
- * @fires search - Enter pressed. `detail.value`. Cancel to skip form submit.
+ * @fires {CustomEvent<import('../events.js').PrismSearchInputSubmitDetail>} prism-search-input-submit - Enter pressed. Cancel to skip form submit.
  */
 export class PrismSearchInput extends TextControl {
   static override styles: CSSResultGroup = [
@@ -84,13 +85,11 @@ export class PrismSearchInput extends TextControl {
     }
     if (event.key === 'Enter') {
       event.preventDefault();
-      const go = this.dispatchEvent(
-        new CustomEvent('search', {
-          bubbles: true,
-          composed: true,
-          cancelable: true,
-          detail: { value: this.value },
-        }),
+      const go = emit(
+        this,
+        'prism-search-input-submit',
+        { value: this.value },
+        { cancelable: true },
       );
       if (go) this.form?.requestSubmit();
     }

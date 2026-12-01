@@ -52,7 +52,11 @@ export function listStateTemplate(
     return {
       state: html`<div data-prism-list-state="no-matches">
         <p>No matches</p>
-        <prism-button variant="secondary" type="button" @click=${onClearFilters}
+        <prism-button
+          variant="soft"
+          intent="accent"
+          type="button"
+          @click=${onClearFilters}
           >Clear filters</prism-button
         >
       </div>`,
@@ -62,7 +66,11 @@ export function listStateTemplate(
     return {
       state: html`<div data-prism-list-state="error">
         <p>${stateMessage || "The cards couldn't be loaded."}</p>
-        <prism-button variant="secondary" type="button" @click=${onRetry}
+        <prism-button
+          variant="soft"
+          intent="accent"
+          type="button"
+          @click=${onRetry}
           >Retry</prism-button
         >
       </div>`,
@@ -90,7 +98,11 @@ export function pagerTemplate(
 ): TemplateResult | null {
   if (loadMore)
     return html`<div data-prism-pager>
-      <prism-button variant="secondary" type="button" @click=${onLoadMore}
+      <prism-button
+        variant="soft"
+        intent="accent"
+        type="button"
+        @click=${onLoadMore}
         >Load more</prism-button
       >
     </div>`;

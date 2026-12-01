@@ -13,13 +13,13 @@ const HUES = [
 const sample = () => html`
   <div class="preview-row">
     <prism-button>Save</prism-button>
-    <prism-button variant="secondary">Export</prism-button>
+    <prism-button variant="soft" intent="accent">Export</prism-button>
     <prism-button variant="outline">Outline</prism-button>
-    <prism-tag tone="accent" emphasis="high">Accent</prism-tag>
+    <prism-tag intent="accent" variant="solid">Accent</prism-tag>
     <prism-progress
       label="Render"
       value="64"
-      tone="accent"
+      intent="accent"
       show-value
       style="flex:1;min-inline-size:min(180px,100%)"
     ></prism-progress>

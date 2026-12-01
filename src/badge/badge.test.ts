@@ -72,23 +72,20 @@ test.describe('prism-badge', () => {
     expect((await box(page, '#b')).w).toBeGreaterThan(0);
   });
 
-  test('tone overrides the default', async ({ page }) => {
+  test('intent overrides the default', async ({ page }) => {
     await setup(
       page,
-      '<prism-badge id="b" count="3" tone="danger"></prism-badge>',
+      '<prism-badge id="b" count="3" intent="danger"></prism-badge>',
     );
     expect(
-      await page
-        .locator('#b')
-        .evaluate((el) => el.matches(':state(tone-danger)')),
-    ).toBe(true);
-    expect(await page.locator('#b').getAttribute('data-prism-tone')).toBeNull();
+      await page.locator('#b').evaluate((el) => el.getAttribute('intent')),
+    ).toBe('danger');
   });
 });
 
 axeInThemes(
   'badge',
   `<prism-button variant="ghost">Updates <prism-badge count="12"></prism-badge></prism-button>
-   <prism-badge count="3" tone="danger"></prism-badge>`,
+   <prism-badge count="3" intent="danger"></prism-badge>`,
   setup,
 );

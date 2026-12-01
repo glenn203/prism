@@ -5,6 +5,7 @@ import { SelectionController } from './selection-controller.js';
 import type { PrismCard } from './card.js';
 import type { PrismCardSelect } from './card-select.js';
 import { uniqueId } from '../internal/ids.js';
+import { emit } from '../events.js';
 
 /**
  * Groups selectable cards and owns their selection.
@@ -12,7 +13,7 @@ import { uniqueId } from '../internal/ids.js';
  * @tag prism-card-group
  * @slot - The selectable cards (anywhere below, for example inside a list).
  * @csspart status - The visually hidden live region.
- * @fires prism-selection-change - `detail: { selected: string[], count: number }`.
+ * @fires {CustomEvent<import('../events.js').PrismSelectionChangeDetail>} prism-card-group-selection-change - Selection changed.
  */
 export class PrismCardGroup extends LitElement {
   static override styles: CSSResultGroup = css`
@@ -71,7 +72,7 @@ export class PrismCardGroup extends LitElement {
 
   override connectedCallback(): void {
     super.connectedCallback();
-    this.addEventListener('prism-card-change', this.#onCardChange);
+    this.addEventListener('prism-card-selected-change', this.#onCardChange);
     this.addEventListener('keydown', this.#onKeydown);
     this.#observer = new MutationObserver(() => this.#schedule());
     this.#observer.observe(this, { childList: true, subtree: true });
@@ -79,7 +80,7 @@ export class PrismCardGroup extends LitElement {
   }
   override disconnectedCallback(): void {
     super.disconnectedCallback();
-    this.removeEventListener('prism-card-change', this.#onCardChange);
+    this.removeEventListener('prism-card-selected-change', this.#onCardChange);
     this.removeEventListener('keydown', this.#onKeydown);
     this.#observer?.disconnect();
   }
@@ -183,18 +184,17 @@ export class PrismCardGroup extends LitElement {
     if (changed) this.#changed(true);
   };
 
+  /** @internal */
+  protected emitSelectionChange(selected: string[], count: number): void {
+    emit(this, 'prism-card-group-selection-change', { selected, count });
+  }
+
   #changed(announce: boolean): void {
     this.#sync();
     const count = this.#sel.size;
     if (announce && this.selection === 'multi')
       this.message = count === 0 ? 'None selected' : `${count} selected`;
-    this.dispatchEvent(
-      new CustomEvent('prism-selection-change', {
-        bubbles: true,
-        composed: true,
-        detail: { selected: this.#sel.values, count },
-      }),
-    );
+    this.emitSelectionChange(this.#sel.values, count);
   }
 
   /** Single selection: arrows move and select (APG radio group). */

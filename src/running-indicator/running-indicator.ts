@@ -1,8 +1,8 @@
 import { LitElement, css, html } from 'lit';
 import { property } from 'lit/decorators.js';
-import { tonePalette } from '../internal/tones.js';
+import { intentPalette } from '../internal/tones.js';
+import type { Intent } from '../internal/types.js';
 import { visuallyHidden } from '../internal/visually-hidden.js';
-import type { TagTone } from '../tag/tag.js';
 
 /**
  * Shows that something is running right now: a solid dot that breathes, with
@@ -18,7 +18,7 @@ import type { TagTone } from '../tag/tag.js';
  */
 export class PrismRunningIndicator extends LitElement {
   static override styles = [
-    tonePalette('tone'),
+    intentPalette('intent', 'accent'),
     visuallyHidden,
     css`
       :host {
@@ -36,9 +36,9 @@ export class PrismRunningIndicator extends LitElement {
       :host([hidden]) {
         display: none;
       }
-      /* Dot and ring both use the tone's solid colour. */
+      /* Dot and ring both use the intent's solid colour. */
       :host {
-        --_dot: var(--_tone-high-bg);
+        --_dot: var(--_intent-high-bg);
       }
       [part='base'] {
         display: inline-flex;
@@ -121,7 +121,8 @@ export class PrismRunningIndicator extends LitElement {
   /** Size: sm (16px), md (24px) or lg (40px). */
   @property({ reflect: true }) size: 'sm' | 'md' | 'lg' = 'md';
   /** Colour: accent (default), neutral, info, success, warning or danger. */
-  @property({ reflect: true }) tone: TagTone = 'accent';
+  /** Colour meaning. Default `accent`. */
+  @property({ reflect: true }) intent: Intent = 'accent';
 
   override render() {
     return html`<output part="base">

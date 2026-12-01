@@ -6,15 +6,15 @@ import * as Stories from './tag.stories';
 # Tag
 
 A short label on an item: a category, a keyword or a property, so people can
-find and tell things apart. Colour and weight are `tone` and `emphasis`.
+find and tell things apart. Colour and weight are `intent` and `variant`.
 
 Four behaviors, split by what a person can do (not by colour):
 
 - read-only (default): a label, no click.
 - `dismissible`: a remove button (`Remove tag: {text}`); fires
-  `prism-tag-remove` with `detail: { source }`. The tag does not remove
+  `prism-tag-remove-request` with `detail: { source }`. The tag does not remove
   itself: the app decides.
-- `selectable`: a toggle button (`aria-pressed`); fires `prism-tag-select`.
+- `selectable`: a toggle button (`aria-pressed`); fires `prism-tag-selected-change`.
 - `trigger`: a button that opens something (a Select) and shows a caret in
   the trailing slot; fires `prism-tag-trigger`. It looks like any other Tag.
 
@@ -25,7 +25,7 @@ visible. The full label is always the accessible name. Short labels are
 not cut.
 
 A Tag never navigates. For a link use a link. For a count use Badge. For a
-short status word (Live, Running, Stopped), use Tag with a `tone`.
+short status word (Live, Running, Stopped), use Tag with an `intent`.
 
 Accessibility: the text is the name and the meaning, so colour is never the
 only signal. An icon only helps reading. Interactive tags are at least 24px

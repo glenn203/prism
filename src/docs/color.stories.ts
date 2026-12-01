@@ -340,19 +340,23 @@ const themePanel = (theme: 'light' | 'dark') =>
     </div>
     <div class="c-row">
       <prism-button type="button">Primary</prism-button>
-      <prism-button type="button" variant="secondary">Secondary</prism-button>
+      <prism-button type="button" variant="soft" intent="accent"
+        >Secondary</prism-button
+      >
       <prism-button type="button" variant="outline">Outline</prism-button>
       <prism-button type="button" variant="ghost">Ghost</prism-button>
-      <prism-button type="button" variant="destructive">Delete</prism-button>
+      <prism-button type="button" variant="soft" intent="danger"
+        >Delete</prism-button
+      >
     </div>
     <div class="c-row">
       ${TONES.map(
-        (t) => html`<prism-tag tone=${t} emphasis="low">${t}</prism-tag>`,
+        (t) => html`<prism-tag intent=${t} variant="soft">${t}</prism-tag>`,
       )}
     </div>
     <div class="c-row">
       ${TONES.map(
-        (t) => html`<prism-tag tone=${t} emphasis="high">${t}</prism-tag>`,
+        (t) => html`<prism-tag intent=${t} variant="solid">${t}</prism-tag>`,
       )}
     </div>
     <prism-progress
@@ -360,7 +364,7 @@ const themePanel = (theme: 'light' | 'dark') =>
       value="72"
       max="100"
       show-value
-      tone="accent"
+      intent="accent"
     ></prism-progress>
   </div>`;
 

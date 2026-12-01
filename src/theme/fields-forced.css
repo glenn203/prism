@@ -17,8 +17,7 @@
     prism-text-input,
     prism-password-input,
     prism-search-input,
-    prism-text-area,
-    prism-text-field
+    prism-text-area
   )::part(input),
   prism-select::part(trigger) {
     outline-style: none;
@@ -27,8 +26,7 @@
       prism-text-input,
       prism-password-input,
       prism-search-input,
-      prism-text-area,
-      prism-text-field
+      prism-text-area
     )::part(input):focus,
   prism-select::part(trigger):focus {
     outline: 2px solid Highlight;

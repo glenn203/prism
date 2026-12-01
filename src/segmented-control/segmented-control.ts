@@ -199,12 +199,12 @@ export class PrismSegmentedControl extends FormControl(LitElement) {
 
   override connectedCallback(): void {
     super.connectedCallback();
-    this.addEventListener('prism-segment-change', this.#redraw);
+    this.addEventListener('prism-segment-change', this.#redraw, true);
   }
 
   override disconnectedCallback(): void {
     super.disconnectedCallback();
-    this.removeEventListener('prism-segment-change', this.#redraw);
+    this.removeEventListener('prism-segment-change', this.#redraw, true);
     this.#sizes.disconnect();
     this.#motion.stop();
   }

@@ -32,7 +32,7 @@ const meta: Meta<Args> = {
           >f/2.8</prism-description-list-item
         >
         <prism-description-list-item label="Health"
-          ><prism-tag tone="success"
+          ><prism-tag intent="success"
             >Online</prism-tag
           ></prism-description-list-item
         >

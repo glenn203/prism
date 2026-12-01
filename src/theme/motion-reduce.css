@@ -25,8 +25,7 @@
     prism-password-input,
     prism-search-input,
     prism-otp-input,
-    prism-text-area,
-    prism-text-field
+    prism-text-area
   )::part(input),
   prism-select::part(trigger),
   prism-otp-input::part(cell),
@@ -38,8 +37,7 @@
     prism-text-input,
     prism-password-input,
     prism-search-input,
-    prism-text-area,
-    prism-text-field
+    prism-text-area
   )::part(message-box),
   prism-select::part(message-box),
   prism-otp-input::part(message-box) {

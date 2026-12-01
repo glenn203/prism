@@ -7,7 +7,7 @@ export const shadowControlTheme = css`
     border-color: var(--_border, transparent);
     color: var(--_on);
   }
-  prism-button[variant='secondary']::part(base) {
+  prism-button[variant='soft'][intent='accent']::part(base) {
     --_bg: color-mix(
       in oklch,
       var(--prism-color-bg),
@@ -19,7 +19,7 @@ export const shadowControlTheme = css`
     --_bg-selected: var(--prism-color-surface-pressed);
   }
   @supports not (color: color-mix(in oklch, red, blue)) {
-    prism-button[variant='secondary']::part(base) {
+    prism-button[variant='soft'][intent='accent']::part(base) {
       --_bg: var(--prism-color-surface-hover);
     }
   }

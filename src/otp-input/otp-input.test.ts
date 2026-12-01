@@ -13,7 +13,7 @@ async function setup(page: Page, markup: string) {
   await withTheme(page);
 }
 
-test('OtpInput: one real input with autofill attrs, typing, paste, backspace, prism-otp-complete', async ({
+test('OtpInput: one real input with autofill attrs, typing, paste, backspace, prism-otp-input-complete', async ({
   page,
 }) => {
   await mount(
@@ -41,7 +41,7 @@ test('OtpInput: one real input with autofill attrs, typing, paste, backspace, pr
   await page.evaluate(() =>
     document
       .querySelector('prism-otp-input')!
-      .addEventListener('prism-otp-complete', (e) => {
+      .addEventListener('prism-otp-input-complete', (e) => {
         const w = window as unknown as { done?: unknown[] };
         (w.done ??= []).push((e as CustomEvent).detail);
       }),

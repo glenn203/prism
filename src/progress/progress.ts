@@ -1,14 +1,14 @@
 import { LitElement, css, html, nothing } from 'lit';
 import { property } from 'lit/decorators.js';
-import { tonePalette } from '../internal/tones.js';
+import { intentPalette } from '../internal/tones.js';
+import type { Intent } from '../internal/types.js';
 import { uniqueId } from '../internal/ids.js';
-import type { TagTone } from '../tag/tag.js';
 import { toggleState } from '../internal/states.js';
 import { devError } from '../internal/dev.js';
 
 /**
  * A bar that shows how far something has got. Common props: `value`, `max`,
- * `label`, `tone`.
+ * `label`, `intent`.
  *
  * @tag prism-progress
  * @csspart base - The row (label, value).
@@ -30,7 +30,7 @@ import { devError } from '../internal/dev.js';
  */
 export class PrismProgress extends LitElement {
   static override styles = [
-    tonePalette('tone'),
+    intentPalette('intent', 'accent'),
     css`
       :host {
         /* Progress text: 12/20, weight 400 (the supporting style). */
@@ -140,7 +140,8 @@ export class PrismProgress extends LitElement {
   @property({ attribute: 'value-text' }) valueText = '';
   /** Hides the label from sight (it still names the bar). */
   @property({ type: Boolean, attribute: 'hide-label' }) hideLabel = false;
-  @property({ reflect: true }) tone: TagTone = 'accent';
+  /** Colour meaning. Default `accent`. */
+  @property({ reflect: true }) intent: Intent = 'accent';
 
   readonly #internals = this.attachInternals();
   readonly #id = uniqueId('prism-progress');

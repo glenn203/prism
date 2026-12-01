@@ -68,8 +68,7 @@
     prism-text-input,
     prism-password-input,
     prism-search-input,
-    prism-text-area,
-    prism-text-field
+    prism-text-area
   )::part(input) {
     corner-shape: var(--prism-corner-shape);
     border-radius: calc(var(--prism-radius-5) * var(--prism-corner-scale));

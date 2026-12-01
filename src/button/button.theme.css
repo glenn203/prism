@@ -39,9 +39,9 @@ prism-button:state(pressed)::part(base) {
 }
 /* Variants. Each only names its
  * colours; hover/pressed/selected/disabled come from the shared state layer. */
-/* Secondary: opaque 8% accent tint over the page bg, accent text (the
+/* Soft accent: opaque 8% accent tint over the page bg, accent text (the
  * accent-text role, which is AA on the tint in both themes). */
-prism-button[variant='secondary']::part(base) {
+prism-button[variant='soft'][intent='accent']::part(base) {
   --_bg: color-mix(
     in oklch,
     var(--prism-color-bg),
@@ -53,10 +53,10 @@ prism-button[variant='secondary']::part(base) {
   --_bg-selected: var(--prism-color-surface-pressed);
 }
 @supports not (color: color-mix(in oklch, red, blue)) {
-  prism-button[variant='secondary']::part(base) {
+  prism-button[variant='soft'][intent='accent']::part(base) {
     --_bg: var(--prism-color-surface-hover);
   }
-  prism-button[variant='destructive']::part(base) {
+  prism-button[variant='soft'][intent='danger']::part(base) {
     --_bg: var(--prism-color-error-surface);
   }
 }
@@ -69,10 +69,10 @@ prism-button[variant='ghost']::part(base) {
   --_bg-selected: var(--prism-color-surface-pressed);
   --_border: transparent;
 }
-/* Destructive: the error box's soft tint, made opaque. An srgb mix of the
+/* Soft danger: the error box's soft tint, made opaque. An srgb mix of the
  * error-surface base over color-bg is exactly what the 8% translucent
  * error-surface composites to, so the button matches the error box. */
-prism-button[variant='destructive']::part(base) {
+prism-button[variant='soft'][intent='danger']::part(base) {
   --_bg: color-mix(
     in srgb,
     var(--prism-color-bg),
@@ -107,13 +107,14 @@ prism-button::part(base):focus-visible {
       var(--prism-focus-halo);
 }
 /* Disabled: shared inert look, no state-layer change. Ghost stays
- * transparent and borderless. */
-prism-button:state(disabled)::part(base) {
+ * transparent and borderless. Selectors include [variant][intent] so they
+ * beat the two-attribute variant rules. */
+prism-button[variant][intent]:state(disabled)::part(base) {
   --_bg: var(--prism-color-surface);
   --_on: var(--prism-color-text-muted);
   --_border: var(--prism-color-border);
 }
-prism-button[variant='ghost']:state(disabled)::part(base) {
+prism-button[variant='ghost'][intent]:state(disabled)::part(base) {
   --_bg: transparent;
   --_border: transparent;
 } /* prism-theme-section: reduce */

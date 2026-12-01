@@ -7,7 +7,7 @@ interface Args {
   value: number;
   max: number;
   showValue: boolean;
-  tone: 'neutral' | 'info' | 'success' | 'warning' | 'danger' | 'accent';
+  intent: 'neutral' | 'info' | 'success' | 'warning' | 'danger' | 'accent';
 }
 
 const meta: Meta<Args> = {
@@ -18,22 +18,22 @@ const meta: Meta<Args> = {
     value: 60,
     max: 100,
     showValue: true,
-    tone: 'neutral',
+    intent: 'neutral',
   },
   argTypes: {
-    tone: {
+    intent: {
       control: 'select',
       options: ['neutral', 'info', 'success', 'warning', 'danger', 'accent'],
     },
   },
-  render: ({ label, value, max, showValue, tone }) =>
+  render: ({ label, value, max, showValue, intent }) =>
     html`<div style="max-inline-size:320px">
       <prism-progress
         label=${label}
         value=${value}
         max=${max}
         ?show-value=${showValue}
-        tone=${tone}
+        intent=${intent}
       ></prism-progress>
     </div>`,
 };
@@ -78,7 +78,7 @@ export const Tones: Story = {
           html`<prism-progress
             label=${t}
             value="64"
-            tone=${t}
+            intent=${t}
             show-value
           ></prism-progress>`,
       )}

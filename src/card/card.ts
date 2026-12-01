@@ -9,6 +9,7 @@ import { devError, type CardCapabilities } from './card-slots.js';
 import { cardStyles } from './card-styles.js';
 import { CardSlotsController } from './card-slots-controller.js';
 import { CollapseController } from './collapse-controller.js';
+import { emit } from '../events.js';
 import {
   CARD_NARROW_PX,
   CARD_TYPES,
@@ -38,7 +39,8 @@ export { CARD_NARROW_PX, COLLAPSIBLE_MAX_DEPTH, type CardType };
  * @cssstate grabbable - The card body can start a reorder drag.
  * @cssstate dragging - The card is the current reorder drag source.
  * @cssstate flash - The card just landed after a move.
- * @fires prism-card-open-change - A collapsible card opened or closed. `detail: { open }`.
+ * @fires {CustomEvent<import('../events.js').PrismCardOpenChangeDetail>} prism-card-open-change - A collapsible card opened or closed.
+ * @fires {CustomEvent<import('../events.js').PrismCardSelectedChangeDetail>} prism-card-selected-change - Selection changed.
  */
 export class PrismCard extends LitElement {
   static override shadowRootOptions: ShadowRootInit = {
@@ -104,8 +106,8 @@ export class PrismCard extends LitElement {
   @property({ type: Boolean, reflect: true }) raised = false;
 
   /**
-   * A standalone task card: its footer may hold one primary button. Without
-   * it the footer takes ghost and secondary only.
+   * A standalone task card: its footer may hold one solid button. Without
+   * it the footer takes ghost and soft only.
    */
   @property({ type: Boolean, reflect: true }) standalone = false;
 
@@ -220,7 +222,6 @@ export class PrismCard extends LitElement {
     this.addEventListener('focusin', this.#onFocusIn);
     this.addEventListener('focusout', this.#onFocusOut);
     this.addEventListener('click', this.#onClick);
-    this.addEventListener('prism-card-toggle', this.#onToggle);
   }
 
   override disconnectedCallback(): void {
@@ -231,7 +232,6 @@ export class PrismCard extends LitElement {
     this.removeEventListener('focusin', this.#onFocusIn);
     this.removeEventListener('focusout', this.#onFocusOut);
     this.removeEventListener('click', this.#onClick);
-    this.removeEventListener('prism-card-toggle', this.#onToggle);
   }
 
   override willUpdate(changed: Map<PropertyKey, unknown>): void {
@@ -329,29 +329,29 @@ export class PrismCard extends LitElement {
       return;
     const select = this.#select;
     if (!select || event.composedPath().includes(select)) return; // the control handles itself
-    select.dispatchEvent(
-      new CustomEvent('prism-card-toggle', {
-        bubbles: true,
-        composed: true,
-        detail: { checked: !this.selected },
-      }),
-    );
+    this.toggleFromControl(!this.selected);
   };
 
-  /** The control changed. Standalone cards flip; a group takes over. */
-  #onToggle = (event: Event): void => {
-    const detail = (event as CustomEvent<{ checked: boolean }>).detail;
-    this.dispatchEvent(
-      new CustomEvent('prism-card-change', {
-        bubbles: true,
-        composed: true,
-        detail: { value: this.value, selected: detail.checked, card: this },
-      }),
-    );
-    // Without a group nothing else will update us.
+  /** The title of a collapsible card asked to flip open. */
+  toggleOpen(): void {
+    this.#collapse.toggle();
+  }
+
+  /**
+   * The selection control (or a choice-card click) changed. Standalone
+   * cards flip; a group takes over.
+   *
+   * @internal
+   */
+  toggleFromControl(checked: boolean): void {
+    emit(this, 'prism-card-selected-change', {
+      value: this.value,
+      selected: checked,
+      card: this,
+    });
     if (!this.closest('prism-card-group, prism-card-list'))
-      this.selected = detail.checked;
-  };
+      this.selected = checked;
+  }
 
   override render() {
     const showState = !this.busy && this.hasState;

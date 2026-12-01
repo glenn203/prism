@@ -9,6 +9,7 @@ import {
   textRole,
 } from '../internal/control-styles.js';
 import { stateLayer } from '../internal/state-layer.js';
+import type { Intent, Variant } from '../internal/types.js';
 
 /**
  * A headless button. Renders a native `<button>` in shadow DOM and joins the
@@ -68,16 +69,19 @@ export class PrismButton extends ButtonBase {
   ];
 
   /**
-   * Visual emphasis. Unset = `primary`. Headless: only the opt-in theme
-   * paints variants.
-   * - `primary` solid accent (default)
-   * - `secondary` accent tint with accent text
+   * Visual weight. Headless: only the opt-in theme paints variants.
+   * - `solid` filled (default, with `intent="accent"`)
+   * - `soft` tinted fill
    * - `ghost` transparent, no border
    * - `outline` transparent with a border
-   * - `destructive` error-box tint with dark red text
    */
-  @property({ reflect: true }) variant?:
-    'primary' | 'secondary' | 'ghost' | 'outline' | 'destructive';
+  @property({ reflect: true }) variant: Variant = 'solid';
+
+  /**
+   * Colour meaning. Default `accent`. Use `danger` with `variant="soft"`
+   * for the former `destructive` look.
+   */
+  @property({ reflect: true }) intent: Intent = 'accent';
 
   override render() {
     return html`<button

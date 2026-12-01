@@ -32,7 +32,7 @@ test.describe('prism-tag-group', () => {
       `<prism-tag-group id="g" label="Lens coatings">
         <prism-tag>Anti-glare</prism-tag>
         <prism-tag>Blue-light</prism-tag>
-        <prism-tag tone="info">Polarized</prism-tag>
+        <prism-tag intent="info">Polarized</prism-tag>
       </prism-tag-group>`,
     );
     expect(errors).toEqual([]);
@@ -116,7 +116,7 @@ test.describe('prism-tag-group', () => {
     await page.evaluate(() => {
       document
         .getElementById('g')!
-        .addEventListener('prism-tag-remove', (e) => {
+        .addEventListener('prism-tag-remove-request', (e) => {
           (e.target as HTMLElement).remove();
         });
     });
@@ -155,7 +155,7 @@ test.describe('prism-tag-group', () => {
     await page.evaluate(() => {
       document
         .getElementById('g')!
-        .addEventListener('prism-tag-remove', (e) => {
+        .addEventListener('prism-tag-remove-request', (e) => {
           (e.target as HTMLElement).remove();
         });
     });

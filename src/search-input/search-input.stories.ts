@@ -28,8 +28,8 @@ const meta: Meta<Args> = {
         placeholder=${placeholder}
         value=${value}
         ?disabled=${disabled}
-        @prism-search=${(e: CustomEvent<{ value: string }>) =>
-          console.log('search', e.detail.value)}
+        @prism-search-input-submit=${(e: CustomEvent<{ value: string }>) =>
+          console.log('submit', e.detail.value)}
       ></prism-search-input>
     </div>`,
 };

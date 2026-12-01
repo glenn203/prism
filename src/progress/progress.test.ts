@@ -136,7 +136,7 @@ test.describe('prism-progress', () => {
   test('fill and track are painted and differ', async ({ page }) => {
     await setup(
       page,
-      '<prism-progress id="p" label="X" value="50" tone="success"></prism-progress>',
+      '<prism-progress id="p" label="X" value="50" intent="success"></prism-progress>',
     );
     const c = await page.locator('#p').evaluate((el) => {
       const f = getComputedStyle(
@@ -201,7 +201,7 @@ test.describe('prism-progress', () => {
   }) => {
     await setup(
       page,
-      '<div style="width:300px"><prism-progress id="p" label="X" value="60" tone="success"></prism-progress></div>',
+      '<div style="width:300px"><prism-progress id="p" label="X" value="60" intent="success"></prism-progress></div>',
     );
     await page.emulateMedia({ reducedMotion: 'reduce' });
     const g = await page.locator('#p').evaluate((el) => {

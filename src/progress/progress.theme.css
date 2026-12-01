@@ -23,23 +23,23 @@ prism-progress::part(track)::after {
   pointer-events: none;
 }
 prism-progress::part(fill) {
-  background-color: var(--_tone-high-bg);
+  background-color: var(--_intent-high-bg);
 }
 /* The fill is a comet. Three background layers, top to bottom:
    1. head: a small bright ellipse on the leading (right) edge;
-   2. tail: the tone colour, strongest at the edge, fading toward the left;
+   2. tail: the intent colour, strongest at the edge, fading toward the left;
    3. base: linear, lifted toward white at the left, the full tone at the right.
-   A soft glow follows the leading edge. Plain tone colour where color-mix() is
+   A soft glow follows the leading edge. Plain intent colour where color-mix() is
    missing. Light mixes little white in the head so the last 14px hold 3:1 on
    the track; dark mixes a lot (see the progress tokens). */
 @supports (color: color-mix(in oklch, red, blue)) {
   prism-progress::part(fill) {
     --_tail-layer: radial-gradient(
       ellipse 100% 55% at 100% 50%,
-      var(--_tone-high-bg) 0%,
+      var(--_intent-high-bg) 0%,
       color-mix(
           in oklch,
-          var(--_tone-high-bg) var(--prism-progress-tail-alpha, 70%),
+          var(--_intent-high-bg) var(--prism-progress-tail-alpha, 70%),
           transparent
         )
         60%,
@@ -52,7 +52,7 @@ prism-progress::part(fill) {
         color-mix(
             in oklch,
             var(--prism-color-lift) var(--prism-progress-head-mix, 16%),
-            var(--_tone-high-bg)
+            var(--_intent-high-bg)
           )
           0%,
         color-mix(
@@ -69,9 +69,9 @@ prism-progress::part(fill) {
         color-mix(
           in oklch,
           var(--prism-color-lift) var(--prism-progress-fill-lift, 30%),
-          var(--_tone-high-bg)
+          var(--_intent-high-bg)
         ),
-        var(--_tone-high-bg)
+        var(--_intent-high-bg)
       );
     /* Head and base fill the box; the tail is as long as the fill, up to 280px,
        pinned to the leading edge. */
@@ -87,7 +87,7 @@ prism-progress::part(fill) {
     box-shadow: 4px 0 10px -2px
       color-mix(
         in oklch,
-        var(--_tone-high-bg) var(--prism-progress-glow-alpha, 45%),
+        var(--_intent-high-bg) var(--prism-progress-glow-alpha, 45%),
         transparent
       );
   }

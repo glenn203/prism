@@ -5,15 +5,29 @@ export { PrismPasswordInput } from './password-input/password-input.js';
 export { PrismSearchInput } from './search-input/search-input.js';
 export { PrismOtpInput } from './otp-input/otp-input.js';
 export { PrismTextArea } from './text-area/text-area.js';
-/** @deprecated Use PrismTextInput. */
-export { PrismTextField } from './text-field/text-field.js';
 export { PrismSelect } from './select/select.js';
 export { PrismOption } from './option/option.js';
 export { PrismIconButton } from './icon-button/icon-button.js';
 export { PrismMenu } from './menu/menu.js';
 export { PrismMenuItem } from './menu/menu-item.js';
 export { PrismTag } from './tag/tag.js';
-export type { TagTone, TagRemoveSource } from './tag/tag.js';
+export type { TagRemoveSource } from './tag/tag.js';
+export type { Intent, Variant, Size } from './internal/types.js';
+export type {
+  PrismEventMap,
+  PrismMenuSelectDetail,
+  PrismOtpInputCompleteDetail,
+  PrismSearchInputSubmitDetail,
+  PrismTagRemoveRequestDetail,
+  PrismTagSelectedChangeDetail,
+  PrismCardOpenChangeDetail,
+  PrismCardSelectedChangeDetail,
+  PrismSelectionChangeDetail,
+  PrismCardListPageChangeDetail,
+  PrismCardListReorderDetail,
+  PrismCardListReorderRevertDetail,
+  PrismTagRemoveSource,
+} from './events.js';
 export { PrismTagGroup } from './tag-group/tag-group.js';
 export { tagMessages } from './internal/tag-messages.js';
 export { PrismBadge } from './badge/badge.js';

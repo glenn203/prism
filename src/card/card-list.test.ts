@@ -225,14 +225,14 @@ import { axBusy, axRole, cardListPosition, menuItem } from '../../test/ax.js';
       ).toHaveCount(1);
     });
 
-    test('Next fires prism-card-list-page with the new page', async ({
+    test('Next fires prism-card-list-page-change with the new page', async ({
       page,
     }) => {
       await setup(page, LIST(ids(1, 24), 'total="100"'));
       await page.evaluate(() => {
         const w = window as unknown as { log: unknown[] };
         w.log = [];
-        document.addEventListener('prism-card-list-page', (e) =>
+        document.addEventListener('prism-card-list-page-change', (e) =>
           w.log.push((e as CustomEvent).detail),
         );
       });
@@ -250,7 +250,7 @@ import { axBusy, axRole, cardListPosition, menuItem } from '../../test/ax.js';
       await page.evaluate(() => {
         const w = window as unknown as { log: unknown[] };
         w.log = [];
-        document.addEventListener('prism-card-list-page', (e) =>
+        document.addEventListener('prism-card-list-page-change', (e) =>
           w.log.push((e as CustomEvent).detail),
         );
       });
@@ -280,7 +280,10 @@ import { axBusy, axRole, cardListPosition, menuItem } from '../../test/ax.js';
       await page.evaluate(() => {
         const w = window as unknown as { more: number };
         w.more = 0;
-        document.addEventListener('prism-card-list-load-more', () => w.more++);
+        document.addEventListener(
+          'prism-card-list-load-more-request',
+          () => w.more++,
+        );
       });
       await page.getByRole('button', { name: 'Load more' }).click();
       expect(
@@ -361,7 +364,7 @@ import { axBusy, axRole, cardListPosition, menuItem } from '../../test/ax.js';
       await page.evaluate(() => {
         const w = window as unknown as { log: unknown[] };
         w.log = [];
-        document.addEventListener('prism-selection-change', (e) =>
+        document.addEventListener('prism-card-list-selection-change', (e) =>
           w.log.push((e as CustomEvent).detail),
         );
       });
@@ -508,7 +511,7 @@ import { axBusy, axRole, cardListPosition, menuItem } from '../../test/ax.js';
         const w = window as unknown as { hit: number };
         w.hit = 0;
         document.addEventListener(
-          'prism-card-list-clear-filters',
+          'prism-card-list-clear-filters-request',
           () => w.hit++,
         );
       });
@@ -533,7 +536,10 @@ import { axBusy, axRole, cardListPosition, menuItem } from '../../test/ax.js';
       await page.evaluate(() => {
         const w = window as unknown as { hit: number };
         w.hit = 0;
-        document.addEventListener('prism-card-list-retry', () => w.hit++);
+        document.addEventListener(
+          'prism-card-list-retry-request',
+          () => w.hit++,
+        );
       });
       await page.getByRole('button', { name: 'Retry' }).click();
       expect(
@@ -546,7 +552,7 @@ import { axBusy, axRole, cardListPosition, menuItem } from '../../test/ax.js';
     }) => {
       await setup(
         page,
-        `<prism-card-list id="l" label="Resources">${card('a')}${card('b').replace('<p>Updated 4 min ago</p>', '<div slot="state"><p>This resource failed to load.</p><prism-button type="button" variant="secondary">Retry</prism-button></div>')}${card('c')}</prism-card-list>`,
+        `<prism-card-list id="l" label="Resources">${card('a')}${card('b').replace('<p>Updated 4 min ago</p>', '<div slot="state"><p>This resource failed to load.</p><prism-button type="button" variant="soft" intent="accent">Retry</prism-button></div>')}${card('c')}</prism-card-list>`,
       );
       await expect(page.getByRole('button', { name: 'Retry' })).toHaveCount(1);
       await expect(
@@ -578,7 +584,7 @@ import { axBusy, axRole, cardListPosition, menuItem } from '../../test/ax.js';
     }) => {
       await setup(
         page,
-        `<prism-button variant="secondary" id="ref-retry">Retry</prism-button>
+        `<prism-button variant="soft" intent="accent" id="ref-retry">Retry</prism-button>
          <prism-button variant="ghost" disabled id="ref-prev">Previous</prism-button>
          <prism-card-skeleton variant="card" shape="card" id="ref-sk"></prism-card-skeleton>
          <prism-card-list id="l" label="Resources" state="error" state-message="The resources service is down."></prism-card-list>
@@ -1097,7 +1103,7 @@ import { axBusy, axRole, cardListPosition, menuItem } from '../../test/ax.js';
       await page.evaluate(() => {
         const w = window as unknown as { log: unknown[] };
         w.log = [];
-        document.addEventListener('prism-card-reorder', (e) => {
+        document.addEventListener('prism-card-list-reorder', (e) => {
           const d = (
             e as CustomEvent<{ value: string; from: number; to: number }>
           ).detail;
@@ -1441,7 +1447,7 @@ import { axBusy, axRole, cardListPosition, menuItem } from '../../test/ax.js';
       await page.evaluate(() => {
         const w = window as unknown as { failed: string[] };
         w.failed = [];
-        document.addEventListener('prism-card-reorder-failed', (e) =>
+        document.addEventListener('prism-card-list-reorder-revert', (e) =>
           w.failed.push((e as CustomEvent<{ value: string }>).detail.value),
         );
       });

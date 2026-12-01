@@ -418,7 +418,7 @@ test('components consume elevation tokens, no hard-coded shadows', () => {
   );
   for (const m of block.matchAll(/box-shadow:\s*([^;]+);/g))
     assert.ok(
-      /var\(--prism-elevation-(default|hover|track)|var\(--_(elev|sh-sel|sh-focus|focus-ring)|--prism-focus-ring|--prism-color-focus-ring|^4px 0 10px -2px\s+color-mix\(\s*in oklch,\s*var\(--_tone-high-bg\)\s+var\(--prism-progress-glow-alpha|^none$/.test(
+      /var\(--prism-elevation-(default|hover|track)|var\(--_(elev|sh-sel|sh-focus|focus-ring)|--prism-focus-ring|--prism-color-focus-ring|^4px 0 10px -2px\s+color-mix\(\s*in oklch,\s*var\(--_intent-high-bg\)\s+var\(--prism-progress-glow-alpha|^none$/.test(
         m[1].trim(),
       ),
       `unexpected shadow: ${m[1]}`,
@@ -815,7 +815,7 @@ const fillOfX = (bgKey, onKey, p) =>
 const MATRIX = [
   ['button', 'color.accent', 'color.on-accent', [['color.on-accent', 'text']]],
   [
-    'secondary',
+    'soft accent',
     ['color.bg', 'color.accent', 0.08],
     'color.accent-text',
     [['color.accent-text', 'text']],
@@ -830,7 +830,7 @@ const MATRIX = [
     ],
   ],
   [
-    'destructive',
+    'soft danger',
     ['color.bg', 'color.error-surface-base', 0.08, 'srgb'],
     'color.on-error-surface',
     [['color.on-error-surface', 'text']],
@@ -996,7 +996,7 @@ test('matrix report: disabled (exempt) numbers', () => {
       ratio(srgb(tok('color.border')), srgb(tok('color.bg'))),
     ],
     [
-      'destructive rest vs error box over bg: max sRGB channel diff (0-255)',
+      'soft danger rest vs error box over bg: max sRGB channel diff (0-255)',
       Math.max(
         ...srgb(
           baseOf(['color.bg', 'color.error-surface-base', 0.08, 'srgb']),

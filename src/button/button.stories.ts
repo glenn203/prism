@@ -5,7 +5,8 @@ import './define.js';
 interface Args {
   label: string;
   type: 'button' | 'submit' | 'reset';
-  variant: 'primary' | 'secondary' | 'ghost' | 'outline' | 'destructive';
+  variant: 'solid' | 'soft' | 'ghost' | 'outline';
+  intent: 'neutral' | 'accent' | 'info' | 'success' | 'warning' | 'danger';
   size: 'sm' | 'md' | 'lg';
   disabled: boolean;
   pressed?: boolean;
@@ -19,7 +20,8 @@ const meta: Meta<Args> = {
   args: {
     label: 'Save',
     type: 'button',
-    variant: 'primary',
+    variant: 'solid',
+    intent: 'accent',
     size: 'md',
     disabled: false,
     pressed: false,
@@ -28,14 +30,19 @@ const meta: Meta<Args> = {
     type: { control: 'inline-radio', options: ['button', 'submit', 'reset'] },
     variant: {
       control: 'select',
-      options: ['primary', 'secondary', 'ghost', 'outline', 'destructive'],
+      options: ['solid', 'soft', 'ghost', 'outline'],
+    },
+    intent: {
+      control: 'select',
+      options: ['neutral', 'accent', 'info', 'success', 'warning', 'danger'],
     },
     size: { control: 'inline-radio', options: ['sm', 'md', 'lg'] },
   },
-  render: ({ label, type, variant, size, disabled, pressed }) =>
+  render: ({ label, type, variant, intent, size, disabled, pressed }) =>
     html`<prism-button
       type=${type}
       variant=${variant}
+      intent=${intent}
       size=${size}
       ?disabled=${disabled}
       .pressed=${pressed}
@@ -71,11 +78,11 @@ export const Sizes: Story = {
 };
 
 const VARIANTS = [
-  'primary',
-  'secondary',
-  'ghost',
-  'outline',
-  'destructive',
+  { label: 'solid accent', variant: 'solid', intent: 'accent' },
+  { label: 'soft accent', variant: 'soft', intent: 'accent' },
+  { label: 'ghost', variant: 'ghost', intent: 'neutral' },
+  { label: 'outline', variant: 'outline', intent: 'neutral' },
+  { label: 'soft danger', variant: 'soft', intent: 'danger' },
 ] as const;
 
 /** Each variant at rest, selected (a pressed toggle) and disabled. */
@@ -87,12 +94,25 @@ export const Variants: Story = {
     >
       ${VARIANTS.map(
         (v) =>
-          html`<prism-button variant=${v} type="button">${v}</prism-button>
-            <prism-button variant=${v} type="button" pressed
-              >${v} selected</prism-button
+          html`<prism-button
+              variant=${v.variant}
+              intent=${v.intent}
+              type="button"
+              >${v.label}</prism-button
             >
-            <prism-button variant=${v} type="button" disabled
-              >${v} disabled</prism-button
+            <prism-button
+              variant=${v.variant}
+              intent=${v.intent}
+              type="button"
+              pressed
+              >${v.label} selected</prism-button
+            >
+            <prism-button
+              variant=${v.variant}
+              intent=${v.intent}
+              type="button"
+              disabled
+              >${v.label} disabled</prism-button
             >`,
       )}
     </div>`,

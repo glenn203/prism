@@ -7,6 +7,6 @@
 /* prism-theme-section: default */
 /* ---------- Badge ---------- */
 prism-badge::part(base) {
-  background-color: var(--_tone-high-bg);
-  color: var(--_tone-high-fg);
+  background-color: var(--_intent-high-bg);
+  color: var(--_intent-high-fg);
 }

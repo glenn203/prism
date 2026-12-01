@@ -18,10 +18,7 @@ interface Args {
 
 const reference = { parameters: { controls: { disable: true } } };
 
-/**
- * Single-line input for text, email, url and tel. `<prism-text-field>` is a
- * deprecated alias.
- */
+/** Single-line input for text, email, url and tel. */
 const meta: Meta<Args> = {
   title: 'Forms/Text input',
   component: 'prism-text-input',

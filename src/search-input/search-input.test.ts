@@ -38,7 +38,7 @@ test('SearchInput: searchbox role, clear button, Escape, search event', async ({
   await page.evaluate(() =>
     document
       .querySelector('prism-search-input')!
-      .addEventListener('search', (e) => {
+      .addEventListener('prism-search-input-submit', (e) => {
         (window as unknown as { got: unknown }).got = (e as CustomEvent).detail;
       }),
   );
@@ -59,7 +59,7 @@ test('SearchInput: cancelling search skips form submit', async ({ page }) => {
   await page.evaluate(() =>
     document
       .querySelector('prism-search-input')!
-      .addEventListener('search', (e) => e.preventDefault()),
+      .addEventListener('prism-search-input-submit', (e) => e.preventDefault()),
   );
   await page.getByRole('searchbox').fill('x');
   await page.keyboard.press('Enter');

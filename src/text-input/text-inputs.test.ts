@@ -209,20 +209,6 @@ test('TextInput: type, inputmode, pattern, min/maxlength, autocomplete passthrou
   expect(mismatch).toBe(true);
 });
 
-test('deprecated prism-text-field is a TextInput alias', async ({ page }) => {
-  await mount(
-    page,
-    `<prism-text-field label="Old" value="v"></prism-text-field>`,
-  );
-  const isTI = await page.evaluate(
-    () =>
-      document.querySelector('prism-text-field') instanceof
-      customElements.get('prism-text-input')!,
-  );
-  expect(isTI).toBe(true);
-  await expect(page.getByRole('textbox', { name: 'Old' })).toHaveValue('v');
-});
-
 test('densities × sizes: every control (and OTP box) matches the control-height token', async ({
   page,
 }) => {

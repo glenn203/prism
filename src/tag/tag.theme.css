@@ -5,25 +5,25 @@
  */
 
 /* prism-theme-section: default */
-/* Tag, Badge and Progress read --_tone-low-bg, --_tone-low-fg, --_tone-high-bg
- * and --_tone-high-fg from their host. src/internal/tones.ts sets them from the
- * tone colour roles in the tokens, so they follow the theme. */
-/* ---------- Tag (emphasis, tone) ---------- */
+/* Tag, Badge and Progress read --_intent-low-bg, --_intent-low-fg, --_intent-high-bg
+ * and --_intent-high-fg from their host. src/internal/tones.ts sets them from the
+ * intent colour roles in the tokens, so they follow the theme. */
+/* ---------- Tag (variant, intent) ---------- */
 prism-tag::part(base) {
-  --_bg: var(--_tone-low-bg);
-  --_on: var(--_tone-low-fg);
+  --_bg: var(--_intent-low-bg);
+  --_on: var(--_intent-low-fg);
   background-color: var(--_bg);
   color: var(--_on);
   outline: 2px solid transparent; /* forced-colors fallback */
   outline-offset: var(--prism-focus-ring-offset);
 }
-prism-tag[emphasis='high']::part(base) {
-  --_bg: var(--_tone-high-bg);
-  --_on: var(--_tone-high-fg);
+prism-tag[variant='solid']::part(base) {
+  --_bg: var(--_intent-high-bg);
+  --_on: var(--_intent-high-fg);
 }
-prism-tag[emphasis='ghost']::part(base) {
+prism-tag[variant='ghost']::part(base) {
   --_bg: transparent;
-  --_on: var(--_tone-low-fg);
+  --_on: var(--_intent-low-fg);
 }
 /* Selected: a solid border in the text colour as well as the fill, so it is
    never colour alone. */

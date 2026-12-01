@@ -94,7 +94,7 @@ import { needsBaseSelect } from '../../test/select.js';
     expect(await read('#light', 'color-scheme')).toBe('light');
   });
 
-  test('primary button: near-white text on near-black in light, ink on near-white in dark', async ({
+  test('solid accent button: near-white text on near-black in light, ink on near-white in dark', async ({
     page,
   }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' }); // no colour transition mid-read
@@ -120,7 +120,7 @@ import { needsBaseSelect } from '../../test/select.js';
     expect(dark.bg).toBe(await literal(page, 'oklch(0.985 0.004 255)')); // near-white
   });
 
-  test('the opt-in accent layer restores the spectral accent on a primary button', async ({
+  test('the opt-in accent layer restores the spectral accent on a solid accent button', async ({
     page,
   }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });

@@ -4,7 +4,7 @@ import './define.js';
 import '../text-input/define.js';
 
 interface Args {
-  intent: 'error' | 'info';
+  intent: 'danger' | 'info';
   placement: 'top' | 'bottom';
   announce: 'polite' | 'assertive' | 'off';
   message: string;
@@ -16,13 +16,13 @@ const meta: Meta<Args> = {
   title: 'Feedback/Message box',
   component: 'prism-message-box',
   args: {
-    intent: 'error',
+    intent: 'danger',
     placement: 'bottom',
     announce: 'polite',
     message: 'Enter a focal length.',
   },
   argTypes: {
-    intent: { control: 'inline-radio', options: ['error', 'info'] },
+    intent: { control: 'inline-radio', options: ['danger', 'info'] },
     placement: { control: 'inline-radio', options: ['top', 'bottom'] },
     announce: {
       control: 'inline-radio',
@@ -62,7 +62,7 @@ const meta: Meta<Args> = {
 export default meta;
 type Story = StoryObj<Args>;
 
-/** After the neighbor, in the error colours. */
+/** After the neighbor, in the danger colours. */
 export const Default: Story = { ...reference };
 
 /** `top` goes before the neighbor in the DOM; `bottom` goes after. */
@@ -71,7 +71,7 @@ export const Placement: Story = {
   render: () => html`
     <div style="display:grid;gap:24px;max-inline-size:20rem">
       <div>
-        <prism-message-box placement="top" intent="error"
+        <prism-message-box placement="top" intent="danger"
           >Aperture is wide.</prism-message-box
         >
         <div
@@ -86,7 +86,7 @@ export const Placement: Story = {
         >
           Optical plate
         </div>
-        <prism-message-box placement="bottom" intent="error"
+        <prism-message-box placement="bottom" intent="danger"
           >Focus is soft.</prism-message-box
         >
       </div>
@@ -94,7 +94,7 @@ export const Placement: Story = {
   `,
 };
 
-/** Error uses the error surface. Info uses the neutral tint and muted text. Neither draws a border. */
+/** Danger uses the error surface. Info uses the neutral tint and muted text. Neither draws a border. */
 export const Intent: Story = {
   ...reference,
   render: () => html`
@@ -105,7 +105,7 @@ export const Intent: Story = {
         >
           Optical plate
         </div>
-        <prism-message-box intent="error">Out of focus.</prism-message-box>
+        <prism-message-box intent="danger">Out of focus.</prism-message-box>
       </div>
       <div>
         <div

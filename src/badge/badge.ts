@@ -1,8 +1,8 @@
 import { LitElement, css, html } from 'lit';
 import { property } from 'lit/decorators.js';
-import { TONE_VALUES, toneStatePalette } from '../internal/tones.js';
+import { intentPalette } from '../internal/tones.js';
+import type { Intent } from '../internal/types.js';
 import { visuallyHidden } from '../internal/visually-hidden.js';
-import type { TagTone } from '../tag/tag.js';
 import { toggleState } from '../internal/states.js';
 
 /**
@@ -12,11 +12,10 @@ import { toggleState } from '../internal/states.js';
  * @tag prism-badge
  * @csspart base - The badge box.
  * @cssstate empty - A zero count that is hidden.
- * @cssstate tone-accent - Effective tone (also tone-neutral, tone-info, tone-success, tone-warning, tone-danger).
  */
 export class PrismBadge extends LitElement {
   static override styles = [
-    toneStatePalette(),
+    intentPalette('intent', 'accent'),
     visuallyHidden,
     css`
       :host {
@@ -59,22 +58,14 @@ export class PrismBadge extends LitElement {
   @property({ type: Number }) max = 99;
   /** Show a zero. Off by default (a zero badge is hidden). */
   @property({ type: Boolean, attribute: 'show-zero' }) showZero = false;
-  /** Colour family. Defaults to accent. */
-  @property({ reflect: true }) tone?: TagTone;
+  /** Colour meaning. Default `accent`. */
+  @property({ reflect: true }) intent: Intent = 'accent';
 
   readonly #internals = this.attachInternals();
-
-  /** The tone in effect. */
-  get effectiveTone(): TagTone {
-    return this.tone ?? 'accent';
-  }
 
   override willUpdate(): void {
     const empty = this.count <= 0 && !this.showZero;
     toggleState(this.#internals, 'empty', empty);
-    const tone = this.effectiveTone;
-    for (const t of TONE_VALUES)
-      toggleState(this.#internals, `tone-${t}`, t === tone);
   }
 
   override render() {

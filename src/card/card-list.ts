@@ -17,6 +17,7 @@ import {
   type ListState,
 } from './card-list-chrome.js';
 import { CardListReorderController, moveSpecs } from './card-list-reorder.js';
+import { emit } from '../events.js';
 
 export { moveSpecs };
 export { CARD_LIST_PAGE_SIZES, type CardListPageSize };
@@ -34,7 +35,7 @@ export const CARD_LIST_MIN_PX = 280;
  *   Every card also gets Move items (top, up, down, bottom; start, earlier,
  *   later, end in a grid) in its overflow menu, or in the handle itself when it
  *   has no overflow menu, so nothing needs a drag (WCAG 2.5.7). The list
- *   announces moves in one polite live region and fires `prism-card-reorder`;
+ *   announces moves in one polite live region and fires `prism-card-list-reorder`;
  *   call `rollback()` if saving fails. `reorder-group` lets cards cross lists.
  *
  * @slot - The cards, all of one type with the same slots.
@@ -46,15 +47,24 @@ export const CARD_LIST_MIN_PX = 280;
  * @csspart busy - The quiet busy line while refreshing.
  * @csspart drop-line - The drop indicator (a line between cards).
  * @csspart drop-dot - The dot at the start of the drop line.
- * @fires prism-card-list-page - Pager used. `detail: { page, pageSize }`.
- * @fires prism-card-list-load-more - Load more pressed.
- * @fires prism-card-list-retry - Retry pressed in the error state.
- * @fires prism-card-list-clear-filters - Clear filters pressed in no-matches.
- * @fires prism-card-reorder - A card moved. `detail: { value, card, from, to, fromList, toList }` (1-based positions).
- * @fires prism-card-reorder-failed - `rollback()` put a card back; the page can announce it.
+ * @fires {CustomEvent<import('../events.js').PrismCardListPageChangeDetail>} prism-card-list-page-change - Pager used.
+ * @fires prism-card-list-load-more-request - Load more pressed.
+ * @fires prism-card-list-retry-request - Retry pressed in the error state.
+ * @fires prism-card-list-clear-filters-request - Clear filters pressed in no-matches.
+ * @fires {CustomEvent<import('../events.js').PrismCardListReorderDetail>} prism-card-list-reorder - A card moved (1-based positions).
+ * @fires {CustomEvent<import('../events.js').PrismCardListReorderRevertDetail>} prism-card-list-reorder-revert - `rollback()` put a card back.
+ * @fires {CustomEvent<import('../events.js').PrismSelectionChangeDetail>} prism-card-list-selection-change - Selection changed.
  */
 export class PrismCardList extends PrismCardGroup {
   static override styles = [PrismCardGroup.styles, ...cardListStyles];
+
+  /** @internal */
+  protected override emitSelectionChange(
+    selected: string[],
+    count: number,
+  ): void {
+    emit(this, 'prism-card-list-selection-change', { selected, count });
+  }
 
   /** Pins one column ("1") for an Aside, Drawer or Modal. Otherwise automatic. */
   @property({ reflect: true }) columns?: '1';
@@ -196,40 +206,22 @@ export class PrismCardList extends PrismCardGroup {
   }
 
   #emitPage(): void {
-    this.dispatchEvent(
-      new CustomEvent('prism-card-list-page', {
-        bubbles: true,
-        composed: true,
-        detail: { page: this.page, pageSize: this.pageSize },
-      }),
-    );
+    emit(this, 'prism-card-list-page-change', {
+      page: this.page,
+      pageSize: this.pageSize,
+    });
   }
 
   #emitClearFilters(): void {
-    this.dispatchEvent(
-      new CustomEvent('prism-card-list-clear-filters', {
-        bubbles: true,
-        composed: true,
-      }),
-    );
+    emit(this, 'prism-card-list-clear-filters-request');
   }
 
   #emitRetry(): void {
-    this.dispatchEvent(
-      new CustomEvent('prism-card-list-retry', {
-        bubbles: true,
-        composed: true,
-      }),
-    );
+    emit(this, 'prism-card-list-retry-request');
   }
 
   #emitLoadMore(): void {
-    this.dispatchEvent(
-      new CustomEvent('prism-card-list-load-more', {
-        bubbles: true,
-        composed: true,
-      }),
-    );
+    emit(this, 'prism-card-list-load-more-request');
   }
 
   #go(page: number): void {

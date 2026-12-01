@@ -147,7 +147,7 @@ export class PrismCardActions extends LitElement {
     if (this.placement !== 'content') return;
     for (const c of children as HTMLElement[]) {
       const v = c.getAttribute('variant');
-      c.style.order = v === 'secondary' ? '1' : '0';
+      c.style.order = v === 'soft' ? '1' : '0';
     }
   }
 
