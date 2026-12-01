@@ -2,6 +2,7 @@
 
 import { expect, test, type Page } from '@playwright/test';
 import { mount } from '../../test/fixture.js';
+import { menuItem } from '../../test/ax.js';
 
 // --- card-dashboard-rows.test.ts ---
 {
@@ -101,7 +102,7 @@ import { mount } from '../../test/fixture.js';
   async function menuChoose(page: Page, title: string, item: string) {
     await trigger(page, title).focus();
     await page.keyboard.press('Enter');
-    await page.getByRole('menuitem', { name: item, exact: true }).focus();
+    await menuItem(page, item, { exact: true }).focus();
     await page.keyboard.press('Enter');
     await settle(page, 200);
   }
@@ -309,14 +310,10 @@ import { mount } from '../../test/fixture.js';
       await setup(page);
       await trigger(page, 'Open items').focus();
       await page.keyboard.press('Enter');
-      await expect(
-        page.getByRole('menuitem', { name: 'Move to row 2, Open items' }),
-      ).toBeVisible();
+      await expect(menuItem(page, 'Move to row 2, Open items')).toBeVisible();
       await page.keyboard.press('Escape');
       await expect(trigger(page, 'Open items')).toBeFocused();
-      await expect(
-        page.getByRole('menuitem', { name: 'Move to row 2, Open items' }),
-      ).toHaveCount(0);
+      await expect(menuItem(page, 'Move to row 2, Open items')).toBeHidden();
     });
   });
 
@@ -348,9 +345,7 @@ import { mount } from '../../test/fixture.js';
       // The menus are right for the restored rows and keep working.
       await menuChoose(page, 'Open items', 'Move to row 2, Open items');
       expect(await counts(page)).toEqual([2, 4, 3]);
-      await expect(
-        page.getByRole('menuitem', { name: 'Move to row 1, Open items' }),
-      ).toHaveCount(0);
+      await expect(menuItem(page, 'Move to row 1, Open items')).toBeHidden();
     });
 
     test('Reset after an emptied row fills it again', async ({ page }) => {
@@ -373,14 +368,10 @@ import { mount } from '../../test/fixture.js';
       const regions = await page.evaluate(() =>
         [...document.querySelectorAll('prism-card-list')].map((l) => {
           const s = l.shadowRoot!.querySelector('[part="status"]')!;
-          return [s.getAttribute('role'), s.getAttribute('aria-live')];
+          return s.localName;
         }),
       );
-      expect(regions).toEqual([
-        ['status', 'polite'],
-        ['status', 'polite'],
-        ['status', 'polite'],
-      ]);
+      expect(regions).toEqual(['output', 'output', 'output']);
       const dash = await page.evaluate(() => {
         const s = document.querySelector('[data-prism-dash-status]')!;
         return [s.getAttribute('role'), s.getAttribute('aria-live')];
@@ -792,9 +783,7 @@ import { mount } from '../../test/fixture.js';
         await page
           .getByRole('button', { name: `More options for ${t}` })
           .click();
-        await page
-          .getByRole('menuitem', { name: `Move to row 1, ${t}` })
-          .click();
+        await menuItem(page, `Move to row 1, ${t}`).click();
         await settle(page, 200);
       }
       const a = await audit(page, () => edges(page));
@@ -916,9 +905,7 @@ import { mount } from '../../test/fixture.js';
       expect(a.checks.some((c) => c.what.includes('Move to row 2'))).toBe(true);
       expect(fmt(a.fails)).toEqual([]);
       // A hovered item too.
-      await page
-        .getByRole('menuitem', { name: 'Move to row 2, Open items' })
-        .hover();
+      await menuItem(page, 'Move to row 2, Open items').hover();
       await settle(page, 100);
       expect(fmt((await audit(page)).fails)).toEqual([]);
     });

@@ -3,6 +3,14 @@
 import { expect, test, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { mount } from '../../test/fixture.js';
+import {
+  axBusy,
+  axIgnored,
+  axName,
+  axRole,
+  cardListPosition,
+  menuItem,
+} from '../../test/ax.js';
 
 // --- card.test.ts ---
 {
@@ -70,9 +78,8 @@ import { mount } from '../../test/fixture.js';
       await expect(
         page.getByRole('heading', { level: 3, name: 'Onboarding guide' }),
       ).toHaveCount(1);
-      await expect(
-        page.getByRole('group', { name: 'Onboarding guide' }),
-      ).toHaveCount(1);
+      expect(await axRole(page.locator('prism-card'))).toBe('group');
+      expect(await axName(page.locator('prism-card'))).toBe('Onboarding guide');
       await expect(page.getByText('Body text')).toBeVisible();
       await expect(page.getByText('Updated 2 min ago')).toBeVisible();
       await expect(
@@ -104,8 +111,10 @@ import { mount } from '../../test/fixture.js';
         `<ul><li><prism-card id="in-li"><prism-card-title slot="header" level="3">One</prism-card-title></prism-card></li></ul>
          <prism-card id="solo"><prism-card-title slot="header" level="3">Two</prism-card-title></prism-card>`,
       );
-      await expect(page.getByRole('group', { name: 'Two' })).toHaveCount(1);
-      await expect(page.getByRole('group', { name: 'One' })).toHaveCount(0);
+      expect(await axRole(page.locator('#solo'))).toBe('group');
+      expect(await axName(page.locator('#solo'))).toBe('Two');
+      // in a list item the card itself has no role (the li is the listitem)
+      expect(await axRole(page.locator('#in-li'))).toBe('generic');
       await expect(page.getByRole('listitem')).toHaveCount(1);
     });
 
@@ -115,14 +124,13 @@ import { mount } from '../../test/fixture.js';
         .locator('prism-card-title')
         .evaluate((el) => (el.textContent = 'Renamed'));
       await settle(page);
-      await expect(page.getByRole('group', { name: 'Renamed' })).toHaveCount(1);
+      expect(await axRole(page.locator('prism-card'))).toBe('group');
+      expect(await axName(page.locator('prism-card'))).toBe('Renamed');
     });
 
     test('a card is never a landmark', async ({ page }) => {
       await setup(page, BASIC);
-      expect(await page.locator('prism-card').getAttribute('role')).toBe(
-        'group',
-      );
+      expect(await axRole(page.locator('prism-card'))).toBe('group');
       await expect(page.getByRole('region')).toHaveCount(0);
       await expect(page.getByRole('banner')).toHaveCount(0);
       await expect(page.getByRole('complementary')).toHaveCount(0);
@@ -393,7 +401,7 @@ import { mount } from '../../test/fixture.js';
       expect(g.x).toBeLessThan(s.x);
       expect(Math.round(card.r - s.r)).toBe(17);
       expect(g.h).toBe(36);
-      expect(await page.locator('#g').getAttribute('size')).toBe('md');
+      expect(await page.locator('#g').getAttribute('size')).toBeNull();
     });
 
     test('primary, outline and destructive are not allowed in the row', async ({
@@ -652,12 +660,8 @@ import { mount } from '../../test/fixture.js';
       });
       await expect(menu).toBeVisible();
       await menu.click();
-      await expect(
-        page.getByRole('menuitem', { name: 'Refresh' }),
-      ).toBeVisible();
-      await expect(
-        page.getByRole('menuitem', { name: 'Export' }),
-      ).toBeVisible();
+      await expect(menuItem(page, 'Refresh')).toBeVisible();
+      await expect(menuItem(page, 'Export')).toBeVisible();
       const meta = await box(page, 'prism-card-meta');
       const act = await box(page, 'prism-card-actions[slot=footer]');
       expect(act.y).toBeGreaterThan(meta.y);
@@ -676,7 +680,7 @@ import { mount } from '../../test/fixture.js';
       await page
         .getByRole('button', { name: 'More options for Guide' })
         .click();
-      await page.getByRole('menuitem', { name: 'Refresh' }).click();
+      await menuItem(page, 'Refresh').click();
       expect(await page.evaluate(() => (window as unknown as Win).hit)).toBe(
         'refresh',
       );
@@ -826,7 +830,7 @@ import { mount } from '../../test/fixture.js';
       await setup(page, FOOT('type="widget"'));
       const v = page.locator('#v');
       await expect(v).toHaveAttribute('variant', 'ghost');
-      await expect(v).toHaveAttribute('size', 'sm');
+      expect(await v.getAttribute('size')).toBeNull();
       await expect(v).not.toHaveAttribute('data-prism-invalid');
       const h = await v.evaluate((el) => el.getBoundingClientRect().height);
       expect(h).toBeGreaterThanOrEqual(24);
@@ -835,7 +839,11 @@ import { mount } from '../../test/fixture.js';
 
     test('other card footers stay medium', async ({ page }) => {
       await setup(page, FOOT(''));
-      await expect(page.locator('#v')).toHaveAttribute('size', 'md');
+      const v = page.locator('#v');
+      expect(await v.getAttribute('size')).toBeNull();
+      expect(await v.evaluate((el) => el.getBoundingClientRect().height)).toBe(
+        36,
+      );
     });
 
     test('a widget footer still refuses outline', async ({ page }) => {
@@ -907,19 +915,14 @@ import { mount } from '../../test/fixture.js';
             <p>x</p></prism-card>` +
           HEADER_CARD('narrow', 260),
       );
-      // size is set by the card, not written by the author
-      for (const sel of [
-        '#a prism-icon-button',
-        '#b prism-menu',
-        '#narrow prism-menu',
-      ])
+      // Author-set controls keep no size attribute; context paints them small.
+      for (const sel of ['#a prism-icon-button', '#b prism-menu'])
         for (const el of await page.locator(sel).all())
-          await expect(el).toHaveAttribute('size', 'sm');
+          expect(await el.getAttribute('size')).toBeNull();
       const t = await targets(page);
       for (const k of Object.keys(t))
         // The folded header buttons are display:none in the narrow card.
         for (const e of t[k]!.filter((x) => x.w > 0)) {
-          expect(e.size).toBe('sm');
           expect(e.w).toBeGreaterThanOrEqual(24);
           expect(e.h).toBeGreaterThanOrEqual(24);
         }
@@ -941,7 +944,6 @@ import { mount } from '../../test/fixture.js';
       const t = await targets(page);
       expect(t['menu-trigger']?.length).toBe(2);
       for (const e of t['menu-trigger']!) {
-        expect(e.size).toBe('sm');
         expect(e.w).toBeGreaterThanOrEqual(24);
         expect(e.h).toBeGreaterThanOrEqual(24);
       }
@@ -995,7 +997,38 @@ import { mount } from '../../test/fixture.js';
         document.querySelector('#c p')!.after(b);
       });
       await settle(page);
-      await expect(page.locator('#late')).toHaveAttribute('size', 'sm');
+      const late = page.locator('#late');
+      expect(await late.getAttribute('size')).toBeNull();
+      expect(
+        await late.evaluate((el) =>
+          Math.round(el.getBoundingClientRect().height),
+        ),
+      ).toBe(32);
+    });
+
+    test('an author-set size is kept', async ({ page }) => {
+      await setup(
+        page,
+        `<prism-card id="c" style="width:420px">
+          <prism-card-title slot="header" level="3">Resource</prism-card-title>
+          <prism-card-actions slot="header">
+            <prism-icon-button id="big" label="Refresh" size="lg">R</prism-icon-button>
+          </prism-card-actions>
+          <p>Body</p>
+          <prism-card-actions slot="footer">
+            <prism-button id="foot" variant="ghost" size="lg">View all</prism-button>
+          </prism-card-actions>
+        </prism-card>`,
+      );
+      for (const id of ['#big', '#foot']) {
+        const el = page.locator(id);
+        await expect(el).toHaveAttribute('size', 'lg');
+        expect(
+          await el.evaluate((n) =>
+            Math.round(n.getBoundingClientRect().height),
+          ),
+        ).toBe(44);
+      }
     });
   });
 
@@ -1026,11 +1059,12 @@ import { mount } from '../../test/fixture.js';
           listLabel: list.getAttribute('aria-label'),
           lists: el.shadowRoot!.querySelectorAll('[role="list"]').length,
           assigned: slot.assignedElements().length,
-          statusInList: !!list.querySelector('[role="status"]'),
+          statusInList: !!list.querySelector('output'),
           pagerInList:
             !!list.closest('[part="pager"]') || !!list.querySelector('nav'),
           toolbarInList: !!list.querySelector('[part="toolbar"]'),
-          status: el.shadowRoot!.querySelector('[role="status"]') !== null,
+          status:
+            el.shadowRoot!.querySelector('output[part="status"]') !== null,
           pager: el.shadowRoot!.querySelector('[part="pager"]') !== null,
         };
       });
@@ -1047,25 +1081,33 @@ import { mount } from '../../test/fixture.js';
       await expect(page.getByRole('list', { name: 'Resources' })).toHaveCount(
         1,
       );
-      await expect(page.getByRole('listitem')).toHaveCount(3);
+      const cards = page.locator('#l prism-card');
+      await expect(cards).toHaveCount(3);
+      for (const card of await cards.all())
+        expect(await axRole(card)).toBe('listitem');
     });
 
     test('position and size stay on the list items, from the data', async ({
       page,
     }) => {
       await setup(page, LIST('total="30" page-size="12" page="2"'));
-      const pos = await page.evaluate(() =>
-        [...document.querySelectorAll('#l prism-card')].map((c) => [
-          c.getAttribute('role'),
-          c.getAttribute('aria-posinset'),
-          c.getAttribute('aria-setsize'),
-        ]),
-      );
-      expect(pos).toEqual([
-        ['listitem', '13', '30'],
-        ['listitem', '14', '30'],
-        ['listitem', '15', '30'],
-      ]);
+      const cards = page.locator('#l prism-card');
+      expect(await cardListPosition(cards.nth(0))).toEqual({
+        pos: 13,
+        size: 30,
+      });
+      expect(await cardListPosition(cards.nth(1))).toEqual({
+        pos: 14,
+        size: 30,
+      });
+      expect(await cardListPosition(cards.nth(2))).toEqual({
+        pos: 15,
+        size: 30,
+      });
+      await expect(cards.nth(0)).not.toHaveAttribute('aria-posinset');
+      await expect(cards.nth(0)).not.toHaveAttribute('aria-setsize');
+      for (const card of await page.locator('#l prism-card').all())
+        expect(await axRole(card)).toBe('listitem');
     });
 
     test('loading, empty and error states are not a list', async ({ page }) => {
@@ -1095,7 +1137,7 @@ import { mount } from '../../test/fixture.js';
         <prism-card id="e" slot="empty"><h3>Nothing</h3><p>Add one.</p></prism-card>
       </prism-card-list>`,
     );
-    await expect(page.locator('#e')).toHaveAttribute('role', 'group');
+    expect(await axRole(page.locator('#e'))).toBe('group');
   });
 }
 
@@ -1304,11 +1346,8 @@ import { mount } from '../../test/fixture.js';
     }) => {
       const errors = await setup(page, WIDGET());
       expect(errors).toEqual([]);
-      await expect(page.locator('#w')).toHaveAttribute('role', 'group');
-      await expect(page.locator('#w')).toHaveAttribute(
-        'aria-label',
-        'Items over time',
-      );
+      expect(await axRole(page.locator('#w'))).toBe('group');
+      expect(await axName(page.locator('#w'))).toBe('Items over time');
       await expect(
         page.getByRole('heading', { level: 3, name: 'Items over time' }),
       ).toHaveCount(1);
@@ -1531,7 +1570,8 @@ import { mount } from '../../test/fixture.js';
     }) => {
       const errors = await setup(page, WIDGET('state="loading"'));
       expect(errors).toEqual([]);
-      await expect(page.locator('#w')).toHaveAttribute('aria-busy', 'true');
+      expect(await axBusy(page.locator('#w'))).toBe(true);
+      expect(await page.locator('#w').getAttribute('aria-busy')).toBeNull();
       await expect(page.locator('prism-card-metric')).toBeHidden();
       await expect(page.locator('prism-card-skeleton')).toBeVisible();
       await expect(
@@ -1541,11 +1581,11 @@ import { mount } from '../../test/fixture.js';
       await expect(page.locator('#w').locator('[part="status"]')).toHaveText(
         'Loading',
       );
-      // Decorative: hidden from assistive technology.
-      await expect(page.locator('prism-card-skeleton')).toHaveAttribute(
+      // Decorative: hidden from assistive technology, not via a host attribute.
+      await expect(page.locator('prism-card-skeleton')).not.toHaveAttribute(
         'aria-hidden',
-        'true',
       );
+      expect(await axIgnored(page.locator('prism-card-skeleton'))).toBe(true);
     });
 
     test('error: says what failed, one Retry, only this widget; Retry fires and the content returns', async ({
@@ -1603,7 +1643,7 @@ import { mount } from '../../test/fixture.js';
       page,
     }) => {
       await setup(page, WIDGET().replace('width:360px', 'width:260px'));
-      await expect(page.locator('#w')).toHaveAttribute('role', 'group');
+      expect(await axRole(page.locator('#w'))).toBe('group');
       const narrow = await page
         .locator('#w')
         .evaluate((el) => el.matches(':state(narrow)'));

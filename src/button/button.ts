@@ -3,6 +3,7 @@ import { property } from 'lit/decorators.js';
 import { ifDefined } from 'lit/directives/if-defined.js';
 import { ButtonBase } from '../internal/button-base.js';
 import {
+  contextButtonSize,
   controlBox,
   controlSize,
   textRole,
@@ -34,6 +35,7 @@ export class PrismButton extends ButtonBase {
   // Structural only: token-driven sizing and type, no color.
   static override styles = [
     controlSize,
+    contextButtonSize,
     css`
       :host {
         display: inline-block;

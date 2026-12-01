@@ -57,7 +57,7 @@ export class PrismSearchInput extends TextControl {
 
   override connectedCallback(): void {
     super.connectedCallback();
-    this.setAttribute('data-prism-adorned', '');
+    this.setState('adorned', true);
   }
 
   #clear(): void {

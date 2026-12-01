@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { mount } from '../../test/fixture.js';
+import { axDisabled, axRole, menuItem } from '../../test/ax.js';
 
 interface Win {
   picked?: string;
@@ -56,11 +57,14 @@ test('menu button semantics: haspopup, expanded, named menu, items', async ({
   await expect(
     page.getByRole('menu', { name: 'More options for Onboarding guide' }),
   ).toBeVisible();
-  await expect(page.getByRole('menuitem')).toHaveCount(4);
-  await expect(page.getByRole('menuitem', { name: 'Move up' })).toHaveAttribute(
-    'aria-disabled',
-    'true',
-  );
+  await expect(page.locator('prism-menu-item')).toHaveCount(4);
+  const up = menuItem(page, 'Move up');
+  await expect(up).toBeVisible();
+  await expect(up).toHaveJSProperty('disabled', true);
+  expect(await axRole(up)).toBe('menuitem');
+  expect(await axDisabled(up)).toBe(true);
+  for (const item of await page.locator('prism-menu-item').all())
+    expect(await axRole(item)).toBe('menuitem');
 });
 
 test('click opens on the first enabled item', async ({ page }) => {
@@ -140,7 +144,7 @@ test('a disabled item cannot be activated by pointer or key', async ({
 }) => {
   await setup(page);
   await trigger(page).click();
-  await page.getByRole('menuitem', { name: 'Move up' }).click({ force: true });
+  await menuItem(page, 'Move up').click({ force: true });
   expect(
     await page.evaluate(() => (window as unknown as Win).picked),
   ).toBeUndefined();
@@ -149,7 +153,7 @@ test('a disabled item cannot be activated by pointer or key', async ({
 test('pointer click on an item activates it', async ({ page }) => {
   await setup(page);
   await trigger(page).click();
-  await page.getByRole('menuitem', { name: 'Move to top' }).click();
+  await menuItem(page, 'Move to top').click();
   expect(await page.evaluate(() => (window as unknown as Win).picked)).toBe(
     'Move to top',
   );

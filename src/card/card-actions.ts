@@ -54,6 +54,14 @@ export class PrismCardActions extends LitElement {
     ::slotted([data-prism-invalid]) {
       display: none !important;
     }
+    :host(:not([slot='header'])) {
+      --_prism-button-size: md;
+      --_prism-button-context-height: var(--prism-control-height-md, 2.25rem);
+    }
+    :host(:not([slot='header']):state(widget)) {
+      --_prism-button-size: sm;
+      --_prism-button-context-height: var(--prism-control-height-sm, 2rem);
+    }
     :host(:state(folded)) ::slotted(prism-icon-button) {
       display: none;
     }
@@ -137,14 +145,13 @@ export class PrismCardActions extends LitElement {
     );
     applyViolations(children, violations);
     // Footer and content rows are medium, except a widget footer ("View all"),
-    // which is small. Normalise so the rule can't drift.
-    if (this.placement !== 'header') {
-      const size =
-        this.placement === 'footer' && card?.capabilities.widget ? 'sm' : 'md';
-      for (const c of children)
-        if (c.localName === 'prism-button' && c.getAttribute('size') !== size)
-          c.setAttribute('size', size);
-    }
+    // which is small. Exposed as size context so we never write `size` on
+    // the author's buttons.
+    toggleState(
+      this.#internals,
+      'widget',
+      this.placement === 'footer' && !!card?.capabilities.widget,
+    );
     this.#applyOrder(children);
     this.#fold();
   }

@@ -589,10 +589,9 @@
               "kind": "field",
               "name": "size",
               "type": {
-                "text": "'sm' | 'md' | 'lg'"
+                "text": "'sm' | 'md' | 'lg' | undefined"
               },
-              "default": "'md'",
-              "description": "Control height: sm, md or lg. Follows density.",
+              "description": "Control height: sm, md or lg. Unset follows the surrounding context, otherwise medium.",
               "attribute": "size",
               "reflects": true,
               "inheritedFrom": {
@@ -748,10 +747,9 @@
             {
               "name": "size",
               "type": {
-                "text": "'sm' | 'md' | 'lg'"
+                "text": "'sm' | 'md' | 'lg' | undefined"
               },
-              "default": "'md'",
-              "description": "Control height: sm, md or lg. Follows density.",
+              "description": "Control height: sm, md or lg. Unset follows the surrounding context, otherwise medium.",
               "fieldName": "size",
               "inheritedFrom": {
                 "name": "ButtonBase",
@@ -1128,6 +1126,12 @@
             },
             {
               "kind": "field",
+              "name": "#internals",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
               "name": "#observer",
               "privacy": "private",
               "type": {
@@ -1216,6 +1220,35 @@
                 }
               },
               "description": "The host's role. A card list overrides it with `null`: its list role lives\non an inner wrapper so the toolbar, pager and status sit outside the list."
+            },
+            {
+              "kind": "method",
+              "name": "#syncHost",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "setHostBusy",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "on",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ],
+              "description": "Host busy state, for a list that is loading or refreshing."
             },
             {
               "kind": "method",
@@ -1467,7 +1500,7 @@
         },
         {
           "kind": "class",
-          "description": "A grid or single-column list of cards, with paging, selection that is kept\nacross pages, and the loading, empty and error states. NAME PROVISIONAL. Section owns these states on a real page; this element\ngives them a default look and fires events so a Section can take over.\n\n```html\n<prism-card-list label=\"Resources\" selection=\"multi\" total=\"120\" page=\"2\">\n  <prism-card type=\"selectable\" kind=\"collection\" value=\"h-13\">…</prism-card>\n</prism-card-list>\n```\n\n- **Layout.** Columns follow the list's own width (a container query), not\n  the screen: under 640px one column, 640 to 1023 two, 1024 to 1279 three,\n  1280 and up four. Cards stay at least 280px wide, the gap is space-4 (16px)\n  and cards in a row share a height. `columns=\"1\"` pins one column (Aside,\n  Drawer, Modal). No masonry.\n- **Semantics.** An inner wrapper around the cards is the labelled `list` and\n  each card a `listitem` (the card sets its own role). The host has no role,\n  so the selected count, pager and status region sit outside the list. Titles stay real headings: give every card\n  the same `level`, one below the Section heading. With `total` set, each\n  card gets `aria-posinset` and `aria-setsize` from the data, not from what\n  is on the page.\n- **Paging.** Server-side: you swap the children when `prism-card-list-page`\n  fires. `page-size` is 12, 24 or 48 (default 24). The pager shows even when\n  there is one page. A `pagination` slot replaces it with a real Pagination\n  component; `load-more` shows a \"Load more\" button instead.\n- **Selection** uses the same cards, `value` ids and controller as\n  `prism-card-group`, multi only (use a group for a single choice). Ids not\n  on screen stay selected when the page changes; a visible \"N selected\" and\n  \"Clear selection\" sit above the cards unless `hide-selection-bar` is set\n  or you fill the `toolbar` slot.\n- **States** (`state`): `loading` (skeleton cards, list busy, polite\n  \"Loading\"), `refreshing` (cards stay, quiet busy line), `empty` (fill the\n  `empty` slot), `no-matches` (\"No matches\" and Clear filters), `error`\n  (what failed and Retry). A single failed card uses `state=\"error\"` on the\n  card itself.",
+          "description": "A grid or single-column list of cards, with paging, selection that is kept\nacross pages, and the loading, empty and error states. NAME PROVISIONAL. Section owns these states on a real page; this element\ngives them a default look and fires events so a Section can take over.\n\n```html\n<prism-card-list label=\"Resources\" selection=\"multi\" total=\"120\" page=\"2\">\n  <prism-card type=\"selectable\" kind=\"collection\" value=\"h-13\">…</prism-card>\n</prism-card-list>\n```\n\n- **Layout.** Columns follow the list's own width (a container query), not\n  the screen: under 640px one column, 640 to 1023 two, 1024 to 1279 three,\n  1280 and up four. Cards stay at least 280px wide, the gap is space-4 (16px)\n  and cards in a row share a height. `columns=\"1\"` pins one column (Aside,\n  Drawer, Modal). No masonry.\n- **Semantics.** An inner wrapper around the cards is the labelled `list` and\n  each card a `listitem` (the card sets its own role). The host has no role,\n  so the selected count, pager and status region sit outside the list. Titles stay real headings: give every card\n  the same `level`, one below the Section heading. With `total` set, each\n  card gets its position and set size from the data, not from what\n  is on the page, through ElementInternals.\n- **Paging.** Server-side: you swap the children when `prism-card-list-page`\n  fires. `page-size` is 12, 24 or 48 (default 24). The pager shows even when\n  there is one page. A `pagination` slot replaces it with a real Pagination\n  component; `load-more` shows a \"Load more\" button instead.\n- **Selection** uses the same cards, `value` ids and controller as\n  `prism-card-group`, multi only (use a group for a single choice). Ids not\n  on screen stay selected when the page changes; a visible \"N selected\" and\n  \"Clear selection\" sit above the cards unless `hide-selection-bar` is set\n  or you fill the `toolbar` slot.\n- **States** (`state`): `loading` (skeleton cards, list busy, polite\n  \"Loading\"), `refreshing` (cards stay, quiet busy line), `empty` (fill the\n  `empty` slot), `no-matches` (\"No matches\" and Clear filters), `error`\n  (what failed and Retry). A single failed card uses `state=\"error\"` on the\n  card itself.",
           "name": "PrismCardList",
           "cssParts": [
             {
@@ -2290,6 +2323,16 @@
             },
             {
               "kind": "field",
+              "name": "#internals",
+              "privacy": "private",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "PrismCardGroup",
+                "module": "src/card/card-group.ts"
+              }
+            },
+            {
+              "kind": "field",
               "name": "#observer",
               "privacy": "private",
               "type": {
@@ -2399,6 +2442,43 @@
                 }
               },
               "description": "Pushes the selection into every card on screen.",
+              "inheritedFrom": {
+                "name": "PrismCardGroup",
+                "module": "src/card/card-group.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#syncHost",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "inheritedFrom": {
+                "name": "PrismCardGroup",
+                "module": "src/card/card-group.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "setHostBusy",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "on",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ],
+              "description": "Host busy state, for a list that is loading or refreshing.",
               "inheritedFrom": {
                 "name": "PrismCardGroup",
                 "module": "src/card/card-group.ts"
@@ -3066,6 +3146,12 @@
               "default": "3",
               "description": "Text variant only.",
               "attribute": "lines"
+            },
+            {
+              "kind": "field",
+              "name": "#internals",
+              "privacy": "private",
+              "readonly": true
             }
           ],
           "attributes": [
@@ -3907,17 +3993,6 @@
             },
             {
               "kind": "method",
-              "name": "#syncControlSizes",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "description": "Every icon button and menu trigger in a card is small: 32px at the default\ndensity, 24px compact and 40px comfortable, so it never drops under the 24px\nminimum target (WCAG 2.5.8). Set here so authors can't drift."
-            },
-            {
-              "kind": "method",
               "name": "#syncInteraction",
               "privacy": "private",
               "return": {
@@ -3970,37 +4045,6 @@
               "description": "The control changed. Standalone cards flip; a group takes over."
             },
             {
-              "kind": "field",
-              "name": "#own",
-              "privacy": "private",
-              "default": "new Set<string>()",
-              "description": "Role and name are set as host attributes (not only ElementInternals) so\nevery assistive technology and test tool sees them, as prism-option does.\nAn author-supplied `role` or `aria-label` always wins."
-            },
-            {
-              "kind": "method",
-              "name": "#setAttr",
-              "privacy": "private",
-              "return": {
-                "type": {
-                  "text": "void"
-                }
-              },
-              "parameters": [
-                {
-                  "name": "name",
-                  "type": {
-                    "text": "string"
-                  }
-                },
-                {
-                  "name": "value",
-                  "type": {
-                    "text": "string | null"
-                  }
-                }
-              ]
-            },
-            {
               "kind": "method",
               "name": "#syncName",
               "privacy": "private",
@@ -4016,7 +4060,8 @@
                     "text": "Element[]"
                   }
                 }
-              ]
+              ],
+              "description": "Role and name live on ElementInternals. An author-supplied `role` or\n`aria-label` content attribute still wins in the accessibility tree."
             },
             {
               "kind": "method",
@@ -5787,10 +5832,9 @@
               "kind": "field",
               "name": "size",
               "type": {
-                "text": "'sm' | 'md' | 'lg'"
+                "text": "'sm' | 'md' | 'lg' | undefined"
               },
-              "default": "'md'",
-              "description": "Control height: sm, md or lg. Follows density.",
+              "description": "Control height: sm, md or lg. Unset follows the surrounding context, otherwise medium.",
               "attribute": "size",
               "reflects": true,
               "inheritedFrom": {
@@ -5946,10 +5990,9 @@
             {
               "name": "size",
               "type": {
-                "text": "'sm' | 'md' | 'lg'"
+                "text": "'sm' | 'md' | 'lg' | undefined"
               },
-              "default": "'md'",
-              "description": "Control height: sm, md or lg. Follows density.",
+              "description": "Control height: sm, md or lg. Unset follows the surrounding context, otherwise medium.",
               "fieldName": "size",
               "inheritedFrom": {
                 "name": "ButtonBase",
@@ -9298,9 +9341,8 @@
               "kind": "field",
               "name": "size",
               "type": {
-                "text": "'sm' | 'md' | 'lg'"
+                "text": "'sm' | 'md' | 'lg' | undefined"
               },
-              "default": "'md'",
               "description": "Trigger size, passed to its icon button. NAME PROVISIONAL.",
               "attribute": "size",
               "reflects": true
@@ -9535,9 +9577,8 @@
             {
               "name": "size",
               "type": {
-                "text": "'sm' | 'md' | 'lg'"
+                "text": "'sm' | 'md' | 'lg' | undefined"
               },
-              "default": "'md'",
               "description": "Trigger size, passed to its icon button. NAME PROVISIONAL.",
               "fieldName": "size"
             },
@@ -13851,7 +13892,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "Shows that something is running right now: a solid dot that breathes, with\none ring that spreads out of it and fades, like light leaving a prism. Use it\nbeside a task or card title while a job is in progress, and remove it (or\nswap it for a Tag that says \"Done\") when the job ends.\n\n- `role=\"status\"` with a written label (\"Running\" by default). The label is\n  always in the page for screen readers; `show-label` also shows it.\n  Change `label` to say what is running: \"Export running\".\n- Sizes: `sm` 16px, `md` 24px (default), `lg` 40px. The drawing is a 24 unit\n  box that scales with the size.\n- `tone` colours both the dot and the ring: accent (default), neutral, info,\n  success, warning or danger. Use success for \"online\".\n- Motion: the ring grows from the dot's edge (radius 4 to 9) and fades from\n  60% to nothing while the dot swells from 4 to 4.6 and back, both in step.\n  One pulse takes 1.92s, then it rests for 800ms before the next (a 2.72s\n  cycle). In the rest the ring is gone and the dot is still. Under\n  `prefers-reduced-motion: reduce` it holds still as the dot with a faint\n  ring. The dot is always there, so motion is never the only signal.\n- It does not show progress. For a known amount of work use Progress.",
+          "description": "Shows that something is running right now: a solid dot that breathes, with\none ring that spreads out of it and fades, like light leaving a prism. Use it\nbeside a task or card title while a job is in progress, and remove it (or\nswap it for a Tag that says \"Done\") when the job ends.\n\n- A live status (`<output>`) with a written label (\"Running\" by default). The label is\n  always in the page for screen readers; `show-label` also shows it.\n  Change `label` to say what is running: \"Export running\".\n- Sizes: `sm` 16px, `md` 24px (default), `lg` 40px. The drawing is a 24 unit\n  box that scales with the size.\n- `tone` colours both the dot and the ring: accent (default), neutral, info,\n  success, warning or danger. Use success for \"online\".\n- Motion: the ring grows from the dot's edge (radius 4 to 9) and fades from\n  60% to nothing while the dot swells from 4 to 4.6 and back, both in step.\n  One pulse takes 1.92s, then it rests for 800ms before the next (a 2.72s\n  cycle). In the rest the ring is gone and the dot is still. Under\n  `prefers-reduced-motion: reduce` it holds still as the dot with a faint\n  ring. The dot is always there, so motion is never the only signal.\n- It does not show progress. For a known amount of work use Progress.",
           "name": "PrismRunningIndicator",
           "cssProperties": [
             {

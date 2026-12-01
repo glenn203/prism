@@ -109,6 +109,10 @@ export class PrismCard extends LitElement {
         --_pad: calc(
           var(--prism-unit, 0.25rem) * (var(--prism-density-pad-units, 2) + 2)
         );
+        /* Icon buttons and menus without a size follow this context (32px at
+           default density, 24px compact, 40px comfortable; WCAG 2.5.8). */
+        --_prism-control-size: sm;
+        --_prism-context-control-height: var(--prism-control-height-sm, 2rem);
         display: block;
         position: relative;
         box-sizing: border-box;
@@ -235,6 +239,7 @@ export class PrismCard extends LitElement {
         margin-block-end: 0;
       }
       [part='status'] {
+        display: block;
         position: absolute;
         inline-size: 1px;
         block-size: 1px;
@@ -439,6 +444,26 @@ export class PrismCard extends LitElement {
   get titleText(): string {
     return this.#title?.textContent?.replace(/\s+/g, ' ').trim() ?? '';
   }
+
+  /**
+   * Position of this card in a list, from the data (not the page).
+   *
+   * @internal
+   */
+  setListPosition(pos?: number, size?: number): void {
+    this.#internals.ariaPosInSet = pos != null ? String(pos) : null;
+    this.#internals.ariaSetSize = size != null ? String(size) : null;
+  }
+
+  /** @internal */
+  listPosition(): { pos?: number; size?: number } {
+    const pos = this.#internals.ariaPosInSet;
+    const size = this.#internals.ariaSetSize;
+    return {
+      pos: pos != null && pos !== '' ? Number(pos) : undefined,
+      size: size != null && size !== '' ? Number(size) : undefined,
+    };
+  }
   /** The description text, if any. */
   get descriptionText(): string {
     return (
@@ -599,9 +624,8 @@ export class PrismCard extends LitElement {
     );
     toggleState(this.#internals, 'range-overridden', this.rangeOverridden);
     if (changed.has('type')) this.#watchPageRange();
-    if (this.state)
-      this.#setAttr('aria-busy', this.state === 'loading' ? 'true' : null);
-    else this.#setAttr('aria-busy', null);
+    this.#internals.ariaBusy = this.state === 'loading' ? 'true' : null;
+    this.#internals.ariaDisabled = this.disabled ? 'true' : null;
   }
 
   override updated(changed: Map<PropertyKey, unknown>): void {
@@ -773,17 +797,6 @@ export class PrismCard extends LitElement {
     this.#syncName(header);
     this.#syncRole();
     this.#syncInteraction(header);
-    this.#syncControlSizes();
-  }
-
-  /**
-   * Every icon button and menu trigger in a card is small: 32px at the default
-   * density, 24px compact and 40px comfortable, so it never drops under the 24px
-   * minimum target (WCAG 2.5.8). Set here so authors can't drift.
-   */
-  #syncControlSizes(): void {
-    for (const el of this.querySelectorAll('prism-icon-button, prism-menu'))
-      if (el.getAttribute('size') !== 'sm') el.setAttribute('size', 'sm');
   }
 
   /** Wires the title, the selection control and the interaction rules. */
@@ -991,37 +1004,24 @@ export class PrismCard extends LitElement {
       this.selected = detail.checked;
   };
 
-  /** Role and name are set as host attributes (not only ElementInternals) so
-   *  every assistive technology and test tool sees them, as prism-option does.
-   *  An author-supplied `role` or `aria-label` always wins. */
-  #own = new Set<string>();
-  #setAttr(name: string, value: string | null): void {
-    if (this.hasAttribute(name) && !this.#own.has(name)) return;
-    if (value === null) {
-      this.removeAttribute(name);
-      this.#own.delete(name);
-    } else {
-      this.setAttribute(name, value);
-      this.#own.add(name);
-    }
-  }
-
+  /** Role and name live on ElementInternals. An author-supplied `role` or
+   *  `aria-label` content attribute still wins in the accessibility tree. */
   #syncName(header: Element[]): void {
     const title = header.find((e) => e.localName === 'prism-card-title');
     const name = title?.textContent?.replace(/\s+/g, ' ').trim() ?? '';
-    this.#setAttr('aria-label', name || null);
+    this.#internals.ariaLabel = name || null;
   }
 
   #syncRole(): void {
     const parent = this.parentElement;
-    if (parent?.localName === 'li') this.#setAttr('role', null);
+    if (parent?.localName === 'li') this.#internals.role = null;
     else if (
       parent?.localName === 'prism-card-list' &&
       !this.hasAttribute('slot')
     )
       // A card in the list's `empty` slot sits outside the list wrapper.
-      this.#setAttr('role', 'listitem');
-    else this.#setAttr('role', 'group');
+      this.#internals.role = 'listitem';
+    else this.#internals.role = 'group';
   }
 
   override render() {
@@ -1045,9 +1045,7 @@ export class PrismCard extends LitElement {
       </div>
       ${
         this.type === 'widget' || this.state
-          ? html`<div part="status" role="status" aria-live="polite">
-              ${this.#statusText}
-            </div>`
+          ? html`<output part="status">${this.#statusText}</output>`
           : null
       }
     </div>`;

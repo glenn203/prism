@@ -146,8 +146,6 @@ export class PrismTextArea extends TextControl {
     return html`<div part="counter" aria-hidden="true">
         ${this.value.length} / ${this.maxlength}
       </div>
-      <div class="visually-hidden" role="status" aria-live="polite">
-        ${this.announcement}
-      </div>`;
+      <output class="visually-hidden">${this.announcement}</output>`;
   }
 }

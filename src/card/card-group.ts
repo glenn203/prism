@@ -34,6 +34,7 @@ export class PrismCardGroup extends LitElement {
       display: none;
     }
     [part='status'] {
+      display: block;
       position: absolute;
       inline-size: 1px;
       block-size: 1px;
@@ -54,6 +55,7 @@ export class PrismCardGroup extends LitElement {
 
   readonly #sel = new SelectionController(this, { mode: 'multi' });
   readonly #id = uniqueId('prism-card-group');
+  readonly #internals = this.attachInternals();
   #observer?: MutationObserver;
   #primed = false;
   #scheduled = false;
@@ -126,11 +128,7 @@ export class PrismCardGroup extends LitElement {
       if (initial.length) this.#sel.set(initial.filter(Boolean));
     }
     const single = this.selection === 'single';
-    const role = this.hostRole();
-    if (role) {
-      this.setAttribute('role', role);
-      if (this.label) this.setAttribute('aria-label', this.label);
-    }
+    this.#syncHost();
     const enabled = cards.filter((c) => !c.disabled);
     // Roving tab stop (single): the selected card, else the first enabled one.
     const stop =
@@ -156,6 +154,15 @@ export class PrismCardGroup extends LitElement {
    */
   protected hostRole(): string | null {
     return this.selection === 'single' ? 'radiogroup' : 'group';
+  }
+  #syncHost(): void {
+    const role = this.hostRole();
+    this.#internals.role = role;
+    this.#internals.ariaLabel = role && this.label ? this.label : null;
+  }
+  /** Host busy state, for a list that is loading or refreshing. */
+  protected setHostBusy(on: boolean): void {
+    this.#internals.ariaBusy = on ? 'true' : null;
   }
   /** Called after every sync. A card list hooks in here. */
   protected synced(): void {
@@ -237,8 +244,6 @@ export class PrismCardGroup extends LitElement {
 
   override render() {
     return html`<slot></slot>
-      <div part="status" role="status" aria-live="polite" id=${this.#id}>
-        ${this.message}
-      </div>`;
+      <output part="status" id=${this.#id}>${this.message}</output>`;
   }
 }

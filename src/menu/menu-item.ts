@@ -58,7 +58,6 @@ export class PrismMenuItem extends LitElement {
 
   override connectedCallback(): void {
     super.connectedCallback();
-    // Host attributes so every AT and test tool sees them (as prism-option).
     this.#syncRole();
     this.tabIndex = -1;
     this.addEventListener('focus', this.#onFocus);
@@ -74,7 +73,6 @@ export class PrismMenuItem extends LitElement {
   }
 
   override willUpdate(): void {
-    this.setAttribute('aria-disabled', String(this.disabled));
     toggleState(this.#internals, 'disabled', this.disabled);
     toggleState(this.#internals, 'checked', this.checkable && this.checked);
     this.#syncRole();
@@ -86,9 +84,9 @@ export class PrismMenuItem extends LitElement {
   }
 
   #syncRole(): void {
-    this.setAttribute('role', this.checkable ? 'menuitemcheckbox' : 'menuitem');
-    if (this.checkable) this.setAttribute('aria-checked', String(this.checked));
-    else this.removeAttribute('aria-checked');
+    this.#internals.role = this.checkable ? 'menuitemcheckbox' : 'menuitem';
+    this.#internals.ariaDisabled = this.disabled ? 'true' : null;
+    this.#internals.ariaChecked = this.checkable ? String(this.checked) : null;
   }
 
   readonly #onFocus = (): void => toggleState(this.#internals, 'active', true);
