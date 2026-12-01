@@ -1,3 +1,5 @@
+import { cemPlugins } from './scripts/cem-plugins.mjs';
+
 export default {
   globs: ['src/**/*.ts'],
   exclude: [
@@ -10,4 +12,5 @@ export default {
   outdir: '.',
   litelement: true,
   packagejson: false,
+  plugins: cemPlugins(),
 };
