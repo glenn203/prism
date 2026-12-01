@@ -48,8 +48,6 @@ export const shadowControlTheme = css`
     border-radius: var(--prism-radius-3);
     animation: prism-card-pulse 1.6s var(--prism-ease-standard) infinite;
   }
-  /* Both attribute names: this lands before the later shape rename. */
-  prism-card-skeleton[variant='card']::part(base),
   prism-card-skeleton[shape='card']::part(base) {
     border: var(--prism-border-width) solid var(--prism-color-border);
     border-radius: var(--prism-radius-7);
@@ -68,7 +66,6 @@ export const shadowControlTheme = css`
     prism-card-skeleton::part(line) {
       background: GrayText;
     }
-    prism-card-skeleton[variant='card']::part(base),
     prism-card-skeleton[shape='card']::part(base) {
       border-color: CanvasText;
     }

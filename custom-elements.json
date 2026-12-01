@@ -3412,7 +3412,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "A loading placeholder: grey lines where text will be. The Skeleton component\nis not built yet, so this is card-private and swappable.\n\nIt is decorative: `aria-hidden`, never focusable. The loading state is\nannounced as text by whatever owns it (a card or a card list), so the\nskeleton never carries information on its own.\n\n- `variant=\"text\"` (default): `lines` lines of text.\n- `variant=\"card\"`: a whole card the same size as a real one (title line,\n  description line, two content lines, a footer line).\n\nLine fill comes from `--prism-card-skeleton-fill`, falling back to the\nsurface-pressed token so it paints inside a card or list shadow.",
+          "description": "A loading placeholder: grey lines where text will be. The Skeleton component\nis not built yet, so this is card-private and swappable.\n\nIt is decorative: `aria-hidden`, never focusable. The loading state is\nannounced as text by whatever owns it (a card or a card list), so the\nskeleton never carries information on its own.\n\n- `shape=\"text\"` (default): `lines` lines of text.\n- `shape=\"card\"`: a whole card the same size as a real one (title line,\n  description line, two content lines, a footer line).\n\nLine fill comes from `--prism-card-skeleton-fill`, falling back to the\nsurface-pressed token so it paints inside a card or list shadow.",
           "name": "PrismCardSkeleton",
           "cssProperties": [
             {
