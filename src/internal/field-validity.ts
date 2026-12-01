@@ -6,6 +6,7 @@ type Host = ReactiveControllerHost & HTMLElement & FormAssociatedElement;
 /**
  * Private: tracks "touched" (blur, change, invalid event, reportValidity) and
  * exposes whether the field should show as invalid. Sets :state(invalid).
+ * Registered as a controller for its lifetime; it needs no lifecycle hooks.
  */
 export class FieldValidityController implements ReactiveController {
   touched = false;
@@ -13,6 +14,8 @@ export class FieldValidityController implements ReactiveController {
     host.addController(this);
     host.addEventListener('invalid', () => this.touch());
   }
+  /** No work to do; Lit needs a hook so this is a valid controller. */
+  hostConnected(): void {}
   touch(): void {
     if (this.touched) return;
     this.touched = true;
@@ -28,5 +31,4 @@ export class FieldValidityController implements ReactiveController {
     this.host.setState('invalid', invalid);
     return invalid;
   }
-  hostConnected(): void {}
 }

@@ -3,6 +3,8 @@ import { property } from 'lit/decorators.js';
 import { tonePalette } from '../internal/tones.js';
 import { visuallyHidden } from '../internal/visually-hidden.js';
 import type { TagTone } from '../tag/tag.js';
+import { devError } from '../internal/dev.js';
+import { toggleState } from '../internal/states.js';
 
 export type BadgeStatus = 'live' | 'running' | 'stopped';
 
@@ -131,21 +133,13 @@ export class PrismBadge extends LitElement {
 
   override willUpdate(): void {
     const empty = this.job === 'count' && this.count <= 0 && !this.showZero;
-    try {
-      if (empty) this.#internals.states.add('empty');
-      else this.#internals.states.delete('empty');
-    } catch {
-      /* :state() unsupported */
-    }
+    toggleState(this.#internals, 'empty', empty);
     // The theme reads the tone from this attribute; never set by the author.
     this.setAttribute('data-prism-tone', this.effectiveTone);
-  }
-
-  override updated(): void {
     if (this.job === 'status' && !this.status)
-      console.error(
-        '[prism-badge] `status` is required when job="status": live, running or stopped.',
+      devError(
         this,
+        '`status` is required when job="status": live, running or stopped.',
       );
   }
 

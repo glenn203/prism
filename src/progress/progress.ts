@@ -3,6 +3,8 @@ import { property } from 'lit/decorators.js';
 import { tonePalette } from '../internal/tones.js';
 import { uniqueId } from '../internal/ids.js';
 import type { TagTone } from '../tag/tag.js';
+import { toggleState } from '../internal/states.js';
+import { devError } from '../internal/dev.js';
 
 /**
  * A bar that shows how far something has got. Common props: `value`, `max`,
@@ -169,15 +171,6 @@ export class PrismProgress extends LitElement {
     );
   }
 
-  #setState(name: string, on: boolean): void {
-    try {
-      if (on) this.#internals.states.add(name);
-      else this.#internals.states.delete(name);
-    } catch {
-      /* :state() unsupported */
-    }
-  }
-
   /** A fill under the token's width (24px) is too short for a comet tail. */
   #measure = (): void => {
     const track = this.shadowRoot?.querySelector('[part="track"]');
@@ -189,7 +182,8 @@ export class PrismProgress extends LitElement {
         ),
       ) || 24;
     const pct = this.#determinate ? (this.#now / (this.max || 1)) * 100 : 40; // the indeterminate stripe is 40% wide
-    this.#setState(
+    toggleState(
+      this.#internals,
       'tiny',
       (track.getBoundingClientRect().width * pct) / 100 < min,
     );
@@ -218,20 +212,21 @@ export class PrismProgress extends LitElement {
   }
 
   override willUpdate(): void {
-    this.#setState('indeterminate', !this.#determinate);
-    this.#setState(
+    toggleState(this.#internals, 'indeterminate', !this.#determinate);
+    toggleState(
+      this.#internals,
       'full',
       this.#determinate && this.#now >= this.max && this.max > 0,
     );
+    if (!this.label)
+      devError(
+        this,
+        '`label` is required: a progress bar needs an accessible name.',
+      );
   }
 
   override updated(): void {
     this.#measure();
-    if (!this.label)
-      console.error(
-        '[prism-progress] `label` is required: a progress bar needs an accessible name.',
-        this,
-      );
   }
 
   override render() {

@@ -3,6 +3,7 @@ import { property } from 'lit/decorators.js';
 import { CheckMark, checkMarkStyles } from '../internal/check-mark.js';
 import { stateLayer } from '../internal/state-layer.js';
 import { textRole } from '../internal/control-styles.js';
+import { toggleState } from '../internal/states.js';
 
 /**
  * One action in a `prism-menu`. NAME PROVISIONAL.
@@ -74,8 +75,8 @@ export class PrismMenuItem extends LitElement {
 
   override willUpdate(): void {
     this.setAttribute('aria-disabled', String(this.disabled));
-    this.#state('disabled', this.disabled);
-    this.#state('checked', this.checkable && this.checked);
+    toggleState(this.#internals, 'disabled', this.disabled);
+    toggleState(this.#internals, 'checked', this.checkable && this.checked);
     this.#syncRole();
     this.#check.set(this.checkable && this.checked);
   }
@@ -90,16 +91,8 @@ export class PrismMenuItem extends LitElement {
     else this.removeAttribute('aria-checked');
   }
 
-  #state(name: string, on: boolean): void {
-    try {
-      if (on) this.#internals.states.add(name);
-      else this.#internals.states.delete(name);
-    } catch {
-      /* :state() unsupported */
-    }
-  }
-  readonly #onFocus = (): void => this.#state('active', true);
-  readonly #onBlur = (): void => this.#state('active', false);
+  readonly #onFocus = (): void => toggleState(this.#internals, 'active', true);
+  readonly #onBlur = (): void => toggleState(this.#internals, 'active', false);
   readonly #onClickCapture = (event: Event): void => {
     if (this.disabled) {
       event.preventDefault();

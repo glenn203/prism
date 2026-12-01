@@ -2,6 +2,7 @@ import { LitElement, css, html, nothing } from 'lit';
 import { property, state } from 'lit/decorators.js';
 import { textRole } from '../internal/control-styles.js';
 import { visuallyHidden } from '../internal/visually-hidden.js';
+import { toggleState } from '../internal/states.js';
 
 export type MessageBoxPlacement = 'top' | 'bottom';
 /** Intent of the message: `error` (default) or `info`. */
@@ -97,13 +98,7 @@ export class PrismMessageBox extends LitElement {
   }
 
   #syncEmpty(text: string): void {
-    const empty = text.length === 0;
-    try {
-      if (empty) this.#internals.states.add('empty');
-      else this.#internals.states.delete('empty');
-    } catch {
-      /* :state() unsupported */
-    }
+    toggleState(this.#internals, 'empty', text.length === 0);
   }
 
   override render() {

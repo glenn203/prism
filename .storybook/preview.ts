@@ -1,4 +1,5 @@
 import type { Preview } from '@storybook/web-components';
+import './dev-mode.js';
 import '../src/tokens/tokens.css';
 import '../src/theme/theme.css';
 import '../src/theme/polish.css';

@@ -1,5 +1,6 @@
 import type { LitElement } from 'lit';
 import { property } from 'lit/decorators.js';
+import { toggleState } from './states.js';
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type Constructor<T = object> = new (...args: any[]) => T;
@@ -48,8 +49,7 @@ export const FormAssociated = <T extends Constructor<LitElement>>(Base: T) => {
     }
 
     setState(state: string, on: boolean): void {
-      if (on) this.internals.states.add(state);
-      else this.internals.states.delete(state);
+      toggleState(this.internals, state, on);
     }
 
     override willUpdate(changed: Map<PropertyKey, unknown>): void {

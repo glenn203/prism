@@ -1,6 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { axe } from '../../test/axe.js';
 import { captureSubmit, mount, submitted } from '../../test/fixture.js';
+import { formContract } from '../../test/form.js';
 import { animsOn, maxStep, recordFrames, wait } from '../../test/field.js';
 import { polishMotion } from '../../test/polish-motion.js';
 import { mouseDown, scaleOf } from '../../test/press.js';
@@ -810,4 +811,12 @@ test.describe('prism-segmented-control: contrast and forced colors', () => {
     await page.keyboard.press('Tab');
     expect((await read()).outline).toBe('solid');
   });
+});
+
+formContract({
+  tag: 'prism-segmented-control',
+  set: 'value',
+  value: 'day',
+  inner:
+    '<prism-segment value="day">Day</prism-segment><prism-segment value="week">Week</prism-segment>',
 });

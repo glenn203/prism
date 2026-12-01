@@ -1,6 +1,8 @@
 import { LitElement, css, html } from 'lit';
 import { property, query } from 'lit/decorators.js';
-import { FormAssociated } from '../internal/form-associated.js';
+import { devError } from '../internal/dev.js';
+import { FieldValidityController } from '../internal/field-validity.js';
+import { FormControl } from '../internal/form-control.js';
 import { textRole } from '../internal/control-styles.js';
 import { stateLayer } from '../internal/state-layer.js';
 import { visuallyHidden } from '../internal/visually-hidden.js';
@@ -18,7 +20,8 @@ import { SwitchMotion } from '../internal/switch-motion.js';
  * - Named by `label` (and any default-slot content). The label is visible by
  *   default; `hide-label` hides it from sight only.
  * - Joins the surrounding form: submits `value` (default "on") under `name`
- *   while on, and nothing while off. Resets to its starting state with the form.
+ *   while on, and nothing while off. `required` makes an off switch fail
+ *   validation. Resets to its starting state with the form.
  * - Fires `input` and `change` after each user toggle.
  * - Default look is still and readable: a flat track and pill thumb, the
  *   thumb at the start when off and at the end when on, the accent fill
@@ -40,11 +43,12 @@ import { SwitchMotion } from '../internal/switch-motion.js';
  * @csspart label - The visible label.
  * @cssstate checked - The switch is on.
  * @cssstate disabled - The switch is disabled.
+ * @cssstate invalid - Fails validation (after interaction or submit).
  * @fires input - After the user toggles the switch.
  * @fires change - After the user toggles the switch.
  * @cssprop [--prism-switch-duration=400ms] - Time the move takes to settle (both directions). Defaults to `--prism-motion-switch`.
  */
-export class PrismSwitch extends FormAssociated(LitElement) {
+export class PrismSwitch extends FormControl(LitElement) {
   static override shadowRootOptions: ShadowRootInit = {
     ...LitElement.shadowRootOptions,
     delegatesFocus: true,
@@ -253,12 +257,16 @@ export class PrismSwitch extends FormAssociated(LitElement) {
   @property({ attribute: 'label-position', reflect: true }) labelPosition:
     'start' | 'end' = 'end';
 
+  /** The switch must be on for the form to submit. */
+  @property({ type: Boolean, reflect: true }) required = false;
+
   /** Size: sm, md or lg. */
   @property({ reflect: true }) size: 'sm' | 'md' | 'lg' = 'md';
 
   @query('[part="base"] > input') private readonly input!: HTMLInputElement;
 
   #defaultChecked?: boolean;
+  readonly #validity = new FieldValidityController(this);
   readonly #motion = new SwitchMotion(this);
 
   override connectedCallback(): void {
@@ -276,11 +284,17 @@ export class PrismSwitch extends FormAssociated(LitElement) {
     this.input?.click();
   }
 
-  formResetCallback(): void {
+  protected override get validityController() {
+    return this.#validity;
+  }
+
+  protected override resetFormValue(): void {
     this.checked = this.#defaultChecked ?? false;
   }
 
-  formStateRestoreCallback(state: string | File | FormData | null): void {
+  protected override restoreFormValue(
+    state: string | File | FormData | null,
+  ): void {
     this.checked = state === 'on';
   }
 
@@ -294,20 +308,26 @@ export class PrismSwitch extends FormAssociated(LitElement) {
         this.checked ? 'on' : 'off',
       );
     }
+    if (!this.label && !this.textContent?.trim())
+      devError(this, '`label` is required: a switch needs an accessible name.');
+  }
+
+  protected override validate(): [ValidityStateFlags, string] | null {
+    return this.required && !this.isDisabled && !this.checked
+      ? [{ valueMissing: true }, 'Turn this on to continue.']
+      : null;
   }
 
   override updated(): void {
-    if (!this.label && !this.textContent?.trim())
-      console.error(
-        '[prism-switch] `label` is required: a switch needs an accessible name.',
-        this,
-      );
+    this.syncValidity(this.input);
+    this.#validity.sync();
     this.#motion.sync();
   }
 
   #onInput = (): void => {
     // The native `input` event is composed, so it already reaches the host.
     this.checked = this.input.checked;
+    this.#validity.touch();
   };
 
   #onChange = (): void => {
@@ -323,6 +343,7 @@ export class PrismSwitch extends FormAssociated(LitElement) {
           type="checkbox"
           switch
           .checked=${this.checked}
+          ?required=${this.required}
           ?disabled=${this.isDisabled}
           @input=${this.#onInput}
           @change=${this.#onChange}

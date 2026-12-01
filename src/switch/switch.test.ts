@@ -1,6 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { readdirSync } from 'node:fs';
 import { captureSubmit, mount, submitted } from '../../test/fixture.js';
+import { formContract } from '../../test/form.js';
 import { polishMotion } from '../../test/polish-motion.js';
 
 async function setup(page: Page, markup: string, motion = false) {
@@ -219,6 +220,31 @@ test.describe('prism-switch: forms', () => {
     await page.locator('form').evaluate((f: HTMLFormElement) => f.reset());
     await expect(sw(page, 'A')).toBeChecked();
     await expect(sw(page, 'B')).not.toBeChecked();
+  });
+
+  test('required: invalid until on', async ({ page }) => {
+    await setup(
+      page,
+      '<form><prism-switch id="s" name="sync" label="Sync" required></prism-switch></form>',
+    );
+    const host = page.locator('#s');
+    expect(
+      await host.evaluate(
+        (el) => (el as never as HTMLInputElement).validity.valueMissing,
+      ),
+    ).toBe(true);
+    expect(
+      await host.evaluate((el) =>
+        (el as never as HTMLInputElement).checkValidity(),
+      ),
+    ).toBe(false);
+    await expect(sw(page, 'Sync')).toHaveJSProperty('required', true);
+    await sw(page, 'Sync').click();
+    expect(
+      await host.evaluate((el) =>
+        (el as never as HTMLInputElement).checkValidity(),
+      ),
+    ).toBe(true);
   });
 });
 
@@ -1041,3 +1067,5 @@ for (const theme of ['light', 'dark']) {
     expect(await axe(page)).toEqual([]);
   });
 }
+
+formContract({ tag: 'prism-switch', set: 'checked', value: 'on' });

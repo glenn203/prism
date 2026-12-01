@@ -18,7 +18,7 @@ import {
   syncFieldA11y,
 } from '../internal/field-parts.js';
 import { FieldValidityController } from '../internal/field-validity.js';
-import { FormAssociated } from '../internal/form-associated.js';
+import { FormControl } from '../internal/form-control.js';
 import { uniqueId } from '../internal/ids.js';
 import { Press } from '../internal/press.js';
 import {
@@ -28,6 +28,7 @@ import {
 } from '../internal/spring-motion.js';
 import { stateLayer } from '../internal/state-layer.js';
 import { visuallyHidden } from '../internal/visually-hidden.js';
+import { devError } from '../internal/dev.js';
 
 /*
  * Motion model. A pose of four numbers, each on its own spring, drawn by one
@@ -169,7 +170,7 @@ function draw(pose: Pose<Key>): Record<Layer, Keyframe> {
  * @fires input - After the user toggles the checkbox.
  * @fires change - After the user toggles the checkbox.
  */
-export class PrismCheckbox extends FormAssociated(LitElement) {
+export class PrismCheckbox extends FormControl(LitElement) {
   static override shadowRootOptions: ShadowRootInit = {
     ...LitElement.shadowRootOptions,
     delegatesFocus: true,
@@ -302,25 +303,17 @@ export class PrismCheckbox extends FormAssociated(LitElement) {
     this.base?.click();
   }
 
-  get validity(): ValidityState {
-    return this.internals.validity;
+  protected override get validityController() {
+    return this.#validity;
   }
 
-  checkValidity(): boolean {
-    return this.internals.checkValidity();
-  }
-
-  reportValidity(): boolean {
-    this.#validity.touch();
-    return this.internals.reportValidity();
-  }
-
-  formResetCallback(): void {
+  protected override resetFormValue(): void {
     this.checked = this.#defaultChecked ?? false;
-    this.#validity.reset();
   }
 
-  formStateRestoreCallback(state: string | File | FormData | null): void {
+  protected override restoreFormValue(
+    state: string | File | FormData | null,
+  ): void {
     this.checked = state === 'on';
   }
 
@@ -335,19 +328,21 @@ export class PrismCheckbox extends FormAssociated(LitElement) {
         this.checked ? 'on' : 'off',
       );
     }
+    if (!this.label && !this.textContent?.trim())
+      devError(
+        this,
+        '`label` is required: a checkbox needs an accessible name.',
+      );
+  }
+
+  protected override validate(): [ValidityStateFlags, string] | null {
+    return this.required && !this.isDisabled && !this.checked
+      ? [{ valueMissing: true }, 'Check this box to continue.']
+      : null;
   }
 
   override updated(changed: Map<PropertyKey, unknown>): void {
-    if (!this.label && !this.textContent?.trim())
-      console.error(
-        '[prism-checkbox] `label` is required: a checkbox needs an accessible name.',
-        this,
-      );
-    this.internals.setValidity(
-      this.required && !this.checked ? { valueMissing: true } : {},
-      'Check this box to continue.',
-      this.base,
-    );
+    this.syncValidity(this.base);
     syncFieldA11y(this.renderRoot, this.base, this.#id, this.#validity.sync());
     if (!this.#ready) {
       // The first render lands at rest, with no move.

@@ -12,11 +12,12 @@ import {
   syncFieldA11y,
 } from '../internal/field-parts.js';
 import { FieldValidityController } from '../internal/field-validity.js';
-import { FormAssociated } from '../internal/form-associated.js';
+import { FormControl } from '../internal/form-control.js';
 import { uniqueId } from '../internal/ids.js';
 import { stateLayer } from '../internal/state-layer.js';
 import type { PrismRadio } from './radio.js';
 import { RadioOption } from './radio-option.js';
+import { devError } from '../internal/dev.js';
 
 /**
  * A group of radios where exactly one can be picked, and the value of the
@@ -76,7 +77,7 @@ import { RadioOption } from './radio-option.js';
  * @fires input - After the user picks a radio.
  * @fires change - After the user picks a radio.
  */
-export class PrismRadioGroup extends FormAssociated(LitElement) {
+export class PrismRadioGroup extends FormControl(LitElement) {
   static override styles = [
     fieldPartsStyles,
     choiceControlStyles,
@@ -186,25 +187,17 @@ export class PrismRadioGroup extends FormAssociated(LitElement) {
     for (const option of this.#options.values()) option.stop();
   }
 
-  get validity(): ValidityState {
-    return this.internals.validity;
+  protected override get validityController() {
+    return this.#validity;
   }
 
-  checkValidity(): boolean {
-    return this.internals.checkValidity();
-  }
-
-  reportValidity(): boolean {
-    this.#validity.touch();
-    return this.internals.reportValidity();
-  }
-
-  formResetCallback(): void {
+  protected override resetFormValue(): void {
     this.value = this.#defaultValue;
-    this.#validity.reset();
   }
 
-  formStateRestoreCallback(state: string | File | FormData | null): void {
+  protected override restoreFormValue(
+    state: string | File | FormData | null,
+  ): void {
     this.value = typeof state === 'string' ? state : '';
   }
 
@@ -213,19 +206,21 @@ export class PrismRadioGroup extends FormAssociated(LitElement) {
     this.#readRadios();
     if (changed.has('value'))
       this.internals.setFormValue(this.value || null, this.value);
+    if (!this.label)
+      devError(this, '`label` is required: a group needs an accessible name.');
+  }
+
+  protected override validate(): [ValidityStateFlags, string] | null {
+    return this.required && !this.isDisabled && !this.value
+      ? [{ valueMissing: true }, 'Pick one of these choices to continue.']
+      : null;
   }
 
   override updated(): void {
-    if (!this.label)
-      console.error(
-        '[prism-radio-group] `label` is required: a group needs an accessible name.',
-        this,
-      );
-    this.internals.setValidity(
-      this.required && !this.value ? { valueMissing: true } : {},
-      'Pick one of these choices to continue.',
-      this.#radios.length ? (this.#radios[0]?.input ?? this.group) : this.group,
-    );
+    const anchor = this.#radios.length
+      ? (this.#radios[0]?.input ?? this.group)
+      : this.group;
+    this.syncValidity(anchor);
     syncFieldA11y(
       this.renderRoot,
       this.group,

@@ -1,5 +1,6 @@
 import { LitElement, css, html } from 'lit';
 import { property } from 'lit/decorators.js';
+import { devError } from '../internal/dev.js';
 
 /**
  * One term and definition of a `prism-description-list`. The default slot is
@@ -34,9 +35,8 @@ export class PrismDescriptionListItem extends LitElement {
   /** The term: "Version", "OS". */
   @property() label = '';
 
-  override updated(): void {
-    if (!this.label)
-      console.error('[prism-description-list-item] `label` is required.', this);
+  override willUpdate(): void {
+    if (!this.label) devError(this, '`label` is required.');
   }
 
   override render() {

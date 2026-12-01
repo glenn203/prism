@@ -6,6 +6,8 @@ import { rovingStep } from '../internal/roving-focus.js';
 import { tagMessages } from '../internal/tag-messages.js';
 import { visuallyHidden } from '../internal/visually-hidden.js';
 import type { PrismTag } from '../tag/tag.js';
+import { toggleState } from '../internal/states.js';
+import { devError } from '../internal/dev.js';
 
 const isFocusable = (tag: PrismTag): boolean =>
   !tag.disabled && (tag.dismissible || tag.selectable || tag.trigger);
@@ -91,15 +93,6 @@ export class PrismTagGroup extends LitElement {
     this.removeEventListener('focusin', this.#onFocusIn);
   }
 
-  #state(name: string, on: boolean): void {
-    try {
-      if (on) this.#internals.states.add(name);
-      else this.#internals.states.delete(name);
-    } catch {
-      /* :state() unsupported */
-    }
-  }
-
   #adopt(): void {
     const tags = [
       ...this.querySelectorAll<PrismTag>(':scope > prism-tag'),
@@ -122,7 +115,7 @@ export class PrismTagGroup extends LitElement {
     this.#released = removed ? this.#pending : null;
     if (removed) this.#pending = null;
     this.#tags = tags;
-    this.#state('empty', tags.length === 0);
+    toggleState(this.#internals, 'empty', tags.length === 0);
     this.#syncTabbable();
   }
 
@@ -226,6 +219,17 @@ export class PrismTagGroup extends LitElement {
 
   override willUpdate(): void {
     this.#adopt();
+    if (!this.label)
+      devError(this, '`label` is required: a group needs an accessible name.');
+    const focusable = this.#focusable;
+    const mixed =
+      focusable.some((t) => t.selectable) &&
+      focusable.some((t) => t.dismissible);
+    if (mixed)
+      devError(
+        this,
+        'Do not mix `selectable` and `dismissible` tags in one group.',
+      );
   }
 
   override updated(): void {
@@ -235,20 +239,6 @@ export class PrismTagGroup extends LitElement {
       this.#announce(tagMessages.removed(released.text, this.#tags.length));
       this.#focusAfter(released.index);
     }
-    if (!this.label)
-      console.error(
-        '[prism-tag-group] `label` is required: a group needs an accessible name.',
-        this,
-      );
-    const focusable = this.#focusable;
-    const mixed =
-      focusable.some((t) => t.selectable) &&
-      focusable.some((t) => t.dismissible);
-    if (mixed)
-      console.error(
-        '[prism-tag-group] Do not mix `selectable` and `dismissible` tags in one group.',
-        this,
-      );
   }
 
   override render() {

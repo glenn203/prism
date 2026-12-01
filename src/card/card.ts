@@ -13,6 +13,7 @@ import {
   validateHeader,
   type CardCapabilities,
 } from './card-slots.js';
+import { toggleState } from '../internal/states.js';
 
 /** PROPOSED (page: "about 280px or less †"): the narrow breakpoint. */
 export const CARD_NARROW_PX = 280;
@@ -539,7 +540,7 @@ export class PrismCard extends LitElement {
     });
     this.#resize = new ResizeObserver(([entry]) => {
       const w = entry?.borderBoxSize?.[0]?.inlineSize ?? this.offsetWidth;
-      this.#setState('narrow', w > 0 && w <= CARD_NARROW_PX);
+      toggleState(this.#internals, 'narrow', w > 0 && w <= CARD_NARROW_PX);
     });
     this.#resize.observe(this);
     this.addEventListener('pointerover', this.#onPointerOver);
@@ -579,10 +580,18 @@ export class PrismCard extends LitElement {
           `Unknown type "${String(this.type)}". Available now: ${CARD_TYPES.join(', ')}.`,
         );
     }
-    this.#setState('selected', this.selected && this.type === 'selectable');
-    this.#setState('disabled', this.disabled);
-    this.#setState('collapsed', this.type === 'collapsible' && !this.open);
-    this.#setState('range-overridden', this.rangeOverridden);
+    toggleState(
+      this.#internals,
+      'selected',
+      this.selected && this.type === 'selectable',
+    );
+    toggleState(this.#internals, 'disabled', this.disabled);
+    toggleState(
+      this.#internals,
+      'collapsed',
+      this.type === 'collapsible' && !this.open,
+    );
+    toggleState(this.#internals, 'range-overridden', this.rangeOverridden);
     if (changed.has('type')) this.#watchPageRange();
     if (this.state)
       this.#setAttr('aria-busy', this.state === 'loading' ? 'true' : null);
@@ -726,15 +735,6 @@ export class PrismCard extends LitElement {
     return '';
   }
 
-  #setState(name: string, on: boolean): void {
-    try {
-      if (on) this.#internals.states.add(name);
-      else this.#internals.states.delete(name);
-    } catch {
-      /* :state() unsupported */
-    }
-  }
-
   /** Slot children, flattened one level: direct children with slot=name. */
   #slotted(name: string): Element[] {
     return [...this.children].filter((c) => c.getAttribute('slot') === name);
@@ -754,8 +754,8 @@ export class PrismCard extends LitElement {
     const footer = this.#slotted('footer');
     this.hasHeader = header.length > 0;
     this.hasFooter = footer.length > 0;
-    this.#setState('has-header', this.hasHeader);
-    this.#setState('has-footer', this.hasFooter);
+    toggleState(this.#internals, 'has-header', this.hasHeader);
+    toggleState(this.#internals, 'has-footer', this.hasFooter);
     const headerViolations = this.hasHeader
       ? validateHeader(header, this.capabilities, this)
       : [];
@@ -942,9 +942,13 @@ export class PrismCard extends LitElement {
       this.type === 'selectable' &&
       this.kind === 'choice' &&
       event.composedPath().includes(this.#select as EventTarget);
-    this.#setState('focus-ring', visible && (inTitle || choiceControl));
+    toggleState(
+      this.#internals,
+      'focus-ring',
+      visible && (inTitle || choiceControl),
+    );
   };
-  #onFocusOut = (): void => this.#setState('focus-ring', false);
+  #onFocusOut = (): void => toggleState(this.#internals, 'focus-ring', false);
 
   /** A choice card toggles when you click anywhere on it. */
   #onClick = (event: MouseEvent): void => {

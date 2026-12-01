@@ -11,7 +11,7 @@ import {
   syncFieldA11y,
 } from '../internal/field-parts.js';
 import { FieldValidityController } from '../internal/field-validity.js';
-import { FormAssociated } from '../internal/form-associated.js';
+import { FormControl } from '../internal/form-control.js';
 import { uniqueId } from '../internal/ids.js';
 import { PressScale, pressDepth } from '../internal/press-scale.js';
 import { stateLayer } from '../internal/state-layer.js';
@@ -28,6 +28,7 @@ import {
   type IndicatorPose,
 } from './indicator-motion.js';
 import type { PrismSegment } from './segment.js';
+import { devError } from '../internal/dev.js';
 
 /**
  * A row of mutually exclusive choices that share one sliding indicator, like a
@@ -84,7 +85,7 @@ import type { PrismSegment } from './segment.js';
  * @fires input - After the user picks a segment.
  * @fires change - After the user picks a segment.
  */
-export class PrismSegmentedControl extends FormAssociated(LitElement) {
+export class PrismSegmentedControl extends FormControl(LitElement) {
   static override styles = [
     visuallyHidden,
     fieldPartsStyles,
@@ -236,25 +237,17 @@ export class PrismSegmentedControl extends FormAssociated(LitElement) {
     this.#motion.stop();
   }
 
-  get validity(): ValidityState {
-    return this.internals.validity;
+  protected override get validityController() {
+    return this.#validity;
   }
 
-  checkValidity(): boolean {
-    return this.internals.checkValidity();
-  }
-
-  reportValidity(): boolean {
-    this.#validity.touch();
-    return this.internals.reportValidity();
-  }
-
-  formResetCallback(): void {
+  protected override resetFormValue(): void {
     this.value = this.#defaultValue;
-    this.#validity.reset();
   }
 
-  formStateRestoreCallback(state: string | File | FormData | null): void {
+  protected override restoreFormValue(
+    state: string | File | FormData | null,
+  ): void {
     this.value = typeof state === 'string' ? state : '';
   }
 
@@ -263,23 +256,22 @@ export class PrismSegmentedControl extends FormAssociated(LitElement) {
     this.#readSegments();
     if (changed.has('value'))
       this.internals.setFormValue(this.value || null, this.value);
+    if (!this.label)
+      devError(this, '`label` is required: a group needs an accessible name.');
   }
 
   override firstUpdated(): void {
     this.#sizes.observe(this.track);
   }
 
+  protected override validate(): [ValidityStateFlags, string] | null {
+    return this.required && !this.isDisabled && !this.value
+      ? [{ valueMissing: true }, 'Pick one of these choices to continue.']
+      : null;
+  }
+
   override updated(changed: Map<PropertyKey, unknown>): void {
-    if (!this.label)
-      console.error(
-        '[prism-segmented-control] `label` is required: a group needs an accessible name.',
-        this,
-      );
-    this.internals.setValidity(
-      this.required && !this.value ? { valueMissing: true } : {},
-      'Pick one of these choices to continue.',
-      this.#segments[0]?.input ?? this.group,
-    );
+    this.syncValidity(this.#segments[0]?.input ?? this.group);
     syncFieldA11y(this.renderRoot, this.group, this.#id, this.#validity.sync());
     for (const segment of this.#segments) {
       const label = this.#labelOf(segment);

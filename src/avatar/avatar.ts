@@ -1,5 +1,6 @@
 import { LitElement, css, html, nothing } from 'lit';
 import { property, state } from 'lit/decorators.js';
+import { devError } from '../internal/dev.js';
 
 export type AvatarSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
 
@@ -92,13 +93,10 @@ export class PrismAvatar extends LitElement {
 
   override willUpdate(changed: Map<PropertyKey, unknown>): void {
     if (changed.has('src')) this.failed = false;
-  }
-
-  override updated(): void {
     if (!this.name && !this.decorative)
-      console.error(
-        '[prism-avatar] `name` is required (or set `decorative` when the name is written beside it).',
+      devError(
         this,
+        '`name` is required (or set `decorative` when the name is written beside it).',
       );
   }
 

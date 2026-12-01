@@ -1,3 +1,4 @@
+import './dev-mode.js';
 import '@glenn203/prism/tokens.css';
 import '@glenn203/prism/theme.css';
 import '@glenn203/prism/polish.css';

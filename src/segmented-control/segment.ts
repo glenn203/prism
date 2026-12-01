@@ -1,6 +1,8 @@
 import { LitElement, css, html, nothing } from 'lit';
 import { property, state } from 'lit/decorators.js';
 import { visuallyHidden } from '../internal/visually-hidden.js';
+import { toggleState } from '../internal/states.js';
+import { devError } from '../internal/dev.js';
 
 /**
  * One choice in a `prism-segmented-control`: `<prism-segment value="week">Week</prism-segment>`.
@@ -84,21 +86,16 @@ export class PrismSegment extends LitElement {
   }
 
   override willUpdate(): void {
-    const states = this.#internals.states;
-    for (const [name, on] of [
-      ['checked', this.checked],
-      ['disabled', this.disabled],
-    ] as const)
-      if (on) states.add(name);
-      else states.delete(name);
+    toggleState(this.#internals, 'checked', this.checked);
+    toggleState(this.#internals, 'disabled', this.disabled);
+    if (!this.label && !this.textContent?.trim())
+      devError(
+        this,
+        'An icon-only segment needs `label`: it needs an accessible name.',
+      );
   }
 
   override updated(changed: Map<PropertyKey, unknown>): void {
-    if (!this.label && !this.textContent?.trim())
-      console.error(
-        '[prism-segment] An icon-only segment needs `label`: it needs an accessible name.',
-        this,
-      );
     // The control draws this segment, so tell it when it moved.
     if (['value', 'label', 'disabled'].some((k) => changed.has(k)))
       this.dispatchEvent(new Event('prism-segment-change', { bubbles: true }));

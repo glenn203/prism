@@ -63,6 +63,16 @@ prism-text-input:state(invalid)::part(input) {
 }
 ```
 
+Developer warnings (a missing `label`, a part in the wrong slot) are off by
+default, so production builds stay silent. Turn them on while you build by
+setting `globalThis.PRISM_DEV = true` before Prism loads:
+
+```html
+<script>
+  globalThis.PRISM_DEV = true;
+</script>
+```
+
 To register under your own tag, import the class and define it yourself:
 
 ```js
