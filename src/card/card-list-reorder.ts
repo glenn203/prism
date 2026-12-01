@@ -202,6 +202,7 @@ export class CardListReorderController implements ReactiveController {
       let item = have[k];
       if (!item) {
         item = document.createElement('prism-menu-item');
+        // A-6: Move items are added to the author's menu in light DOM.
         menu.append(item);
       }
       if (item.dataset['prismMove'] !== spec.dir)
@@ -278,6 +279,8 @@ export class CardListReorderController implements ReactiveController {
         i === 0 ? 'title' : 'text',
       );
       line.textContent = text;
+      // A-6: the drag copy is assembled in light DOM before it is attached
+      // to the page.
       copy.append(line);
     });
     return copy;
@@ -349,6 +352,7 @@ export class CardListReorderController implements ReactiveController {
     }
     const others = target.cardItems.filter((c) => c !== card);
     const before = others[index];
+    // A-6: reordering moves the author's cards in the list's light DOM.
     if (before) before.before(card);
     else if (others.length)
       (others[others.length - 1] as PrismCard).after(card);
@@ -465,6 +469,7 @@ export class CardListReorderController implements ReactiveController {
     const { card, source, index } = h;
     const others = source.cardItems.filter((c) => c !== card);
     const before = others[index];
+    // A-6: reordering moves the author's cards in the list's light DOM.
     if (before) before.before(card);
     else if (others.length)
       (others[others.length - 1] as PrismCard).after(card);

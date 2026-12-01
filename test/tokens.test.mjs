@@ -198,7 +198,7 @@ test('dark theme: scopes exist and re-declare roles, elevation and halo', () => 
   );
 });
 
-test('gradients: spectrum, refract and mist, with a non-interpolated base', () => {
+test('gradients: spectrum, refract and mist interpolate in oklch', () => {
   const css = readFileSync(
     new URL('../src/tokens/tokens.css', import.meta.url),
     'utf8',
@@ -206,11 +206,11 @@ test('gradients: spectrum, refract and mist, with a non-interpolated base', () =
   for (const g of ['spectrum', 'refract', 'mist']) {
     assert.match(
       css,
-      new RegExp(`--prism-gradient-${g}: linear-gradient\\(\\d+deg,`),
-    );
-    assert.match(
-      css,
       new RegExp(`--prism-gradient-${g}: linear-gradient\\(in oklch \\d+deg,`),
+    );
+    assert.doesNotMatch(
+      css,
+      new RegExp(`--prism-gradient-${g}: linear-gradient\\(\\d+deg,`),
     );
   }
 });
@@ -516,15 +516,15 @@ test('spring settle times match their duration tokens (±10%)', () => {
     );
   }
 });
-test('tokens.css: springs ship linear() with an @supports cubic-bezier fallback', () => {
+test('tokens.css: springs ship linear() with no @supports fallback', () => {
   const css = readFileSync(
     new URL('../src/tokens/tokens.css', import.meta.url),
     'utf8',
   );
   assert.match(css, /--prism-ease-spring: linear\(/);
-  assert.match(
+  assert.doesNotMatch(
     css,
-    /@supports not \(animation-timing-function: linear\(0, 1\)\)[\s\S]*--prism-ease-spring: cubic-bezier/,
+    /@supports not \(animation-timing-function: linear\(0, 1\)\)/,
   );
 });
 test('theme: reduced motion zeroes durations and flattens springs', () => {
@@ -726,9 +726,9 @@ test('elevation and focus halo are built from roles with exact former values', (
     css,
     /--prism-elevation-default: 0 1px 2px color-mix\(in oklch, var\(--prism-color-shadow\)/,
   );
-  assert.match(
+  assert.doesNotMatch(
     css,
-    /@supports not \(color: color-mix\(in oklch, red, blue\)\) \{[\s\S]*--prism-elevation-default: 0 1px 2px oklch\(/,
+    /@supports not \(color: color-mix\(in oklch, red, blue\)\)/,
   );
 });
 

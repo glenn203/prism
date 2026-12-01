@@ -4592,7 +4592,7 @@
               }
             }
           ],
-          "description": "Renders a template into a generated light-DOM child of `host` that is\nassigned to the named slot, or removes it when `template` is null.\n\nWhy light DOM: the opt-in theme styles `prism-button` and friends from the\ndocument, and document selectors cannot reach into a shadow root. Controls\nthe card family adds itself (Retry, Clear selection, the pager) therefore\nlive in the light DOM so they get the same look as any other button. The\ncontainer is `display: contents`, so it never takes part in layout."
+          "description": "Renders a template into a generated light-DOM child of `host` that is\nassigned to the named slot, or removes it when `template` is null.\n\nA-6 is waived here: the opt-in theme styles `prism-button` and friends from\nthe document, and document selectors cannot reach into a shadow root.\nControls the card family adds itself (Retry, Clear selection, the pager)\ntherefore live in the light DOM so they get the same look as any other\nbutton. The container is `display: contents`, so it never takes part in\nlayout."
         },
         {
           "kind": "function",
@@ -8868,7 +8868,7 @@
               }
             }
           ],
-          "description": "Private shared state layer for ANY interactive surface: buttons, options,\ntree rows, list items, tabs, clickable cards, icon buttons.\n\nContract (theme-facing, set from outside via ::part()):\n  --_bg   resting fill (may be `transparent`); never changes with state\n  --_on   text/icon colour on that fill\n  --_bg-hover / --_bg-pressed / --_bg-selected   optional fixed fills, used\n          ONLY when color-mix() is unsupported (Safari < 16.2 etc.)\n\nAlpha overlay: background-color stays var(--_bg); each state\npaints background-image: linear-gradient(X, X) with\n  X = color-mix(in srgb, var(--_on) N%, transparent)\ni.e. the element's own text colour at N% alpha composited over its fill.\nThe resolved overlay colour is exposed as --_prism-state-overlay.\nThe overlay paints under a transparent border too (background-clip:\nborder-box), so a border that should follow the fill uses `transparent`.\n\nStates (in the shadow root, so ::part() themes don't need per-state rules):\n  hover     6%  :hover inside"
+          "description": "Private shared state layer for ANY interactive surface: buttons, options,\ntree rows, list items, tabs, clickable cards, icon buttons.\n\nContract (theme-facing, set from outside via ::part()):\n  --_bg   resting fill (may be `transparent`); never changes with state\n  --_on   text/icon colour on that fill\n\nAlpha overlay: background-color stays var(--_bg); each state\npaints background-image: linear-gradient(X, X) with\n  X = color-mix(in srgb, var(--_on) N%, transparent)\ni.e. the element's own text colour at N% alpha composited over its fill.\nThe resolved overlay colour is exposed as --_prism-state-overlay.\nThe overlay paints under a transparent border too (background-clip:\nborder-box), so a border that should follow the fill uses `transparent`.\n\nStates (in the shadow root, so ::part() themes don't need per-state rules):\n  hover     6%  :hover inside"
         }
       ],
       "exports": [

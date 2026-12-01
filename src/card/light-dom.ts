@@ -7,11 +7,12 @@ export const GENERATED_ATTR = 'data-prism-generated';
  * Renders a template into a generated light-DOM child of `host` that is
  * assigned to the named slot, or removes it when `template` is null.
  *
- * Why light DOM: the opt-in theme styles `prism-button` and friends from the
- * document, and document selectors cannot reach into a shadow root. Controls
- * the card family adds itself (Retry, Clear selection, the pager) therefore
- * live in the light DOM so they get the same look as any other button. The
- * container is `display: contents`, so it never takes part in layout.
+ * A-6 is waived here: the opt-in theme styles `prism-button` and friends from
+ * the document, and document selectors cannot reach into a shadow root.
+ * Controls the card family adds itself (Retry, Clear selection, the pager)
+ * therefore live in the light DOM so they get the same look as any other
+ * button. The container is `display: contents`, so it never takes part in
+ * layout.
  */
 export function renderLight(
   host: HTMLElement,
@@ -30,6 +31,8 @@ export function renderLight(
     box.setAttribute(GENERATED_ATTR, '');
     box.setAttribute('slot', slot);
     box.style.display = 'contents';
+    // A-6: generated chrome is inserted in light DOM so document theme
+    // selectors can style the buttons.
     host.append(box);
   }
   render(template, box);

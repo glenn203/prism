@@ -1088,7 +1088,7 @@
   },
   "elevation": {
     "$type": "shadow",
-    "$description": "Shared elevation foundation. Three semantic levels usable by any raised surface: popovers, menus, dialogs, field status. Built from color-shadow (slate-950) and color-shadow-urgent (red-600) via color-mix(); the build emits literal fallbacks for browsers without color-mix().",
+    "$description": "Shared elevation foundation. Three semantic levels usable by any raised surface: popovers, menus, dialogs, field status. Built from color-shadow (slate-950) and color-shadow-urgent (red-600) via color-mix().",
     "default": {
       "$value": "0 1px 2px color-mix(in oklch, {color.shadow} 6%, transparent), 0 4px 12px -2px color-mix(in oklch, {color.shadow} 12%, transparent)",
       "$description": "Resting raised surface: open menu, popover."

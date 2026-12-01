@@ -564,20 +564,4 @@ import { needsBaseSelect } from '../../test/select.js';
     const src = readFileSync('src/internal/state-layer.ts', 'utf8');
     expect(src).toMatch(/@media \(hover: hover\) \{[\s\S]*:hover/);
   });
-
-  test('fallback: color-mix() unsupported paths exist (utility + tokens)', () => {
-    const util = readFileSync('src/internal/state-layer.ts', 'utf8');
-    expect(util).toMatch(
-      /@supports not \(color: color-mix\(in srgb, red, blue\)\)/,
-    );
-    for (const v of ['--_bg-hover', '--_bg-pressed', '--_bg-selected'])
-      expect(util).toContain(v);
-    const theme = readFileSync('src/theme/theme.css', 'utf8');
-    for (const v of ['--_bg-hover', '--_bg-pressed', '--_bg-selected'])
-      expect(theme).toContain(v);
-    const tokens = readFileSync('src/tokens/tokens.css', 'utf8');
-    expect(tokens).toMatch(
-      /@supports not \(color: color-mix\(in oklch, red, blue\)\)/,
-    );
-  });
 }

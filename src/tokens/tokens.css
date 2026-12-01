@@ -254,9 +254,9 @@
   --prism-tag-max-inline-size: calc(var(--prism-unit) * 64);
   --prism-tag-truncate-tail: 6;
   --prism-tag-group-gap: var(--prism-space-2);
-  --prism-gradient-spectrum: linear-gradient(90deg, var(--prism-color-violet-500), var(--prism-color-blue-500), var(--prism-color-cyan-500), var(--prism-color-green-500), var(--prism-color-amber-500), var(--prism-color-red-500), var(--prism-color-magenta-500));
-  --prism-gradient-refract: linear-gradient(135deg, var(--prism-color-violet-600), var(--prism-color-blue-500) 55%, var(--prism-color-cyan-500));
-  --prism-gradient-mist: linear-gradient(120deg, var(--prism-color-violet-100), var(--prism-color-blue-50) 40%, var(--prism-color-cyan-100) 70%, var(--prism-color-magenta-50));
+  --prism-gradient-spectrum: linear-gradient(in oklch 90deg, var(--prism-color-violet-500), var(--prism-color-blue-500), var(--prism-color-cyan-500), var(--prism-color-green-500), var(--prism-color-amber-500), var(--prism-color-red-500), var(--prism-color-magenta-500));
+  --prism-gradient-refract: linear-gradient(in oklch 135deg, var(--prism-color-violet-600), var(--prism-color-blue-500) 55%, var(--prism-color-cyan-500));
+  --prism-gradient-mist: linear-gradient(in oklch 120deg, var(--prism-color-violet-100), var(--prism-color-blue-50) 40%, var(--prism-color-cyan-100) 70%, var(--prism-color-magenta-50));
 }
 
 /* Display P3 screens: the full-chroma colours. */
@@ -298,40 +298,6 @@
     --prism-color-warning-text: oklch(0.42 0.108 60);
     --prism-color-danger-text: oklch(0.42 0.182 12);
     --prism-color-danger-surface: oklch(0.915 0.047 12);
-  }
-}
-
-/* Interpolate gradients in oklch where supported. */
-@supports (background-image: linear-gradient(in oklch, red, blue)) {
-  :root {
-    --prism-gradient-spectrum: linear-gradient(in oklch 90deg, var(--prism-color-violet-500), var(--prism-color-blue-500), var(--prism-color-cyan-500), var(--prism-color-green-500), var(--prism-color-amber-500), var(--prism-color-red-500), var(--prism-color-magenta-500));
-    --prism-gradient-refract: linear-gradient(in oklch 135deg, var(--prism-color-violet-600), var(--prism-color-blue-500) 55%, var(--prism-color-cyan-500));
-    --prism-gradient-mist: linear-gradient(in oklch 120deg, var(--prism-color-violet-100), var(--prism-color-blue-50) 40%, var(--prism-color-cyan-100) 70%, var(--prism-color-magenta-50));
-  }
-}
-
-/* Fallback for engines without color-mix(): resolved literals. */
-@supports not (color: color-mix(in oklch, red, blue)) {
-  :root {
-    --prism-color-focus-halo: oklch(0.5 0.12 255 / 0.12);
-    --prism-color-track-shadow: oklch(0.155 0.01 255 / 0.06);
-    --prism-color-danger-surface-subtle: oklch(0.7 0.24 12 / 0.08);
-    --prism-color-message-box-tint: oklch(0.2 0.011 255 / 0.06);
-    --prism-focus-ring-color: oklch(0.5 0.12 255 / 0.5);
-    --prism-focus-halo-color: oklch(0.5 0.12 255 / 0.12);
-    --prism-focus-ring-danger-color: oklch(0.5 0.218 12 / 0.5);
-    --prism-focus-halo-danger-color: oklch(0.5 0.218 12 / 0.12);
-    --prism-elevation-default: 0 1px 2px oklch(0.155 0.01 255 / 0.06), 0 4px 12px -2px oklch(0.155 0.01 255 / 0.12);
-    --prism-elevation-hover: 0 1px 2px oklch(0.155 0.01 255 / 0.08), 0 2px 6px -1px oklch(0.155 0.01 255 / 0.16);
-    --prism-elevation-urgent: 0 1px 2px oklch(0.5 0.218 12 / 0.12), 0 4px 12px -2px oklch(0.5 0.218 12 / 0.24);
-  }
-}
-
-/* Fallback for engines without linear(): the token's cubic-bezier $value. */
-@supports not (animation-timing-function: linear(0, 1)) {
-  :root {
-    --prism-ease-spring: cubic-bezier(0.25, 1, 0.5, 1);
-    --prism-ease-spring-bouncy: cubic-bezier(0.3, 1.25, 0.6, 1);
   }
 }
 
@@ -399,7 +365,7 @@
   --prism-elevation-default: 0 1px 2px color-mix(in oklch, var(--prism-color-shadow) 6%, transparent), 0 4px 12px -2px color-mix(in oklch, var(--prism-color-shadow) 12%, transparent);
   --prism-elevation-hover: 0 1px 2px color-mix(in oklch, var(--prism-color-shadow) 8%, transparent), 0 2px 6px -1px color-mix(in oklch, var(--prism-color-shadow) 16%, transparent);
   --prism-elevation-track: inset 0 0 2px 0 var(--prism-color-track-shadow);
-  --prism-gradient-mist: linear-gradient(120deg, var(--prism-color-violet-900), var(--prism-color-blue-900) 40%, var(--prism-color-cyan-900) 70%, var(--prism-color-magenta-900));
+  --prism-gradient-mist: linear-gradient(in oklch 120deg, var(--prism-color-violet-900), var(--prism-color-blue-900) 40%, var(--prism-color-cyan-900) 70%, var(--prism-color-magenta-900));
 }
 @media (prefers-color-scheme: dark) {
   [data-prism-theme='auto'] {
@@ -455,7 +421,7 @@
     --prism-elevation-default: 0 1px 2px color-mix(in oklch, var(--prism-color-shadow) 6%, transparent), 0 4px 12px -2px color-mix(in oklch, var(--prism-color-shadow) 12%, transparent);
     --prism-elevation-hover: 0 1px 2px color-mix(in oklch, var(--prism-color-shadow) 8%, transparent), 0 2px 6px -1px color-mix(in oklch, var(--prism-color-shadow) 16%, transparent);
     --prism-elevation-track: inset 0 0 2px 0 var(--prism-color-track-shadow);
-    --prism-gradient-mist: linear-gradient(120deg, var(--prism-color-violet-900), var(--prism-color-blue-900) 40%, var(--prism-color-cyan-900) 70%, var(--prism-color-magenta-900));
+    --prism-gradient-mist: linear-gradient(in oklch 120deg, var(--prism-color-violet-900), var(--prism-color-blue-900) 40%, var(--prism-color-cyan-900) 70%, var(--prism-color-magenta-900));
   }
 }
 [data-prism-theme='light'] {
@@ -511,59 +477,7 @@
   --prism-elevation-default: 0 1px 2px color-mix(in oklch, var(--prism-color-shadow) 6%, transparent), 0 4px 12px -2px color-mix(in oklch, var(--prism-color-shadow) 12%, transparent);
   --prism-elevation-hover: 0 1px 2px color-mix(in oklch, var(--prism-color-shadow) 8%, transparent), 0 2px 6px -1px color-mix(in oklch, var(--prism-color-shadow) 16%, transparent);
   --prism-elevation-track: inset 0 0 2px 0 var(--prism-color-track-shadow);
-  --prism-gradient-mist: linear-gradient(120deg, var(--prism-color-violet-100), var(--prism-color-blue-50) 40%, var(--prism-color-cyan-100) 70%, var(--prism-color-magenta-50));
-}
-
-@supports (background-image: linear-gradient(in oklch, red, blue)) {
-  [data-prism-theme='dark'] {
-    --prism-gradient-mist: linear-gradient(in oklch 120deg, var(--prism-color-violet-900), var(--prism-color-blue-900) 40%, var(--prism-color-cyan-900) 70%, var(--prism-color-magenta-900));
-  }
-  @media (prefers-color-scheme: dark) {
-    [data-prism-theme='auto'] {
-      --prism-gradient-mist: linear-gradient(in oklch 120deg, var(--prism-color-violet-900), var(--prism-color-blue-900) 40%, var(--prism-color-cyan-900) 70%, var(--prism-color-magenta-900));
-    }
-  }
-  [data-prism-theme='light'] {
-    --prism-gradient-mist: linear-gradient(in oklch 120deg, var(--prism-color-violet-100), var(--prism-color-blue-50) 40%, var(--prism-color-cyan-100) 70%, var(--prism-color-magenta-50));
-  }
-}
-
-@supports not (color: color-mix(in oklch, red, blue)) {
-  [data-prism-theme='dark'] {
-    --prism-color-focus-halo: oklch(0.75 0.08 255 / 0.12);
-    --prism-color-track-shadow: oklch(0 0 255 / 0.3);
-    --prism-color-message-box-tint: oklch(0.995 0.002 255 / 0.06);
-    --prism-focus-ring-color: oklch(0.75 0.08 255 / 0.5);
-    --prism-focus-halo-color: oklch(0.75 0.08 255 / 0.12);
-    --prism-focus-ring-danger-color: oklch(0.7 0.24 12 / 0.5);
-    --prism-focus-halo-danger-color: oklch(0.7 0.24 12 / 0.12);
-    --prism-elevation-default: 0 1px 2px oklch(0 0 255 / 0.06), 0 4px 12px -2px oklch(0 0 255 / 0.12);
-    --prism-elevation-hover: 0 1px 2px oklch(0 0 255 / 0.08), 0 2px 6px -1px oklch(0 0 255 / 0.16);
-  }
-  @media (prefers-color-scheme: dark) {
-    [data-prism-theme='auto'] {
-      --prism-color-focus-halo: oklch(0.75 0.08 255 / 0.12);
-      --prism-color-track-shadow: oklch(0 0 255 / 0.3);
-      --prism-color-message-box-tint: oklch(0.995 0.002 255 / 0.06);
-      --prism-focus-ring-color: oklch(0.75 0.08 255 / 0.5);
-      --prism-focus-halo-color: oklch(0.75 0.08 255 / 0.12);
-      --prism-focus-ring-danger-color: oklch(0.7 0.24 12 / 0.5);
-      --prism-focus-halo-danger-color: oklch(0.7 0.24 12 / 0.12);
-      --prism-elevation-default: 0 1px 2px oklch(0 0 255 / 0.06), 0 4px 12px -2px oklch(0 0 255 / 0.12);
-      --prism-elevation-hover: 0 1px 2px oklch(0 0 255 / 0.08), 0 2px 6px -1px oklch(0 0 255 / 0.16);
-    }
-  }
-  [data-prism-theme='light'] {
-    --prism-color-focus-halo: oklch(0.5 0.12 255 / 0.12);
-    --prism-color-track-shadow: oklch(0.155 0.01 255 / 0.06);
-    --prism-color-message-box-tint: oklch(0.2 0.011 255 / 0.06);
-    --prism-focus-ring-color: oklch(0.5 0.12 255 / 0.5);
-    --prism-focus-halo-color: oklch(0.5 0.12 255 / 0.12);
-    --prism-focus-ring-danger-color: oklch(0.5 0.218 12 / 0.5);
-    --prism-focus-halo-danger-color: oklch(0.5 0.218 12 / 0.12);
-    --prism-elevation-default: 0 1px 2px oklch(0.155 0.01 255 / 0.06), 0 4px 12px -2px oklch(0.155 0.01 255 / 0.12);
-    --prism-elevation-hover: 0 1px 2px oklch(0.155 0.01 255 / 0.08), 0 2px 6px -1px oklch(0.155 0.01 255 / 0.16);
-  }
+  --prism-gradient-mist: linear-gradient(in oklch 120deg, var(--prism-color-violet-100), var(--prism-color-blue-50) 40%, var(--prism-color-cyan-100) 70%, var(--prism-color-magenta-50));
 }
 
 /* Fallback for engines without oklch(): sRGB hex. */

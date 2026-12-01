@@ -151,14 +151,9 @@ function resolveMix(v, mode, seen, theme) {
 
 // ---------- Emit CSS ----------
 const OKLCH_TEST = '(color: oklch(0 0 0))';
-const MIX_TEST = '(color: color-mix(in oklch, red, blue))';
-const GRADIENT_TEST =
-  '(background-image: linear-gradient(in oklch, red, blue))';
 const hexify = (s) => s.replace(/oklch\([^)]*\)/g, (m) => oklchToHex(m));
 const isLiteral = (t) =>
   t.type === 'color' && typeof t.value === 'string' && /^oklch\(/.test(t.value);
-const isGradient = (t) => t.type === 'gradient';
-const noInterp = (s) => s.replaceAll('in oklch ', '');
 const hasMix = (t, theme) => {
   const v = valueOf(t, theme);
   return typeof v === 'string' && v.includes('color-mix(');
@@ -223,7 +218,6 @@ const themed = fixed.filter((t) => dependsOnDark(t));
 const vivid = fixed.filter((t) => isLiteral(t) && !inSrgb(t.value));
 const baseCss = (t) => {
   if (isLiteral(t) && !inSrgb(t.value)) return mapToGamut(t.value);
-  if (isGradient(t)) return noInterp(toCss(t));
   return toCss(t);
 };
 
@@ -240,36 +234,7 @@ if (vivid.length) {
   );
   css += `}\n`;
 }
-const gradients = fixed.filter(isGradient);
-if (gradients.length) {
-  css += `\n/* Interpolate gradients in oklch where supported. */\n@supports ${GRADIENT_TEST} {\n`;
-  css += block(
-    ':root',
-    gradients.map((t) => `${cssName(t.path.join('.'))}: ${toCss(t)}`),
-    '  ',
-  );
-  css += `}\n`;
-}
-// Literal fallbacks for engines without color-mix() (Safari < 16.2 etc.).
 const mixed = fixed.filter((t) => hasMix(t, 'light'));
-if (mixed.length) {
-  css += `\n/* Fallback for engines without color-mix(): resolved literals. */\n@supports not ${MIX_TEST} {\n`;
-  css += block(
-    ':root',
-    mixed.map(
-      (t) =>
-        `${cssName(t.path.join('.'))}: ${resolveValue(t.path.join('.'), 'default')}`,
-    ),
-    '  ',
-  );
-  css += `}\n`;
-}
-if (springs.size) {
-  css += `\n/* Fallback for engines without linear(): the token's cubic-bezier $value. */\n@supports not (animation-timing-function: linear(0, 1)) {\n  :root {\n`;
-  for (const k of springs.keys())
-    css += `    ${cssName(k)}: cubic-bezier(${byPath.get(k).value.join(', ')});\n`;
-  css += `  }\n}\n`;
-}
 css += `\n:root,\n[data-prism-density] {\n`;
 for (const t of scoped) css += `  ${cssName(t.path.join('.'))}: ${toCss(t)};\n`;
 css += `}\n`;
@@ -298,48 +263,11 @@ for (const ctx of ctxs) {
     block(ctx.sel, [
       `color-scheme: ${ctx.scheme}`,
       ...themed.map(
-        (t) =>
-          `${cssName(t.path.join('.'))}: ${isGradient(t) ? noInterp(toCss(t, ctx.theme)) : toCss(t, ctx.theme)}`,
+        (t) => `${cssName(t.path.join('.'))}: ${toCss(t, ctx.theme)}`,
       ),
     ]),
   );
 }
-const themedGradients = themed.filter(isGradient);
-if (themedGradients.length) {
-  css += `\n@supports ${GRADIENT_TEST} {\n`;
-  for (const ctx of ctxs)
-    css += indent2(
-      wrap(
-        ctx,
-        block(
-          ctx.sel,
-          themedGradients.map(
-            (t) => `${cssName(t.path.join('.'))}: ${toCss(t, ctx.theme)}`,
-          ),
-        ),
-      ),
-    );
-  css += `}\n`;
-}
-const themedMixed = (theme) => themed.filter((t) => hasMix(t, theme));
-if (themedMixed('dark').length) {
-  css += `\n@supports not ${MIX_TEST} {\n`;
-  for (const ctx of ctxs)
-    css += indent2(
-      wrap(
-        ctx,
-        block(
-          ctx.sel,
-          themedMixed(ctx.theme).map(
-            (t) =>
-              `${cssName(t.path.join('.'))}: ${resolveValue(t.path.join('.'), 'default', new Set(), ctx.theme)}`,
-          ),
-        ),
-      ),
-    );
-  css += `}\n`;
-}
-
 // Engines without oklch(): hex for every literal colour, and for mixed
 // tokens (with alpha) in every theme scope. Last, so it wins where it applies.
 const literals = fixed.filter(isLiteral);

@@ -7,8 +7,6 @@ import { css, unsafeCSS, type CSSResult } from 'lit';
  * Contract (theme-facing, set from outside via ::part()):
  *   --_bg   resting fill (may be `transparent`); never changes with state
  *   --_on   text/icon colour on that fill
- *   --_bg-hover / --_bg-pressed / --_bg-selected   optional fixed fills, used
- *           ONLY when color-mix() is unsupported (Safari < 16.2 etc.)
  *
  * Alpha overlay: background-color stays var(--_bg); each state
  * paints background-image: linear-gradient(X, X) with
@@ -61,22 +59,11 @@ export function stateLayer(selector: string): CSSResult {
         transparent
       );
       --_prism-state-overlay: transparent;
-      --_prism-fb: var(--_bg, transparent);
       background-color: var(--_bg, transparent);
       background-image: linear-gradient(
         var(--_prism-state-overlay),
         var(--_prism-state-overlay)
       );
-    }
-    @supports not (color: color-mix(in srgb, red, blue)) {
-      /* No overlay: swap the fill for the theme's fixed per-state fills. */
-      ${s} {
-        --_prism-ov-hover: transparent;
-        --_prism-ov-pressed: transparent;
-        --_prism-ov-selected: transparent;
-        --_prism-ov-selected-hover: transparent;
-        background-color: var(--_prism-fb);
-      }
     }
     ${live}:is(
         [aria-selected='true'],
@@ -87,20 +74,16 @@ export function stateLayer(selector: string): CSSResult {
       ),
     :host(:state(selected):not(:state(disabled))) ${s} {
       --_prism-state-overlay: var(--_prism-ov-selected);
-      --_prism-fb: var(--_bg-selected, var(--_bg, transparent));
     }
     :host(:state(active):not(:state(disabled))) ${s} {
       --_prism-state-overlay: var(--_prism-ov-hover);
-      --_prism-fb: var(--_bg-hover, var(--_bg, transparent));
     }
     :host(:state(active):state(selected):not(:state(disabled))) ${s} {
       --_prism-state-overlay: var(--_prism-ov-selected-hover);
-      --_prism-fb: var(--_bg-selected, var(--_bg, transparent));
     }
     @media (hover: hover) {
       :host(:not(:state(disabled))) ${live}:hover {
         --_prism-state-overlay: var(--_prism-ov-hover);
-        --_prism-fb: var(--_bg-hover, var(--_bg, transparent));
       }
       :host(:not(:state(disabled)))
         ${live}:hover:is(
@@ -112,12 +95,10 @@ export function stateLayer(selector: string): CSSResult {
         ),
       :host(:state(selected):not(:state(disabled))) ${live}:hover {
         --_prism-state-overlay: var(--_prism-ov-selected-hover);
-        --_prism-fb: var(--_bg-selected, var(--_bg, transparent));
       }
     }
     :host(:not(:state(disabled))) ${live}:is(:active, [data-prism-pressed]) {
       --_prism-state-overlay: var(--_prism-ov-pressed);
-      --_prism-fb: var(--_bg-pressed, var(--_bg, transparent));
     }
   `;
 }
