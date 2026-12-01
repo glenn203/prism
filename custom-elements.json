@@ -5874,6 +5874,190 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/divider/divider.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A thin rule that separates content. Decorative by default (hidden from\nassistive tech). Set `semantic` to expose it as a separator. The default\nslot is an optional label; when it is empty the divider is a single line.\n\nThe host is a box across the line's axis, with the line centered in it. A\nshadow `<hr>` would always be a separator, needs user-agent style resets,\nand cannot express vertical orientation on its own, so ElementInternals\non the host is the simpler correct API.\n\nLabels are horizontal only. When `orientation` is `vertical`, the slot is\nignored and the divider stays a single vertical line.",
+          "name": "PrismDivider",
+          "cssProperties": [
+            {
+              "description": "Size of the host box across the line. Defaults to `--prism-space-2` (8px), or `--prism-space-6` (24px) when labelled. Overridable in both cases. No effect on line thickness.",
+              "name": "--prism-divider-size"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "A line segment on either side of the label.",
+              "name": "line"
+            }
+          ],
+          "slots": [
+            {
+              "description": "Optional label. Ignored when `orientation` is `vertical`.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "orientation",
+              "type": {
+                "text": "DividerOrientation"
+              },
+              "default": "'horizontal'",
+              "description": "`horizontal` (default) or `vertical`.",
+              "attribute": "orientation",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "semantic",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Expose a separator to assistive tech. Off: decorative, hidden from AT.",
+              "attribute": "semantic",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "labelPosition",
+              "type": {
+                "text": "DividerLabelPosition"
+              },
+              "default": "'center'",
+              "description": "Where the label sits when the slot is filled. `start` and `end` keep a\nshort line on the near side. Horizontal only.",
+              "attribute": "label-position",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "#internals",
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#hasLabel",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "#labelText",
+              "privacy": "private",
+              "type": {
+                "text": "string"
+              },
+              "default": "''"
+            },
+            {
+              "kind": "field",
+              "name": "#onSlotChange",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#isVertical",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#syncLabelledState",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#syncAria",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#warnIfVerticalLabel",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            }
+          ],
+          "attributes": [
+            {
+              "name": "orientation",
+              "type": {
+                "text": "DividerOrientation"
+              },
+              "default": "'horizontal'",
+              "description": "`horizontal` (default) or `vertical`.",
+              "fieldName": "orientation"
+            },
+            {
+              "name": "semantic",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Expose a separator to assistive tech. Off: decorative, hidden from AT.",
+              "fieldName": "semantic"
+            },
+            {
+              "name": "label-position",
+              "type": {
+                "text": "DividerLabelPosition"
+              },
+              "default": "'center'",
+              "description": "Where the label sits when the slot is filled. `start` and `end` keep a\nshort line on the near side. Horizontal only.",
+              "fieldName": "labelPosition"
+            }
+          ],
+          "cssStates": [
+            {
+              "description": "The default slot has content and the divider is horizontal.",
+              "name": "labelled"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "prism-divider",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "PrismDivider",
+          "declaration": {
+            "name": "PrismDivider",
+            "module": "src/divider/divider.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/events.ts",
       "declarations": [
         {

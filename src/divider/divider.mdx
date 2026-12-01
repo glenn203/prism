@@ -1,0 +1,34 @@
+import { Canvas, Meta } from '@storybook/blocks';
+import * as Stories from './divider.stories';
+
+<Meta of={Stories} />
+
+# Divider
+
+A thin rule that separates content. Decorative by default (hidden from
+assistive tech). Set `semantic` to expose it as a separator, with
+`aria-orientation` set for both horizontal and vertical. Use
+`orientation="vertical"` for a vertical rule.
+
+The default slot is an optional label. When it is empty, the divider is a
+single line. When it has content, the line runs on both sides of the label.
+`label-position` is `start`, `center` (the default), or `end`. Start and end
+keep a short line on the near side. Labels are horizontal only; the slot is
+ignored when `orientation` is `vertical`.
+
+The host is a box across the line, with the line centered in it. Its size is
+`--prism-divider-size`, which defaults to `--prism-space-2` (8px), or
+`--prism-space-6` (24px) when labelled. The line thickness stays
+`--prism-border-width`.
+
+Style the look with the host and the opt-in theme. Global color, typography,
+space and motion tokens are documented under Foundations.
+
+## Examples
+
+<Canvas of={Stories.Horizontal} />
+<Canvas of={Stories.Vertical} />
+<Canvas of={Stories.Semantic} />
+<Canvas of={Stories.Labelled} />
+<Canvas of={Stories.LabelStartEnd} />
+<Canvas of={Stories.Sizes} />

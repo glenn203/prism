@@ -1,0 +1,16 @@
+/*
+ * Default look for Divider. Assembled into src/theme/theme.css by
+ * scripts/build-theme.mjs; do not edit the assembled file by hand.
+ */
+
+/* prism-theme-section: default */
+/* ---------- Divider ---------- */
+prism-divider::part(line) {
+  background-color: var(--prism-color-border);
+}
+
+@media (forced-colors: active) {
+  prism-divider::part(line) {
+    background-color: CanvasText;
+  }
+}

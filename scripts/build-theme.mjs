@@ -107,6 +107,7 @@ function assemble() {
     ['src/switch/switch.theme.css', 'default'],
     ['src/checkbox/checkbox.theme.css', 'default'],
     ['src/segmented-control/segmented-control.theme.css', 'default'],
+    ['src/divider/divider.theme.css', 'default'],
   ]);
 
   // Historical order, so selector overlap does not change.

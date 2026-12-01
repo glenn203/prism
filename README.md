@@ -99,6 +99,7 @@ them. Class files have no side effects.
 | Card              | `prism-card`              | A self-contained item with its own surface, header, content and footer. | `@glenn203/prism/card`              |
 | Checkbox          | `prism-checkbox`          | A yes or no choice saved with a form, or a way to pick items in a list. | `@glenn203/prism/checkbox`          |
 | Description list  | `prism-description-list`  | A list of term and description pairs.                                   | `@glenn203/prism/description-list`  |
+| Divider           | `prism-divider`           | A thin rule that separates content, with an optional label.             | `@glenn203/prism/divider`           |
 | Icon button       | `prism-icon-button`       | A square, icon-only button with a required accessible name.             | `@glenn203/prism/icon-button`       |
 | Menu              | `prism-menu`              | A menu button with a popup of actions.                                  | `@glenn203/prism/menu`              |
 | Message box       | `prism-message-box`       | A short text box that tucks against a neighbor, or stands on its own.   | `@glenn203/prism/message-box`       |
