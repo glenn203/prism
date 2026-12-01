@@ -78,31 +78,8 @@ const swatchVar = (cssVar: string, name: string) => {
 };
 const swatch = (name: string) => swatchVar(`--prism-color-${name}`, name);
 
-const NEUTRAL_STEPS = [
-  '0',
-  '50',
-  '100',
-  '200',
-  '300',
-  '400',
-  '500',
-  '600',
-  '700',
-  '800',
-  '900',
-  '950',
-];
-
-const ramps = {
-  red: ['50', '100', '300', '500', '600', '700', '800', '900'],
-  ...Object.fromEntries(
-    ['violet', 'blue', 'cyan', 'green', 'amber', 'magenta'].map((h) => [
-      h,
-      ['50', '100', '300', '500', '600', '700', '900'],
-    ]),
-  ),
-};
 const semantic = [
+  'ink',
   'bg',
   'surface',
   'text',
@@ -135,9 +112,6 @@ const semantic = [
   'on-danger-surface-subtle',
   'shadow',
   'shadow-urgent',
-  // Hover and press fills for surfaces that do not use the shared state layer.
-  'accent-hover',
-  'accent-active',
   'surface-hover',
   'surface-pressed',
 ];
@@ -147,23 +121,13 @@ export const Color: StoryObj = {
     html`${styles}
       <div class="f-grid">
         <p class="f-muted">
-          Use the semantic names in components and themes. Ramps exist to feed
-          them. See Foundations / Color for the full palette, the light and dark
-          themes and the contrast table.
+          Use the semantic names in components and themes. Seven bases feed
+          every other role through color-mix. See Foundations / Color for the
+          bases, the derived roles, the light and dark themes and the contrast
+          table.
         </p>
         <h3 class="f-h">Semantic</h3>
         <div class="f-ramp">${semantic.map(swatch)}</div>
-        <h3 class="f-h">neutral</h3>
-        <div class="f-ramp">
-          ${NEUTRAL_STEPS.map((s) => swatchVar(`--prism-neutral-${s}`, `neutral-${s}`))}
-        </div>
-        ${Object.entries(ramps).map(
-          ([ramp, steps]) =>
-            html`<h3 class="f-h">${ramp}</h3>
-              <div class="f-ramp">
-                ${steps.map((s) => swatch(`${ramp}-${s}`))}
-              </div>`,
-        )}
       </div>`,
 };
 

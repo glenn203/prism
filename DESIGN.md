@@ -27,12 +27,15 @@ Storybook. Earlier card-family milestone labels are recorded in
 - One primitive: `--prism-unit` = 4px. Spacing, line heights and control
   heights sit on the 4px grid. Radii use their own odd ramp (`radius-5`,
   `radius-7`).
-- Colours are OKLCH. Components and the theme use **roles only**
-  (`--prism-color-text`, `--prism-color-accent` …), never palette primitives
-  (`--prism-neutral-*` or a spectrum step) or literals. A test enforces this.
-  Defaults map surfaces, text, borders and controls to the hued neutral band,
-  so the everyday look is near black and white. Colour is reserved for meaning
-  (error and focus). The spectral accent is opt-in: `prism/accent.css`.
+- Colours are OKLCH. Seven bases per theme (`ink`, `bg`, `accent`, `danger`,
+  `success`, `warning`, `info`); every other colour role is a `color-mix` of
+  those bases. Components and the theme use **roles only**
+  (`--prism-color-text`, `--prism-color-accent` …), never palette steps or
+  literals. A test enforces this. Defaults keep surfaces, text, borders and
+  the accent on ink and bg, so the everyday look is near black and white.
+  Colour is reserved for meaning (error, success, warning, info, and focus).
+  The spectral accent is opt-in: `prism/accent.css` sets only
+  `--prism-color-accent`. Hover and press use the 6%/12% state layer.
 - Vivid colours are written for Display P3. `tokens.css` declares the
   gamut-mapped sRGB value first, and the full-chroma value inside
   `@media (color-gamut: p3)`.
@@ -432,7 +435,7 @@ Six intents: neutral, info, success, warning, danger, accent. They live in
 and read colour roles (`color-info`, `color-info-text`, `color-info-surface`
 and the same for success, warning and danger; `color-accent`,
 `color-accent-text`, `color-accent-surface`; `color-neutral`,
-`color-neutral-surface`), so every intent follows the theme. The tints sit at L 0.915 (dark L 0.30) with real chroma, and the text roles run near the Display P3 edge, so tags read as colour rather than grey-white; every pair is still 4.5:1 or more. Solid fills use
+`color-neutral-surface`), so every intent follows the theme. Tints and status text are derived from the bases with `color-mix`; status text is the solid base when that meets 4.5:1 on its tint, otherwise mixed toward ink just enough to pass. Every pair is still 4.5:1 or more. Solid fills use
 `color-on-solid` for their text (white in light, ink in dark). `test/tokens.test.mjs` checks every intent in both themes,
 on sRGB and on Display P3: low text 4.5:1 on its tint, page and surface, high
 text 4.5:1 on its fill, and the fill 3:1 against the page and the progress

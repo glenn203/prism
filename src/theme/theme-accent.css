@@ -1,8 +1,10 @@
 /*
- * Opt-in accent layer: the spectral (violet) accent and a matching focus
- * colour. Defaults in tokens.css stay on the neutral band, with colour only
- * for meaning (error and the default focus colour). Load this after
- * tokens.css, and after theme.css if you use it, to restore the brand look:
+ * Opt-in accent layer: sets only --prism-color-accent to the spectral
+ * (violet) base. Derived roles (accent-text, accent-surface, focus-border,
+ * focus-ring, focus-halo) follow because they mix from that base. Defaults
+ * in tokens.css keep accent on ink, with colour reserved for meaning
+ * (error, success, warning, info, and the default focus colour derived
+ * from ink). Load this after tokens.css, and after theme.css if you use it:
  *
  *   import 'prism/tokens.css';
  *   import 'prism/theme.css';
@@ -10,43 +12,19 @@
  */
 
 :root {
-  --prism-color-accent: var(--prism-color-violet-600);
-  --prism-color-accent-hover: var(--prism-color-violet-700);
-  --prism-color-accent-active: var(--prism-color-violet-900);
-  --prism-color-accent-text: oklch(0.42 0.224 300);
-  --prism-color-accent-surface: oklch(0.915 0.043 300);
-  --prism-color-focus-ring: var(--prism-color-violet-600);
-  --prism-color-focus-border: var(--prism-color-accent);
+  --prism-color-accent: oklch(0.5 0.24 300);
 }
 
 [data-prism-theme='dark'] {
-  --prism-color-accent: var(--prism-color-violet-500);
-  --prism-color-accent-hover: var(--prism-color-violet-300);
-  --prism-color-accent-active: var(--prism-color-violet-300);
-  --prism-color-accent-text: oklch(0.83 0.1 300);
-  --prism-color-accent-surface: oklch(0.3 0.137 300);
-  --prism-color-focus-ring: var(--prism-color-violet-300);
-  --prism-color-focus-border: var(--prism-color-accent);
+  --prism-color-accent: oklch(0.7 0.196 300);
 }
 
 @media (prefers-color-scheme: dark) {
   [data-prism-theme='auto'] {
-    --prism-color-accent: var(--prism-color-violet-500);
-    --prism-color-accent-hover: var(--prism-color-violet-300);
-    --prism-color-accent-active: var(--prism-color-violet-300);
-    --prism-color-accent-text: oklch(0.83 0.1 300);
-    --prism-color-accent-surface: oklch(0.3 0.137 300);
-    --prism-color-focus-ring: var(--prism-color-violet-300);
-    --prism-color-focus-border: var(--prism-color-accent);
+    --prism-color-accent: oklch(0.7 0.196 300);
   }
 }
 
 [data-prism-theme='light'] {
-  --prism-color-accent: var(--prism-color-violet-600);
-  --prism-color-accent-hover: var(--prism-color-violet-700);
-  --prism-color-accent-active: var(--prism-color-violet-900);
-  --prism-color-accent-text: oklch(0.42 0.224 300);
-  --prism-color-accent-surface: oklch(0.915 0.043 300);
-  --prism-color-focus-ring: var(--prism-color-violet-600);
-  --prism-color-focus-border: var(--prism-color-accent);
+  --prism-color-accent: oklch(0.5 0.24 300);
 }

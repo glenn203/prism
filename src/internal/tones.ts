@@ -5,58 +5,56 @@ import type { Intent } from './types.js';
  * Intent palette for Tag, Badge, Progress and Running indicator.
  * Component-private `--_intent-*` properties that read the colour roles in
  * tokens (neutral, accent, info, success, warning, danger), so every intent
- * follows the active theme, light or dark. The hex after each role is its
- * light sRGB value, used when the token stylesheet is not loaded.
- * test/tokens.test.mjs reads this file and checks the fallbacks and every
- * pair, in both themes, on sRGB and Display P3: low text >= 4.5:1 on its tint
- * and on the page, high text >= 4.5:1 on its fill, fills >= 3:1 on the page
- * and on the progress track.
+ * follows the active theme, light or dark.
+ * test/tokens.test.mjs reads this file and checks every pair, in both
+ * themes, on sRGB and Display P3: low text >= 4.5:1 on its tint and on the
+ * page, high text >= 4.5:1 on its fill, fills >= 3:1 on the page and on the
+ * progress track.
  *
  *   low  = tint fill with coloured text (the default weight)
  *   high = solid fill with its on-colour text
  */
 
-type IntentVar = readonly [role: string, hex: string];
 type IntentVars = {
-  'low-bg': IntentVar;
-  'low-fg': IntentVar;
-  'high-bg': IntentVar;
-  'high-fg'?: IntentVar;
+  'low-bg': string;
+  'low-fg': string;
+  'high-bg': string;
+  'high-fg'?: string;
 };
 
 /* TONES-START */
 const TONE_VARS = {
   neutral: {
-    'low-bg': ['neutral-surface', '#f2f5f9'],
-    'low-fg': ['text', '#13161b'],
-    'high-bg': ['neutral', '#373c43'],
-    'high-fg': ['on-solid', '#fcfdff'],
+    'low-bg': 'neutral-surface',
+    'low-fg': 'text',
+    'high-bg': 'neutral',
+    'high-fg': 'on-solid',
   },
   accent: {
-    'low-bg': ['accent-surface', '#f2f5f9'],
-    'low-fg': ['accent-text', '#20242a'],
-    'high-bg': ['accent', '#13161b'],
-    'high-fg': ['on-accent', '#fcfdff'],
+    'low-bg': 'accent-surface',
+    'low-fg': 'accent-text',
+    'high-bg': 'accent',
+    'high-fg': 'on-accent',
   },
   danger: {
-    'low-bg': ['danger-surface', '#ffd8db'],
-    'low-fg': ['danger-text', '#920034'],
-    'high-bg': ['danger', '#b80044'],
+    'low-bg': 'danger-surface',
+    'low-fg': 'danger-text',
+    'high-bg': 'danger',
   },
   info: {
-    'low-bg': ['info-surface', '#c8e8fc'],
-    'low-fg': ['info-text', '#005476'],
-    'high-bg': ['info', '#006c97'],
+    'low-bg': 'info-surface',
+    'low-fg': 'info-text',
+    'high-bg': 'info',
   },
   success: {
-    'low-bg': ['success-surface', '#bbf2d3'],
-    'low-fg': ['success-text', '#005c3b'],
-    'high-bg': ['success', '#00764c'],
+    'low-bg': 'success-surface',
+    'low-fg': 'success-text',
+    'high-bg': 'success',
   },
   warning: {
-    'low-bg': ['warning-surface', '#fddeaf'],
-    'low-fg': ['warning-text', '#733e00'],
-    'high-bg': ['warning', '#8d5400'],
+    'low-bg': 'warning-surface',
+    'low-fg': 'warning-text',
+    'high-bg': 'warning',
   },
 } as const satisfies Record<string, IntentVars>;
 /* TONES-END */
@@ -64,8 +62,7 @@ const TONE_VARS = {
 function intentRule(selector: string, intent: keyof typeof TONE_VARS): string {
   const vars = TONE_VARS[intent];
   const lines = Object.entries(vars).map(
-    ([prop, [role, hex]]) =>
-      `      --_intent-${prop}: var(--prism-color-${role}, ${hex});`,
+    ([prop, role]) => `      --_intent-${prop}: var(--prism-color-${role});`,
   );
   return `    ${selector} {\n${lines.join('\n')}\n    }`;
 }

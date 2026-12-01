@@ -46,7 +46,7 @@
     },
     "control-sm-units": {
       "$value": 8,
-      "$description": "Small control height in units (6/8/10 \u2192 24/32/40px). Set directly so compact sm stays at the 24px WCAG 2.2 target size.",
+      "$description": "Small control height in units (6/8/10 → 24/32/40px). Set directly so compact sm stays at the 24px WCAG 2.2 target size.",
       "$extensions": {
         "prism.modes": {
           "compact": 6,
@@ -91,7 +91,7 @@
       "$value": "{unit} * 16"
     },
     "$type": "dimension",
-    "$description": "Page and layout spacing. space-N = N \u00d7 unit (N \u00d7 4px). Fixed across density modes."
+    "$description": "Page and layout spacing. space-N = N × unit (N × 4px). Fixed across density modes."
   },
   "radius": {
     "1": {
@@ -139,7 +139,7 @@
   },
   "control": {
     "$type": "dimension",
-    "$description": "Interactive control sizing. md = leading.body + pad \u00d7 2; lg uses one more pad unit; sm is a per-mode unit count (6/8/10) so it never drops below 24px.",
+    "$description": "Interactive control sizing. md = leading.body + pad × 2; lg uses one more pad unit; sm is a per-mode unit count (6/8/10) so it never drops below 24px.",
     "height": {
       "sm": {
         "$value": "{unit} * {density.control-sm-units}"
@@ -352,541 +352,257 @@
       }
     }
   },
-  "neutral": {
-    "$type": "color",
-    "$description": "Hued neutral band in OKLCH, near-white to near-black with a slight hint of blue (hue 255, low chroma) so surfaces read as almost black and white. Twelve steps (0, 50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950). Default surface, text, border and control roles map to this band. Emitted as --prism-neutral-*. --prism-color-slate-* is an alias of the same steps.",
-    "0": {
-      "$value": "oklch(0.995 0.002 255)",
-      "$description": "Near-white. A little chroma and a locked hue so color-mix() in oklch never swings through red."
-    },
-    "50": {
-      "$value": "oklch(0.985 0.004 255)"
-    },
-    "100": {
-      "$value": "oklch(0.97 0.006 255)"
-    },
-    "200": {
-      "$value": "oklch(0.932 0.008 255)"
-    },
-    "300": {
-      "$value": "oklch(0.87 0.01 255)"
-    },
-    "400": {
-      "$value": "oklch(0.72 0.012 255)"
-    },
-    "500": {
-      "$value": "oklch(0.55 0.014 255)"
-    },
-    "600": {
-      "$value": "oklch(0.43 0.014 255)"
-    },
-    "700": {
-      "$value": "oklch(0.355 0.013 255)"
-    },
-    "800": {
-      "$value": "oklch(0.26 0.012 255)"
-    },
-    "900": {
-      "$value": "oklch(0.2 0.011 255)"
-    },
-    "950": {
-      "$value": "oklch(0.155 0.01 255)"
-    }
-  },
   "color": {
     "$type": "color",
-    "$description": "Prism palette in OKLCH. One hued neutral band (--prism-neutral-*, hue 255, low chroma) and a refraction spectrum (violet, blue, cyan, green, amber, red, magenta) with roles on top. Defaults use the band for surfaces, text, borders and controls; colour is reserved for meaning (error and focus). The spectral accent lives in the opt-in accent.css layer. Vivid steps sit in Display P3; each has an sRGB fallback (tokens.css, resolved JSON). Use the role names (color-bg, color-text, color-accent \u2026), not the ramps. --prism-color-slate-* aliases the neutral band.",
-    "slate": {
-      "$description": "Alias of the neutral band, kept so existing --prism-color-slate-* names still resolve. Prefer --prism-neutral-* or a role.",
-      "0": {
-        "$value": "{neutral.0}"
-      },
-      "50": {
-        "$value": "{neutral.50}"
-      },
-      "100": {
-        "$value": "{neutral.100}"
-      },
-      "200": {
-        "$value": "{neutral.200}"
-      },
-      "300": {
-        "$value": "{neutral.300}"
-      },
-      "400": {
-        "$value": "{neutral.400}"
-      },
-      "500": {
-        "$value": "{neutral.500}"
-      },
-      "600": {
-        "$value": "{neutral.600}"
-      },
-      "700": {
-        "$value": "{neutral.700}"
-      },
-      "800": {
-        "$value": "{neutral.800}"
-      },
-      "900": {
-        "$value": "{neutral.900}"
-      },
-      "950": {
-        "$value": "{neutral.950}"
+    "$description": "Seven bases per theme (ink, bg, accent, danger, success, warning, info). Every other colour role is a color-mix of those bases. Consumers retheme by overriding the bases; derived roles follow. Accent defaults to ink; load prism/accent.css for the spectral accent.",
+    "ink": {
+      "$value": "oklch(0.2 0.011 255)",
+      "$description": "Default text and the default accent. Near-black in light, near-white in dark.",
+      "$extensions": {
+        "prism.dark": "oklch(0.985 0.004 255)"
       }
-    },
-    "red": {
-      "50": {
-        "$value": "oklch(0.975 0.015 12)"
-      },
-      "100": {
-        "$value": "oklch(0.94 0.038 12)"
-      },
-      "300": {
-        "$value": "oklch(0.82 0.1 12)"
-      },
-      "500": {
-        "$value": "oklch(0.7 0.24 12)"
-      },
-      "600": {
-        "$value": "oklch(0.5 0.218 12)"
-      },
-      "700": {
-        "$value": "oklch(0.42 0.183 12)"
-      },
-      "800": {
-        "$value": "oklch(0.368 0.147 12)",
-        "$description": "Status text on the danger-surface-subtle fill."
-      },
-      "900": {
-        "$value": "oklch(0.28 0.08 12)"
-      },
-      "$description": "Red (hue 27). Danger and errors. 50/100 tint, 600 solid and borders, 700 text, 300 text on dark. 800 is the dark text on the danger message box."
-    },
-    "violet": {
-      "50": {
-        "$value": "oklch(0.975 0.014 300)"
-      },
-      "100": {
-        "$value": "oklch(0.94 0.036 300)"
-      },
-      "300": {
-        "$value": "oklch(0.82 0.1 300)"
-      },
-      "500": {
-        "$value": "oklch(0.7 0.196 300)"
-      },
-      "600": {
-        "$value": "oklch(0.5 0.24 300)"
-      },
-      "700": {
-        "$value": "oklch(0.42 0.22 300)"
-      },
-      "900": {
-        "$value": "oklch(0.28 0.08 300)"
-      },
-      "$description": "Violet (hue 288). Brand accent. 600 is the AA fill (white text), 700 is text on light, 500 is the vivid signature, 300 is text on dark."
-    },
-    "blue": {
-      "50": {
-        "$value": "oklch(0.975 0.014 235)"
-      },
-      "100": {
-        "$value": "oklch(0.94 0.035 235)"
-      },
-      "300": {
-        "$value": "oklch(0.82 0.1 235)"
-      },
-      "500": {
-        "$value": "oklch(0.7 0.189 235)"
-      },
-      "600": {
-        "$value": "oklch(0.5 0.135 235)"
-      },
-      "700": {
-        "$value": "oklch(0.42 0.113 235)"
-      },
-      "900": {
-        "$value": "oklch(0.28 0.076 235)"
-      },
-      "$description": "Blue (hue 250). Info."
-    },
-    "cyan": {
-      "50": {
-        "$value": "oklch(0.975 0.03 192)"
-      },
-      "100": {
-        "$value": "oklch(0.94 0.045 192)"
-      },
-      "300": {
-        "$value": "oklch(0.82 0.1 192)"
-      },
-      "500": {
-        "$value": "oklch(0.7 0.156 192)"
-      },
-      "600": {
-        "$value": "oklch(0.5 0.112 192)"
-      },
-      "700": {
-        "$value": "oklch(0.42 0.094 192)"
-      },
-      "900": {
-        "$value": "oklch(0.28 0.063 192)"
-      },
-      "$description": "Cyan (hue 210). Spectrum only; no role uses it yet."
-    },
-    "green": {
-      "50": {
-        "$value": "oklch(0.975 0.03 160)"
-      },
-      "100": {
-        "$value": "oklch(0.94 0.045 160)"
-      },
-      "300": {
-        "$value": "oklch(0.82 0.1 160)"
-      },
-      "500": {
-        "$value": "oklch(0.7 0.211 160)"
-      },
-      "600": {
-        "$value": "oklch(0.5 0.151 160)"
-      },
-      "700": {
-        "$value": "oklch(0.42 0.127 160)"
-      },
-      "900": {
-        "$value": "oklch(0.28 0.08 160)"
-      },
-      "$description": "Green (hue 152). Success."
-    },
-    "amber": {
-      "50": {
-        "$value": "oklch(0.975 0.026 78)"
-      },
-      "100": {
-        "$value": "oklch(0.94 0.045 78)"
-      },
-      "300": {
-        "$value": "oklch(0.82 0.1 80)"
-      },
-      "500": {
-        "$value": "oklch(0.8 0.186 78)"
-      },
-      "600": {
-        "$value": "oklch(0.5 0.123 66)"
-      },
-      "700": {
-        "$value": "oklch(0.42 0.109 60)"
-      },
-      "900": {
-        "$value": "oklch(0.28 0.073 60)"
-      },
-      "$description": "Amber (hue 80 to 52, warming as it darkens). Warning."
-    },
-    "magenta": {
-      "50": {
-        "$value": "oklch(0.975 0.019 345)"
-      },
-      "100": {
-        "$value": "oklch(0.94 0.045 345)"
-      },
-      "300": {
-        "$value": "oklch(0.82 0.1 345)"
-      },
-      "500": {
-        "$value": "oklch(0.7 0.24 345)"
-      },
-      "600": {
-        "$value": "oklch(0.5 0.23 345)"
-      },
-      "700": {
-        "$value": "oklch(0.42 0.193 345)"
-      },
-      "900": {
-        "$value": "oklch(0.28 0.08 345)"
-      },
-      "$description": "Magenta (hue 338). Spectrum only; no role uses it yet."
     },
     "bg": {
-      "$value": "{neutral.0}",
+      "$value": "oklch(0.995 0.002 255)",
       "$description": "Page background.",
       "$extensions": {
-        "prism.dark": "{neutral.950}"
-      }
-    },
-    "surface": {
-      "$value": "{neutral.50}",
-      "$description": "Raised or inset surface (cards, wells).",
-      "$extensions": {
-        "prism.dark": "{neutral.900}"
-      }
-    },
-    "text": {
-      "$value": "{neutral.900}",
-      "$description": "Primary text.",
-      "$extensions": {
-        "prism.dark": "{neutral.50}"
-      }
-    },
-    "text-muted": {
-      "$value": "{neutral.600}",
-      "$description": "Secondary text: descriptions, placeholders. AA on bg and surface.",
-      "$extensions": {
-        "prism.dark": "{neutral.300}"
-      }
-    },
-    "border": {
-      "$value": "{neutral.300}",
-      "$description": "Default control/divider border (decorative).",
-      "$extensions": {
-        "prism.dark": "{neutral.700}"
-      }
-    },
-    "border-strong": {
-      "$value": "{neutral.500}",
-      "$description": "Border that must be visible (hover, inputs needing 3:1).",
-      "$extensions": {
-        "prism.dark": "{neutral.400}"
-      }
-    },
-    "border-popup": {
-      "$value": "{neutral.400}",
-      "$description": "Popup/listbox outline: a step darker than border (decorative, the elevation carries the edge).",
-      "$extensions": {
-        "prism.dark": "{neutral.600}"
+        "prism.dark": "oklch(0.155 0.01 255)"
       }
     },
     "accent": {
-      "$value": "{neutral.900}",
-      "$description": "Primary action fill. Defaults to the neutral band (near-black in light, near-white in dark) so controls read as almost black and white. Load prism/accent.css to use the spectral accent.",
+      "$value": "{color.ink}",
+      "$description": "Primary action fill. Defaults to ink. Load prism/accent.css to use the spectral accent.",
       "$extensions": {
-        "prism.dark": "{neutral.50}"
+        "prism.dark": "{color.ink}"
       }
     },
-    "accent-hover": {
-      "$value": "{neutral.950}",
-      "$description": "Accent fill a step darker than accent in light, a step lighter in dark.",
+    "danger": {
+      "$value": "oklch(0.5 0.218 12)",
+      "$description": "Danger solid fill.",
       "$extensions": {
-        "prism.dark": "{neutral.0}"
+        "prism.dark": "oklch(0.7 0.24 12)"
       }
     },
-    "accent-active": {
-      "$value": "{neutral.950}",
-      "$description": "Accent fill when pressed. Same step as accent-hover.",
+    "success": {
+      "$value": "oklch(0.5 0.151 160)",
+      "$description": "Success solid fill and icons.",
       "$extensions": {
-        "prism.dark": "{neutral.0}"
+        "prism.dark": "oklch(0.7 0.211 160)"
       }
+    },
+    "warning": {
+      "$value": "oklch(0.5 0.123 66)",
+      "$description": "Warning solid fill and icons.",
+      "$extensions": {
+        "prism.dark": "oklch(0.8 0.186 78)"
+      }
+    },
+    "info": {
+      "$value": "oklch(0.5 0.135 235)",
+      "$description": "Info solid fill and icons.",
+      "$extensions": {
+        "prism.dark": "oklch(0.7 0.189 235)"
+      }
+    },
+    "text": {
+      "$value": "{color.ink}",
+      "$description": "Primary text."
     },
     "on-accent": {
-      "$value": "{neutral.0}",
-      "$description": "Text/icons on accent fills.",
+      "$value": "{color.bg}",
+      "$description": "Text and icons on accent fills."
+    },
+    "on-solid": {
+      "$value": "{color.bg}",
+      "$description": "Text on solid tone fills (neutral, info, success, warning, danger).",
       "$extensions": {
-        "prism.dark": "{neutral.950}"
+        "prism.dark": "{color.bg}"
       }
     },
-    "accent-text": {
-      "$value": "{neutral.800}",
-      "$description": "Accent-coloured text and icons on the page. AA on bg, surface and accent-surface. Defaults to the neutral band; prism/accent.css restores the spectral accent text.",
+    "text-muted": {
+      "$value": "color-mix(in srgb, {color.ink} 71%, {color.bg})",
+      "$description": "Secondary text: descriptions, placeholders. AA on bg and surface.",
       "$extensions": {
-        "prism.dark": "{neutral.100}"
+        "prism.dark": "color-mix(in srgb, {color.ink} 86%, {color.bg})"
       }
     },
-    "accent-surface": {
-      "$value": "{neutral.100}",
-      "$description": "Accent tint fill. Text on it: accent-text. Defaults to a light step of the neutral band; prism/accent.css restores the spectral tint.",
+    "surface": {
+      "$value": "color-mix(in srgb, {color.ink} 1%, {color.bg})",
+      "$description": "Raised or inset surface (cards, wells).",
       "$extensions": {
-        "prism.dark": "{neutral.800}"
+        "prism.dark": "color-mix(in srgb, {color.ink} 5%, {color.bg})"
       }
     },
     "surface-hover": {
-      "$value": "{neutral.100}",
+      "$value": "color-mix(in srgb, {color.ink} 3%, {color.bg})",
       "$description": "Hovered item on the page background.",
       "$extensions": {
-        "prism.dark": "{neutral.800}"
+        "prism.dark": "color-mix(in srgb, {color.ink} 13%, {color.bg})"
+      }
+    },
+    "accent-surface": {
+      "$value": "color-mix(in srgb, {color.accent} 3%, {color.bg})",
+      "$description": "Accent tint fill. Text on it: accent-text. Uses accent, so it follows ink or the spectral accent.",
+      "$extensions": {
+        "prism.dark": "color-mix(in srgb, {color.accent} 13%, {color.bg})"
+      }
+    },
+    "neutral-surface": {
+      "$value": "color-mix(in srgb, {color.ink} 3%, {color.bg})",
+      "$description": "Neutral tone tint fill. Text on it: color-text.",
+      "$extensions": {
+        "prism.dark": "color-mix(in srgb, {color.ink} 13%, {color.bg})"
       }
     },
     "surface-pressed": {
-      "$value": "{neutral.200}",
+      "$value": "color-mix(in srgb, {color.ink} 8%, {color.bg})",
       "$description": "Pressed item on the page background. Also tracks, avatar fills, and skeleton lines.",
       "$extensions": {
-        "prism.dark": "{neutral.800}"
+        "prism.dark": "color-mix(in srgb, {color.ink} 13%, {color.bg})"
+      }
+    },
+    "border": {
+      "$value": "color-mix(in srgb, {color.ink} 16%, {color.bg})",
+      "$description": "Default control and divider border (decorative).",
+      "$extensions": {
+        "prism.dark": "color-mix(in srgb, {color.ink} 24%, {color.bg})"
+      }
+    },
+    "border-strong": {
+      "$value": "color-mix(in srgb, {color.ink} 57%, {color.bg})",
+      "$description": "Border that must be visible (hover, inputs needing 3:1).",
+      "$extensions": {
+        "prism.dark": "color-mix(in srgb, {color.ink} 68%, {color.bg})"
+      }
+    },
+    "border-popup": {
+      "$value": "color-mix(in srgb, {color.ink} 35%, {color.bg})",
+      "$description": "Popup and listbox outline (decorative; elevation carries the edge).",
+      "$extensions": {
+        "prism.dark": "color-mix(in srgb, {color.ink} 33%, {color.bg})"
+      }
+    },
+    "neutral": {
+      "$value": "color-mix(in srgb, {color.ink} 81%, {color.bg})",
+      "$description": "Neutral tone solid fill.",
+      "$extensions": {
+        "prism.dark": "color-mix(in srgb, {color.ink} 86%, {color.bg})"
+      }
+    },
+    "accent-text": {
+      "$value": "{color.accent}",
+      "$description": "Accent-coloured text and icons on the page. The accent base itself, which meets 4.5:1 on bg and surface."
+    },
+    "danger-text": {
+      "$value": "color-mix(in srgb, {color.danger} 83%, {color.ink})",
+      "$description": "Danger text on the page or on danger-surface. Mixed toward ink just enough to keep 4.5:1 under the 6%/12% state layer on the danger tint, and on the message-box wash.",
+      "$extensions": {
+        "prism.dark": "color-mix(in srgb, {color.danger} 65%, {color.ink})"
+      }
+    },
+    "success-text": {
+      "$value": "color-mix(in srgb, {color.success} 94%, {color.ink})",
+      "$description": "Success text on the page or on success-surface. Mixed toward ink just enough to keep 4.5:1 on the success tint in light. The solid base is enough in dark.",
+      "$extensions": {
+        "prism.dark": "{color.success}"
+      }
+    },
+    "warning-text": {
+      "$value": "{color.warning}",
+      "$description": "Warning text on the page or on warning-surface. The warning base, which meets 4.5:1 on bg and surface."
+    },
+    "info-text": {
+      "$value": "{color.info}",
+      "$description": "Info text on the page or on info-surface. The info base, which meets 4.5:1 on bg and surface."
+    },
+    "danger-surface": {
+      "$value": "color-mix(in srgb, {color.danger} 16%, {color.bg})",
+      "$description": "Danger tone tint fill. Text on it: danger-text.",
+      "$extensions": {
+        "prism.dark": "color-mix(in srgb, {color.danger} 27%, {color.bg})"
+      }
+    },
+    "success-surface": {
+      "$value": "color-mix(in srgb, {color.success} 16%, {color.bg})",
+      "$description": "Success tone tint fill. Text on it: success-text.",
+      "$extensions": {
+        "prism.dark": "color-mix(in srgb, {color.success} 27%, {color.bg})"
+      }
+    },
+    "warning-surface": {
+      "$value": "color-mix(in srgb, {color.warning} 16%, {color.bg})",
+      "$description": "Warning tone tint fill. Text on it: warning-text.",
+      "$extensions": {
+        "prism.dark": "color-mix(in srgb, {color.warning} 27%, {color.bg})"
+      }
+    },
+    "info-surface": {
+      "$value": "color-mix(in srgb, {color.info} 16%, {color.bg})",
+      "$description": "Info tone tint fill. Text on it: info-text.",
+      "$extensions": {
+        "prism.dark": "color-mix(in srgb, {color.info} 27%, {color.bg})"
+      }
+    },
+    "focus-border": {
+      "$value": "color-mix(in srgb, {color.accent} 62%, {color.bg})",
+      "$description": "Border of a focused field, and the source for the focus ring and halo. At least 3:1 on bg and surface.",
+      "$extensions": {
+        "prism.dark": "color-mix(in srgb, {color.accent} 72%, {color.bg})"
       }
     },
     "focus-ring": {
       "$value": "{color.focus-border}",
-      "$description": "Focus ring. Aliases the focus border so both stay one meaning colour. At least 3:1 on bg and surface."
+      "$description": "Focus ring. Aliases the focus border so both stay one meaning colour."
     },
     "focus-halo": {
       "$value": "color-mix(in oklch, {color.focus-ring} 12%, transparent)",
       "$description": "Focus halo band: the focus ring at 12%."
     },
-    "focus-border": {
-      "$value": "oklch(0.5 0.12 255)",
-      "$description": "Border of a focused field (text-style inputs and select). The single source for the field focus colours: swap this and the ring and the halo follow. A meaning colour (same hue as the neutral band, enough chroma to read as focus), at least 3:1 on bg and surface. Independent of the accent fill.",
-      "$extensions": {
-        "prism.dark": "oklch(0.75 0.08 255)"
-      }
-    },
     "shadow": {
-      "$value": "{neutral.950}",
-      "$description": "Base colour of elevation shadows.",
+      "$value": "{color.ink}",
+      "$description": "Base colour of elevation shadows. Ink in light; true black in dark, not ink.",
       "$extensions": {
-        "prism.dark": "oklch(0 0 255)"
+        "prism.dark": "oklch(0 0 0)"
       }
     },
     "track-shadow": {
       "$value": "color-mix(in oklch, {color.shadow} 6%, transparent)",
-      "$description": "The faint edge shadow inside a progress track: the shadow neutral at 6% in light, 30% in dark (a dark edge needs more weight to show on a dark track).",
+      "$description": "The faint edge shadow inside a progress track: the shadow colour at 6% in light, 30% in dark.",
       "$extensions": {
         "prism.dark": "color-mix(in oklch, {color.shadow} 30%, transparent)"
       }
     },
-    "lift": {
-      "$value": "{neutral.0}",
-      "$description": "White. Mixed into the start of a progress fill so the fill gets lighter toward its left end, in both themes."
-    },
     "shadow-urgent": {
-      "$value": "{color.red.600}",
+      "$value": "{color.danger}",
       "$description": "Base colour of the urgent (error) elevation."
     },
-    "on-solid": {
-      "$value": "{neutral.0}",
-      "$description": "Text on solid tone fills (neutral, info, success, warning, danger). White in light, ink in dark.",
-      "$extensions": {
-        "prism.dark": "{neutral.950}"
-      }
-    },
-    "neutral": {
-      "$value": "{neutral.700}",
-      "$description": "Neutral tone solid fill.",
-      "$extensions": {
-        "prism.dark": "{neutral.300}"
-      }
-    },
-    "neutral-surface": {
-      "$value": "{neutral.100}",
-      "$description": "Neutral tone tint fill. Text on it: color-text.",
-      "$extensions": {
-        "prism.dark": "{neutral.800}"
-      }
-    },
-    "info": {
-      "$value": "{color.blue.600}",
-      "$description": "Info tone solid fill and icons.",
-      "$extensions": {
-        "prism.dark": "{color.blue.500}"
-      }
-    },
-    "info-text": {
-      "$value": "oklch(0.42 0.112 235)",
-      "$description": "Info text on the page or on info-surface. Vivid: chroma near the Display P3 edge at this lightness, still 4.5:1 or more on its tint.",
-      "$extensions": {
-        "prism.dark": "oklch(0.83 0.099 235)"
-      }
-    },
-    "info-surface": {
-      "$value": "oklch(0.915 0.043 235)",
-      "$description": "Info tone tint fill. Richer tint: L 0.915 with more chroma, inside Display P3.",
-      "$extensions": {
-        "prism.dark": "oklch(0.3 0.068 235)"
-      }
-    },
-    "info-border": {
-      "$value": "{color.info}",
-      "$description": "MessageBox info outline. Uses the info solid so the edge is at least 3:1 on the page."
-    },
-    "success": {
-      "$value": "{color.green.600}",
-      "$description": "Success tone solid fill and icons.",
-      "$extensions": {
-        "prism.dark": "{color.green.500}"
-      }
-    },
-    "success-text": {
-      "$value": "oklch(0.42 0.125 160)",
-      "$description": "Success text on the page or on success-surface. Vivid: chroma near the Display P3 edge at this lightness, still 4.5:1 or more on its tint.",
-      "$extensions": {
-        "prism.dark": "oklch(0.83 0.22 160)"
-      }
-    },
-    "success-surface": {
-      "$value": "oklch(0.915 0.07 160)",
-      "$description": "Success tone tint fill. Richer tint: L 0.915 with more chroma, inside Display P3.",
-      "$extensions": {
-        "prism.dark": "oklch(0.3 0.076 160)"
-      }
-    },
-    "warning": {
-      "$value": "{color.amber.600}",
-      "$description": "Warning tone solid fill and icons.",
-      "$extensions": {
-        "prism.dark": "{color.amber.500}"
-      }
-    },
-    "warning-text": {
-      "$value": "oklch(0.42 0.108 60)",
-      "$description": "Warning text on the page or on warning-surface. Vivid: chroma near the Display P3 edge at this lightness, still 4.5:1 or more on its tint.",
-      "$extensions": {
-        "prism.dark": "oklch(0.83 0.182 80)"
-      }
-    },
-    "warning-surface": {
-      "$value": "oklch(0.915 0.07 78)",
-      "$description": "Warning tone tint fill. Richer tint: L 0.915 with more chroma, inside Display P3.",
-      "$extensions": {
-        "prism.dark": "oklch(0.3 0.063 66)"
-      }
-    },
-    "danger": {
-      "$value": "{color.red.600}",
-      "$description": "Danger tone solid fill.",
-      "$extensions": {
-        "prism.dark": "{color.red.500}"
-      }
-    },
-    "danger-text": {
-      "$value": "oklch(0.42 0.182 12)",
-      "$description": "Danger text on the page or on danger-surface. Vivid: chroma near the Display P3 edge at this lightness, still 4.5:1 or more on its tint.",
-      "$extensions": {
-        "prism.dark": "oklch(0.83 0.115 12)"
-      }
-    },
-    "danger-surface": {
-      "$value": "oklch(0.915 0.047 12)",
-      "$description": "Danger tone tint fill. Richer tint: L 0.915 with more chroma, inside Display P3.",
-      "$extensions": {
-        "prism.dark": "oklch(0.3 0.111 12)"
-      }
-    },
-    "danger-border": {
-      "$value": "{color.danger-surface-subtle}",
-      "$description": "MessageBox danger border. Matches color-danger-surface-subtle so the box reads as filled, with no visible outline."
-    },
-    "danger-surface-subtle-base": {
-      "$value": "{color.red.500}",
-      "$description": "Opaque red behind color-danger-surface-subtle. Lets opaque surfaces mix the exact message-box danger tint over color-bg."
+    "lift": {
+      "$value": "oklch(1 0 0)",
+      "$description": "White. Mixed into the start of a progress fill so the fill gets lighter toward its left end, in both themes."
     },
     "danger-surface-subtle": {
-      "$value": "color-mix(in oklch, {color.danger-surface-subtle-base} 8%, transparent)",
-      "$description": "Message box danger fill: red-500 at 8%."
+      "$value": "color-mix(in oklch, {color.danger} 8%, transparent)",
+      "$description": "Message box danger fill: danger at 8%."
     },
     "on-danger-surface-subtle": {
-      "$value": "{color.red.800}",
-      "$description": "Text/icons on color-danger-surface-subtle (>= 4.5:1).",
-      "$extensions": {
-        "prism.dark": "{color.red.100}"
-      }
+      "$value": "{color.danger-text}",
+      "$description": "Text and icons on color-danger-surface-subtle (>= 4.5:1)."
     },
     "danger-status-text": {
       "$value": "{color.on-danger-surface-subtle}",
       "$description": "Status text on the danger-surface-subtle fill. Same value as color-on-danger-surface-subtle."
     },
+    "danger-border": {
+      "$value": "{color.danger-surface-subtle}",
+      "$description": "MessageBox danger border. Matches color-danger-surface-subtle so the box reads as one fill."
+    },
+    "info-border": {
+      "$value": "{color.info}",
+      "$description": "MessageBox info outline. Uses the info solid so the edge is at least 3:1 on the page."
+    },
     "message-box-tint": {
-      "$value": "color-mix(in oklch, {neutral.900} 6%, transparent)",
-      "$description": "MessageBox info fill: a 6% neutral wash. Info text is color-text-muted; there is no border.",
-      "$extensions": {
-        "prism.dark": "color-mix(in oklch, {neutral.0} 6%, transparent)"
-      }
+      "$value": "color-mix(in oklch, {color.ink} 6%, transparent)",
+      "$description": "MessageBox info fill: a 6% ink wash."
     }
   },
   "state": {
@@ -1000,7 +716,7 @@
     "spring": {
       "$type": "cubicBezier",
       "$value": [0.25, 1, 0.5, 1],
-      "$description": "Critically damped (\u03b6\u22481), no overshoot. Pair with duration.default.",
+      "$description": "Critically damped (ζ≈1), no overshoot. Pair with duration.default.",
       "$extensions": {
         "prism.spring": {
           "mass": 1,
@@ -1013,7 +729,7 @@
     "spring-bouncy": {
       "$type": "cubicBezier",
       "$value": [0.3, 1.25, 0.6, 1],
-      "$description": "Underdamped (\u03b6\u22480.72), ~4% overshoot. Pair with duration.slow. Transforms only.",
+      "$description": "Underdamped (ζ≈0.72), ~4% overshoot. Pair with duration.slow. Transforms only.",
       "$extensions": {
         "prism.spring": {
           "mass": 1,
@@ -1096,7 +812,7 @@
   },
   "elevation": {
     "$type": "shadow",
-    "$description": "Shared elevation foundation. Three semantic levels usable by any raised surface: popovers, menus, dialogs, field status. Built from color-shadow (slate-950) and color-shadow-urgent (red-600) via color-mix().",
+    "$description": "Shared elevation foundation. Three semantic levels usable by any raised surface: popovers, menus, dialogs, field status. Built from color-shadow and color-shadow-urgent via color-mix().",
     "default": {
       "$value": "0 1px 2px color-mix(in oklch, {color.shadow} 6%, transparent), 0 4px 12px -2px color-mix(in oklch, {color.shadow} 12%, transparent)",
       "$description": "Resting raised surface: open menu, popover."
@@ -1107,7 +823,7 @@
     },
     "urgent": {
       "$value": "0 1px 2px color-mix(in oklch, {color.shadow-urgent} 12%, transparent), 0 4px 12px -2px color-mix(in oklch, {color.shadow-urgent} 24%, transparent)",
-      "$description": "Error-urgent: attached error/status box. Tinted from red-600."
+      "$description": "Error-urgent: attached error/status box. Tinted from color-shadow-urgent."
     },
     "track": {
       "$value": "inset 0 0 2px 0 {color.track-shadow}",
@@ -1141,25 +857,6 @@
     "gap": {
       "$value": "{space.2}",
       "$description": "Row and column gap between tags. Default 8px."
-    }
-  },
-  "gradient": {
-    "$type": "gradient",
-    "$description": "Prism light. Interpolated in oklch. Backgrounds only: never put text on spectrum or refract without checking contrast.",
-    "spectrum": {
-      "$value": "linear-gradient(in oklch 90deg, {color.violet.500}, {color.blue.500}, {color.cyan.500}, {color.green.500}, {color.amber.500}, {color.red.500}, {color.magenta.500})",
-      "$description": "The full refraction spectrum, violet to magenta."
-    },
-    "refract": {
-      "$value": "linear-gradient(in oklch 135deg, {color.violet.600}, {color.blue.500} 55%, {color.cyan.500})",
-      "$description": "Brand sweep: violet through blue into cyan."
-    },
-    "mist": {
-      "$value": "linear-gradient(in oklch 120deg, {color.violet.100}, {color.blue.50} 40%, {color.cyan.100} 70%, {color.magenta.50})",
-      "$description": "Airy wash of pale tints. Safe behind color-text (>= 4.5:1).",
-      "$extensions": {
-        "prism.dark": "linear-gradient(in oklch 120deg, {color.violet.900}, {color.blue.900} 40%, {color.cyan.900} 70%, {color.magenta.900})"
-      }
     }
   }
 }

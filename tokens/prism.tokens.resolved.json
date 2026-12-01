@@ -463,480 +463,11 @@
           "monospace"
         ]
       },
-      "neutral.0": {
-        "cssVar": "--prism-neutral-0",
-        "type": "color",
-        "value": "oklch(0.995 0.002 255)",
-        "hex": "#fcfdff"
-      },
-      "neutral.50": {
-        "cssVar": "--prism-neutral-50",
-        "type": "color",
-        "value": "oklch(0.985 0.004 255)",
-        "hex": "#f8fafd"
-      },
-      "neutral.100": {
-        "cssVar": "--prism-neutral-100",
-        "type": "color",
-        "value": "oklch(0.97 0.006 255)",
-        "hex": "#f2f5f9"
-      },
-      "neutral.200": {
-        "cssVar": "--prism-neutral-200",
-        "type": "color",
-        "value": "oklch(0.932 0.008 255)",
-        "hex": "#e5e9ee"
-      },
-      "neutral.300": {
-        "cssVar": "--prism-neutral-300",
-        "type": "color",
-        "value": "oklch(0.87 0.01 255)",
-        "hex": "#d0d5db"
-      },
-      "neutral.400": {
-        "cssVar": "--prism-neutral-400",
-        "type": "color",
-        "value": "oklch(0.72 0.012 255)",
-        "hex": "#a0a5ac"
-      },
-      "neutral.500": {
-        "cssVar": "--prism-neutral-500",
-        "type": "color",
-        "value": "oklch(0.55 0.014 255)",
-        "hex": "#6c727a"
-      },
-      "neutral.600": {
-        "cssVar": "--prism-neutral-600",
-        "type": "color",
-        "value": "oklch(0.43 0.014 255)",
-        "hex": "#4b5058"
-      },
-      "neutral.700": {
-        "cssVar": "--prism-neutral-700",
-        "type": "color",
-        "value": "oklch(0.355 0.013 255)",
-        "hex": "#373c43"
-      },
-      "neutral.800": {
-        "cssVar": "--prism-neutral-800",
-        "type": "color",
-        "value": "oklch(0.26 0.012 255)",
-        "hex": "#20242a"
-      },
-      "neutral.900": {
-        "cssVar": "--prism-neutral-900",
+      "color.ink": {
+        "cssVar": "--prism-color-ink",
         "type": "color",
         "value": "oklch(0.2 0.011 255)",
         "hex": "#13161b"
-      },
-      "neutral.950": {
-        "cssVar": "--prism-neutral-950",
-        "type": "color",
-        "value": "oklch(0.155 0.01 255)",
-        "hex": "#090c10"
-      },
-      "color.slate.0": {
-        "cssVar": "--prism-color-slate-0",
-        "type": "color",
-        "value": "oklch(0.995 0.002 255)",
-        "hex": "#fcfdff"
-      },
-      "color.slate.50": {
-        "cssVar": "--prism-color-slate-50",
-        "type": "color",
-        "value": "oklch(0.985 0.004 255)",
-        "hex": "#f8fafd"
-      },
-      "color.slate.100": {
-        "cssVar": "--prism-color-slate-100",
-        "type": "color",
-        "value": "oklch(0.97 0.006 255)",
-        "hex": "#f2f5f9"
-      },
-      "color.slate.200": {
-        "cssVar": "--prism-color-slate-200",
-        "type": "color",
-        "value": "oklch(0.932 0.008 255)",
-        "hex": "#e5e9ee"
-      },
-      "color.slate.300": {
-        "cssVar": "--prism-color-slate-300",
-        "type": "color",
-        "value": "oklch(0.87 0.01 255)",
-        "hex": "#d0d5db"
-      },
-      "color.slate.400": {
-        "cssVar": "--prism-color-slate-400",
-        "type": "color",
-        "value": "oklch(0.72 0.012 255)",
-        "hex": "#a0a5ac"
-      },
-      "color.slate.500": {
-        "cssVar": "--prism-color-slate-500",
-        "type": "color",
-        "value": "oklch(0.55 0.014 255)",
-        "hex": "#6c727a"
-      },
-      "color.slate.600": {
-        "cssVar": "--prism-color-slate-600",
-        "type": "color",
-        "value": "oklch(0.43 0.014 255)",
-        "hex": "#4b5058"
-      },
-      "color.slate.700": {
-        "cssVar": "--prism-color-slate-700",
-        "type": "color",
-        "value": "oklch(0.355 0.013 255)",
-        "hex": "#373c43"
-      },
-      "color.slate.800": {
-        "cssVar": "--prism-color-slate-800",
-        "type": "color",
-        "value": "oklch(0.26 0.012 255)",
-        "hex": "#20242a"
-      },
-      "color.slate.900": {
-        "cssVar": "--prism-color-slate-900",
-        "type": "color",
-        "value": "oklch(0.2 0.011 255)",
-        "hex": "#13161b"
-      },
-      "color.slate.950": {
-        "cssVar": "--prism-color-slate-950",
-        "type": "color",
-        "value": "oklch(0.155 0.01 255)",
-        "hex": "#090c10"
-      },
-      "color.red.50": {
-        "cssVar": "--prism-color-red-50",
-        "type": "color",
-        "value": "oklch(0.975 0.015 12)",
-        "hex": "#fff4f4",
-        "gamut": "p3"
-      },
-      "color.red.100": {
-        "cssVar": "--prism-color-red-100",
-        "type": "color",
-        "value": "oklch(0.94 0.038 12)",
-        "hex": "#ffe3e6",
-        "gamut": "p3"
-      },
-      "color.red.300": {
-        "cssVar": "--prism-color-red-300",
-        "type": "color",
-        "value": "oklch(0.82 0.1 12)",
-        "hex": "#fea9b3"
-      },
-      "color.red.500": {
-        "cssVar": "--prism-color-red-500",
-        "type": "color",
-        "value": "oklch(0.7 0.24 12)",
-        "hex": "#ff5e7e",
-        "gamut": "p3"
-      },
-      "color.red.600": {
-        "cssVar": "--prism-color-red-600",
-        "type": "color",
-        "value": "oklch(0.5 0.218 12)",
-        "hex": "#b80044",
-        "gamut": "p3"
-      },
-      "color.red.700": {
-        "cssVar": "--prism-color-red-700",
-        "type": "color",
-        "value": "oklch(0.42 0.183 12)",
-        "hex": "#920034",
-        "gamut": "p3"
-      },
-      "color.red.800": {
-        "cssVar": "--prism-color-red-800",
-        "type": "color",
-        "value": "oklch(0.368 0.147 12)",
-        "hex": "#79002a"
-      },
-      "color.red.900": {
-        "cssVar": "--prism-color-red-900",
-        "type": "color",
-        "value": "oklch(0.28 0.08 12)",
-        "hex": "#48141e"
-      },
-      "color.violet.50": {
-        "cssVar": "--prism-color-violet-50",
-        "type": "color",
-        "value": "oklch(0.975 0.014 300)",
-        "hex": "#f8f5ff",
-        "gamut": "p3"
-      },
-      "color.violet.100": {
-        "cssVar": "--prism-color-violet-100",
-        "type": "color",
-        "value": "oklch(0.94 0.036 300)",
-        "hex": "#eee7ff",
-        "gamut": "p3"
-      },
-      "color.violet.300": {
-        "cssVar": "--prism-color-violet-300",
-        "type": "color",
-        "value": "oklch(0.82 0.1 300)",
-        "hex": "#ceb6fc"
-      },
-      "color.violet.500": {
-        "cssVar": "--prism-color-violet-500",
-        "type": "color",
-        "value": "oklch(0.7 0.196 300)",
-        "hex": "#b17eff",
-        "gamut": "p3"
-      },
-      "color.violet.600": {
-        "cssVar": "--prism-color-violet-600",
-        "type": "color",
-        "value": "oklch(0.5 0.24 300)",
-        "hex": "#7d24d3"
-      },
-      "color.violet.700": {
-        "cssVar": "--prism-color-violet-700",
-        "type": "color",
-        "value": "oklch(0.42 0.22 300)",
-        "hex": "#6407af"
-      },
-      "color.violet.900": {
-        "cssVar": "--prism-color-violet-900",
-        "type": "color",
-        "value": "oklch(0.28 0.08 300)",
-        "hex": "#2f1d4a"
-      },
-      "color.blue.50": {
-        "cssVar": "--prism-color-blue-50",
-        "type": "color",
-        "value": "oklch(0.975 0.014 235)",
-        "hex": "#eef9ff",
-        "gamut": "p3"
-      },
-      "color.blue.100": {
-        "cssVar": "--prism-color-blue-100",
-        "type": "color",
-        "value": "oklch(0.94 0.035 235)",
-        "hex": "#d6efff",
-        "gamut": "p3"
-      },
-      "color.blue.300": {
-        "cssVar": "--prism-color-blue-300",
-        "type": "color",
-        "value": "oklch(0.82 0.1 235)",
-        "hex": "#81cffc"
-      },
-      "color.blue.500": {
-        "cssVar": "--prism-color-blue-500",
-        "type": "color",
-        "value": "oklch(0.7 0.189 235)",
-        "hex": "#00abed",
-        "gamut": "p3"
-      },
-      "color.blue.600": {
-        "cssVar": "--prism-color-blue-600",
-        "type": "color",
-        "value": "oklch(0.5 0.135 235)",
-        "hex": "#006c97",
-        "gamut": "p3"
-      },
-      "color.blue.700": {
-        "cssVar": "--prism-color-blue-700",
-        "type": "color",
-        "value": "oklch(0.42 0.113 235)",
-        "hex": "#005476",
-        "gamut": "p3"
-      },
-      "color.blue.900": {
-        "cssVar": "--prism-color-blue-900",
-        "type": "color",
-        "value": "oklch(0.28 0.076 235)",
-        "hex": "#002d42",
-        "gamut": "p3"
-      },
-      "color.cyan.50": {
-        "cssVar": "--prism-color-cyan-50",
-        "type": "color",
-        "value": "oklch(0.975 0.03 192)",
-        "hex": "#e1fefc"
-      },
-      "color.cyan.100": {
-        "cssVar": "--prism-color-cyan-100",
-        "type": "color",
-        "value": "oklch(0.94 0.045 192)",
-        "hex": "#caf5f3"
-      },
-      "color.cyan.300": {
-        "cssVar": "--prism-color-cyan-300",
-        "type": "color",
-        "value": "oklch(0.82 0.1 192)",
-        "hex": "#6dd9d5"
-      },
-      "color.cyan.500": {
-        "cssVar": "--prism-color-cyan-500",
-        "type": "color",
-        "value": "oklch(0.7 0.156 192)",
-        "hex": "#00b6b2",
-        "gamut": "p3"
-      },
-      "color.cyan.600": {
-        "cssVar": "--prism-color-cyan-600",
-        "type": "color",
-        "value": "oklch(0.5 0.112 192)",
-        "hex": "#007270",
-        "gamut": "p3"
-      },
-      "color.cyan.700": {
-        "cssVar": "--prism-color-cyan-700",
-        "type": "color",
-        "value": "oklch(0.42 0.094 192)",
-        "hex": "#005957",
-        "gamut": "p3"
-      },
-      "color.cyan.900": {
-        "cssVar": "--prism-color-cyan-900",
-        "type": "color",
-        "value": "oklch(0.28 0.063 192)",
-        "hex": "#00302f",
-        "gamut": "p3"
-      },
-      "color.green.50": {
-        "cssVar": "--prism-color-green-50",
-        "type": "color",
-        "value": "oklch(0.975 0.03 160)",
-        "hex": "#e6fdf0"
-      },
-      "color.green.100": {
-        "cssVar": "--prism-color-green-100",
-        "type": "color",
-        "value": "oklch(0.94 0.045 160)",
-        "hex": "#d2f5e1"
-      },
-      "color.green.300": {
-        "cssVar": "--prism-color-green-300",
-        "type": "color",
-        "value": "oklch(0.82 0.1 160)",
-        "hex": "#88d8ae"
-      },
-      "color.green.500": {
-        "cssVar": "--prism-color-green-500",
-        "type": "color",
-        "value": "oklch(0.7 0.211 160)",
-        "hex": "#00bb7b",
-        "gamut": "p3"
-      },
-      "color.green.600": {
-        "cssVar": "--prism-color-green-600",
-        "type": "color",
-        "value": "oklch(0.5 0.151 160)",
-        "hex": "#00764c",
-        "gamut": "p3"
-      },
-      "color.green.700": {
-        "cssVar": "--prism-color-green-700",
-        "type": "color",
-        "value": "oklch(0.42 0.127 160)",
-        "hex": "#005c3b",
-        "gamut": "p3"
-      },
-      "color.green.900": {
-        "cssVar": "--prism-color-green-900",
-        "type": "color",
-        "value": "oklch(0.28 0.08 160)",
-        "hex": "#00321e",
-        "gamut": "p3"
-      },
-      "color.amber.50": {
-        "cssVar": "--prism-color-amber-50",
-        "type": "color",
-        "value": "oklch(0.975 0.026 78)",
-        "hex": "#fff5e7",
-        "gamut": "p3"
-      },
-      "color.amber.100": {
-        "cssVar": "--prism-color-amber-100",
-        "type": "color",
-        "value": "oklch(0.94 0.045 78)",
-        "hex": "#fce8ca"
-      },
-      "color.amber.300": {
-        "cssVar": "--prism-color-amber-300",
-        "type": "color",
-        "value": "oklch(0.82 0.1 80)",
-        "hex": "#e6bd77"
-      },
-      "color.amber.500": {
-        "cssVar": "--prism-color-amber-500",
-        "type": "color",
-        "value": "oklch(0.8 0.186 78)",
-        "hex": "#f8ae00",
-        "gamut": "p3"
-      },
-      "color.amber.600": {
-        "cssVar": "--prism-color-amber-600",
-        "type": "color",
-        "value": "oklch(0.5 0.123 66)",
-        "hex": "#8d5400",
-        "gamut": "p3"
-      },
-      "color.amber.700": {
-        "cssVar": "--prism-color-amber-700",
-        "type": "color",
-        "value": "oklch(0.42 0.109 60)",
-        "hex": "#733e00",
-        "gamut": "p3"
-      },
-      "color.amber.900": {
-        "cssVar": "--prism-color-amber-900",
-        "type": "color",
-        "value": "oklch(0.28 0.073 60)",
-        "hex": "#401f00",
-        "gamut": "p3"
-      },
-      "color.magenta.50": {
-        "cssVar": "--prism-color-magenta-50",
-        "type": "color",
-        "value": "oklch(0.975 0.019 345)",
-        "hex": "#fff3f9",
-        "gamut": "p3"
-      },
-      "color.magenta.100": {
-        "cssVar": "--prism-color-magenta-100",
-        "type": "color",
-        "value": "oklch(0.94 0.045 345)",
-        "hex": "#ffe2f1",
-        "gamut": "p3"
-      },
-      "color.magenta.300": {
-        "cssVar": "--prism-color-magenta-300",
-        "type": "color",
-        "value": "oklch(0.82 0.1 345)",
-        "hex": "#f3aad3"
-      },
-      "color.magenta.500": {
-        "cssVar": "--prism-color-magenta-500",
-        "type": "color",
-        "value": "oklch(0.7 0.24 345)",
-        "hex": "#fe4bc0"
-      },
-      "color.magenta.600": {
-        "cssVar": "--prism-color-magenta-600",
-        "type": "color",
-        "value": "oklch(0.5 0.23 345)",
-        "hex": "#ae007e",
-        "gamut": "p3"
-      },
-      "color.magenta.700": {
-        "cssVar": "--prism-color-magenta-700",
-        "type": "color",
-        "value": "oklch(0.42 0.193 345)",
-        "hex": "#890063",
-        "gamut": "p3"
-      },
-      "color.magenta.900": {
-        "cssVar": "--prism-color-magenta-900",
-        "type": "color",
-        "value": "oklch(0.28 0.08 345)",
-        "hex": "#431532"
       },
       "color.bg": {
         "cssVar": "--prism-color-bg",
@@ -944,176 +475,17 @@
         "value": "oklch(0.995 0.002 255)",
         "hex": "#fcfdff"
       },
-      "color.surface": {
-        "cssVar": "--prism-color-surface",
-        "type": "color",
-        "value": "oklch(0.985 0.004 255)",
-        "hex": "#f8fafd"
-      },
-      "color.text": {
-        "cssVar": "--prism-color-text",
-        "type": "color",
-        "value": "oklch(0.2 0.011 255)",
-        "hex": "#13161b"
-      },
-      "color.text-muted": {
-        "cssVar": "--prism-color-text-muted",
-        "type": "color",
-        "value": "oklch(0.43 0.014 255)",
-        "hex": "#4b5058"
-      },
-      "color.border": {
-        "cssVar": "--prism-color-border",
-        "type": "color",
-        "value": "oklch(0.87 0.01 255)",
-        "hex": "#d0d5db"
-      },
-      "color.border-strong": {
-        "cssVar": "--prism-color-border-strong",
-        "type": "color",
-        "value": "oklch(0.55 0.014 255)",
-        "hex": "#6c727a"
-      },
-      "color.border-popup": {
-        "cssVar": "--prism-color-border-popup",
-        "type": "color",
-        "value": "oklch(0.72 0.012 255)",
-        "hex": "#a0a5ac"
-      },
       "color.accent": {
         "cssVar": "--prism-color-accent",
         "type": "color",
         "value": "oklch(0.2 0.011 255)",
         "hex": "#13161b"
       },
-      "color.accent-hover": {
-        "cssVar": "--prism-color-accent-hover",
-        "type": "color",
-        "value": "oklch(0.155 0.01 255)",
-        "hex": "#090c10"
-      },
-      "color.accent-active": {
-        "cssVar": "--prism-color-accent-active",
-        "type": "color",
-        "value": "oklch(0.155 0.01 255)",
-        "hex": "#090c10"
-      },
-      "color.on-accent": {
-        "cssVar": "--prism-color-on-accent",
-        "type": "color",
-        "value": "oklch(0.995 0.002 255)",
-        "hex": "#fcfdff"
-      },
-      "color.accent-text": {
-        "cssVar": "--prism-color-accent-text",
-        "type": "color",
-        "value": "oklch(0.26 0.012 255)",
-        "hex": "#20242a"
-      },
-      "color.accent-surface": {
-        "cssVar": "--prism-color-accent-surface",
-        "type": "color",
-        "value": "oklch(0.97 0.006 255)",
-        "hex": "#f2f5f9"
-      },
-      "color.surface-hover": {
-        "cssVar": "--prism-color-surface-hover",
-        "type": "color",
-        "value": "oklch(0.97 0.006 255)",
-        "hex": "#f2f5f9"
-      },
-      "color.surface-pressed": {
-        "cssVar": "--prism-color-surface-pressed",
-        "type": "color",
-        "value": "oklch(0.932 0.008 255)",
-        "hex": "#e5e9ee"
-      },
-      "color.focus-ring": {
-        "cssVar": "--prism-color-focus-ring",
-        "type": "color",
-        "value": "oklch(0.5 0.12 255)",
-        "hex": "#2e64a6"
-      },
-      "color.focus-halo": {
-        "cssVar": "--prism-color-focus-halo",
-        "type": "color",
-        "value": "oklch(0.5 0.12 255 / 0.12)",
-        "hex": "#2e64a61f"
-      },
-      "color.focus-border": {
-        "cssVar": "--prism-color-focus-border",
-        "type": "color",
-        "value": "oklch(0.5 0.12 255)",
-        "hex": "#2e64a6"
-      },
-      "color.shadow": {
-        "cssVar": "--prism-color-shadow",
-        "type": "color",
-        "value": "oklch(0.155 0.01 255)",
-        "hex": "#090c10"
-      },
-      "color.track-shadow": {
-        "cssVar": "--prism-color-track-shadow",
-        "type": "color",
-        "value": "oklch(0.155 0.01 255 / 0.06)",
-        "hex": "#090c100f"
-      },
-      "color.lift": {
-        "cssVar": "--prism-color-lift",
-        "type": "color",
-        "value": "oklch(0.995 0.002 255)",
-        "hex": "#fcfdff"
-      },
-      "color.shadow-urgent": {
-        "cssVar": "--prism-color-shadow-urgent",
+      "color.danger": {
+        "cssVar": "--prism-color-danger",
         "type": "color",
         "value": "oklch(0.5 0.218 12)",
         "hex": "#b80044",
-        "gamut": "p3"
-      },
-      "color.on-solid": {
-        "cssVar": "--prism-color-on-solid",
-        "type": "color",
-        "value": "oklch(0.995 0.002 255)",
-        "hex": "#fcfdff"
-      },
-      "color.neutral": {
-        "cssVar": "--prism-color-neutral",
-        "type": "color",
-        "value": "oklch(0.355 0.013 255)",
-        "hex": "#373c43"
-      },
-      "color.neutral-surface": {
-        "cssVar": "--prism-color-neutral-surface",
-        "type": "color",
-        "value": "oklch(0.97 0.006 255)",
-        "hex": "#f2f5f9"
-      },
-      "color.info": {
-        "cssVar": "--prism-color-info",
-        "type": "color",
-        "value": "oklch(0.5 0.135 235)",
-        "hex": "#006c97",
-        "gamut": "p3"
-      },
-      "color.info-text": {
-        "cssVar": "--prism-color-info-text",
-        "type": "color",
-        "value": "oklch(0.42 0.112 235)",
-        "hex": "#005476",
-        "gamut": "p3"
-      },
-      "color.info-surface": {
-        "cssVar": "--prism-color-info-surface",
-        "type": "color",
-        "value": "oklch(0.915 0.043 235)",
-        "hex": "#c8e8fc"
-      },
-      "color.info-border": {
-        "cssVar": "--prism-color-info-border",
-        "type": "color",
-        "value": "oklch(0.5 0.135 235)",
-        "hex": "#006c97",
         "gamut": "p3"
       },
       "color.success": {
@@ -1123,19 +495,6 @@
         "hex": "#00764c",
         "gamut": "p3"
       },
-      "color.success-text": {
-        "cssVar": "--prism-color-success-text",
-        "type": "color",
-        "value": "oklch(0.42 0.125 160)",
-        "hex": "#005c3b",
-        "gamut": "p3"
-      },
-      "color.success-surface": {
-        "cssVar": "--prism-color-success-surface",
-        "type": "color",
-        "value": "oklch(0.915 0.07 160)",
-        "hex": "#bbf2d3"
-      },
       "color.warning": {
         "cssVar": "--prism-color-warning",
         "type": "color",
@@ -1143,72 +502,222 @@
         "hex": "#8d5400",
         "gamut": "p3"
       },
-      "color.warning-text": {
-        "cssVar": "--prism-color-warning-text",
+      "color.info": {
+        "cssVar": "--prism-color-info",
         "type": "color",
-        "value": "oklch(0.42 0.108 60)",
-        "hex": "#733e00",
+        "value": "oklch(0.5 0.135 235)",
+        "hex": "#006c97",
         "gamut": "p3"
       },
-      "color.warning-surface": {
-        "cssVar": "--prism-color-warning-surface",
+      "color.text": {
+        "cssVar": "--prism-color-text",
         "type": "color",
-        "value": "oklch(0.915 0.07 78)",
-        "hex": "#fddeaf"
+        "value": "oklch(0.2 0.011 255)",
+        "hex": "#13161b"
       },
-      "color.danger": {
-        "cssVar": "--prism-color-danger",
+      "color.on-accent": {
+        "cssVar": "--prism-color-on-accent",
         "type": "color",
-        "value": "oklch(0.5 0.218 12)",
-        "hex": "#b80044",
-        "gamut": "p3"
+        "value": "oklch(0.995 0.002 255)",
+        "hex": "#fcfdff"
+      },
+      "color.on-solid": {
+        "cssVar": "--prism-color-on-solid",
+        "type": "color",
+        "value": "oklch(0.995 0.002 255)",
+        "hex": "#fcfdff"
+      },
+      "color.text-muted": {
+        "cssVar": "--prism-color-text-muted",
+        "type": "color",
+        "value": "oklch(0.464 0.007 254.8638)",
+        "hex": "#57595d"
+      },
+      "color.surface": {
+        "cssVar": "--prism-color-surface",
+        "type": "color",
+        "value": "oklch(0.9881 0.0021 254.992)",
+        "hex": "#fafbfc"
+      },
+      "color.surface-hover": {
+        "cssVar": "--prism-color-surface-hover",
+        "type": "color",
+        "value": "oklch(0.9743 0.0022 254.9778)",
+        "hex": "#f5f7f8"
+      },
+      "color.accent-surface": {
+        "cssVar": "--prism-color-accent-surface",
+        "type": "color",
+        "value": "oklch(0.9743 0.0022 254.9778)",
+        "hex": "#f5f7f8"
+      },
+      "color.neutral-surface": {
+        "cssVar": "--prism-color-neutral-surface",
+        "type": "color",
+        "value": "oklch(0.9743 0.0022 254.9778)",
+        "hex": "#f5f7f8"
+      },
+      "color.surface-pressed": {
+        "cssVar": "--prism-color-surface-pressed",
+        "type": "color",
+        "value": "oklch(0.9395 0.0025 254.9481)",
+        "hex": "#eaebed"
+      },
+      "color.border": {
+        "cssVar": "--prism-color-border",
+        "type": "color",
+        "value": "oklch(0.8831 0.0029 254.9134)",
+        "hex": "#d7d8da"
+      },
+      "color.border-strong": {
+        "cssVar": "--prism-color-border-strong",
+        "type": "color",
+        "value": "oklch(0.5775 0.0058 254.8542)",
+        "hex": "#777a7d"
+      },
+      "color.border-popup": {
+        "cssVar": "--prism-color-border-popup",
+        "type": "color",
+        "value": "oklch(0.7454 0.0042 254.8683)",
+        "hex": "#abadaf"
+      },
+      "color.neutral": {
+        "cssVar": "--prism-color-neutral",
+        "type": "color",
+        "value": "oklch(0.3786 0.0081 254.8837)",
+        "hex": "#3f4246"
+      },
+      "color.accent-text": {
+        "cssVar": "--prism-color-accent-text",
+        "type": "color",
+        "value": "oklch(0.2 0.011 255)",
+        "hex": "#13161b"
       },
       "color.danger-text": {
         "cssVar": "--prism-color-danger-text",
         "type": "color",
-        "value": "oklch(0.42 0.182 12)",
-        "hex": "#920034",
+        "value": "oklch(0.4544 0.1796 12.2784)",
+        "hex": "#a1043a"
+      },
+      "color.success-text": {
+        "cssVar": "--prism-color-success-text",
+        "type": "color",
+        "value": "oklch(0.4954 0.1227 154.7514)",
+        "hex": "#017541"
+      },
+      "color.warning-text": {
+        "cssVar": "--prism-color-warning-text",
+        "type": "color",
+        "value": "oklch(0.5 0.123 66)",
+        "hex": "#8d5400",
+        "gamut": "p3"
+      },
+      "color.info-text": {
+        "cssVar": "--prism-color-info-text",
+        "type": "color",
+        "value": "oklch(0.5 0.135 235)",
+        "hex": "#006c97",
         "gamut": "p3"
       },
       "color.danger-surface": {
         "cssVar": "--prism-color-danger-surface",
         "type": "color",
-        "value": "oklch(0.915 0.047 12)",
-        "hex": "#ffd8db",
+        "value": "oklch(0.9006 0.0362 352.565)",
+        "hex": "#f3d5e0"
+      },
+      "color.success-surface": {
+        "cssVar": "--prism-color-success-surface",
+        "type": "color",
+        "value": "oklch(0.9155 0.0243 170.8024)",
+        "hex": "#d4e9e1"
+      },
+      "color.warning-surface": {
+        "cssVar": "--prism-color-warning-surface",
+        "type": "color",
+        "value": "oklch(0.9167 0.019 74.3347)",
+        "hex": "#ebe2d6"
+      },
+      "color.info-surface": {
+        "cssVar": "--prism-color-info-surface",
+        "type": "color",
+        "value": "oklch(0.9151 0.0237 231.5822)",
+        "hex": "#d4e6f0"
+      },
+      "color.focus-border": {
+        "cssVar": "--prism-color-focus-border",
+        "type": "color",
+        "value": "oklch(0.5376 0.0062 254.8557)",
+        "hex": "#6c6e72"
+      },
+      "color.focus-ring": {
+        "cssVar": "--prism-color-focus-ring",
+        "type": "color",
+        "value": "oklch(0.5376 0.0062 254.8557)",
+        "hex": "#6c6e72"
+      },
+      "color.focus-halo": {
+        "cssVar": "--prism-color-focus-halo",
+        "type": "color",
+        "value": "oklch(0.5376 0.0062 254.8557 / 0.12)",
+        "hex": "#6c6e721f"
+      },
+      "color.shadow": {
+        "cssVar": "--prism-color-shadow",
+        "type": "color",
+        "value": "oklch(0.2 0.011 255)",
+        "hex": "#13161b"
+      },
+      "color.track-shadow": {
+        "cssVar": "--prism-color-track-shadow",
+        "type": "color",
+        "value": "oklch(0.2 0.011 255 / 0.06)",
+        "hex": "#13161b0f"
+      },
+      "color.shadow-urgent": {
+        "cssVar": "--prism-color-shadow-urgent",
+        "type": "color",
+        "value": "oklch(0.5 0.218 12)",
+        "hex": "#b80044",
         "gamut": "p3"
       },
-      "color.danger-border": {
-        "cssVar": "--prism-color-danger-border",
+      "color.lift": {
+        "cssVar": "--prism-color-lift",
         "type": "color",
-        "value": "oklch(0.7 0.24 12 / 0.08)",
-        "hex": "#ff5e7e14",
-        "gamut": "p3"
-      },
-      "color.danger-surface-subtle-base": {
-        "cssVar": "--prism-color-danger-surface-subtle-base",
-        "type": "color",
-        "value": "oklch(0.7 0.24 12)",
-        "hex": "#ff5e7e",
-        "gamut": "p3"
+        "value": "oklch(1 0 0)",
+        "hex": "#ffffff"
       },
       "color.danger-surface-subtle": {
         "cssVar": "--prism-color-danger-surface-subtle",
         "type": "color",
-        "value": "oklch(0.7 0.24 12 / 0.08)",
-        "hex": "#ff5e7e14",
+        "value": "oklch(0.5 0.218 12 / 0.08)",
+        "hex": "#b8004414",
         "gamut": "p3"
       },
       "color.on-danger-surface-subtle": {
         "cssVar": "--prism-color-on-danger-surface-subtle",
         "type": "color",
-        "value": "oklch(0.368 0.147 12)",
-        "hex": "#79002a"
+        "value": "oklch(0.4544 0.1796 12.2784)",
+        "hex": "#a1043a"
       },
       "color.danger-status-text": {
         "cssVar": "--prism-color-danger-status-text",
         "type": "color",
-        "value": "oklch(0.368 0.147 12)",
-        "hex": "#79002a"
+        "value": "oklch(0.4544 0.1796 12.2784)",
+        "hex": "#a1043a"
+      },
+      "color.danger-border": {
+        "cssVar": "--prism-color-danger-border",
+        "type": "color",
+        "value": "oklch(0.5 0.218 12 / 0.08)",
+        "hex": "#b8004414",
+        "gamut": "p3"
+      },
+      "color.info-border": {
+        "cssVar": "--prism-color-info-border",
+        "type": "color",
+        "value": "oklch(0.5 0.135 235)",
+        "hex": "#006c97",
+        "gamut": "p3"
       },
       "color.message-box-tint": {
         "cssVar": "--prism-color-message-box-tint",
@@ -1264,20 +773,20 @@
       "focus.halo": {
         "cssVar": "--prism-focus-halo",
         "type": "color",
-        "value": "oklch(0.5 0.12 255 / 0.12)",
-        "hex": "#2e64a61f"
+        "value": "oklch(0.5376 0.0062 254.8557 / 0.12)",
+        "hex": "#6c6e721f"
       },
       "focus.ring-color": {
         "cssVar": "--prism-focus-ring-color",
         "type": "color",
-        "value": "oklch(0.5 0.12 255 / 0.5)",
-        "hex": "#2e64a680"
+        "value": "oklch(0.5376 0.0062 254.8557 / 0.5)",
+        "hex": "#6c6e7280"
       },
       "focus.halo-color": {
         "cssVar": "--prism-focus-halo-color",
         "type": "color",
-        "value": "oklch(0.5 0.12 255 / 0.12)",
-        "hex": "#2e64a61f"
+        "value": "oklch(0.5376 0.0062 254.8557 / 0.12)",
+        "hex": "#6c6e721f"
       },
       "focus.ring-danger-color": {
         "cssVar": "--prism-focus-ring-danger-color",
@@ -1431,12 +940,12 @@
       "elevation.default": {
         "cssVar": "--prism-elevation-default",
         "type": "shadow",
-        "value": "0 1px 2px oklch(0.155 0.01 255 / 0.06), 0 4px 12px -2px oklch(0.155 0.01 255 / 0.12)"
+        "value": "0 1px 2px oklch(0.2 0.011 255 / 0.06), 0 4px 12px -2px oklch(0.2 0.011 255 / 0.12)"
       },
       "elevation.hover": {
         "cssVar": "--prism-elevation-hover",
         "type": "shadow",
-        "value": "0 1px 2px oklch(0.155 0.01 255 / 0.08), 0 2px 6px -1px oklch(0.155 0.01 255 / 0.16)"
+        "value": "0 1px 2px oklch(0.2 0.011 255 / 0.08), 0 2px 6px -1px oklch(0.2 0.011 255 / 0.16)"
       },
       "elevation.urgent": {
         "cssVar": "--prism-elevation-urgent",
@@ -1446,7 +955,7 @@
       "elevation.track": {
         "cssVar": "--prism-elevation-track",
         "type": "shadow",
-        "value": "inset 0 0 2px 0 oklch(0.155 0.01 255 / 0.06)"
+        "value": "inset 0 0 2px 0 oklch(0.2 0.011 255 / 0.06)"
       },
       "message-box.inset": {
         "cssVar": "--prism-message-box-inset",
@@ -1467,21 +976,6 @@
         "cssVar": "--prism-tag-group-gap",
         "type": "dimension",
         "value": 8
-      },
-      "gradient.spectrum": {
-        "cssVar": "--prism-gradient-spectrum",
-        "type": "gradient",
-        "value": "linear-gradient(in oklch 90deg, oklch(0.7 0.196 300), oklch(0.7 0.189 235), oklch(0.7 0.156 192), oklch(0.7 0.211 160), oklch(0.8 0.186 78), oklch(0.7 0.24 12), oklch(0.7 0.24 345))"
-      },
-      "gradient.refract": {
-        "cssVar": "--prism-gradient-refract",
-        "type": "gradient",
-        "value": "linear-gradient(in oklch 135deg, oklch(0.5 0.24 300), oklch(0.7 0.189 235) 55%, oklch(0.7 0.156 192))"
-      },
-      "gradient.mist": {
-        "cssVar": "--prism-gradient-mist",
-        "type": "gradient",
-        "value": "linear-gradient(in oklch 120deg, oklch(0.94 0.036 300), oklch(0.975 0.014 235) 40%, oklch(0.94 0.045 192) 70%, oklch(0.975 0.019 345))"
       }
     },
     "default": {
@@ -1945,480 +1439,11 @@
           "monospace"
         ]
       },
-      "neutral.0": {
-        "cssVar": "--prism-neutral-0",
-        "type": "color",
-        "value": "oklch(0.995 0.002 255)",
-        "hex": "#fcfdff"
-      },
-      "neutral.50": {
-        "cssVar": "--prism-neutral-50",
-        "type": "color",
-        "value": "oklch(0.985 0.004 255)",
-        "hex": "#f8fafd"
-      },
-      "neutral.100": {
-        "cssVar": "--prism-neutral-100",
-        "type": "color",
-        "value": "oklch(0.97 0.006 255)",
-        "hex": "#f2f5f9"
-      },
-      "neutral.200": {
-        "cssVar": "--prism-neutral-200",
-        "type": "color",
-        "value": "oklch(0.932 0.008 255)",
-        "hex": "#e5e9ee"
-      },
-      "neutral.300": {
-        "cssVar": "--prism-neutral-300",
-        "type": "color",
-        "value": "oklch(0.87 0.01 255)",
-        "hex": "#d0d5db"
-      },
-      "neutral.400": {
-        "cssVar": "--prism-neutral-400",
-        "type": "color",
-        "value": "oklch(0.72 0.012 255)",
-        "hex": "#a0a5ac"
-      },
-      "neutral.500": {
-        "cssVar": "--prism-neutral-500",
-        "type": "color",
-        "value": "oklch(0.55 0.014 255)",
-        "hex": "#6c727a"
-      },
-      "neutral.600": {
-        "cssVar": "--prism-neutral-600",
-        "type": "color",
-        "value": "oklch(0.43 0.014 255)",
-        "hex": "#4b5058"
-      },
-      "neutral.700": {
-        "cssVar": "--prism-neutral-700",
-        "type": "color",
-        "value": "oklch(0.355 0.013 255)",
-        "hex": "#373c43"
-      },
-      "neutral.800": {
-        "cssVar": "--prism-neutral-800",
-        "type": "color",
-        "value": "oklch(0.26 0.012 255)",
-        "hex": "#20242a"
-      },
-      "neutral.900": {
-        "cssVar": "--prism-neutral-900",
+      "color.ink": {
+        "cssVar": "--prism-color-ink",
         "type": "color",
         "value": "oklch(0.2 0.011 255)",
         "hex": "#13161b"
-      },
-      "neutral.950": {
-        "cssVar": "--prism-neutral-950",
-        "type": "color",
-        "value": "oklch(0.155 0.01 255)",
-        "hex": "#090c10"
-      },
-      "color.slate.0": {
-        "cssVar": "--prism-color-slate-0",
-        "type": "color",
-        "value": "oklch(0.995 0.002 255)",
-        "hex": "#fcfdff"
-      },
-      "color.slate.50": {
-        "cssVar": "--prism-color-slate-50",
-        "type": "color",
-        "value": "oklch(0.985 0.004 255)",
-        "hex": "#f8fafd"
-      },
-      "color.slate.100": {
-        "cssVar": "--prism-color-slate-100",
-        "type": "color",
-        "value": "oklch(0.97 0.006 255)",
-        "hex": "#f2f5f9"
-      },
-      "color.slate.200": {
-        "cssVar": "--prism-color-slate-200",
-        "type": "color",
-        "value": "oklch(0.932 0.008 255)",
-        "hex": "#e5e9ee"
-      },
-      "color.slate.300": {
-        "cssVar": "--prism-color-slate-300",
-        "type": "color",
-        "value": "oklch(0.87 0.01 255)",
-        "hex": "#d0d5db"
-      },
-      "color.slate.400": {
-        "cssVar": "--prism-color-slate-400",
-        "type": "color",
-        "value": "oklch(0.72 0.012 255)",
-        "hex": "#a0a5ac"
-      },
-      "color.slate.500": {
-        "cssVar": "--prism-color-slate-500",
-        "type": "color",
-        "value": "oklch(0.55 0.014 255)",
-        "hex": "#6c727a"
-      },
-      "color.slate.600": {
-        "cssVar": "--prism-color-slate-600",
-        "type": "color",
-        "value": "oklch(0.43 0.014 255)",
-        "hex": "#4b5058"
-      },
-      "color.slate.700": {
-        "cssVar": "--prism-color-slate-700",
-        "type": "color",
-        "value": "oklch(0.355 0.013 255)",
-        "hex": "#373c43"
-      },
-      "color.slate.800": {
-        "cssVar": "--prism-color-slate-800",
-        "type": "color",
-        "value": "oklch(0.26 0.012 255)",
-        "hex": "#20242a"
-      },
-      "color.slate.900": {
-        "cssVar": "--prism-color-slate-900",
-        "type": "color",
-        "value": "oklch(0.2 0.011 255)",
-        "hex": "#13161b"
-      },
-      "color.slate.950": {
-        "cssVar": "--prism-color-slate-950",
-        "type": "color",
-        "value": "oklch(0.155 0.01 255)",
-        "hex": "#090c10"
-      },
-      "color.red.50": {
-        "cssVar": "--prism-color-red-50",
-        "type": "color",
-        "value": "oklch(0.975 0.015 12)",
-        "hex": "#fff4f4",
-        "gamut": "p3"
-      },
-      "color.red.100": {
-        "cssVar": "--prism-color-red-100",
-        "type": "color",
-        "value": "oklch(0.94 0.038 12)",
-        "hex": "#ffe3e6",
-        "gamut": "p3"
-      },
-      "color.red.300": {
-        "cssVar": "--prism-color-red-300",
-        "type": "color",
-        "value": "oklch(0.82 0.1 12)",
-        "hex": "#fea9b3"
-      },
-      "color.red.500": {
-        "cssVar": "--prism-color-red-500",
-        "type": "color",
-        "value": "oklch(0.7 0.24 12)",
-        "hex": "#ff5e7e",
-        "gamut": "p3"
-      },
-      "color.red.600": {
-        "cssVar": "--prism-color-red-600",
-        "type": "color",
-        "value": "oklch(0.5 0.218 12)",
-        "hex": "#b80044",
-        "gamut": "p3"
-      },
-      "color.red.700": {
-        "cssVar": "--prism-color-red-700",
-        "type": "color",
-        "value": "oklch(0.42 0.183 12)",
-        "hex": "#920034",
-        "gamut": "p3"
-      },
-      "color.red.800": {
-        "cssVar": "--prism-color-red-800",
-        "type": "color",
-        "value": "oklch(0.368 0.147 12)",
-        "hex": "#79002a"
-      },
-      "color.red.900": {
-        "cssVar": "--prism-color-red-900",
-        "type": "color",
-        "value": "oklch(0.28 0.08 12)",
-        "hex": "#48141e"
-      },
-      "color.violet.50": {
-        "cssVar": "--prism-color-violet-50",
-        "type": "color",
-        "value": "oklch(0.975 0.014 300)",
-        "hex": "#f8f5ff",
-        "gamut": "p3"
-      },
-      "color.violet.100": {
-        "cssVar": "--prism-color-violet-100",
-        "type": "color",
-        "value": "oklch(0.94 0.036 300)",
-        "hex": "#eee7ff",
-        "gamut": "p3"
-      },
-      "color.violet.300": {
-        "cssVar": "--prism-color-violet-300",
-        "type": "color",
-        "value": "oklch(0.82 0.1 300)",
-        "hex": "#ceb6fc"
-      },
-      "color.violet.500": {
-        "cssVar": "--prism-color-violet-500",
-        "type": "color",
-        "value": "oklch(0.7 0.196 300)",
-        "hex": "#b17eff",
-        "gamut": "p3"
-      },
-      "color.violet.600": {
-        "cssVar": "--prism-color-violet-600",
-        "type": "color",
-        "value": "oklch(0.5 0.24 300)",
-        "hex": "#7d24d3"
-      },
-      "color.violet.700": {
-        "cssVar": "--prism-color-violet-700",
-        "type": "color",
-        "value": "oklch(0.42 0.22 300)",
-        "hex": "#6407af"
-      },
-      "color.violet.900": {
-        "cssVar": "--prism-color-violet-900",
-        "type": "color",
-        "value": "oklch(0.28 0.08 300)",
-        "hex": "#2f1d4a"
-      },
-      "color.blue.50": {
-        "cssVar": "--prism-color-blue-50",
-        "type": "color",
-        "value": "oklch(0.975 0.014 235)",
-        "hex": "#eef9ff",
-        "gamut": "p3"
-      },
-      "color.blue.100": {
-        "cssVar": "--prism-color-blue-100",
-        "type": "color",
-        "value": "oklch(0.94 0.035 235)",
-        "hex": "#d6efff",
-        "gamut": "p3"
-      },
-      "color.blue.300": {
-        "cssVar": "--prism-color-blue-300",
-        "type": "color",
-        "value": "oklch(0.82 0.1 235)",
-        "hex": "#81cffc"
-      },
-      "color.blue.500": {
-        "cssVar": "--prism-color-blue-500",
-        "type": "color",
-        "value": "oklch(0.7 0.189 235)",
-        "hex": "#00abed",
-        "gamut": "p3"
-      },
-      "color.blue.600": {
-        "cssVar": "--prism-color-blue-600",
-        "type": "color",
-        "value": "oklch(0.5 0.135 235)",
-        "hex": "#006c97",
-        "gamut": "p3"
-      },
-      "color.blue.700": {
-        "cssVar": "--prism-color-blue-700",
-        "type": "color",
-        "value": "oklch(0.42 0.113 235)",
-        "hex": "#005476",
-        "gamut": "p3"
-      },
-      "color.blue.900": {
-        "cssVar": "--prism-color-blue-900",
-        "type": "color",
-        "value": "oklch(0.28 0.076 235)",
-        "hex": "#002d42",
-        "gamut": "p3"
-      },
-      "color.cyan.50": {
-        "cssVar": "--prism-color-cyan-50",
-        "type": "color",
-        "value": "oklch(0.975 0.03 192)",
-        "hex": "#e1fefc"
-      },
-      "color.cyan.100": {
-        "cssVar": "--prism-color-cyan-100",
-        "type": "color",
-        "value": "oklch(0.94 0.045 192)",
-        "hex": "#caf5f3"
-      },
-      "color.cyan.300": {
-        "cssVar": "--prism-color-cyan-300",
-        "type": "color",
-        "value": "oklch(0.82 0.1 192)",
-        "hex": "#6dd9d5"
-      },
-      "color.cyan.500": {
-        "cssVar": "--prism-color-cyan-500",
-        "type": "color",
-        "value": "oklch(0.7 0.156 192)",
-        "hex": "#00b6b2",
-        "gamut": "p3"
-      },
-      "color.cyan.600": {
-        "cssVar": "--prism-color-cyan-600",
-        "type": "color",
-        "value": "oklch(0.5 0.112 192)",
-        "hex": "#007270",
-        "gamut": "p3"
-      },
-      "color.cyan.700": {
-        "cssVar": "--prism-color-cyan-700",
-        "type": "color",
-        "value": "oklch(0.42 0.094 192)",
-        "hex": "#005957",
-        "gamut": "p3"
-      },
-      "color.cyan.900": {
-        "cssVar": "--prism-color-cyan-900",
-        "type": "color",
-        "value": "oklch(0.28 0.063 192)",
-        "hex": "#00302f",
-        "gamut": "p3"
-      },
-      "color.green.50": {
-        "cssVar": "--prism-color-green-50",
-        "type": "color",
-        "value": "oklch(0.975 0.03 160)",
-        "hex": "#e6fdf0"
-      },
-      "color.green.100": {
-        "cssVar": "--prism-color-green-100",
-        "type": "color",
-        "value": "oklch(0.94 0.045 160)",
-        "hex": "#d2f5e1"
-      },
-      "color.green.300": {
-        "cssVar": "--prism-color-green-300",
-        "type": "color",
-        "value": "oklch(0.82 0.1 160)",
-        "hex": "#88d8ae"
-      },
-      "color.green.500": {
-        "cssVar": "--prism-color-green-500",
-        "type": "color",
-        "value": "oklch(0.7 0.211 160)",
-        "hex": "#00bb7b",
-        "gamut": "p3"
-      },
-      "color.green.600": {
-        "cssVar": "--prism-color-green-600",
-        "type": "color",
-        "value": "oklch(0.5 0.151 160)",
-        "hex": "#00764c",
-        "gamut": "p3"
-      },
-      "color.green.700": {
-        "cssVar": "--prism-color-green-700",
-        "type": "color",
-        "value": "oklch(0.42 0.127 160)",
-        "hex": "#005c3b",
-        "gamut": "p3"
-      },
-      "color.green.900": {
-        "cssVar": "--prism-color-green-900",
-        "type": "color",
-        "value": "oklch(0.28 0.08 160)",
-        "hex": "#00321e",
-        "gamut": "p3"
-      },
-      "color.amber.50": {
-        "cssVar": "--prism-color-amber-50",
-        "type": "color",
-        "value": "oklch(0.975 0.026 78)",
-        "hex": "#fff5e7",
-        "gamut": "p3"
-      },
-      "color.amber.100": {
-        "cssVar": "--prism-color-amber-100",
-        "type": "color",
-        "value": "oklch(0.94 0.045 78)",
-        "hex": "#fce8ca"
-      },
-      "color.amber.300": {
-        "cssVar": "--prism-color-amber-300",
-        "type": "color",
-        "value": "oklch(0.82 0.1 80)",
-        "hex": "#e6bd77"
-      },
-      "color.amber.500": {
-        "cssVar": "--prism-color-amber-500",
-        "type": "color",
-        "value": "oklch(0.8 0.186 78)",
-        "hex": "#f8ae00",
-        "gamut": "p3"
-      },
-      "color.amber.600": {
-        "cssVar": "--prism-color-amber-600",
-        "type": "color",
-        "value": "oklch(0.5 0.123 66)",
-        "hex": "#8d5400",
-        "gamut": "p3"
-      },
-      "color.amber.700": {
-        "cssVar": "--prism-color-amber-700",
-        "type": "color",
-        "value": "oklch(0.42 0.109 60)",
-        "hex": "#733e00",
-        "gamut": "p3"
-      },
-      "color.amber.900": {
-        "cssVar": "--prism-color-amber-900",
-        "type": "color",
-        "value": "oklch(0.28 0.073 60)",
-        "hex": "#401f00",
-        "gamut": "p3"
-      },
-      "color.magenta.50": {
-        "cssVar": "--prism-color-magenta-50",
-        "type": "color",
-        "value": "oklch(0.975 0.019 345)",
-        "hex": "#fff3f9",
-        "gamut": "p3"
-      },
-      "color.magenta.100": {
-        "cssVar": "--prism-color-magenta-100",
-        "type": "color",
-        "value": "oklch(0.94 0.045 345)",
-        "hex": "#ffe2f1",
-        "gamut": "p3"
-      },
-      "color.magenta.300": {
-        "cssVar": "--prism-color-magenta-300",
-        "type": "color",
-        "value": "oklch(0.82 0.1 345)",
-        "hex": "#f3aad3"
-      },
-      "color.magenta.500": {
-        "cssVar": "--prism-color-magenta-500",
-        "type": "color",
-        "value": "oklch(0.7 0.24 345)",
-        "hex": "#fe4bc0"
-      },
-      "color.magenta.600": {
-        "cssVar": "--prism-color-magenta-600",
-        "type": "color",
-        "value": "oklch(0.5 0.23 345)",
-        "hex": "#ae007e",
-        "gamut": "p3"
-      },
-      "color.magenta.700": {
-        "cssVar": "--prism-color-magenta-700",
-        "type": "color",
-        "value": "oklch(0.42 0.193 345)",
-        "hex": "#890063",
-        "gamut": "p3"
-      },
-      "color.magenta.900": {
-        "cssVar": "--prism-color-magenta-900",
-        "type": "color",
-        "value": "oklch(0.28 0.08 345)",
-        "hex": "#431532"
       },
       "color.bg": {
         "cssVar": "--prism-color-bg",
@@ -2426,176 +1451,17 @@
         "value": "oklch(0.995 0.002 255)",
         "hex": "#fcfdff"
       },
-      "color.surface": {
-        "cssVar": "--prism-color-surface",
-        "type": "color",
-        "value": "oklch(0.985 0.004 255)",
-        "hex": "#f8fafd"
-      },
-      "color.text": {
-        "cssVar": "--prism-color-text",
-        "type": "color",
-        "value": "oklch(0.2 0.011 255)",
-        "hex": "#13161b"
-      },
-      "color.text-muted": {
-        "cssVar": "--prism-color-text-muted",
-        "type": "color",
-        "value": "oklch(0.43 0.014 255)",
-        "hex": "#4b5058"
-      },
-      "color.border": {
-        "cssVar": "--prism-color-border",
-        "type": "color",
-        "value": "oklch(0.87 0.01 255)",
-        "hex": "#d0d5db"
-      },
-      "color.border-strong": {
-        "cssVar": "--prism-color-border-strong",
-        "type": "color",
-        "value": "oklch(0.55 0.014 255)",
-        "hex": "#6c727a"
-      },
-      "color.border-popup": {
-        "cssVar": "--prism-color-border-popup",
-        "type": "color",
-        "value": "oklch(0.72 0.012 255)",
-        "hex": "#a0a5ac"
-      },
       "color.accent": {
         "cssVar": "--prism-color-accent",
         "type": "color",
         "value": "oklch(0.2 0.011 255)",
         "hex": "#13161b"
       },
-      "color.accent-hover": {
-        "cssVar": "--prism-color-accent-hover",
-        "type": "color",
-        "value": "oklch(0.155 0.01 255)",
-        "hex": "#090c10"
-      },
-      "color.accent-active": {
-        "cssVar": "--prism-color-accent-active",
-        "type": "color",
-        "value": "oklch(0.155 0.01 255)",
-        "hex": "#090c10"
-      },
-      "color.on-accent": {
-        "cssVar": "--prism-color-on-accent",
-        "type": "color",
-        "value": "oklch(0.995 0.002 255)",
-        "hex": "#fcfdff"
-      },
-      "color.accent-text": {
-        "cssVar": "--prism-color-accent-text",
-        "type": "color",
-        "value": "oklch(0.26 0.012 255)",
-        "hex": "#20242a"
-      },
-      "color.accent-surface": {
-        "cssVar": "--prism-color-accent-surface",
-        "type": "color",
-        "value": "oklch(0.97 0.006 255)",
-        "hex": "#f2f5f9"
-      },
-      "color.surface-hover": {
-        "cssVar": "--prism-color-surface-hover",
-        "type": "color",
-        "value": "oklch(0.97 0.006 255)",
-        "hex": "#f2f5f9"
-      },
-      "color.surface-pressed": {
-        "cssVar": "--prism-color-surface-pressed",
-        "type": "color",
-        "value": "oklch(0.932 0.008 255)",
-        "hex": "#e5e9ee"
-      },
-      "color.focus-ring": {
-        "cssVar": "--prism-color-focus-ring",
-        "type": "color",
-        "value": "oklch(0.5 0.12 255)",
-        "hex": "#2e64a6"
-      },
-      "color.focus-halo": {
-        "cssVar": "--prism-color-focus-halo",
-        "type": "color",
-        "value": "oklch(0.5 0.12 255 / 0.12)",
-        "hex": "#2e64a61f"
-      },
-      "color.focus-border": {
-        "cssVar": "--prism-color-focus-border",
-        "type": "color",
-        "value": "oklch(0.5 0.12 255)",
-        "hex": "#2e64a6"
-      },
-      "color.shadow": {
-        "cssVar": "--prism-color-shadow",
-        "type": "color",
-        "value": "oklch(0.155 0.01 255)",
-        "hex": "#090c10"
-      },
-      "color.track-shadow": {
-        "cssVar": "--prism-color-track-shadow",
-        "type": "color",
-        "value": "oklch(0.155 0.01 255 / 0.06)",
-        "hex": "#090c100f"
-      },
-      "color.lift": {
-        "cssVar": "--prism-color-lift",
-        "type": "color",
-        "value": "oklch(0.995 0.002 255)",
-        "hex": "#fcfdff"
-      },
-      "color.shadow-urgent": {
-        "cssVar": "--prism-color-shadow-urgent",
+      "color.danger": {
+        "cssVar": "--prism-color-danger",
         "type": "color",
         "value": "oklch(0.5 0.218 12)",
         "hex": "#b80044",
-        "gamut": "p3"
-      },
-      "color.on-solid": {
-        "cssVar": "--prism-color-on-solid",
-        "type": "color",
-        "value": "oklch(0.995 0.002 255)",
-        "hex": "#fcfdff"
-      },
-      "color.neutral": {
-        "cssVar": "--prism-color-neutral",
-        "type": "color",
-        "value": "oklch(0.355 0.013 255)",
-        "hex": "#373c43"
-      },
-      "color.neutral-surface": {
-        "cssVar": "--prism-color-neutral-surface",
-        "type": "color",
-        "value": "oklch(0.97 0.006 255)",
-        "hex": "#f2f5f9"
-      },
-      "color.info": {
-        "cssVar": "--prism-color-info",
-        "type": "color",
-        "value": "oklch(0.5 0.135 235)",
-        "hex": "#006c97",
-        "gamut": "p3"
-      },
-      "color.info-text": {
-        "cssVar": "--prism-color-info-text",
-        "type": "color",
-        "value": "oklch(0.42 0.112 235)",
-        "hex": "#005476",
-        "gamut": "p3"
-      },
-      "color.info-surface": {
-        "cssVar": "--prism-color-info-surface",
-        "type": "color",
-        "value": "oklch(0.915 0.043 235)",
-        "hex": "#c8e8fc"
-      },
-      "color.info-border": {
-        "cssVar": "--prism-color-info-border",
-        "type": "color",
-        "value": "oklch(0.5 0.135 235)",
-        "hex": "#006c97",
         "gamut": "p3"
       },
       "color.success": {
@@ -2605,19 +1471,6 @@
         "hex": "#00764c",
         "gamut": "p3"
       },
-      "color.success-text": {
-        "cssVar": "--prism-color-success-text",
-        "type": "color",
-        "value": "oklch(0.42 0.125 160)",
-        "hex": "#005c3b",
-        "gamut": "p3"
-      },
-      "color.success-surface": {
-        "cssVar": "--prism-color-success-surface",
-        "type": "color",
-        "value": "oklch(0.915 0.07 160)",
-        "hex": "#bbf2d3"
-      },
       "color.warning": {
         "cssVar": "--prism-color-warning",
         "type": "color",
@@ -2625,72 +1478,222 @@
         "hex": "#8d5400",
         "gamut": "p3"
       },
-      "color.warning-text": {
-        "cssVar": "--prism-color-warning-text",
+      "color.info": {
+        "cssVar": "--prism-color-info",
         "type": "color",
-        "value": "oklch(0.42 0.108 60)",
-        "hex": "#733e00",
+        "value": "oklch(0.5 0.135 235)",
+        "hex": "#006c97",
         "gamut": "p3"
       },
-      "color.warning-surface": {
-        "cssVar": "--prism-color-warning-surface",
+      "color.text": {
+        "cssVar": "--prism-color-text",
         "type": "color",
-        "value": "oklch(0.915 0.07 78)",
-        "hex": "#fddeaf"
+        "value": "oklch(0.2 0.011 255)",
+        "hex": "#13161b"
       },
-      "color.danger": {
-        "cssVar": "--prism-color-danger",
+      "color.on-accent": {
+        "cssVar": "--prism-color-on-accent",
         "type": "color",
-        "value": "oklch(0.5 0.218 12)",
-        "hex": "#b80044",
-        "gamut": "p3"
+        "value": "oklch(0.995 0.002 255)",
+        "hex": "#fcfdff"
+      },
+      "color.on-solid": {
+        "cssVar": "--prism-color-on-solid",
+        "type": "color",
+        "value": "oklch(0.995 0.002 255)",
+        "hex": "#fcfdff"
+      },
+      "color.text-muted": {
+        "cssVar": "--prism-color-text-muted",
+        "type": "color",
+        "value": "oklch(0.464 0.007 254.8638)",
+        "hex": "#57595d"
+      },
+      "color.surface": {
+        "cssVar": "--prism-color-surface",
+        "type": "color",
+        "value": "oklch(0.9881 0.0021 254.992)",
+        "hex": "#fafbfc"
+      },
+      "color.surface-hover": {
+        "cssVar": "--prism-color-surface-hover",
+        "type": "color",
+        "value": "oklch(0.9743 0.0022 254.9778)",
+        "hex": "#f5f7f8"
+      },
+      "color.accent-surface": {
+        "cssVar": "--prism-color-accent-surface",
+        "type": "color",
+        "value": "oklch(0.9743 0.0022 254.9778)",
+        "hex": "#f5f7f8"
+      },
+      "color.neutral-surface": {
+        "cssVar": "--prism-color-neutral-surface",
+        "type": "color",
+        "value": "oklch(0.9743 0.0022 254.9778)",
+        "hex": "#f5f7f8"
+      },
+      "color.surface-pressed": {
+        "cssVar": "--prism-color-surface-pressed",
+        "type": "color",
+        "value": "oklch(0.9395 0.0025 254.9481)",
+        "hex": "#eaebed"
+      },
+      "color.border": {
+        "cssVar": "--prism-color-border",
+        "type": "color",
+        "value": "oklch(0.8831 0.0029 254.9134)",
+        "hex": "#d7d8da"
+      },
+      "color.border-strong": {
+        "cssVar": "--prism-color-border-strong",
+        "type": "color",
+        "value": "oklch(0.5775 0.0058 254.8542)",
+        "hex": "#777a7d"
+      },
+      "color.border-popup": {
+        "cssVar": "--prism-color-border-popup",
+        "type": "color",
+        "value": "oklch(0.7454 0.0042 254.8683)",
+        "hex": "#abadaf"
+      },
+      "color.neutral": {
+        "cssVar": "--prism-color-neutral",
+        "type": "color",
+        "value": "oklch(0.3786 0.0081 254.8837)",
+        "hex": "#3f4246"
+      },
+      "color.accent-text": {
+        "cssVar": "--prism-color-accent-text",
+        "type": "color",
+        "value": "oklch(0.2 0.011 255)",
+        "hex": "#13161b"
       },
       "color.danger-text": {
         "cssVar": "--prism-color-danger-text",
         "type": "color",
-        "value": "oklch(0.42 0.182 12)",
-        "hex": "#920034",
+        "value": "oklch(0.4544 0.1796 12.2784)",
+        "hex": "#a1043a"
+      },
+      "color.success-text": {
+        "cssVar": "--prism-color-success-text",
+        "type": "color",
+        "value": "oklch(0.4954 0.1227 154.7514)",
+        "hex": "#017541"
+      },
+      "color.warning-text": {
+        "cssVar": "--prism-color-warning-text",
+        "type": "color",
+        "value": "oklch(0.5 0.123 66)",
+        "hex": "#8d5400",
+        "gamut": "p3"
+      },
+      "color.info-text": {
+        "cssVar": "--prism-color-info-text",
+        "type": "color",
+        "value": "oklch(0.5 0.135 235)",
+        "hex": "#006c97",
         "gamut": "p3"
       },
       "color.danger-surface": {
         "cssVar": "--prism-color-danger-surface",
         "type": "color",
-        "value": "oklch(0.915 0.047 12)",
-        "hex": "#ffd8db",
+        "value": "oklch(0.9006 0.0362 352.565)",
+        "hex": "#f3d5e0"
+      },
+      "color.success-surface": {
+        "cssVar": "--prism-color-success-surface",
+        "type": "color",
+        "value": "oklch(0.9155 0.0243 170.8024)",
+        "hex": "#d4e9e1"
+      },
+      "color.warning-surface": {
+        "cssVar": "--prism-color-warning-surface",
+        "type": "color",
+        "value": "oklch(0.9167 0.019 74.3347)",
+        "hex": "#ebe2d6"
+      },
+      "color.info-surface": {
+        "cssVar": "--prism-color-info-surface",
+        "type": "color",
+        "value": "oklch(0.9151 0.0237 231.5822)",
+        "hex": "#d4e6f0"
+      },
+      "color.focus-border": {
+        "cssVar": "--prism-color-focus-border",
+        "type": "color",
+        "value": "oklch(0.5376 0.0062 254.8557)",
+        "hex": "#6c6e72"
+      },
+      "color.focus-ring": {
+        "cssVar": "--prism-color-focus-ring",
+        "type": "color",
+        "value": "oklch(0.5376 0.0062 254.8557)",
+        "hex": "#6c6e72"
+      },
+      "color.focus-halo": {
+        "cssVar": "--prism-color-focus-halo",
+        "type": "color",
+        "value": "oklch(0.5376 0.0062 254.8557 / 0.12)",
+        "hex": "#6c6e721f"
+      },
+      "color.shadow": {
+        "cssVar": "--prism-color-shadow",
+        "type": "color",
+        "value": "oklch(0.2 0.011 255)",
+        "hex": "#13161b"
+      },
+      "color.track-shadow": {
+        "cssVar": "--prism-color-track-shadow",
+        "type": "color",
+        "value": "oklch(0.2 0.011 255 / 0.06)",
+        "hex": "#13161b0f"
+      },
+      "color.shadow-urgent": {
+        "cssVar": "--prism-color-shadow-urgent",
+        "type": "color",
+        "value": "oklch(0.5 0.218 12)",
+        "hex": "#b80044",
         "gamut": "p3"
       },
-      "color.danger-border": {
-        "cssVar": "--prism-color-danger-border",
+      "color.lift": {
+        "cssVar": "--prism-color-lift",
         "type": "color",
-        "value": "oklch(0.7 0.24 12 / 0.08)",
-        "hex": "#ff5e7e14",
-        "gamut": "p3"
-      },
-      "color.danger-surface-subtle-base": {
-        "cssVar": "--prism-color-danger-surface-subtle-base",
-        "type": "color",
-        "value": "oklch(0.7 0.24 12)",
-        "hex": "#ff5e7e",
-        "gamut": "p3"
+        "value": "oklch(1 0 0)",
+        "hex": "#ffffff"
       },
       "color.danger-surface-subtle": {
         "cssVar": "--prism-color-danger-surface-subtle",
         "type": "color",
-        "value": "oklch(0.7 0.24 12 / 0.08)",
-        "hex": "#ff5e7e14",
+        "value": "oklch(0.5 0.218 12 / 0.08)",
+        "hex": "#b8004414",
         "gamut": "p3"
       },
       "color.on-danger-surface-subtle": {
         "cssVar": "--prism-color-on-danger-surface-subtle",
         "type": "color",
-        "value": "oklch(0.368 0.147 12)",
-        "hex": "#79002a"
+        "value": "oklch(0.4544 0.1796 12.2784)",
+        "hex": "#a1043a"
       },
       "color.danger-status-text": {
         "cssVar": "--prism-color-danger-status-text",
         "type": "color",
-        "value": "oklch(0.368 0.147 12)",
-        "hex": "#79002a"
+        "value": "oklch(0.4544 0.1796 12.2784)",
+        "hex": "#a1043a"
+      },
+      "color.danger-border": {
+        "cssVar": "--prism-color-danger-border",
+        "type": "color",
+        "value": "oklch(0.5 0.218 12 / 0.08)",
+        "hex": "#b8004414",
+        "gamut": "p3"
+      },
+      "color.info-border": {
+        "cssVar": "--prism-color-info-border",
+        "type": "color",
+        "value": "oklch(0.5 0.135 235)",
+        "hex": "#006c97",
+        "gamut": "p3"
       },
       "color.message-box-tint": {
         "cssVar": "--prism-color-message-box-tint",
@@ -2746,20 +1749,20 @@
       "focus.halo": {
         "cssVar": "--prism-focus-halo",
         "type": "color",
-        "value": "oklch(0.5 0.12 255 / 0.12)",
-        "hex": "#2e64a61f"
+        "value": "oklch(0.5376 0.0062 254.8557 / 0.12)",
+        "hex": "#6c6e721f"
       },
       "focus.ring-color": {
         "cssVar": "--prism-focus-ring-color",
         "type": "color",
-        "value": "oklch(0.5 0.12 255 / 0.5)",
-        "hex": "#2e64a680"
+        "value": "oklch(0.5376 0.0062 254.8557 / 0.5)",
+        "hex": "#6c6e7280"
       },
       "focus.halo-color": {
         "cssVar": "--prism-focus-halo-color",
         "type": "color",
-        "value": "oklch(0.5 0.12 255 / 0.12)",
-        "hex": "#2e64a61f"
+        "value": "oklch(0.5376 0.0062 254.8557 / 0.12)",
+        "hex": "#6c6e721f"
       },
       "focus.ring-danger-color": {
         "cssVar": "--prism-focus-ring-danger-color",
@@ -2913,12 +1916,12 @@
       "elevation.default": {
         "cssVar": "--prism-elevation-default",
         "type": "shadow",
-        "value": "0 1px 2px oklch(0.155 0.01 255 / 0.06), 0 4px 12px -2px oklch(0.155 0.01 255 / 0.12)"
+        "value": "0 1px 2px oklch(0.2 0.011 255 / 0.06), 0 4px 12px -2px oklch(0.2 0.011 255 / 0.12)"
       },
       "elevation.hover": {
         "cssVar": "--prism-elevation-hover",
         "type": "shadow",
-        "value": "0 1px 2px oklch(0.155 0.01 255 / 0.08), 0 2px 6px -1px oklch(0.155 0.01 255 / 0.16)"
+        "value": "0 1px 2px oklch(0.2 0.011 255 / 0.08), 0 2px 6px -1px oklch(0.2 0.011 255 / 0.16)"
       },
       "elevation.urgent": {
         "cssVar": "--prism-elevation-urgent",
@@ -2928,7 +1931,7 @@
       "elevation.track": {
         "cssVar": "--prism-elevation-track",
         "type": "shadow",
-        "value": "inset 0 0 2px 0 oklch(0.155 0.01 255 / 0.06)"
+        "value": "inset 0 0 2px 0 oklch(0.2 0.011 255 / 0.06)"
       },
       "message-box.inset": {
         "cssVar": "--prism-message-box-inset",
@@ -2949,21 +1952,6 @@
         "cssVar": "--prism-tag-group-gap",
         "type": "dimension",
         "value": 8
-      },
-      "gradient.spectrum": {
-        "cssVar": "--prism-gradient-spectrum",
-        "type": "gradient",
-        "value": "linear-gradient(in oklch 90deg, oklch(0.7 0.196 300), oklch(0.7 0.189 235), oklch(0.7 0.156 192), oklch(0.7 0.211 160), oklch(0.8 0.186 78), oklch(0.7 0.24 12), oklch(0.7 0.24 345))"
-      },
-      "gradient.refract": {
-        "cssVar": "--prism-gradient-refract",
-        "type": "gradient",
-        "value": "linear-gradient(in oklch 135deg, oklch(0.5 0.24 300), oklch(0.7 0.189 235) 55%, oklch(0.7 0.156 192))"
-      },
-      "gradient.mist": {
-        "cssVar": "--prism-gradient-mist",
-        "type": "gradient",
-        "value": "linear-gradient(in oklch 120deg, oklch(0.94 0.036 300), oklch(0.975 0.014 235) 40%, oklch(0.94 0.045 192) 70%, oklch(0.975 0.019 345))"
       }
     },
     "comfortable": {
@@ -3427,480 +2415,11 @@
           "monospace"
         ]
       },
-      "neutral.0": {
-        "cssVar": "--prism-neutral-0",
-        "type": "color",
-        "value": "oklch(0.995 0.002 255)",
-        "hex": "#fcfdff"
-      },
-      "neutral.50": {
-        "cssVar": "--prism-neutral-50",
-        "type": "color",
-        "value": "oklch(0.985 0.004 255)",
-        "hex": "#f8fafd"
-      },
-      "neutral.100": {
-        "cssVar": "--prism-neutral-100",
-        "type": "color",
-        "value": "oklch(0.97 0.006 255)",
-        "hex": "#f2f5f9"
-      },
-      "neutral.200": {
-        "cssVar": "--prism-neutral-200",
-        "type": "color",
-        "value": "oklch(0.932 0.008 255)",
-        "hex": "#e5e9ee"
-      },
-      "neutral.300": {
-        "cssVar": "--prism-neutral-300",
-        "type": "color",
-        "value": "oklch(0.87 0.01 255)",
-        "hex": "#d0d5db"
-      },
-      "neutral.400": {
-        "cssVar": "--prism-neutral-400",
-        "type": "color",
-        "value": "oklch(0.72 0.012 255)",
-        "hex": "#a0a5ac"
-      },
-      "neutral.500": {
-        "cssVar": "--prism-neutral-500",
-        "type": "color",
-        "value": "oklch(0.55 0.014 255)",
-        "hex": "#6c727a"
-      },
-      "neutral.600": {
-        "cssVar": "--prism-neutral-600",
-        "type": "color",
-        "value": "oklch(0.43 0.014 255)",
-        "hex": "#4b5058"
-      },
-      "neutral.700": {
-        "cssVar": "--prism-neutral-700",
-        "type": "color",
-        "value": "oklch(0.355 0.013 255)",
-        "hex": "#373c43"
-      },
-      "neutral.800": {
-        "cssVar": "--prism-neutral-800",
-        "type": "color",
-        "value": "oklch(0.26 0.012 255)",
-        "hex": "#20242a"
-      },
-      "neutral.900": {
-        "cssVar": "--prism-neutral-900",
+      "color.ink": {
+        "cssVar": "--prism-color-ink",
         "type": "color",
         "value": "oklch(0.2 0.011 255)",
         "hex": "#13161b"
-      },
-      "neutral.950": {
-        "cssVar": "--prism-neutral-950",
-        "type": "color",
-        "value": "oklch(0.155 0.01 255)",
-        "hex": "#090c10"
-      },
-      "color.slate.0": {
-        "cssVar": "--prism-color-slate-0",
-        "type": "color",
-        "value": "oklch(0.995 0.002 255)",
-        "hex": "#fcfdff"
-      },
-      "color.slate.50": {
-        "cssVar": "--prism-color-slate-50",
-        "type": "color",
-        "value": "oklch(0.985 0.004 255)",
-        "hex": "#f8fafd"
-      },
-      "color.slate.100": {
-        "cssVar": "--prism-color-slate-100",
-        "type": "color",
-        "value": "oklch(0.97 0.006 255)",
-        "hex": "#f2f5f9"
-      },
-      "color.slate.200": {
-        "cssVar": "--prism-color-slate-200",
-        "type": "color",
-        "value": "oklch(0.932 0.008 255)",
-        "hex": "#e5e9ee"
-      },
-      "color.slate.300": {
-        "cssVar": "--prism-color-slate-300",
-        "type": "color",
-        "value": "oklch(0.87 0.01 255)",
-        "hex": "#d0d5db"
-      },
-      "color.slate.400": {
-        "cssVar": "--prism-color-slate-400",
-        "type": "color",
-        "value": "oklch(0.72 0.012 255)",
-        "hex": "#a0a5ac"
-      },
-      "color.slate.500": {
-        "cssVar": "--prism-color-slate-500",
-        "type": "color",
-        "value": "oklch(0.55 0.014 255)",
-        "hex": "#6c727a"
-      },
-      "color.slate.600": {
-        "cssVar": "--prism-color-slate-600",
-        "type": "color",
-        "value": "oklch(0.43 0.014 255)",
-        "hex": "#4b5058"
-      },
-      "color.slate.700": {
-        "cssVar": "--prism-color-slate-700",
-        "type": "color",
-        "value": "oklch(0.355 0.013 255)",
-        "hex": "#373c43"
-      },
-      "color.slate.800": {
-        "cssVar": "--prism-color-slate-800",
-        "type": "color",
-        "value": "oklch(0.26 0.012 255)",
-        "hex": "#20242a"
-      },
-      "color.slate.900": {
-        "cssVar": "--prism-color-slate-900",
-        "type": "color",
-        "value": "oklch(0.2 0.011 255)",
-        "hex": "#13161b"
-      },
-      "color.slate.950": {
-        "cssVar": "--prism-color-slate-950",
-        "type": "color",
-        "value": "oklch(0.155 0.01 255)",
-        "hex": "#090c10"
-      },
-      "color.red.50": {
-        "cssVar": "--prism-color-red-50",
-        "type": "color",
-        "value": "oklch(0.975 0.015 12)",
-        "hex": "#fff4f4",
-        "gamut": "p3"
-      },
-      "color.red.100": {
-        "cssVar": "--prism-color-red-100",
-        "type": "color",
-        "value": "oklch(0.94 0.038 12)",
-        "hex": "#ffe3e6",
-        "gamut": "p3"
-      },
-      "color.red.300": {
-        "cssVar": "--prism-color-red-300",
-        "type": "color",
-        "value": "oklch(0.82 0.1 12)",
-        "hex": "#fea9b3"
-      },
-      "color.red.500": {
-        "cssVar": "--prism-color-red-500",
-        "type": "color",
-        "value": "oklch(0.7 0.24 12)",
-        "hex": "#ff5e7e",
-        "gamut": "p3"
-      },
-      "color.red.600": {
-        "cssVar": "--prism-color-red-600",
-        "type": "color",
-        "value": "oklch(0.5 0.218 12)",
-        "hex": "#b80044",
-        "gamut": "p3"
-      },
-      "color.red.700": {
-        "cssVar": "--prism-color-red-700",
-        "type": "color",
-        "value": "oklch(0.42 0.183 12)",
-        "hex": "#920034",
-        "gamut": "p3"
-      },
-      "color.red.800": {
-        "cssVar": "--prism-color-red-800",
-        "type": "color",
-        "value": "oklch(0.368 0.147 12)",
-        "hex": "#79002a"
-      },
-      "color.red.900": {
-        "cssVar": "--prism-color-red-900",
-        "type": "color",
-        "value": "oklch(0.28 0.08 12)",
-        "hex": "#48141e"
-      },
-      "color.violet.50": {
-        "cssVar": "--prism-color-violet-50",
-        "type": "color",
-        "value": "oklch(0.975 0.014 300)",
-        "hex": "#f8f5ff",
-        "gamut": "p3"
-      },
-      "color.violet.100": {
-        "cssVar": "--prism-color-violet-100",
-        "type": "color",
-        "value": "oklch(0.94 0.036 300)",
-        "hex": "#eee7ff",
-        "gamut": "p3"
-      },
-      "color.violet.300": {
-        "cssVar": "--prism-color-violet-300",
-        "type": "color",
-        "value": "oklch(0.82 0.1 300)",
-        "hex": "#ceb6fc"
-      },
-      "color.violet.500": {
-        "cssVar": "--prism-color-violet-500",
-        "type": "color",
-        "value": "oklch(0.7 0.196 300)",
-        "hex": "#b17eff",
-        "gamut": "p3"
-      },
-      "color.violet.600": {
-        "cssVar": "--prism-color-violet-600",
-        "type": "color",
-        "value": "oklch(0.5 0.24 300)",
-        "hex": "#7d24d3"
-      },
-      "color.violet.700": {
-        "cssVar": "--prism-color-violet-700",
-        "type": "color",
-        "value": "oklch(0.42 0.22 300)",
-        "hex": "#6407af"
-      },
-      "color.violet.900": {
-        "cssVar": "--prism-color-violet-900",
-        "type": "color",
-        "value": "oklch(0.28 0.08 300)",
-        "hex": "#2f1d4a"
-      },
-      "color.blue.50": {
-        "cssVar": "--prism-color-blue-50",
-        "type": "color",
-        "value": "oklch(0.975 0.014 235)",
-        "hex": "#eef9ff",
-        "gamut": "p3"
-      },
-      "color.blue.100": {
-        "cssVar": "--prism-color-blue-100",
-        "type": "color",
-        "value": "oklch(0.94 0.035 235)",
-        "hex": "#d6efff",
-        "gamut": "p3"
-      },
-      "color.blue.300": {
-        "cssVar": "--prism-color-blue-300",
-        "type": "color",
-        "value": "oklch(0.82 0.1 235)",
-        "hex": "#81cffc"
-      },
-      "color.blue.500": {
-        "cssVar": "--prism-color-blue-500",
-        "type": "color",
-        "value": "oklch(0.7 0.189 235)",
-        "hex": "#00abed",
-        "gamut": "p3"
-      },
-      "color.blue.600": {
-        "cssVar": "--prism-color-blue-600",
-        "type": "color",
-        "value": "oklch(0.5 0.135 235)",
-        "hex": "#006c97",
-        "gamut": "p3"
-      },
-      "color.blue.700": {
-        "cssVar": "--prism-color-blue-700",
-        "type": "color",
-        "value": "oklch(0.42 0.113 235)",
-        "hex": "#005476",
-        "gamut": "p3"
-      },
-      "color.blue.900": {
-        "cssVar": "--prism-color-blue-900",
-        "type": "color",
-        "value": "oklch(0.28 0.076 235)",
-        "hex": "#002d42",
-        "gamut": "p3"
-      },
-      "color.cyan.50": {
-        "cssVar": "--prism-color-cyan-50",
-        "type": "color",
-        "value": "oklch(0.975 0.03 192)",
-        "hex": "#e1fefc"
-      },
-      "color.cyan.100": {
-        "cssVar": "--prism-color-cyan-100",
-        "type": "color",
-        "value": "oklch(0.94 0.045 192)",
-        "hex": "#caf5f3"
-      },
-      "color.cyan.300": {
-        "cssVar": "--prism-color-cyan-300",
-        "type": "color",
-        "value": "oklch(0.82 0.1 192)",
-        "hex": "#6dd9d5"
-      },
-      "color.cyan.500": {
-        "cssVar": "--prism-color-cyan-500",
-        "type": "color",
-        "value": "oklch(0.7 0.156 192)",
-        "hex": "#00b6b2",
-        "gamut": "p3"
-      },
-      "color.cyan.600": {
-        "cssVar": "--prism-color-cyan-600",
-        "type": "color",
-        "value": "oklch(0.5 0.112 192)",
-        "hex": "#007270",
-        "gamut": "p3"
-      },
-      "color.cyan.700": {
-        "cssVar": "--prism-color-cyan-700",
-        "type": "color",
-        "value": "oklch(0.42 0.094 192)",
-        "hex": "#005957",
-        "gamut": "p3"
-      },
-      "color.cyan.900": {
-        "cssVar": "--prism-color-cyan-900",
-        "type": "color",
-        "value": "oklch(0.28 0.063 192)",
-        "hex": "#00302f",
-        "gamut": "p3"
-      },
-      "color.green.50": {
-        "cssVar": "--prism-color-green-50",
-        "type": "color",
-        "value": "oklch(0.975 0.03 160)",
-        "hex": "#e6fdf0"
-      },
-      "color.green.100": {
-        "cssVar": "--prism-color-green-100",
-        "type": "color",
-        "value": "oklch(0.94 0.045 160)",
-        "hex": "#d2f5e1"
-      },
-      "color.green.300": {
-        "cssVar": "--prism-color-green-300",
-        "type": "color",
-        "value": "oklch(0.82 0.1 160)",
-        "hex": "#88d8ae"
-      },
-      "color.green.500": {
-        "cssVar": "--prism-color-green-500",
-        "type": "color",
-        "value": "oklch(0.7 0.211 160)",
-        "hex": "#00bb7b",
-        "gamut": "p3"
-      },
-      "color.green.600": {
-        "cssVar": "--prism-color-green-600",
-        "type": "color",
-        "value": "oklch(0.5 0.151 160)",
-        "hex": "#00764c",
-        "gamut": "p3"
-      },
-      "color.green.700": {
-        "cssVar": "--prism-color-green-700",
-        "type": "color",
-        "value": "oklch(0.42 0.127 160)",
-        "hex": "#005c3b",
-        "gamut": "p3"
-      },
-      "color.green.900": {
-        "cssVar": "--prism-color-green-900",
-        "type": "color",
-        "value": "oklch(0.28 0.08 160)",
-        "hex": "#00321e",
-        "gamut": "p3"
-      },
-      "color.amber.50": {
-        "cssVar": "--prism-color-amber-50",
-        "type": "color",
-        "value": "oklch(0.975 0.026 78)",
-        "hex": "#fff5e7",
-        "gamut": "p3"
-      },
-      "color.amber.100": {
-        "cssVar": "--prism-color-amber-100",
-        "type": "color",
-        "value": "oklch(0.94 0.045 78)",
-        "hex": "#fce8ca"
-      },
-      "color.amber.300": {
-        "cssVar": "--prism-color-amber-300",
-        "type": "color",
-        "value": "oklch(0.82 0.1 80)",
-        "hex": "#e6bd77"
-      },
-      "color.amber.500": {
-        "cssVar": "--prism-color-amber-500",
-        "type": "color",
-        "value": "oklch(0.8 0.186 78)",
-        "hex": "#f8ae00",
-        "gamut": "p3"
-      },
-      "color.amber.600": {
-        "cssVar": "--prism-color-amber-600",
-        "type": "color",
-        "value": "oklch(0.5 0.123 66)",
-        "hex": "#8d5400",
-        "gamut": "p3"
-      },
-      "color.amber.700": {
-        "cssVar": "--prism-color-amber-700",
-        "type": "color",
-        "value": "oklch(0.42 0.109 60)",
-        "hex": "#733e00",
-        "gamut": "p3"
-      },
-      "color.amber.900": {
-        "cssVar": "--prism-color-amber-900",
-        "type": "color",
-        "value": "oklch(0.28 0.073 60)",
-        "hex": "#401f00",
-        "gamut": "p3"
-      },
-      "color.magenta.50": {
-        "cssVar": "--prism-color-magenta-50",
-        "type": "color",
-        "value": "oklch(0.975 0.019 345)",
-        "hex": "#fff3f9",
-        "gamut": "p3"
-      },
-      "color.magenta.100": {
-        "cssVar": "--prism-color-magenta-100",
-        "type": "color",
-        "value": "oklch(0.94 0.045 345)",
-        "hex": "#ffe2f1",
-        "gamut": "p3"
-      },
-      "color.magenta.300": {
-        "cssVar": "--prism-color-magenta-300",
-        "type": "color",
-        "value": "oklch(0.82 0.1 345)",
-        "hex": "#f3aad3"
-      },
-      "color.magenta.500": {
-        "cssVar": "--prism-color-magenta-500",
-        "type": "color",
-        "value": "oklch(0.7 0.24 345)",
-        "hex": "#fe4bc0"
-      },
-      "color.magenta.600": {
-        "cssVar": "--prism-color-magenta-600",
-        "type": "color",
-        "value": "oklch(0.5 0.23 345)",
-        "hex": "#ae007e",
-        "gamut": "p3"
-      },
-      "color.magenta.700": {
-        "cssVar": "--prism-color-magenta-700",
-        "type": "color",
-        "value": "oklch(0.42 0.193 345)",
-        "hex": "#890063",
-        "gamut": "p3"
-      },
-      "color.magenta.900": {
-        "cssVar": "--prism-color-magenta-900",
-        "type": "color",
-        "value": "oklch(0.28 0.08 345)",
-        "hex": "#431532"
       },
       "color.bg": {
         "cssVar": "--prism-color-bg",
@@ -3908,176 +2427,17 @@
         "value": "oklch(0.995 0.002 255)",
         "hex": "#fcfdff"
       },
-      "color.surface": {
-        "cssVar": "--prism-color-surface",
-        "type": "color",
-        "value": "oklch(0.985 0.004 255)",
-        "hex": "#f8fafd"
-      },
-      "color.text": {
-        "cssVar": "--prism-color-text",
-        "type": "color",
-        "value": "oklch(0.2 0.011 255)",
-        "hex": "#13161b"
-      },
-      "color.text-muted": {
-        "cssVar": "--prism-color-text-muted",
-        "type": "color",
-        "value": "oklch(0.43 0.014 255)",
-        "hex": "#4b5058"
-      },
-      "color.border": {
-        "cssVar": "--prism-color-border",
-        "type": "color",
-        "value": "oklch(0.87 0.01 255)",
-        "hex": "#d0d5db"
-      },
-      "color.border-strong": {
-        "cssVar": "--prism-color-border-strong",
-        "type": "color",
-        "value": "oklch(0.55 0.014 255)",
-        "hex": "#6c727a"
-      },
-      "color.border-popup": {
-        "cssVar": "--prism-color-border-popup",
-        "type": "color",
-        "value": "oklch(0.72 0.012 255)",
-        "hex": "#a0a5ac"
-      },
       "color.accent": {
         "cssVar": "--prism-color-accent",
         "type": "color",
         "value": "oklch(0.2 0.011 255)",
         "hex": "#13161b"
       },
-      "color.accent-hover": {
-        "cssVar": "--prism-color-accent-hover",
-        "type": "color",
-        "value": "oklch(0.155 0.01 255)",
-        "hex": "#090c10"
-      },
-      "color.accent-active": {
-        "cssVar": "--prism-color-accent-active",
-        "type": "color",
-        "value": "oklch(0.155 0.01 255)",
-        "hex": "#090c10"
-      },
-      "color.on-accent": {
-        "cssVar": "--prism-color-on-accent",
-        "type": "color",
-        "value": "oklch(0.995 0.002 255)",
-        "hex": "#fcfdff"
-      },
-      "color.accent-text": {
-        "cssVar": "--prism-color-accent-text",
-        "type": "color",
-        "value": "oklch(0.26 0.012 255)",
-        "hex": "#20242a"
-      },
-      "color.accent-surface": {
-        "cssVar": "--prism-color-accent-surface",
-        "type": "color",
-        "value": "oklch(0.97 0.006 255)",
-        "hex": "#f2f5f9"
-      },
-      "color.surface-hover": {
-        "cssVar": "--prism-color-surface-hover",
-        "type": "color",
-        "value": "oklch(0.97 0.006 255)",
-        "hex": "#f2f5f9"
-      },
-      "color.surface-pressed": {
-        "cssVar": "--prism-color-surface-pressed",
-        "type": "color",
-        "value": "oklch(0.932 0.008 255)",
-        "hex": "#e5e9ee"
-      },
-      "color.focus-ring": {
-        "cssVar": "--prism-color-focus-ring",
-        "type": "color",
-        "value": "oklch(0.5 0.12 255)",
-        "hex": "#2e64a6"
-      },
-      "color.focus-halo": {
-        "cssVar": "--prism-color-focus-halo",
-        "type": "color",
-        "value": "oklch(0.5 0.12 255 / 0.12)",
-        "hex": "#2e64a61f"
-      },
-      "color.focus-border": {
-        "cssVar": "--prism-color-focus-border",
-        "type": "color",
-        "value": "oklch(0.5 0.12 255)",
-        "hex": "#2e64a6"
-      },
-      "color.shadow": {
-        "cssVar": "--prism-color-shadow",
-        "type": "color",
-        "value": "oklch(0.155 0.01 255)",
-        "hex": "#090c10"
-      },
-      "color.track-shadow": {
-        "cssVar": "--prism-color-track-shadow",
-        "type": "color",
-        "value": "oklch(0.155 0.01 255 / 0.06)",
-        "hex": "#090c100f"
-      },
-      "color.lift": {
-        "cssVar": "--prism-color-lift",
-        "type": "color",
-        "value": "oklch(0.995 0.002 255)",
-        "hex": "#fcfdff"
-      },
-      "color.shadow-urgent": {
-        "cssVar": "--prism-color-shadow-urgent",
+      "color.danger": {
+        "cssVar": "--prism-color-danger",
         "type": "color",
         "value": "oklch(0.5 0.218 12)",
         "hex": "#b80044",
-        "gamut": "p3"
-      },
-      "color.on-solid": {
-        "cssVar": "--prism-color-on-solid",
-        "type": "color",
-        "value": "oklch(0.995 0.002 255)",
-        "hex": "#fcfdff"
-      },
-      "color.neutral": {
-        "cssVar": "--prism-color-neutral",
-        "type": "color",
-        "value": "oklch(0.355 0.013 255)",
-        "hex": "#373c43"
-      },
-      "color.neutral-surface": {
-        "cssVar": "--prism-color-neutral-surface",
-        "type": "color",
-        "value": "oklch(0.97 0.006 255)",
-        "hex": "#f2f5f9"
-      },
-      "color.info": {
-        "cssVar": "--prism-color-info",
-        "type": "color",
-        "value": "oklch(0.5 0.135 235)",
-        "hex": "#006c97",
-        "gamut": "p3"
-      },
-      "color.info-text": {
-        "cssVar": "--prism-color-info-text",
-        "type": "color",
-        "value": "oklch(0.42 0.112 235)",
-        "hex": "#005476",
-        "gamut": "p3"
-      },
-      "color.info-surface": {
-        "cssVar": "--prism-color-info-surface",
-        "type": "color",
-        "value": "oklch(0.915 0.043 235)",
-        "hex": "#c8e8fc"
-      },
-      "color.info-border": {
-        "cssVar": "--prism-color-info-border",
-        "type": "color",
-        "value": "oklch(0.5 0.135 235)",
-        "hex": "#006c97",
         "gamut": "p3"
       },
       "color.success": {
@@ -4087,19 +2447,6 @@
         "hex": "#00764c",
         "gamut": "p3"
       },
-      "color.success-text": {
-        "cssVar": "--prism-color-success-text",
-        "type": "color",
-        "value": "oklch(0.42 0.125 160)",
-        "hex": "#005c3b",
-        "gamut": "p3"
-      },
-      "color.success-surface": {
-        "cssVar": "--prism-color-success-surface",
-        "type": "color",
-        "value": "oklch(0.915 0.07 160)",
-        "hex": "#bbf2d3"
-      },
       "color.warning": {
         "cssVar": "--prism-color-warning",
         "type": "color",
@@ -4107,72 +2454,222 @@
         "hex": "#8d5400",
         "gamut": "p3"
       },
-      "color.warning-text": {
-        "cssVar": "--prism-color-warning-text",
+      "color.info": {
+        "cssVar": "--prism-color-info",
         "type": "color",
-        "value": "oklch(0.42 0.108 60)",
-        "hex": "#733e00",
+        "value": "oklch(0.5 0.135 235)",
+        "hex": "#006c97",
         "gamut": "p3"
       },
-      "color.warning-surface": {
-        "cssVar": "--prism-color-warning-surface",
+      "color.text": {
+        "cssVar": "--prism-color-text",
         "type": "color",
-        "value": "oklch(0.915 0.07 78)",
-        "hex": "#fddeaf"
+        "value": "oklch(0.2 0.011 255)",
+        "hex": "#13161b"
       },
-      "color.danger": {
-        "cssVar": "--prism-color-danger",
+      "color.on-accent": {
+        "cssVar": "--prism-color-on-accent",
         "type": "color",
-        "value": "oklch(0.5 0.218 12)",
-        "hex": "#b80044",
-        "gamut": "p3"
+        "value": "oklch(0.995 0.002 255)",
+        "hex": "#fcfdff"
+      },
+      "color.on-solid": {
+        "cssVar": "--prism-color-on-solid",
+        "type": "color",
+        "value": "oklch(0.995 0.002 255)",
+        "hex": "#fcfdff"
+      },
+      "color.text-muted": {
+        "cssVar": "--prism-color-text-muted",
+        "type": "color",
+        "value": "oklch(0.464 0.007 254.8638)",
+        "hex": "#57595d"
+      },
+      "color.surface": {
+        "cssVar": "--prism-color-surface",
+        "type": "color",
+        "value": "oklch(0.9881 0.0021 254.992)",
+        "hex": "#fafbfc"
+      },
+      "color.surface-hover": {
+        "cssVar": "--prism-color-surface-hover",
+        "type": "color",
+        "value": "oklch(0.9743 0.0022 254.9778)",
+        "hex": "#f5f7f8"
+      },
+      "color.accent-surface": {
+        "cssVar": "--prism-color-accent-surface",
+        "type": "color",
+        "value": "oklch(0.9743 0.0022 254.9778)",
+        "hex": "#f5f7f8"
+      },
+      "color.neutral-surface": {
+        "cssVar": "--prism-color-neutral-surface",
+        "type": "color",
+        "value": "oklch(0.9743 0.0022 254.9778)",
+        "hex": "#f5f7f8"
+      },
+      "color.surface-pressed": {
+        "cssVar": "--prism-color-surface-pressed",
+        "type": "color",
+        "value": "oklch(0.9395 0.0025 254.9481)",
+        "hex": "#eaebed"
+      },
+      "color.border": {
+        "cssVar": "--prism-color-border",
+        "type": "color",
+        "value": "oklch(0.8831 0.0029 254.9134)",
+        "hex": "#d7d8da"
+      },
+      "color.border-strong": {
+        "cssVar": "--prism-color-border-strong",
+        "type": "color",
+        "value": "oklch(0.5775 0.0058 254.8542)",
+        "hex": "#777a7d"
+      },
+      "color.border-popup": {
+        "cssVar": "--prism-color-border-popup",
+        "type": "color",
+        "value": "oklch(0.7454 0.0042 254.8683)",
+        "hex": "#abadaf"
+      },
+      "color.neutral": {
+        "cssVar": "--prism-color-neutral",
+        "type": "color",
+        "value": "oklch(0.3786 0.0081 254.8837)",
+        "hex": "#3f4246"
+      },
+      "color.accent-text": {
+        "cssVar": "--prism-color-accent-text",
+        "type": "color",
+        "value": "oklch(0.2 0.011 255)",
+        "hex": "#13161b"
       },
       "color.danger-text": {
         "cssVar": "--prism-color-danger-text",
         "type": "color",
-        "value": "oklch(0.42 0.182 12)",
-        "hex": "#920034",
+        "value": "oklch(0.4544 0.1796 12.2784)",
+        "hex": "#a1043a"
+      },
+      "color.success-text": {
+        "cssVar": "--prism-color-success-text",
+        "type": "color",
+        "value": "oklch(0.4954 0.1227 154.7514)",
+        "hex": "#017541"
+      },
+      "color.warning-text": {
+        "cssVar": "--prism-color-warning-text",
+        "type": "color",
+        "value": "oklch(0.5 0.123 66)",
+        "hex": "#8d5400",
+        "gamut": "p3"
+      },
+      "color.info-text": {
+        "cssVar": "--prism-color-info-text",
+        "type": "color",
+        "value": "oklch(0.5 0.135 235)",
+        "hex": "#006c97",
         "gamut": "p3"
       },
       "color.danger-surface": {
         "cssVar": "--prism-color-danger-surface",
         "type": "color",
-        "value": "oklch(0.915 0.047 12)",
-        "hex": "#ffd8db",
+        "value": "oklch(0.9006 0.0362 352.565)",
+        "hex": "#f3d5e0"
+      },
+      "color.success-surface": {
+        "cssVar": "--prism-color-success-surface",
+        "type": "color",
+        "value": "oklch(0.9155 0.0243 170.8024)",
+        "hex": "#d4e9e1"
+      },
+      "color.warning-surface": {
+        "cssVar": "--prism-color-warning-surface",
+        "type": "color",
+        "value": "oklch(0.9167 0.019 74.3347)",
+        "hex": "#ebe2d6"
+      },
+      "color.info-surface": {
+        "cssVar": "--prism-color-info-surface",
+        "type": "color",
+        "value": "oklch(0.9151 0.0237 231.5822)",
+        "hex": "#d4e6f0"
+      },
+      "color.focus-border": {
+        "cssVar": "--prism-color-focus-border",
+        "type": "color",
+        "value": "oklch(0.5376 0.0062 254.8557)",
+        "hex": "#6c6e72"
+      },
+      "color.focus-ring": {
+        "cssVar": "--prism-color-focus-ring",
+        "type": "color",
+        "value": "oklch(0.5376 0.0062 254.8557)",
+        "hex": "#6c6e72"
+      },
+      "color.focus-halo": {
+        "cssVar": "--prism-color-focus-halo",
+        "type": "color",
+        "value": "oklch(0.5376 0.0062 254.8557 / 0.12)",
+        "hex": "#6c6e721f"
+      },
+      "color.shadow": {
+        "cssVar": "--prism-color-shadow",
+        "type": "color",
+        "value": "oklch(0.2 0.011 255)",
+        "hex": "#13161b"
+      },
+      "color.track-shadow": {
+        "cssVar": "--prism-color-track-shadow",
+        "type": "color",
+        "value": "oklch(0.2 0.011 255 / 0.06)",
+        "hex": "#13161b0f"
+      },
+      "color.shadow-urgent": {
+        "cssVar": "--prism-color-shadow-urgent",
+        "type": "color",
+        "value": "oklch(0.5 0.218 12)",
+        "hex": "#b80044",
         "gamut": "p3"
       },
-      "color.danger-border": {
-        "cssVar": "--prism-color-danger-border",
+      "color.lift": {
+        "cssVar": "--prism-color-lift",
         "type": "color",
-        "value": "oklch(0.7 0.24 12 / 0.08)",
-        "hex": "#ff5e7e14",
-        "gamut": "p3"
-      },
-      "color.danger-surface-subtle-base": {
-        "cssVar": "--prism-color-danger-surface-subtle-base",
-        "type": "color",
-        "value": "oklch(0.7 0.24 12)",
-        "hex": "#ff5e7e",
-        "gamut": "p3"
+        "value": "oklch(1 0 0)",
+        "hex": "#ffffff"
       },
       "color.danger-surface-subtle": {
         "cssVar": "--prism-color-danger-surface-subtle",
         "type": "color",
-        "value": "oklch(0.7 0.24 12 / 0.08)",
-        "hex": "#ff5e7e14",
+        "value": "oklch(0.5 0.218 12 / 0.08)",
+        "hex": "#b8004414",
         "gamut": "p3"
       },
       "color.on-danger-surface-subtle": {
         "cssVar": "--prism-color-on-danger-surface-subtle",
         "type": "color",
-        "value": "oklch(0.368 0.147 12)",
-        "hex": "#79002a"
+        "value": "oklch(0.4544 0.1796 12.2784)",
+        "hex": "#a1043a"
       },
       "color.danger-status-text": {
         "cssVar": "--prism-color-danger-status-text",
         "type": "color",
-        "value": "oklch(0.368 0.147 12)",
-        "hex": "#79002a"
+        "value": "oklch(0.4544 0.1796 12.2784)",
+        "hex": "#a1043a"
+      },
+      "color.danger-border": {
+        "cssVar": "--prism-color-danger-border",
+        "type": "color",
+        "value": "oklch(0.5 0.218 12 / 0.08)",
+        "hex": "#b8004414",
+        "gamut": "p3"
+      },
+      "color.info-border": {
+        "cssVar": "--prism-color-info-border",
+        "type": "color",
+        "value": "oklch(0.5 0.135 235)",
+        "hex": "#006c97",
+        "gamut": "p3"
       },
       "color.message-box-tint": {
         "cssVar": "--prism-color-message-box-tint",
@@ -4228,20 +2725,20 @@
       "focus.halo": {
         "cssVar": "--prism-focus-halo",
         "type": "color",
-        "value": "oklch(0.5 0.12 255 / 0.12)",
-        "hex": "#2e64a61f"
+        "value": "oklch(0.5376 0.0062 254.8557 / 0.12)",
+        "hex": "#6c6e721f"
       },
       "focus.ring-color": {
         "cssVar": "--prism-focus-ring-color",
         "type": "color",
-        "value": "oklch(0.5 0.12 255 / 0.5)",
-        "hex": "#2e64a680"
+        "value": "oklch(0.5376 0.0062 254.8557 / 0.5)",
+        "hex": "#6c6e7280"
       },
       "focus.halo-color": {
         "cssVar": "--prism-focus-halo-color",
         "type": "color",
-        "value": "oklch(0.5 0.12 255 / 0.12)",
-        "hex": "#2e64a61f"
+        "value": "oklch(0.5376 0.0062 254.8557 / 0.12)",
+        "hex": "#6c6e721f"
       },
       "focus.ring-danger-color": {
         "cssVar": "--prism-focus-ring-danger-color",
@@ -4395,12 +2892,12 @@
       "elevation.default": {
         "cssVar": "--prism-elevation-default",
         "type": "shadow",
-        "value": "0 1px 2px oklch(0.155 0.01 255 / 0.06), 0 4px 12px -2px oklch(0.155 0.01 255 / 0.12)"
+        "value": "0 1px 2px oklch(0.2 0.011 255 / 0.06), 0 4px 12px -2px oklch(0.2 0.011 255 / 0.12)"
       },
       "elevation.hover": {
         "cssVar": "--prism-elevation-hover",
         "type": "shadow",
-        "value": "0 1px 2px oklch(0.155 0.01 255 / 0.08), 0 2px 6px -1px oklch(0.155 0.01 255 / 0.16)"
+        "value": "0 1px 2px oklch(0.2 0.011 255 / 0.08), 0 2px 6px -1px oklch(0.2 0.011 255 / 0.16)"
       },
       "elevation.urgent": {
         "cssVar": "--prism-elevation-urgent",
@@ -4410,7 +2907,7 @@
       "elevation.track": {
         "cssVar": "--prism-elevation-track",
         "type": "shadow",
-        "value": "inset 0 0 2px 0 oklch(0.155 0.01 255 / 0.06)"
+        "value": "inset 0 0 2px 0 oklch(0.2 0.011 255 / 0.06)"
       },
       "message-box.inset": {
         "cssVar": "--prism-message-box-inset",
@@ -4431,67 +2928,22 @@
         "cssVar": "--prism-tag-group-gap",
         "type": "dimension",
         "value": 8
-      },
-      "gradient.spectrum": {
-        "cssVar": "--prism-gradient-spectrum",
-        "type": "gradient",
-        "value": "linear-gradient(in oklch 90deg, oklch(0.7 0.196 300), oklch(0.7 0.189 235), oklch(0.7 0.156 192), oklch(0.7 0.211 160), oklch(0.8 0.186 78), oklch(0.7 0.24 12), oklch(0.7 0.24 345))"
-      },
-      "gradient.refract": {
-        "cssVar": "--prism-gradient-refract",
-        "type": "gradient",
-        "value": "linear-gradient(in oklch 135deg, oklch(0.5 0.24 300), oklch(0.7 0.189 235) 55%, oklch(0.7 0.156 192))"
-      },
-      "gradient.mist": {
-        "cssVar": "--prism-gradient-mist",
-        "type": "gradient",
-        "value": "linear-gradient(in oklch 120deg, oklch(0.94 0.036 300), oklch(0.975 0.014 235) 40%, oklch(0.94 0.045 192) 70%, oklch(0.975 0.019 345))"
       }
     }
   },
   "themes": {
     "dark": {
+      "color.ink": {
+        "cssVar": "--prism-color-ink",
+        "type": "color",
+        "value": "oklch(0.985 0.004 255)",
+        "hex": "#f8fafd"
+      },
       "color.bg": {
         "cssVar": "--prism-color-bg",
         "type": "color",
         "value": "oklch(0.155 0.01 255)",
         "hex": "#090c10"
-      },
-      "color.surface": {
-        "cssVar": "--prism-color-surface",
-        "type": "color",
-        "value": "oklch(0.2 0.011 255)",
-        "hex": "#13161b"
-      },
-      "color.text": {
-        "cssVar": "--prism-color-text",
-        "type": "color",
-        "value": "oklch(0.985 0.004 255)",
-        "hex": "#f8fafd"
-      },
-      "color.text-muted": {
-        "cssVar": "--prism-color-text-muted",
-        "type": "color",
-        "value": "oklch(0.87 0.01 255)",
-        "hex": "#d0d5db"
-      },
-      "color.border": {
-        "cssVar": "--prism-color-border",
-        "type": "color",
-        "value": "oklch(0.355 0.013 255)",
-        "hex": "#373c43"
-      },
-      "color.border-strong": {
-        "cssVar": "--prism-color-border-strong",
-        "type": "color",
-        "value": "oklch(0.72 0.012 255)",
-        "hex": "#a0a5ac"
-      },
-      "color.border-popup": {
-        "cssVar": "--prism-color-border-popup",
-        "type": "color",
-        "value": "oklch(0.43 0.014 255)",
-        "hex": "#4b5058"
       },
       "color.accent": {
         "cssVar": "--prism-color-accent",
@@ -4499,121 +2951,11 @@
         "value": "oklch(0.985 0.004 255)",
         "hex": "#f8fafd"
       },
-      "color.accent-hover": {
-        "cssVar": "--prism-color-accent-hover",
+      "color.danger": {
+        "cssVar": "--prism-color-danger",
         "type": "color",
-        "value": "oklch(0.995 0.002 255)",
-        "hex": "#fcfdff"
-      },
-      "color.accent-active": {
-        "cssVar": "--prism-color-accent-active",
-        "type": "color",
-        "value": "oklch(0.995 0.002 255)",
-        "hex": "#fcfdff"
-      },
-      "color.on-accent": {
-        "cssVar": "--prism-color-on-accent",
-        "type": "color",
-        "value": "oklch(0.155 0.01 255)",
-        "hex": "#090c10"
-      },
-      "color.accent-text": {
-        "cssVar": "--prism-color-accent-text",
-        "type": "color",
-        "value": "oklch(0.97 0.006 255)",
-        "hex": "#f2f5f9"
-      },
-      "color.accent-surface": {
-        "cssVar": "--prism-color-accent-surface",
-        "type": "color",
-        "value": "oklch(0.26 0.012 255)",
-        "hex": "#20242a"
-      },
-      "color.surface-hover": {
-        "cssVar": "--prism-color-surface-hover",
-        "type": "color",
-        "value": "oklch(0.26 0.012 255)",
-        "hex": "#20242a"
-      },
-      "color.surface-pressed": {
-        "cssVar": "--prism-color-surface-pressed",
-        "type": "color",
-        "value": "oklch(0.26 0.012 255)",
-        "hex": "#20242a"
-      },
-      "color.focus-ring": {
-        "cssVar": "--prism-color-focus-ring",
-        "type": "color",
-        "value": "oklch(0.75 0.08 255)",
-        "hex": "#8cb1e0"
-      },
-      "color.focus-halo": {
-        "cssVar": "--prism-color-focus-halo",
-        "type": "color",
-        "value": "oklch(0.75 0.08 255 / 0.12)",
-        "hex": "#8cb1e01f"
-      },
-      "color.focus-border": {
-        "cssVar": "--prism-color-focus-border",
-        "type": "color",
-        "value": "oklch(0.75 0.08 255)",
-        "hex": "#8cb1e0"
-      },
-      "color.shadow": {
-        "cssVar": "--prism-color-shadow",
-        "type": "color",
-        "value": "oklch(0 0 255)",
-        "hex": "#000000"
-      },
-      "color.track-shadow": {
-        "cssVar": "--prism-color-track-shadow",
-        "type": "color",
-        "value": "oklch(0 0 255 / 0.3)",
-        "hex": "#0000004d"
-      },
-      "color.on-solid": {
-        "cssVar": "--prism-color-on-solid",
-        "type": "color",
-        "value": "oklch(0.155 0.01 255)",
-        "hex": "#090c10"
-      },
-      "color.neutral": {
-        "cssVar": "--prism-color-neutral",
-        "type": "color",
-        "value": "oklch(0.87 0.01 255)",
-        "hex": "#d0d5db"
-      },
-      "color.neutral-surface": {
-        "cssVar": "--prism-color-neutral-surface",
-        "type": "color",
-        "value": "oklch(0.26 0.012 255)",
-        "hex": "#20242a"
-      },
-      "color.info": {
-        "cssVar": "--prism-color-info",
-        "type": "color",
-        "value": "oklch(0.7 0.189 235)",
-        "hex": "#00abed",
-        "gamut": "p3"
-      },
-      "color.info-text": {
-        "cssVar": "--prism-color-info-text",
-        "type": "color",
-        "value": "oklch(0.83 0.099 235)",
-        "hex": "#85d2ff"
-      },
-      "color.info-surface": {
-        "cssVar": "--prism-color-info-surface",
-        "type": "color",
-        "value": "oklch(0.3 0.068 235)",
-        "hex": "#003249",
-        "gamut": "p3"
-      },
-      "color.info-border": {
-        "cssVar": "--prism-color-info-border",
-        "type": "color",
-        "value": "oklch(0.7 0.189 235)",
-        "hex": "#00abed",
+        "value": "oklch(0.7 0.24 12)",
+        "hex": "#ff5e7e",
         "gamut": "p3"
       },
       "color.success": {
@@ -4623,20 +2965,6 @@
         "hex": "#00bb7b",
         "gamut": "p3"
       },
-      "color.success-text": {
-        "cssVar": "--prism-color-success-text",
-        "type": "color",
-        "value": "oklch(0.83 0.22 160)",
-        "hex": "#01eb9c",
-        "gamut": "p3"
-      },
-      "color.success-surface": {
-        "cssVar": "--prism-color-success-surface",
-        "type": "color",
-        "value": "oklch(0.3 0.076 160)",
-        "hex": "#003822",
-        "gamut": "p3"
-      },
       "color.warning": {
         "cssVar": "--prism-color-warning",
         "type": "color",
@@ -4644,76 +2972,241 @@
         "hex": "#f8ae00",
         "gamut": "p3"
       },
-      "color.warning-text": {
-        "cssVar": "--prism-color-warning-text",
+      "color.info": {
+        "cssVar": "--prism-color-info",
         "type": "color",
-        "value": "oklch(0.83 0.182 80)",
-        "hex": "#ffb920",
+        "value": "oklch(0.7 0.189 235)",
+        "hex": "#00abed",
         "gamut": "p3"
       },
-      "color.warning-surface": {
-        "cssVar": "--prism-color-warning-surface",
+      "color.text": {
+        "cssVar": "--prism-color-text",
         "type": "color",
-        "value": "oklch(0.3 0.063 66)",
-        "hex": "#432604"
+        "value": "oklch(0.985 0.004 255)",
+        "hex": "#f8fafd"
       },
-      "color.danger": {
-        "cssVar": "--prism-color-danger",
+      "color.on-accent": {
+        "cssVar": "--prism-color-on-accent",
         "type": "color",
-        "value": "oklch(0.7 0.24 12)",
-        "hex": "#ff5e7e",
-        "gamut": "p3"
+        "value": "oklch(0.155 0.01 255)",
+        "hex": "#090c10"
+      },
+      "color.on-solid": {
+        "cssVar": "--prism-color-on-solid",
+        "type": "color",
+        "value": "oklch(0.155 0.01 255)",
+        "hex": "#090c10"
+      },
+      "color.text-muted": {
+        "cssVar": "--prism-color-text-muted",
+        "type": "color",
+        "value": "oklch(0.8843 0.0044 254.9714)",
+        "hex": "#d7d9dc"
+      },
+      "color.surface": {
+        "cssVar": "--prism-color-surface",
+        "type": "color",
+        "value": "oklch(0.2091 0.0091 255.0146)",
+        "hex": "#15181c"
+      },
+      "color.surface-hover": {
+        "cssVar": "--prism-color-surface-hover",
+        "type": "color",
+        "value": "oklch(0.2891 0.0081 254.9642)",
+        "hex": "#282b2f"
+      },
+      "color.accent-surface": {
+        "cssVar": "--prism-color-accent-surface",
+        "type": "color",
+        "value": "oklch(0.2891 0.0081 254.9642)",
+        "hex": "#282b2f"
+      },
+      "color.neutral-surface": {
+        "cssVar": "--prism-color-neutral-surface",
+        "type": "color",
+        "value": "oklch(0.2891 0.0081 254.9642)",
+        "hex": "#282b2f"
+      },
+      "color.surface-pressed": {
+        "cssVar": "--prism-color-surface-pressed",
+        "type": "color",
+        "value": "oklch(0.2891 0.0081 254.9642)",
+        "hex": "#282b2f"
+      },
+      "color.border": {
+        "cssVar": "--prism-color-border",
+        "type": "color",
+        "value": "oklch(0.3911 0.0072 254.935)",
+        "hex": "#434649"
+      },
+      "color.border-strong": {
+        "cssVar": "--prism-color-border-strong",
+        "type": "color",
+        "value": "oklch(0.7503 0.0051 254.9441)",
+        "hex": "#acaeb1"
+      },
+      "color.border-popup": {
+        "cssVar": "--prism-color-border-popup",
+        "type": "color",
+        "value": "oklch(0.4697 0.0066 254.9263)",
+        "hex": "#585b5e"
+      },
+      "color.neutral": {
+        "cssVar": "--prism-color-neutral",
+        "type": "color",
+        "value": "oklch(0.8843 0.0044 254.9714)",
+        "hex": "#d7d9dc"
+      },
+      "color.accent-text": {
+        "cssVar": "--prism-color-accent-text",
+        "type": "color",
+        "value": "oklch(0.985 0.004 255)",
+        "hex": "#f8fafd"
       },
       "color.danger-text": {
         "cssVar": "--prism-color-danger-text",
         "type": "color",
-        "value": "oklch(0.83 0.115 12)",
-        "hex": "#ffaeb7",
+        "value": "oklch(0.7538 0.1522 3.3641)",
+        "hex": "#fd82a5"
+      },
+      "color.success-text": {
+        "cssVar": "--prism-color-success-text",
+        "type": "color",
+        "value": "oklch(0.7 0.211 160)",
+        "hex": "#00bb7b",
+        "gamut": "p3"
+      },
+      "color.warning-text": {
+        "cssVar": "--prism-color-warning-text",
+        "type": "color",
+        "value": "oklch(0.8 0.186 78)",
+        "hex": "#f8ae00",
+        "gamut": "p3"
+      },
+      "color.info-text": {
+        "cssVar": "--prism-color-info-text",
+        "type": "color",
+        "value": "oklch(0.7 0.189 235)",
+        "hex": "#00abed",
         "gamut": "p3"
       },
       "color.danger-surface": {
         "cssVar": "--prism-color-danger-surface",
         "type": "color",
-        "value": "oklch(0.3 0.111 12)",
-        "hex": "#58071f"
+        "value": "oklch(0.3016 0.0764 1.0349)",
+        "hex": "#4c1b2c"
+      },
+      "color.success-surface": {
+        "cssVar": "--prism-color-success-surface",
+        "type": "color",
+        "value": "oklch(0.3234 0.0655 162.8861)",
+        "hex": "#073e2a"
+      },
+      "color.warning-surface": {
+        "cssVar": "--prism-color-warning-surface",
+        "type": "color",
+        "value": "oklch(0.3517 0.0641 82.3267)",
+        "hex": "#4b370c"
+      },
+      "color.info-surface": {
+        "cssVar": "--prism-color-info-surface",
+        "type": "color",
+        "value": "oklch(0.3224 0.066 237.6017)",
+        "hex": "#073851"
+      },
+      "color.focus-border": {
+        "cssVar": "--prism-color-focus-border",
+        "type": "color",
+        "value": "oklch(0.7806 0.0049 254.9493)",
+        "hex": "#b5b8bb"
+      },
+      "color.focus-ring": {
+        "cssVar": "--prism-color-focus-ring",
+        "type": "color",
+        "value": "oklch(0.7806 0.0049 254.9493)",
+        "hex": "#b5b8bb"
+      },
+      "color.focus-halo": {
+        "cssVar": "--prism-color-focus-halo",
+        "type": "color",
+        "value": "oklch(0.7806 0.0049 254.9493 / 0.12)",
+        "hex": "#b5b8bb1f"
+      },
+      "color.shadow": {
+        "cssVar": "--prism-color-shadow",
+        "type": "color",
+        "value": "oklch(0 0 0)",
+        "hex": "#000000"
+      },
+      "color.track-shadow": {
+        "cssVar": "--prism-color-track-shadow",
+        "type": "color",
+        "value": "oklch(0 0 0 / 0.3)",
+        "hex": "#0000004d"
+      },
+      "color.shadow-urgent": {
+        "cssVar": "--prism-color-shadow-urgent",
+        "type": "color",
+        "value": "oklch(0.7 0.24 12)",
+        "hex": "#ff5e7e",
+        "gamut": "p3"
+      },
+      "color.danger-surface-subtle": {
+        "cssVar": "--prism-color-danger-surface-subtle",
+        "type": "color",
+        "value": "oklch(0.7 0.24 12 / 0.08)",
+        "hex": "#ff5e7e14",
+        "gamut": "p3"
       },
       "color.on-danger-surface-subtle": {
         "cssVar": "--prism-color-on-danger-surface-subtle",
         "type": "color",
-        "value": "oklch(0.94 0.038 12)",
-        "hex": "#ffe3e6",
-        "gamut": "p3"
+        "value": "oklch(0.7538 0.1522 3.3641)",
+        "hex": "#fd82a5"
       },
       "color.danger-status-text": {
         "cssVar": "--prism-color-danger-status-text",
         "type": "color",
-        "value": "oklch(0.94 0.038 12)",
-        "hex": "#ffe3e6",
+        "value": "oklch(0.7538 0.1522 3.3641)",
+        "hex": "#fd82a5"
+      },
+      "color.danger-border": {
+        "cssVar": "--prism-color-danger-border",
+        "type": "color",
+        "value": "oklch(0.7 0.24 12 / 0.08)",
+        "hex": "#ff5e7e14",
+        "gamut": "p3"
+      },
+      "color.info-border": {
+        "cssVar": "--prism-color-info-border",
+        "type": "color",
+        "value": "oklch(0.7 0.189 235)",
+        "hex": "#00abed",
         "gamut": "p3"
       },
       "color.message-box-tint": {
         "cssVar": "--prism-color-message-box-tint",
         "type": "color",
-        "value": "oklch(0.995 0.002 255 / 0.06)",
-        "hex": "#fcfdff0f"
+        "value": "oklch(0.985 0.004 255 / 0.06)",
+        "hex": "#f8fafd0f"
       },
       "focus.halo": {
         "cssVar": "--prism-focus-halo",
         "type": "color",
-        "value": "oklch(0.75 0.08 255 / 0.12)",
-        "hex": "#8cb1e01f"
+        "value": "oklch(0.7806 0.0049 254.9493 / 0.12)",
+        "hex": "#b5b8bb1f"
       },
       "focus.ring-color": {
         "cssVar": "--prism-focus-ring-color",
         "type": "color",
-        "value": "oklch(0.75 0.08 255 / 0.5)",
-        "hex": "#8cb1e080"
+        "value": "oklch(0.7806 0.0049 254.9493 / 0.5)",
+        "hex": "#b5b8bb80"
       },
       "focus.halo-color": {
         "cssVar": "--prism-focus-halo-color",
         "type": "color",
-        "value": "oklch(0.75 0.08 255 / 0.12)",
-        "hex": "#8cb1e01f"
+        "value": "oklch(0.7806 0.0049 254.9493 / 0.12)",
+        "hex": "#b5b8bb1f"
       },
       "focus.ring-danger-color": {
         "cssVar": "--prism-focus-ring-danger-color",
@@ -4752,22 +3245,22 @@
       "elevation.default": {
         "cssVar": "--prism-elevation-default",
         "type": "shadow",
-        "value": "0 1px 2px oklch(0 0 255 / 0.06), 0 4px 12px -2px oklch(0 0 255 / 0.12)"
+        "value": "0 1px 2px oklch(0 0 0 / 0.06), 0 4px 12px -2px oklch(0 0 0 / 0.12)"
       },
       "elevation.hover": {
         "cssVar": "--prism-elevation-hover",
         "type": "shadow",
-        "value": "0 1px 2px oklch(0 0 255 / 0.08), 0 2px 6px -1px oklch(0 0 255 / 0.16)"
+        "value": "0 1px 2px oklch(0 0 0 / 0.08), 0 2px 6px -1px oklch(0 0 0 / 0.16)"
+      },
+      "elevation.urgent": {
+        "cssVar": "--prism-elevation-urgent",
+        "type": "shadow",
+        "value": "0 1px 2px oklch(0.7 0.24 12 / 0.12), 0 4px 12px -2px oklch(0.7 0.24 12 / 0.24)"
       },
       "elevation.track": {
         "cssVar": "--prism-elevation-track",
         "type": "shadow",
-        "value": "inset 0 0 2px 0 oklch(0 0 255 / 0.3)"
-      },
-      "gradient.mist": {
-        "cssVar": "--prism-gradient-mist",
-        "type": "gradient",
-        "value": "linear-gradient(in oklch 120deg, oklch(0.28 0.08 300), oklch(0.28 0.076 235) 40%, oklch(0.28 0.063 192) 70%, oklch(0.28 0.08 345))"
+        "value": "inset 0 0 2px 0 oklch(0 0 0 / 0.3)"
       }
     }
   }
