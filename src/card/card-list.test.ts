@@ -788,10 +788,19 @@ import { axBusy, axRole, cardListPosition, menuItem } from '../../test/ax.js';
         page,
         `<prism-card id="c"><prism-card-handle slot="header" id="h"></prism-card-handle><prism-card-title slot="header" level="3">X</prism-card-title>b</prism-card>`,
       );
-      await expect(page.locator('#h')).toHaveAttribute(
-        'data-prism-invalid',
-        /draggable/,
-      );
+      expect(
+        await page.locator('#h').evaluate((node) => {
+          const el = node as HTMLElement;
+          return (
+            el.hidden ||
+            getComputedStyle(el).display === 'none' ||
+            !el.checkVisibility()
+          );
+        }),
+      ).toBe(true);
+      expect(
+        await page.locator('#h').getAttribute('data-prism-invalid'),
+      ).toBeNull();
       expect(errors.some((e) => e.includes('only for draggable cards'))).toBe(
         true,
       );
@@ -1137,9 +1146,13 @@ import { axBusy, axRole, cardListPosition, menuItem } from '../../test/ax.js';
       await expect
         .poll(() => status(page))
         .toBe('Move canceled. Alpha is at position 1 of 4.');
-      await expect(page.locator('prism-card[data-prism-dragging]')).toHaveCount(
-        0,
-      );
+      expect(
+        await page
+          .locator('prism-card')
+          .evaluateAll((els) =>
+            els.some((el) => el.matches(':state(dragging)')),
+          ),
+      ).toBe(false);
     });
 
     test('Escape cancels the drag', async ({ page }) => {
@@ -1217,13 +1230,16 @@ import { axBusy, axRole, cardListPosition, menuItem } from '../../test/ax.js';
       // (The press-and-move on Alpha's text selected it; clear that first.)
       await page.evaluate(() => getSelection()?.removeAllRanges());
       // Bravo has no other controls: its body drags it. Its text is not selectable.
-      await expect(page.locator('prism-card[value="B"]')).toHaveAttribute(
-        'data-prism-grabbable',
-        '',
-      );
-      await expect(page.locator('prism-card[value="A"]')).not.toHaveAttribute(
-        'data-prism-grabbable',
-      );
+      expect(
+        await page
+          .locator('prism-card[value="B"]')
+          .evaluate((el) => el.matches(':state(grabbable)')),
+      ).toBe(true);
+      expect(
+        await page
+          .locator('prism-card[value="A"]')
+          .evaluate((el) => el.matches(':state(grabbable)')),
+      ).toBe(false);
       const sel = await page
         .locator('prism-card[value="B"]')
         .evaluate((el) => getComputedStyle(el).userSelect);
@@ -1248,10 +1264,11 @@ import { axBusy, axRole, cardListPosition, menuItem } from '../../test/ax.js';
       await dragTo(page, 'Alpha', t.x + 100, t.y + t.height - 4);
       await page.mouse.up();
       await settle(page, 30);
-      await expect(page.locator('prism-card[value="Alpha"]')).toHaveAttribute(
-        'data-prism-flash',
-        '',
-      );
+      expect(
+        await page
+          .locator('prism-card[value="Alpha"]')
+          .evaluate((el) => el.matches(':state(flash)')),
+      ).toBe(true);
       const anim = await page
         .locator('prism-card[value="Alpha"]')
         .evaluate(
@@ -1266,9 +1283,11 @@ import { axBusy, axRole, cardListPosition, menuItem } from '../../test/ax.js';
       await dragTo(page, 'Alpha', t2.x + 100, t2.y + t2.height - 4);
       await page.mouse.up();
       await settle(page, 60);
-      await expect(
-        page.locator('prism-card[value="Alpha"]'),
-      ).not.toHaveAttribute('data-prism-flash');
+      expect(
+        await page
+          .locator('prism-card[value="Alpha"]')
+          .evaluate((el) => el.matches(':state(flash)')),
+      ).toBe(false);
       expect(await order(page)).toEqual(['Bravo', 'Charlie', 'Alpha', 'Delta']);
     });
 

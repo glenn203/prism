@@ -5,7 +5,10 @@ import type { PrismCardSelect } from './card-select.js';
 import type { PrismCardHandle } from './card-handle.js';
 import {
   applyViolations,
+  assignSlot,
+  defaultSlotNodes,
   devError,
+  isViolationHidden,
   validateFooter,
   validateHeader,
   type CardCapabilities,
@@ -51,6 +54,10 @@ export class CardSlotsController implements ReactiveController {
   hostDisconnected(): void {
     this.#childObserver?.disconnect();
     this.#childObserver = undefined;
+  }
+
+  hostUpdated(): void {
+    if (this.#host.shadowRoot) this.#validate();
   }
 
   updated(changed: Map<PropertyKey, unknown>): void {
@@ -127,11 +134,24 @@ export class CardSlotsController implements ReactiveController {
       : [];
     applyViolations(header, headerViolations);
     applyViolations(footer, validateFooter(footer));
+    this.#assignSlots(header, footer);
     for (const el of [...header, ...footer])
       (el as Partial<{ revalidate(): void }>).revalidate?.();
     this.#syncName(header);
     this.#syncRole();
     this.#syncInteraction();
+  }
+
+  #assignSlots(header: Element[], footer: Element[]): void {
+    const root = this.#host.shadowRoot;
+    const visible = (els: Element[]) =>
+      els.filter((el) => !isViolationHidden(el));
+    assignSlot(root, 'header', visible(header));
+    assignSlot(root, 'footer', visible(footer));
+    assignSlot(root, 'range-flag', this.#slotted('range-flag'));
+    assignSlot(root, 'state', this.#slotted('state'));
+    assignSlot(root, 'content', this.#slotted('content'));
+    assignSlot(root, '', defaultSlotNodes(this.#host));
   }
 
   #syncName(header: Element[]): void {

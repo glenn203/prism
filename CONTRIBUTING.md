@@ -68,9 +68,10 @@ removed in `disconnectedCallback`.
 The host is the author's. A component must not add or overwrite `role`,
 `aria-*`, `data-*`, or `tabindex` on its own host, or attributes such as
 `size` or `slot` on light-DOM children. Use `ElementInternals` and context
-instead. The documented exception is a parent that has to reassign `slot` for
-native grouping (radio and segment); it restores the author's value when the
-child leaves.
+instead. Documented exceptions: a parent that has to reassign `slot` for
+native grouping (radio and segment) restores the author's value when the
+child leaves; a `prism-menu-item` sets `tabIndex = -1` on its host so the
+menu can roving-focus it.
 
 A component must not insert nodes into its own light DOM. Anything it renders
 lives in the shadow root, or in a slot the author fills.

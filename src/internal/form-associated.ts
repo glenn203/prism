@@ -30,8 +30,15 @@ export const FormAssociated = <T extends Constructor<LitElement>>(Base: T) => {
     /** Disables the control. Reflected. */
     @property({ type: Boolean, reflect: true }) disabled = false;
 
-    /** Name used when the owning form is submitted. */
-    @property({ reflect: true }) name = '';
+    /** Name used when the owning form is submitted. Reflected when non-empty. */
+    @property({
+      reflect: true,
+      converter: {
+        fromAttribute: (value: string | null) => value ?? '',
+        toAttribute: (value: string) => (value === '' ? null : value),
+      },
+    })
+    name = '';
 
     #fieldsetDisabled = false;
 

@@ -293,12 +293,12 @@ prism-card-handle::part(base):focus-visible {
       var(--prism-focus-halo);
 }
 /* A card with no other controls drags from anywhere, so its text is not selectable. */
-prism-card[data-prism-grabbable] {
+prism-card:state(grabbable) {
   cursor: grab;
   user-select: none;
 }
 /* The original stays in place, dimmed to 40%. */
-prism-card[data-prism-dragging] {
+prism-card:state(dragging) {
   opacity: 0.4;
 }
 [data-prism-drag-copy] {
@@ -335,7 +335,7 @@ prism-card-list::part(drop-line) {
 prism-card-list::part(drop-dot) {
   background: var(--prism-color-accent);
 }
-prism-card[data-prism-flash]::part(base) {
+prism-card:state(flash)::part(base) {
   animation: prism-card-flash 900ms var(--prism-ease-standard) 1;
 }
 @keyframes prism-card-flash {
@@ -344,7 +344,7 @@ prism-card[data-prism-flash]::part(base) {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  prism-card[data-prism-flash]::part(base) {
+  prism-card:state(flash)::part(base) {
     animation: none;
   }
 }

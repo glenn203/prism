@@ -3,16 +3,21 @@
  * approved parts", "Footer slot: approved parts", "Content-only cards") is the
  * source; this file only encodes it.
  *
- * An unapproved element is NOT rendered (`data-prism-invalid` plus the
- * card CSS `::slotted` rule) and one `console.error` explains why. The
- * content slot is free.
+ * An unapproved element is NOT rendered (left unassigned from the slot)
+ * and one `console.error` explains why. The content slot is free.
  */
 
 import { devError } from '../internal/dev.js';
 
-export const INVALID_ATTR = 'data-prism-invalid';
-
 export { devError };
+
+/** Children hidden by the last `applyViolations` pass. */
+const hiddenViolations = new WeakSet<Element>();
+
+/** @internal True when the card or actions group should not render this child. */
+export function isViolationHidden(el: Element): boolean {
+  return hiddenViolations.has(el);
+}
 
 /** What the card currently allows. Selectable, draggable, and widget cards turn more of these on. */
 export interface CardCapabilities {
@@ -35,7 +40,7 @@ export interface Violation {
 
 export type ActionsPlacement = 'header' | 'footer' | 'content';
 
-/** Marks violating elements, clears marks on the rest, logs once each. */
+/** @internal Records which candidates to leave unassigned, and logs once each. */
 export function applyViolations(
   candidates: Iterable<Element>,
   violations: Violation[],
@@ -44,13 +49,34 @@ export function applyViolations(
   for (const v of violations) if (!bad.has(v.element)) bad.set(v.element, v);
   for (const el of candidates) {
     const v = bad.get(el);
-    if (v && v.hide !== false) {
-      el.setAttribute(INVALID_ATTR, v.message);
-    } else {
-      el.removeAttribute(INVALID_ATTR);
-    }
+    if (v && v.hide !== false) hiddenViolations.add(el);
+    else hiddenViolations.delete(el);
   }
   for (const v of violations) devError(v.element, v.message);
+}
+
+/** @internal Assigns `nodes` to the named slot in `root`, if that slot exists. */
+export function assignSlot(
+  root: ShadowRoot | null | undefined,
+  name: string,
+  nodes: Array<Element | Text>,
+): void {
+  const slot = root?.querySelector(
+    name ? `slot[name="${name}"]` : 'slot:not([name])',
+  );
+  if (slot instanceof HTMLSlotElement) slot.assign(...nodes);
+}
+
+/** @internal Default-slot nodes: elements with no `slot`, plus non-whitespace text. */
+export function defaultSlotNodes(host: Element): Array<Element | Text> {
+  return [...host.childNodes].filter((node): node is Element | Text => {
+    if (node.nodeType === Node.TEXT_NODE)
+      return (node.textContent ?? '').trim() !== '';
+    return (
+      node.nodeType === Node.ELEMENT_NODE &&
+      !(node as Element).hasAttribute('slot')
+    );
+  });
 }
 
 const tag = (el: Element): string => el.localName;

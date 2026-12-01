@@ -332,6 +332,10 @@
             {
               "description": "A zero count that is hidden.",
               "name": "empty"
+            },
+            {
+              "description": "Effective tone (also tone-neutral, tone-info, tone-success, tone-warning, tone-danger).",
+              "name": "tone-accent"
             }
           ],
           "superclass": {
@@ -494,7 +498,7 @@
                 "text": "string"
               },
               "default": "''",
-              "description": "Name used when the owning form is submitted.",
+              "description": "Name used when the owning form is submitted. Reflected when non-empty.",
               "attribute": "name",
               "reflects": true,
               "inheritedFrom": {
@@ -623,7 +627,6 @@
               "default": "'submit'",
               "description": "What the button does in a form.",
               "attribute": "type",
-              "reflects": true,
               "inheritedFrom": {
                 "name": "ButtonBase",
                 "module": "src/internal/button-base.ts"
@@ -752,7 +755,7 @@
                 "text": "string"
               },
               "default": "''",
-              "description": "Name used when the owning form is submitted.",
+              "description": "Name used when the owning form is submitted. Reflected when non-empty.",
               "fieldName": "name",
               "inheritedFrom": {
                 "name": "FormAssociated",
@@ -854,6 +857,15 @@
             }
           ],
           "members": [
+            {
+              "kind": "field",
+              "name": "shadowRootOptions",
+              "type": {
+                "text": "ShadowRootInit"
+              },
+              "static": true,
+              "default": "{ ...LitElement.shadowRootOptions, slotAssignment: 'manual', }"
+            },
             {
               "kind": "field",
               "name": "narrow",
@@ -3669,6 +3681,15 @@
               }
             },
             {
+              "kind": "method",
+              "name": "hostUpdated",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
               "kind": "field",
               "name": "schedule"
             },
@@ -3731,6 +3752,30 @@
             },
             {
               "kind": "method",
+              "name": "#assignSlots",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "header",
+                  "type": {
+                    "text": "Element[]"
+                  }
+                },
+                {
+                  "name": "footer",
+                  "type": {
+                    "text": "Element[]"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
               "name": "#syncName",
               "privacy": "private",
               "return": {
@@ -3785,38 +3830,6 @@
       "kind": "javascript-module",
       "path": "src/card/card-slots.ts",
       "declarations": [
-        {
-          "kind": "variable",
-          "name": "INVALID_ATTR",
-          "type": {
-            "text": "string"
-          },
-          "default": "'data-prism-invalid'"
-        },
-        {
-          "kind": "function",
-          "name": "applyViolations",
-          "return": {
-            "type": {
-              "text": "void"
-            }
-          },
-          "parameters": [
-            {
-              "name": "candidates",
-              "type": {
-                "text": "Iterable<Element>"
-              }
-            },
-            {
-              "name": "violations",
-              "type": {
-                "text": "Violation[]"
-              }
-            }
-          ],
-          "description": "Marks violating elements, clears marks on the rest, logs once each."
-        },
         {
           "kind": "function",
           "name": "validateHeader",
@@ -3899,25 +3912,9 @@
       "exports": [
         {
           "kind": "js",
-          "name": "INVALID_ATTR",
-          "declaration": {
-            "name": "INVALID_ATTR",
-            "module": "src/card/card-slots.ts"
-          }
-        },
-        {
-          "kind": "js",
           "name": "devError",
           "declaration": {
             "name": "devError",
-            "module": "src/card/card-slots.ts"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "applyViolations",
-          "declaration": {
-            "name": "applyViolations",
             "module": "src/card/card-slots.ts"
           }
         },
@@ -4052,7 +4049,7 @@
           "type": {
             "text": "array"
           },
-          "default": "[ shadowControlTheme, css` :host { /* Not in tokens/*.json: card padding is space-4 (16px) at default density, 12px compact, 20px comfortable. Built from the existing density pad units (compact 1, default 2, comfortable 3). */ --_pad: calc( var(--prism-unit, 0.25rem) * (var(--prism-density-pad-units, 2) + 2) ); /* Icon buttons and menus without a size follow this context (32px at default density, 24px compact, 40px comfortable; WCAG 2.5.8). */ --_prism-control-size: sm; --_prism-context-control-height: var(--prism-control-height-sm, 2rem); display: block; position: relative; box-sizing: border-box; min-inline-size: 0; } :host([hidden]) { display: none; } [part='base'] { box-sizing: border-box; display: flex; flex-direction: column; block-size: 100%; min-inline-size: 0; padding: var(--_pad); } [part='header'] { /* start items | title | tag | spacer | actions. The title column is max-content so a Tag sits right after the title text. */ display: grid; grid-template-columns: auto auto auto minmax(0, max-content) auto minmax(0, 1fr) auto; align-items: start; margin-block-end: var(--prism-space-3, 0.75rem); } [part='header'][hidden], [part='footer'][hidden] { display: none; } [part='header'] ::slotted(prism-card-handle) { grid-column: 1; grid-row: 1; margin-inline-end: var(--prism-space-2, 0.5rem); } /* Centre the 32px handle on the title's first line. */ [part='header'] ::slotted(prism-card-handle) { margin-block: calc( (var(--prism-font-line-height-20, 1.25rem) - 2rem) / 2 ); } [part='header'] ::slotted(prism-card-handle[menu]) { margin-block: calc( ( var(--prism-font-line-height-20, 1.25rem) - var( --prism-control-height-sm, 2rem ) ) / 2 ); } [part='header'] ::slotted(prism-card-select) { grid-column: 2; grid-row: 1; margin-inline-end: var(--prism-space-2, 0.5rem); } /* An avatar is taller than a line: it spans the title and description. */ [part='header'] ::slotted(prism-avatar) { grid-column: 3; grid-row: 1 / span 2; align-self: start; margin-inline-end: var(--prism-space-2, 0.5rem); } [part='header'] ::slotted(prism-icon), [part='header'] ::slotted([data-prism-card-icon]) { grid-column: 3; grid-row: 1; margin-inline-end: var(--prism-space-2, 0.5rem); /* Centre a 16px icon on the title's first line. */ margin-block-start: calc( (var(--prism-font-line-height-20, 1.25rem) - 1rem) / 2 ); } [part='header'] ::slotted(prism-card-title) { grid-column: 4; grid-row: 1; } [part='header'] ::slotted(prism-card-description) { grid-column: 4 / 7; grid-row: 2; } [part='header'] ::slotted(prism-tag), [part='header'] ::slotted(prism-badge) { grid-column: 5; grid-row: 1; margin-inline-start: var(--prism-space-2, 0.5rem); } [part='header'] ::slotted(prism-card-actions) { grid-column: 7; grid-row: 1 / span 2; margin-inline-start: var(--prism-space-2, 0.5rem); /* Centre a small icon button on the title's first line (20px). The button's hover fill may extend into the card padding, not over text. */ margin-block: calc( ( var(--prism-font-line-height-20, 1.25rem) - var( --prism-control-height-sm, 2rem ) ) / 2 ); } /* Widget range line, under the description (row 3, title column). */ [part='range'] { grid-column: 4 / 7; grid-row: 3; display: flex; flex-wrap: wrap; gap: var(--prism-space-2, 0.5rem); align-items: baseline; font-family: var(--prism-font-family-sans, system-ui, sans-serif); font-size: var(--prism-text-supporting-font-size, 0.75rem); line-height: var(--prism-font-line-height-20, 1.25rem); } [part='range'][hidden] { display: none; } [part='content'][hidden] { display: none; } :host(:state(collapsed)) [part='header'] { margin-block-end: 0; } [part='status'] { display: block; position: absolute; inline-size: 1px; block-size: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } /* States stay inside the card: only the content is replaced. */ [data-prism-card-state] { display: flex; flex-direction: column; align-items: flex-start; gap: var(--prism-space-2, 0.5rem); color: var(--prism-color-text, inherit); } [data-prism-card-state] p { margin: 0; } [part='content'] { flex: 1 1 auto; min-inline-size: 0; display: flex; flex-direction: column; } [part='footer'] { display: flex; flex-wrap: wrap; align-items: center; gap: var(--prism-space-2, 0.5rem); margin-block-start: var(--prism-space-3, 0.75rem); } [part='footer'] ::slotted(prism-card-meta) { flex: 1 1 0; min-inline-size: 0; } [part='footer'] ::slotted(prism-card-actions) { margin-inline-start: auto; } /* A violation is never rendered (see card-slots.ts). */ ::slotted([data-prism-invalid]) { /* stylelint-disable-next-line declaration-no-important -- the only rule that beats author display on a slotted node */ display: none !important; } /* Narrow: everything stacks, actions stay at the end. */ :host(:state(narrow)) [part='footer'] { flex-direction: column; align-items: stretch; } :host(:state(narrow)) [part='footer'] ::slotted(prism-card-actions) { align-self: flex-end; } /* ---- Interactive cards (clickable, choice, collection) ---- */ /* Stretched link: the title's ::after covers the card (see card-title). Other controls sit above that layer and keep their own click areas. */ ::slotted( :is( a, button, input, select, textarea, prism-button, prism-icon-button, prism-menu, prism-card-actions, prism-card-select, prism-card-handle ) ) { position: relative; z-index: 1; } :host([type='clickable']) [part='base'], :host([type='selectable'][kind='choice']) [part='base'] { cursor: pointer; } :host(:state(disabled)) [part='base'] { cursor: default; } /* Only a clickable or choice card tints on hover or press. Every other card keeps the shared state layer for its selected look only (a selected card still goes 11% to 15% on hover, as the card spec says). */ :host(:not([type='clickable'], [type='selectable'][kind='choice'])) [part='base'] { --_prism-ov-hover: transparent; --_prism-ov-pressed: transparent; } `, css` /* Theme document selectors cannot reach a tag in this shadow. */ [part='range'] prism-tag::part(base) { --_bg: var(--_tone-low-bg); --_on: var(--_tone-low-fg); background-color: var(--_bg); color: var(--_on); outline: 2px solid transparent; outline-offset: var(--prism-focus-ring-offset, 2px); } `, stateLayer(\"[part='base']\"), css` /* After the state layer so these beat its hover/pressed rules without !important. No card tint while the pointer is over a nested control. */ :host(:not(:state(disabled))) [part='base'][data-prism-nested], :host(:not(:state(disabled))) [part='base'][data-prism-nested]:hover, :host(:not(:state(disabled))) [part='base'][data-prism-nested]:active { --_prism-state-overlay: transparent; } :host(:state(selected):not(:state(disabled))) [part='base'][data-prism-nested], :host(:state(selected):not(:state(disabled))) [part='base'][data-prism-nested]:hover, :host(:state(selected):not(:state(disabled))) [part='base'][data-prism-nested]:active { --_prism-state-overlay: var(--_prism-ov-selected); } `, ]"
+          "default": "[ shadowControlTheme, css` :host { /* Not in tokens/*.json: card padding is space-4 (16px) at default density, 12px compact, 20px comfortable. Built from the existing density pad units (compact 1, default 2, comfortable 3). */ --_pad: calc( var(--prism-unit, 0.25rem) * (var(--prism-density-pad-units, 2) + 2) ); /* Icon buttons and menus without a size follow this context (32px at default density, 24px compact, 40px comfortable; WCAG 2.5.8). */ --_prism-control-size: sm; --_prism-context-control-height: var(--prism-control-height-sm, 2rem); display: block; position: relative; box-sizing: border-box; min-inline-size: 0; } :host([hidden]) { display: none; } [part='base'] { box-sizing: border-box; display: flex; flex-direction: column; block-size: 100%; min-inline-size: 0; padding: var(--_pad); } [part='header'] { /* start items | title | tag | spacer | actions. The title column is max-content so a Tag sits right after the title text. */ display: grid; grid-template-columns: auto auto auto minmax(0, max-content) auto minmax(0, 1fr) auto; align-items: start; margin-block-end: var(--prism-space-3, 0.75rem); } [part='header'][hidden], [part='footer'][hidden] { display: none; } [part='header'] ::slotted(prism-card-handle) { grid-column: 1; grid-row: 1; margin-inline-end: var(--prism-space-2, 0.5rem); } /* Centre the 32px handle on the title's first line. */ [part='header'] ::slotted(prism-card-handle) { margin-block: calc( (var(--prism-font-line-height-20, 1.25rem) - 2rem) / 2 ); } [part='header'] ::slotted(prism-card-handle[menu]) { margin-block: calc( ( var(--prism-font-line-height-20, 1.25rem) - var( --prism-control-height-sm, 2rem ) ) / 2 ); } [part='header'] ::slotted(prism-card-select) { grid-column: 2; grid-row: 1; margin-inline-end: var(--prism-space-2, 0.5rem); } /* An avatar is taller than a line: it spans the title and description. */ [part='header'] ::slotted(prism-avatar) { grid-column: 3; grid-row: 1 / span 2; align-self: start; margin-inline-end: var(--prism-space-2, 0.5rem); } [part='header'] ::slotted(prism-icon), [part='header'] ::slotted([data-prism-card-icon]) { grid-column: 3; grid-row: 1; margin-inline-end: var(--prism-space-2, 0.5rem); /* Centre a 16px icon on the title's first line. */ margin-block-start: calc( (var(--prism-font-line-height-20, 1.25rem) - 1rem) / 2 ); } [part='header'] ::slotted(prism-card-title) { grid-column: 4; grid-row: 1; } [part='header'] ::slotted(prism-card-description) { grid-column: 4 / 7; grid-row: 2; } [part='header'] ::slotted(prism-tag), [part='header'] ::slotted(prism-badge) { grid-column: 5; grid-row: 1; margin-inline-start: var(--prism-space-2, 0.5rem); } [part='header'] ::slotted(prism-card-actions) { grid-column: 7; grid-row: 1 / span 2; margin-inline-start: var(--prism-space-2, 0.5rem); /* Centre a small icon button on the title's first line (20px). The button's hover fill may extend into the card padding, not over text. */ margin-block: calc( ( var(--prism-font-line-height-20, 1.25rem) - var( --prism-control-height-sm, 2rem ) ) / 2 ); } /* Widget range line, under the description (row 3, title column). */ [part='range'] { grid-column: 4 / 7; grid-row: 3; display: flex; flex-wrap: wrap; gap: var(--prism-space-2, 0.5rem); align-items: baseline; font-family: var(--prism-font-family-sans, system-ui, sans-serif); font-size: var(--prism-text-supporting-font-size, 0.75rem); line-height: var(--prism-font-line-height-20, 1.25rem); } [part='range'][hidden] { display: none; } [part='content'][hidden] { display: none; } :host(:state(collapsed)) [part='header'] { margin-block-end: 0; } [part='status'] { display: block; position: absolute; inline-size: 1px; block-size: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } /* States stay inside the card: only the content is replaced. */ [data-prism-card-state] { display: flex; flex-direction: column; align-items: flex-start; gap: var(--prism-space-2, 0.5rem); color: var(--prism-color-text, inherit); } [data-prism-card-state] p { margin: 0; } [part='content'] { flex: 1 1 auto; min-inline-size: 0; display: flex; flex-direction: column; } [part='footer'] { display: flex; flex-wrap: wrap; align-items: center; gap: var(--prism-space-2, 0.5rem); margin-block-start: var(--prism-space-3, 0.75rem); } [part='footer'] ::slotted(prism-card-meta) { flex: 1 1 0; min-inline-size: 0; } [part='footer'] ::slotted(prism-card-actions) { margin-inline-start: auto; } /* Narrow: everything stacks, actions stay at the end. */ :host(:state(narrow)) [part='footer'] { flex-direction: column; align-items: stretch; } :host(:state(narrow)) [part='footer'] ::slotted(prism-card-actions) { align-self: flex-end; } /* ---- Interactive cards (clickable, choice, collection) ---- */ /* Stretched link: the title's ::after covers the card (see card-title). Other controls sit above that layer and keep their own click areas. */ ::slotted( :is( a, button, input, select, textarea, prism-button, prism-icon-button, prism-menu, prism-card-actions, prism-card-select, prism-card-handle ) ) { position: relative; z-index: 1; } :host([type='clickable']) [part='base'], :host([type='selectable'][kind='choice']) [part='base'] { cursor: pointer; } :host(:state(disabled)) [part='base'] { cursor: default; } /* Only a clickable or choice card tints on hover or press. Every other card keeps the shared state layer for its selected look only (a selected card still goes 11% to 15% on hover, as the card spec says). */ :host(:not([type='clickable'], [type='selectable'][kind='choice'])) [part='base'] { --_prism-ov-hover: transparent; --_prism-ov-pressed: transparent; } `, css` /* Theme document selectors cannot reach a tag in this shadow. */ [part='range'] prism-tag::part(base) { --_bg: var(--_tone-low-bg); --_on: var(--_tone-low-fg); background-color: var(--_bg); color: var(--_on); outline: 2px solid transparent; outline-offset: var(--prism-focus-ring-offset, 2px); } `, stateLayer(\"[part='base']\"), css` /* After the state layer so these beat its hover/pressed rules without !important. No card tint while the pointer is over a nested control. */ :host(:not(:state(disabled))) [part='base'][data-prism-nested], :host(:not(:state(disabled))) [part='base'][data-prism-nested]:hover, :host(:not(:state(disabled))) [part='base'][data-prism-nested]:active { --_prism-state-overlay: transparent; } :host(:state(selected):not(:state(disabled))) [part='base'][data-prism-nested], :host(:state(selected):not(:state(disabled))) [part='base'][data-prism-nested]:hover, :host(:state(selected):not(:state(disabled))) [part='base'][data-prism-nested]:active { --_prism-state-overlay: var(--_prism-ov-selected); } `, ]"
         }
       ],
       "exports": [
@@ -4275,6 +4272,15 @@
             }
           ],
           "members": [
+            {
+              "kind": "field",
+              "name": "shadowRootOptions",
+              "type": {
+                "text": "ShadowRootInit"
+              },
+              "static": true,
+              "default": "{ ...LitElement.shadowRootOptions, slotAssignment: 'manual', }"
+            },
             {
               "kind": "field",
               "name": "type",
@@ -4716,6 +4722,18 @@
             {
               "description": "A widget with its own time range.",
               "name": "range-overridden"
+            },
+            {
+              "description": "The card body can start a reorder drag.",
+              "name": "grabbable"
+            },
+            {
+              "description": "The card is the current reorder drag source.",
+              "name": "dragging"
+            },
+            {
+              "description": "The card just landed after a move.",
+              "name": "flash"
             }
           ],
           "superclass": {
@@ -5895,7 +5913,7 @@
                 "text": "string"
               },
               "default": "''",
-              "description": "Name used when the owning form is submitted.",
+              "description": "Name used when the owning form is submitted. Reflected when non-empty.",
               "attribute": "name",
               "reflects": true,
               "inheritedFrom": {
@@ -6085,7 +6103,7 @@
                 "text": "string"
               },
               "default": "''",
-              "description": "Name used when the owning form is submitted.",
+              "description": "Name used when the owning form is submitted. Reflected when non-empty.",
               "fieldName": "name",
               "inheritedFrom": {
                 "name": "FormAssociated",
@@ -6338,7 +6356,6 @@
               "default": "'button'",
               "description": "What the button does in a form. Defaults to `button` so an icon button\ndoes not submit unless you ask.",
               "attribute": "type",
-              "reflects": true,
               "inheritedFrom": {
                 "name": "ButtonBase",
                 "module": "src/internal/button-base.ts"
@@ -6424,7 +6441,7 @@
                 "text": "string"
               },
               "default": "''",
-              "description": "Name used when the owning form is submitted.",
+              "description": "Name used when the owning form is submitted. Reflected when non-empty.",
               "attribute": "name",
               "reflects": true,
               "inheritedFrom": {
@@ -6682,7 +6699,7 @@
                 "text": "string"
               },
               "default": "''",
-              "description": "Name used when the owning form is submitted.",
+              "description": "Name used when the owning form is submitted. Reflected when non-empty.",
               "fieldName": "name",
               "inheritedFrom": {
                 "name": "FormAssociated",
@@ -7673,7 +7690,7 @@
                 "text": "string"
               },
               "default": "''",
-              "description": "Name used when the owning form is submitted.",
+              "description": "Name used when the owning form is submitted. Reflected when non-empty.",
               "attribute": "name",
               "reflects": true
             },
@@ -7759,7 +7776,7 @@
                 "text": "string"
               },
               "default": "''",
-              "description": "Name used when the owning form is submitted.",
+              "description": "Name used when the owning form is submitted. Reflected when non-empty.",
               "fieldName": "name"
             }
           ],
@@ -9773,7 +9790,25 @@
               }
             }
           ],
-          "description": "Tone palette for Tag, Badge and Progress. Component-private `--_tone-*`\nproperties that read the colour roles in tokens (neutral, accent, info,\nsuccess, warning, danger), so every tone follows the active theme, light or\ndark. The hex after each role is its light sRGB value, used when the token\nstylesheet is not loaded. test/tokens.test.mjs reads this file and checks\nthe fallbacks and every pair, in both themes, on sRGB and Display P3:\nlow text >= 4.5:1 on its tint and on the page, high text >= 4.5:1 on its\nfill, fills >= 3:1 on the page and on the progress track.\n\n  low  = tint fill with coloured text (the default emphasis)\n  high = solid fill with its on-colour text\n\n`attr` is the host attribute that carries the tone. The theme reads the four\nproperties (`--_tone-low-bg`, `--_tone-low-fg`, `--_tone-high-bg`,\n`--_tone-high-fg`) from the host."
+          "description": "`attr` is the host attribute that carries the tone. The theme reads the four\nproperties (`--_tone-low-bg`, `--_tone-low-fg`, `--_tone-high-bg`,\n`--_tone-high-fg`) from the host."
+        },
+        {
+          "kind": "function",
+          "name": "toneStatePalette",
+          "return": {
+            "type": {
+              "text": "CSSResult"
+            }
+          },
+          "description": "Same palette, keyed by `:state(tone-*)` so a host need not write an attribute."
+        },
+        {
+          "kind": "variable",
+          "name": "TONE_VALUES",
+          "type": {
+            "text": "[\n  'neutral',\n  'accent',\n  'danger',\n  'info',\n  'success',\n  'warning',\n]"
+          },
+          "default": "[ 'neutral', 'accent', 'danger', 'info', 'success', 'warning', ]"
         }
       ],
       "exports": [
@@ -9782,6 +9817,22 @@
           "name": "tonePalette",
           "declaration": {
             "name": "tonePalette",
+            "module": "src/internal/tones.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "toneStatePalette",
+          "declaration": {
+            "name": "toneStatePalette",
+            "module": "src/internal/tones.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "TONE_VALUES",
+          "declaration": {
+            "name": "TONE_VALUES",
             "module": "src/internal/tones.ts"
           }
         }
@@ -11131,7 +11182,7 @@
                 "text": "string"
               },
               "default": "''",
-              "description": "Name used when the owning form is submitted.",
+              "description": "Name used when the owning form is submitted. Reflected when non-empty.",
               "attribute": "name",
               "reflects": true,
               "inheritedFrom": {
@@ -11735,7 +11786,7 @@
                 "text": "string"
               },
               "default": "''",
-              "description": "Name used when the owning form is submitted.",
+              "description": "Name used when the owning form is submitted. Reflected when non-empty.",
               "fieldName": "name",
               "inheritedFrom": {
                 "name": "TextControl",
@@ -12335,7 +12386,7 @@
                 "text": "string"
               },
               "default": "''",
-              "description": "Name used when the owning form is submitted.",
+              "description": "Name used when the owning form is submitted. Reflected when non-empty.",
               "attribute": "name",
               "reflects": true,
               "inheritedFrom": {
@@ -12954,7 +13005,7 @@
                 "text": "string"
               },
               "default": "''",
-              "description": "Name used when the owning form is submitted.",
+              "description": "Name used when the owning form is submitted. Reflected when non-empty.",
               "fieldName": "name",
               "inheritedFrom": {
                 "name": "TextControl",
@@ -14068,7 +14119,7 @@
                 "text": "string"
               },
               "default": "''",
-              "description": "Name used when the owning form is submitted.",
+              "description": "Name used when the owning form is submitted. Reflected when non-empty.",
               "attribute": "name",
               "reflects": true,
               "inheritedFrom": {
@@ -14240,7 +14291,7 @@
                 "text": "string"
               },
               "default": "''",
-              "description": "Name used when the owning form is submitted.",
+              "description": "Name used when the owning form is submitted. Reflected when non-empty.",
               "fieldName": "name",
               "inheritedFrom": {
                 "name": "FormAssociated",
@@ -15180,7 +15231,7 @@
                 "text": "string"
               },
               "default": "''",
-              "description": "Name used when the owning form is submitted.",
+              "description": "Name used when the owning form is submitted. Reflected when non-empty.",
               "attribute": "name",
               "reflects": true,
               "inheritedFrom": {
@@ -15814,7 +15865,7 @@
                 "text": "string"
               },
               "default": "''",
-              "description": "Name used when the owning form is submitted.",
+              "description": "Name used when the owning form is submitted. Reflected when non-empty.",
               "fieldName": "name",
               "inheritedFrom": {
                 "name": "TextControl",
@@ -17098,7 +17149,7 @@
                 "text": "string"
               },
               "default": "''",
-              "description": "Name used when the owning form is submitted.",
+              "description": "Name used when the owning form is submitted. Reflected when non-empty.",
               "attribute": "name",
               "reflects": true,
               "inheritedFrom": {
@@ -17279,7 +17330,7 @@
                 "text": "string"
               },
               "default": "''",
-              "description": "Name used when the owning form is submitted.",
+              "description": "Name used when the owning form is submitted. Reflected when non-empty.",
               "fieldName": "name",
               "inheritedFrom": {
                 "name": "FormAssociated",
@@ -17900,7 +17951,7 @@
                 "text": "string"
               },
               "default": "''",
-              "description": "Name used when the owning form is submitted.",
+              "description": "Name used when the owning form is submitted. Reflected when non-empty.",
               "attribute": "name",
               "reflects": true,
               "inheritedFrom": {
@@ -18067,7 +18118,7 @@
                 "text": "string"
               },
               "default": "''",
-              "description": "Name used when the owning form is submitted.",
+              "description": "Name used when the owning form is submitted. Reflected when non-empty.",
               "fieldName": "name",
               "inheritedFrom": {
                 "name": "FormAssociated",
@@ -18630,7 +18681,7 @@
                 "text": "string"
               },
               "default": "''",
-              "description": "Name used when the owning form is submitted.",
+              "description": "Name used when the owning form is submitted. Reflected when non-empty.",
               "attribute": "name",
               "reflects": true,
               "inheritedFrom": {
@@ -18817,7 +18868,7 @@
                 "text": "string"
               },
               "default": "''",
-              "description": "Name used when the owning form is submitted.",
+              "description": "Name used when the owning form is submitted. Reflected when non-empty.",
               "fieldName": "name",
               "inheritedFrom": {
                 "name": "FormAssociated",
@@ -20065,7 +20116,7 @@
                 "text": "string"
               },
               "default": "''",
-              "description": "Name used when the owning form is submitted.",
+              "description": "Name used when the owning form is submitted. Reflected when non-empty.",
               "attribute": "name",
               "reflects": true,
               "inheritedFrom": {
@@ -20688,7 +20739,7 @@
                 "text": "string"
               },
               "default": "''",
-              "description": "Name used when the owning form is submitted.",
+              "description": "Name used when the owning form is submitted. Reflected when non-empty.",
               "fieldName": "name",
               "inheritedFrom": {
                 "name": "TextControl",
@@ -21052,7 +21103,7 @@
                 "text": "string"
               },
               "default": "''",
-              "description": "Name used when the owning form is submitted.",
+              "description": "Name used when the owning form is submitted. Reflected when non-empty.",
               "fieldName": "name",
               "inheritedFrom": {
                 "name": "TextControl",
@@ -21747,7 +21798,7 @@
                 "text": "string"
               },
               "default": "''",
-              "description": "Name used when the owning form is submitted.",
+              "description": "Name used when the owning form is submitted. Reflected when non-empty.",
               "attribute": "name",
               "reflects": true,
               "inheritedFrom": {
@@ -22955,7 +23006,7 @@
                 "text": "string"
               },
               "default": "''",
-              "description": "Name used when the owning form is submitted.",
+              "description": "Name used when the owning form is submitted. Reflected when non-empty.",
               "attribute": "name",
               "reflects": true,
               "inheritedFrom": {
@@ -23617,7 +23668,7 @@
                 "text": "string"
               },
               "default": "''",
-              "description": "Name used when the owning form is submitted.",
+              "description": "Name used when the owning form is submitted. Reflected when non-empty.",
               "fieldName": "name",
               "inheritedFrom": {
                 "name": "TextControl",

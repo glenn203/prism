@@ -149,7 +149,7 @@ inert disabled look.
 
 `header` and `footer` accept only approved parts (`card-slots.ts` is the one
 place that lists them). An unapproved element is **not rendered**
-(`data-prism-invalid` + `display: none`) and one `console.error` says why.
+(it is left unassigned from the slot) and one `console.error` says why.
 `content` is free. Header: one CardTitle (required), one CardDescription, one
 icon or avatar, one Tag or Badge, a drag handle and a selection control when those are in use, and one CardActions with at most two ghost icon buttons or an
 overflow menu. **No text buttons in the header.** Footer: one CardMeta and one

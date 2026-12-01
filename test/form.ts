@@ -13,6 +13,7 @@ export interface FormContractSpec {
 }
 
 interface Control extends HTMLElement {
+  name: string;
   value: string;
   checked: boolean;
   readonly isDisabled: boolean;
@@ -95,6 +96,30 @@ export function formContract(spec: FormContractSpec): void {
       );
       expect(await c.evaluate((el: Control) => el.checkValidity())).toBe(true);
       expect(await page.evaluate(data)).toEqual({ n: value });
+    });
+
+    test('a name set as a property is submitted', async ({ page }) => {
+      await mount(
+        page,
+        `<form><${tag} id="c" label="Field">${inner}</${tag}></form>`,
+      );
+      const c = page.locator('#c');
+      await c.evaluate(
+        async (el: Control, [how, v]) => {
+          el.name = 'q';
+          if (how === 'checked') el.checked = true;
+          else el.value = v;
+          await el.updateComplete;
+        },
+        [set, value] as const,
+      );
+      expect(await page.evaluate(data)).toEqual({ q: value });
+      await c.evaluate(async (el: Control) => {
+        el.name = '';
+        await el.updateComplete;
+      });
+      expect(await c.evaluate((el) => el.hasAttribute('name'))).toBe(false);
+      expect(await page.evaluate(data)).toEqual({});
     });
 
     test('reset returns to the default; restore brings the state back', async ({

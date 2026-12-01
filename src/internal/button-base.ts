@@ -20,7 +20,7 @@ export abstract class ButtonBase extends FormAssociated(LitElement) {
   @property({ reflect: true }) size?: 'sm' | 'md' | 'lg';
 
   /** What the button does in a form. */
-  @property({ reflect: true }) type: 'button' | 'submit' | 'reset' = 'submit';
+  @property() type: 'button' | 'submit' | 'reset' = 'submit';
 
   /** Value submitted with the form when this button submits it. */
   @property() value = '';
