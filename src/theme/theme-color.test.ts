@@ -330,9 +330,9 @@ import { needsBaseSelect } from '../../test/select.js';
   };
   const MARKUP = `
     <prism-button id="solid" type="button">Save</prism-button>
-    <prism-button id="outline" variant="outline" type="button">Cancel</prism-button>
+    <prism-button id="outline" variant="outline" intent="neutral" type="button">Cancel</prism-button>
     <prism-button id="off" type="button" disabled>Off</prism-button>
-    <prism-button id="off-outline" variant="outline" type="button" disabled>Off</prism-button>
+    <prism-button id="off-outline" variant="outline" intent="neutral" type="button" disabled>Off</prism-button>
     <prism-password-input label="Password" value="pw"></prism-password-input>
     <prism-test-row id="row">Row</prism-test-row>
     <prism-test-row id="row-sel" selected>Selected row</prism-test-row>
@@ -414,7 +414,7 @@ import { needsBaseSelect } from '../../test/select.js';
     await setup(page);
     const o = page.locator('#outline');
     const border = await partStyle(o, 'base', 'border-top-color');
-    expect(border).toBe(await probe(page, 'var(--prism-color-border-strong)'));
+    expect(border).toBe(await probe(page, 'var(--prism-color-neutral)'));
     expect(await partStyle(o, 'base', 'background-color')).toBe(
       'rgba(0, 0, 0, 0)',
     );
