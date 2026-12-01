@@ -188,8 +188,7 @@ export class ReorderDrag {
     copy.style.top = '0';
     copy.style.pointerEvents = 'none';
     copy.style.zIndex = '2147483000';
-    // A-6: the drag copy is a temporary node on the page, not in this
-    // component's shadow.
+    // eslint-disable-next-line no-restricted-syntax -- A-6: the drag copy is a temporary node on the page, not in this component's shadow.
     document.body.append(copy);
     this.#copy = copy;
     this.#track();

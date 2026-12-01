@@ -402,7 +402,16 @@ test('the light mid-solid darken does not apply inside a nested dark theme', asy
       base.setAttribute('data-prism-pressed', '');
       return getComputedStyle(base).getPropertyValue('--_prism-ov-pressed');
     });
-  const light = await overlay('light');
-  const nested = await overlay('nested');
-  expect(light.trim()).not.toBe(nested.trim());
+  const compact = (s: string) =>
+    s.replace(/\s+/g, ' ').trim().replaceAll('( ', '(').replaceAll(' )', ')');
+  const light = compact(await overlay('light'));
+  const nested = compact(await overlay('nested'));
+  expect(light).toBe('color-mix(in srgb, CanvasText 12%, transparent)');
+  const on = compact(
+    await page.locator('#nested').evaluate((node) => {
+      const base = node.shadowRoot!.querySelector('[part=base]') as HTMLElement;
+      return getComputedStyle(base).getPropertyValue('--_on');
+    }),
+  );
+  expect(nested).toBe(`color-mix(in srgb, ${on} 12%, transparent)`);
 });

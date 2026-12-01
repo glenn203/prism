@@ -152,6 +152,10 @@ function resolveMix(v, mode, seen, theme) {
 // ---------- Emit CSS ----------
 const isLiteral = (t) =>
   t.type === 'color' && typeof t.value === 'string' && /^oklch\(/.test(t.value);
+const GRADIENT_TEST =
+  '(background-image: linear-gradient(in oklch, red, blue))';
+const isGradient = (t) => t.type === 'gradient';
+const noInterp = (s) => s.replaceAll('in oklch ', '');
 const indent2 = (str) =>
   str
     .split('\n')
@@ -212,6 +216,7 @@ const themed = fixed.filter((t) => dependsOnDark(t));
 const vivid = fixed.filter((t) => isLiteral(t) && !inSrgb(t.value));
 const baseCss = (t) => {
   if (isLiteral(t) && !inSrgb(t.value)) return mapToGamut(t.value);
+  if (isGradient(t)) return noInterp(toCss(t));
   return toCss(t);
 };
 
@@ -224,6 +229,16 @@ if (vivid.length) {
   css += block(
     ':root',
     vivid.map((t) => `${cssName(t.path.join('.'))}: ${t.value}`),
+    '  ',
+  );
+  css += `}\n`;
+}
+const gradients = fixed.filter(isGradient);
+if (gradients.length) {
+  css += `\n/* Interpolate gradients in oklch where supported. */\n@supports ${GRADIENT_TEST} {\n`;
+  css += block(
+    ':root',
+    gradients.map((t) => `${cssName(t.path.join('.'))}: ${toCss(t)}`),
     '  ',
   );
   css += `}\n`;
@@ -256,10 +271,28 @@ for (const ctx of ctxs) {
     block(ctx.sel, [
       `color-scheme: ${ctx.scheme}`,
       ...themed.map(
-        (t) => `${cssName(t.path.join('.'))}: ${toCss(t, ctx.theme)}`,
+        (t) =>
+          `${cssName(t.path.join('.'))}: ${isGradient(t) ? noInterp(toCss(t, ctx.theme)) : toCss(t, ctx.theme)}`,
       ),
     ]),
   );
+}
+const themedGradients = themed.filter(isGradient);
+if (themedGradients.length) {
+  css += `\n@supports ${GRADIENT_TEST} {\n`;
+  for (const ctx of ctxs)
+    css += indent2(
+      wrap(
+        ctx,
+        block(
+          ctx.sel,
+          themedGradients.map(
+            (t) => `${cssName(t.path.join('.'))}: ${toCss(t, ctx.theme)}`,
+          ),
+        ),
+      ),
+    );
+  css += `}\n`;
 }
 
 // ---------- Emit resolved JSON ----------

@@ -195,7 +195,7 @@ test('dark theme: scopes exist and re-declare roles, elevation and halo', () => 
   );
 });
 
-test('gradients: spectrum, refract and mist interpolate in oklch', () => {
+test('gradients: spectrum, refract and mist, with a non-interpolated base', () => {
   const css = readFileSync(
     new URL('../src/tokens/tokens.css', import.meta.url),
     'utf8',
@@ -203,11 +203,11 @@ test('gradients: spectrum, refract and mist interpolate in oklch', () => {
   for (const g of ['spectrum', 'refract', 'mist']) {
     assert.match(
       css,
-      new RegExp(`--prism-gradient-${g}: linear-gradient\\(in oklch \\d+deg,`),
-    );
-    assert.doesNotMatch(
-      css,
       new RegExp(`--prism-gradient-${g}: linear-gradient\\(\\d+deg,`),
+    );
+    assert.match(
+      css,
+      new RegExp(`--prism-gradient-${g}: linear-gradient\\(in oklch \\d+deg,`),
     );
   }
 });

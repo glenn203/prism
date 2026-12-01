@@ -31,8 +31,7 @@ export function renderLight(
     box.setAttribute(GENERATED_ATTR, '');
     box.setAttribute('slot', slot);
     box.style.display = 'contents';
-    // A-6: generated chrome is inserted in light DOM so document theme
-    // selectors can style the buttons.
+    // eslint-disable-next-line no-restricted-syntax -- A-6: generated chrome is inserted in light DOM so document theme selectors can style the buttons.
     host.append(box);
   }
   render(template, box);

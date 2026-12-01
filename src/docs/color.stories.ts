@@ -23,7 +23,7 @@ const DARK = data.themes.dark;
 const lookup = (theme: 'light' | 'dark', key: string): Entry | undefined =>
   (theme === 'dark' ? DARK[key] : undefined) ?? LIGHT[key];
 
-/** WCAG 2 contrast of two sRGB hex colours (the fallback tier). */
+/** WCAG 2 contrast of two sRGB colours. */
 const lum = (hex: string) => {
   const c = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
   const [r, g, b] = c.map((v) =>
@@ -408,7 +408,7 @@ const PAIRS: [string, string, number, string][] = [
   ['accent', 'surface-pressed', 3, 'Progress fill on its track'],
 ];
 
-/** Contrast of every text and control pair that ships, measured on the sRGB fallback. */
+/** Contrast of every text and control pair that ships, measured on the gamut-mapped sRGB values. */
 export const Contrast: StoryObj = {
   render: () =>
     html`${styles}
@@ -417,8 +417,8 @@ export const Contrast: StoryObj = {
           <h2>Contrast</h2>
           <p>
             WCAG 2 AA: 4.5:1 for text, 3:1 for borders, focus rings and solid
-            fills. The test suite checks every pair in both themes on the sRGB
-            fallback and on the full-chroma Display P3 values.
+            fills. The test suite checks every pair in both themes on the
+            gamut-mapped sRGB values and on the full-chroma Display P3 values.
           </p>
         </section>
         <table class="c-table">
@@ -426,7 +426,7 @@ export const Contrast: StoryObj = {
             class="c-muted"
             style="text-align: start; padding-block: 8px"
           >
-            Ratios from the hex fallbacks
+            Ratios from the sRGB values
           </caption>
           <thead>
             <tr>

@@ -1415,7 +1415,7 @@ prism-progress::part(fill) {
       var(--_intent-high-bg)
     );
   /* Head and base fill the box; the tail is as long as the fill, up to 280px,
-       pinned to the leading edge. */
+     pinned to the leading edge. */
   background-repeat: no-repeat;
   background-size:
     100% 100%,
