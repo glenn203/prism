@@ -1,0 +1,61 @@
+import { Meta } from '@storybook/blocks';
+
+<Meta title="Foundations/Visually hidden" />
+
+# Visually hidden
+
+Use `.prism-visually-hidden` when text should be read by assistive tech but
+not shown on screen. The class clips the element instead of using
+`display: none` or `visibility: hidden`, so the text stays in the
+accessibility tree.
+
+Use `.prism-visually-hidden-focusable` for a skip link. The element stays
+hidden until it receives focus, then it returns to normal flow.
+
+Both classes ship in `theme.css`.
+
+## Icon-only button
+
+The visible graphic is decorative. The span is the accessible name.
+
+```html
+<button type="button">
+  <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+    <circle
+      cx="8"
+      cy="8"
+      r="6"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+    />
+  </svg>
+  <span class="prism-visually-hidden">Close the aperture</span>
+</button>
+```
+
+<button type="button">
+  <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+    <circle
+      cx="8"
+      cy="8"
+      r="6"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+    />
+  </svg>
+  <span class="prism-visually-hidden">Close the aperture</span>
+</button>
+
+## Skip link
+
+Tab to the link to show it.
+
+```html
+<a class="prism-visually-hidden-focusable" href="#main">Skip to the spectrum</a>
+```
+
+<a class="prism-visually-hidden-focusable" href="#main">
+  Skip to the spectrum
+</a>

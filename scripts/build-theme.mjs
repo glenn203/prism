@@ -113,6 +113,7 @@ function assemble() {
   // Historical order, so selector overlap does not change.
   const parts = [
     banner.trimEnd(),
+    section('src/theme/visually-hidden.css', 'default').trim(),
     section('src/button/button.theme.css', 'default').trim(),
     fields.trim(),
     section('src/theme/motion-reduce.css', 'default').trim(),
