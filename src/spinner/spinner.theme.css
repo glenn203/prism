@@ -1,0 +1,24 @@
+/*
+ * Default look for Spinner. Assembled into src/theme/theme.css by
+ * scripts/build-theme.mjs; do not edit the assembled file by hand.
+ */
+
+/* prism-theme-section: default */
+/* ---------- Spinner ---------- */
+prism-spinner::part(arc) {
+  stroke: var(--prism-color-ink);
+}
+
+prism-spinner::part(track) {
+  stroke: color-mix(in srgb, var(--prism-color-ink) 12%, transparent);
+}
+
+@media (forced-colors: active) {
+  prism-spinner::part(arc) {
+    stroke: CanvasText;
+  }
+
+  prism-spinner::part(track) {
+    stroke: transparent;
+  }
+}

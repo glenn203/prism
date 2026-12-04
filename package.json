@@ -260,6 +260,22 @@
       "types": "./dist/divider/define.d.ts",
       "import": "./dist/divider/define.js"
     },
+    "./spinner": {
+      "types": "./dist/spinner/spinner.d.ts",
+      "import": "./dist/spinner/spinner.js"
+    },
+    "./spinner/define": {
+      "types": "./dist/spinner/define.d.ts",
+      "import": "./dist/spinner/define.js"
+    },
+    "./skeleton": {
+      "types": "./dist/skeleton/skeleton.d.ts",
+      "import": "./dist/skeleton/skeleton.js"
+    },
+    "./skeleton/define": {
+      "types": "./dist/skeleton/define.d.ts",
+      "import": "./dist/skeleton/define.js"
+    },
     "./menu-item": {
       "types": "./dist/menu/menu-item.d.ts",
       "import": "./dist/menu/menu-item.js"

@@ -20,4 +20,6 @@ import './radio/define.js';
 import './segmented-control/define.js';
 import './description-list/define.js';
 import './divider/define.js';
+import './spinner/define.js';
+import './skeleton/define.js';
 import './card/define.js';

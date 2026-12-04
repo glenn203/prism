@@ -1,0 +1,19 @@
+import { Canvas, Meta } from '@storybook/blocks';
+import * as Stories from './spinner.stories';
+
+<Meta of={Stories} />
+
+# Spinner
+
+Use a Spinner to show that something is loading when you can't tell how long
+it will take. For a known amount, use Progress.
+
+The host has `role="status"` and is named "Loading…". Set `label` to say what
+is loading. The drawing is hidden from assistive tech, and the spinner never
+takes focus.
+
+The spinner follows the font size. Set `--prism-spinner-size` to change it.
+Under reduced motion the arc holds still and pulses gently.
+
+<Canvas of={Stories.Default} />
+<Canvas of={Stories.Size} />

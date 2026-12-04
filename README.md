@@ -111,6 +111,8 @@ them. Class files have no side effects.
 | Search input      | `prism-search-input`      | A search field with a clear button.                                     | `@glenn203/prism/search-input`      |
 | Segmented control | `prism-segmented-control` | A row of mutually exclusive choices with a sliding indicator.           | `@glenn203/prism/segmented-control` |
 | Select            | `prism-select`            | A labelled single-value select with a popup list.                       | `@glenn203/prism/select`            |
+| Skeleton          | `prism-skeleton`          | A placeholder block shown while content loads.                          | `@glenn203/prism/skeleton`          |
+| Spinner           | `prism-spinner`           | An indeterminate loading indicator with a status label.                 | `@glenn203/prism/spinner`           |
 | Switch            | `prism-switch`            | An on/off switch that takes effect immediately.                         | `@glenn203/prism/switch`            |
 | Tag               | `prism-tag`               | A short label for a category, keyword or property.                      | `@glenn203/prism/tag`               |
 | Tag group         | `prism-tag-group`         | A labelled list of tags, with keyboard movement and removal messages.   | `@glenn203/prism/tag-group`         |
