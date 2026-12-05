@@ -53,6 +53,9 @@ export type {
   DividerOrientation,
   DividerLabelPosition,
 } from './divider/divider.js';
+export { PrismSpinner } from './spinner/spinner.js';
+export { PrismSkeleton } from './skeleton/skeleton.js';
+export type { SkeletonShape } from './skeleton/skeleton.js';
 export { PrismDescriptionListItem } from './description-list/description-list-item.js';
 export { PrismCard } from './card/card.js';
 export { PrismCardTitle } from './card/card-title.js';

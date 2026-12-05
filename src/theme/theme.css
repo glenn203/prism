@@ -1801,6 +1801,50 @@ prism-divider::part(line) {
     background-color: CanvasText;
   }
 }
+/* ---------- Spinner ---------- */
+prism-spinner::part(arc) {
+  stroke: var(--prism-color-ink);
+}
+
+prism-spinner::part(track) {
+  stroke: color-mix(in srgb, var(--prism-color-ink) 12%, transparent);
+}
+
+@media (forced-colors: active) {
+  prism-spinner::part(arc) {
+    stroke: CanvasText;
+  }
+
+  prism-spinner::part(track) {
+    stroke: transparent;
+  }
+}
+/* ---------- Skeleton ---------- */
+prism-skeleton {
+  border-radius: var(--prism-radius-3);
+  background-color: color-mix(in srgb, var(--prism-color-ink) 8%, transparent);
+  background-image: linear-gradient(
+    90deg,
+    transparent 25%,
+    color-mix(in srgb, var(--prism-color-ink) 8%, transparent) 50%,
+    transparent 75%
+  );
+}
+
+prism-skeleton[shape='rect'] {
+  border-radius: var(--prism-radius-5);
+}
+
+prism-skeleton[shape='circle'] {
+  border-radius: 50%;
+}
+
+@media (forced-colors: active) {
+  prism-skeleton {
+    background-color: CanvasText;
+    background-image: none;
+  }
+}
 
 /* ---------- Forced colours: field focus outline only while focused ----------
  * Most controls rest with a transparent 2px outline so a focus ring can grow

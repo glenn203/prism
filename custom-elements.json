@@ -17893,6 +17893,136 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/skeleton/skeleton.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A placeholder block shown while content loads. Decorative: the host is\nhidden from assistive tech. Mark the loading region with\n`aria-busy=\"true\"` instead.\n\nThe host is the block, with a soft sweep across it. Under reduced motion\nthe sweep stops and the block pulses its opacity. Set width and height\nin your own CSS; `text` defaults to one line at full width.",
+          "name": "PrismSkeleton",
+          "members": [
+            {
+              "kind": "field",
+              "name": "shape",
+              "type": {
+                "text": "SkeletonShape"
+              },
+              "default": "'text'",
+              "description": "`text` (default), `rect`, or `circle`.",
+              "attribute": "shape",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "#internals",
+              "privacy": "private",
+              "readonly": true
+            }
+          ],
+          "attributes": [
+            {
+              "name": "shape",
+              "type": {
+                "text": "SkeletonShape"
+              },
+              "default": "'text'",
+              "description": "`text` (default), `rect`, or `circle`.",
+              "fieldName": "shape"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "prism-skeleton",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "PrismSkeleton",
+          "declaration": {
+            "name": "PrismSkeleton",
+            "module": "src/skeleton/skeleton.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/spinner/spinner.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "An indeterminate loading indicator. The host is a `status` region named\nby `label`; the drawing is hidden from assistive tech.\n\nThe arc turns at a steady pace while its length grows and shrinks, so the\nmotion reads as easing in and out. Under reduced motion it holds still and\npulses its opacity.",
+          "name": "PrismSpinner",
+          "cssProperties": [
+            {
+              "description": "Width and height. Follows font size by default.",
+              "name": "--prism-spinner-size",
+              "default": "1em"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The full circle behind the arc.",
+              "name": "track"
+            },
+            {
+              "description": "The moving arc.",
+              "name": "arc"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Accessible name. Defaults to \"Loading…\".",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "#internals",
+              "privacy": "private",
+              "readonly": true
+            }
+          ],
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Accessible name. Defaults to \"Loading…\".",
+              "fieldName": "label"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "prism-spinner",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "PrismSpinner",
+          "declaration": {
+            "name": "PrismSpinner",
+            "module": "src/spinner/spinner.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/switch/switch.ts",
       "declarations": [
         {

@@ -108,6 +108,8 @@ function assemble() {
     ['src/checkbox/checkbox.theme.css', 'default'],
     ['src/segmented-control/segmented-control.theme.css', 'default'],
     ['src/divider/divider.theme.css', 'default'],
+    ['src/spinner/spinner.theme.css', 'default'],
+    ['src/skeleton/skeleton.theme.css', 'default'],
   ]);
 
   // Historical order, so selector overlap does not change.

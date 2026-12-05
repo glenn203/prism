@@ -1,0 +1,19 @@
+import { Canvas, Meta } from '@storybook/blocks';
+import * as Stories from './skeleton.stories';
+
+<Meta of={Stories} />
+
+# Skeleton
+
+Use a Skeleton to hold the place of content that is still loading, in roughly
+its final shape. For a wait with no layout to preview, use Spinner.
+
+`shape` is `text` (the default, one line at full width), `rect`, or `circle`.
+Set width and height in your own CSS.
+
+Skeletons are hidden from assistive tech. Put `aria-busy="true"` on the region
+that is loading, and remove it when the content arrives.
+
+Under reduced motion the sweep stops and the block pulses gently.
+
+<Canvas of={Stories.Card} />
